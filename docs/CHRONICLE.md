@@ -1,6 +1,6 @@
 # The Field Grimoire
 
-*Witchery Chronicle · Forge 1.20.1 · 1.0.8-chronicle.2 · Craft to Exile 2 v2.1.4*
+*Witchery Chronicle · Forge 1.20.1 · 1.0.8-chronicle.3 · Craft to Exile 2 v2.1.4*
 
 A witch can spend the day gathering mandrake with a toad, follow the dead after sunset, then prepare a protective circle before dawn. The Field Grimoire records that work. The campaign can be finished as a mortal. Vampire and werewolf studies use Witchery’s existing transformations.
 
@@ -160,6 +160,24 @@ The overlay adds a side chapter, gives the Arthana Better Combat’s dagger move
 | Torment | 80–100 | 90–100 | 3 | 1.4 |
 
 XP and drop multipliers remain at 1.0. Quest tasks read player advancements. An FTB team may share completion, and vanilla advancement completion can survive an RPG character switch. **Journey is the authority for each character.** The optional quests have no extra XP, currency or item payouts. Existing Witchery transformation ranks and bindings still belong to the Minecraft player. Deleting and reusing a Mine and Slash slot can inherit that slot’s Chronicle.
+
+## Spirit World backpacks
+
+With mod integrations enabled, equipped Sophisticated Backpacks stay with the inventory where you found them. All six tiers from the pack are covered. Sleep with a diamond backpack and it stays in the waking world. Equip an iron backpack in Dream and it waits there during manifestation. When you wake, the diamond backpack returns with its contents. The next time you enter Dream, you get the iron one back.
+
+If the original Curios slot cannot accept the bag, look in your regular inventory. If that is full too, make room and reconnect in the matching world. The bag remains saved until it can be returned. This also applies to bags collected as a ghost, which return on the waking side. Other accessories stay equipped.
+
+## Bosses, wards and taglocks
+
+Baba Yaga, Death, Gulg, the Horned Huntsman, Leonard, Lilith, the Lord of Torment, Mog and the Reflection can kill a vampire and supply a torn page for an incomplete vampire journal. Howl paralysis leaves these bosses mobile.
+
+A Treefyd or alarm taught the living villager group recognizes both male and female MCA villagers, including those with names. Zombie villagers are separate. A taglock still identifies the individual for personal magic. Use a Taglock Kit on a modded bed at the sleeper’s registered respawn block. Crouch to collect your own sample.
+
+## Changing settings in game
+
+Open **Mods → Witchery → Config**. Use **Client** for the HUD, glyphs, glint, JEI and trap opacity. **General** covers integrations and recipes. **World** includes Chronicle, rituals, creatures and world generation. General settings are available at the title screen or in a private game. World rules unlock only in a private single-player world. Multiplayer clients can edit their own client preferences.
+
+Search within a tab by setting name or key. Hover for details. Click a setting’s name to restore its default, or use **Reset page** to restore only the visible results. Use a vertical bar between list entries, keeping item metadata such as `witchery:ingredient,46` together. Fix any red values before saving. **Cancel** or Escape discards the draft. Reload the world for recipe and generation changes, and restart Minecraft after changing mod integrations.
 
 ## Server settings and removal
 

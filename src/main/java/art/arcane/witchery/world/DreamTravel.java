@@ -12,6 +12,7 @@ import art.arcane.witchery.block.DreamWeave;
 import art.arcane.witchery.entity.Demon;
 import art.arcane.witchery.entity.Nightmare;
 import art.arcane.witchery.entity.SleepingBody;
+import art.arcane.witchery.integration.CuriosCompat;
 import art.arcane.witchery.item.WitcheryIngredient;
 import art.arcane.witchery.network.WitcheryNetwork;
 import art.arcane.witchery.registry.WitcheryBlocks;
@@ -330,6 +331,7 @@ public final class DreamTravel {
 
         CompoundTag persistent = persistent(player);
         CompoundTag session = persistent.getCompound(SPIRIT_WORLD);
+        CuriosCompat.parkBackpacks(player, session, PENDING_OVERWORLD_INVENTORY);
         session.put(OVERWORLD_INVENTORY, bodyItems);
         session.put(OVERWORLD_HUNGER, hunger);
         session.putFloat(OVERWORLD_HEALTH, health);
@@ -433,6 +435,7 @@ public final class DreamTravel {
             return;
         }
 
+        CuriosCompat.parkBackpacks(player, session, ghost ? PENDING_OVERWORLD_INVENTORY : PENDING_SPIRIT_INVENTORY);
         if (ghost) {
             dropGhostInventory(origin, originPos, activeItems);
         }
@@ -473,6 +476,7 @@ public final class DreamTravel {
         if (player.serverLevel() != overworld) {
             return;
         }
+        CuriosCompat.parkBackpacks(player, session, PENDING_SPIRIT_INVENTORY);
         session.put(SPIRIT_INVENTORY, dreamItems);
         session.putFloat(SPIRIT_HEALTH, Math.max(1, player.getHealth()));
         persistent.putBoolean(MANIFESTED, true);
@@ -500,6 +504,8 @@ public final class DreamTravel {
             requestReturnFromGhost(player);
             return;
         }
+        // Ghosts are in the physical world. Keep any acquired bag there until the body wakes.
+        CuriosCompat.parkBackpacks(player, session, PENDING_OVERWORLD_INVENTORY);
         dropGhostInventory(origin, originPos, items);
         restoreParkedInventory(player, session, SPIRIT_INVENTORY, PENDING_SPIRIT_INVENTORY, carried);
         session.remove(SPIRIT_HEALTH);
@@ -693,6 +699,11 @@ public final class DreamTravel {
             var record = (CompoundTag) entries.next();
             var stack = WitcheryIngredient.loadInventoryStack(record);
             if (stack.isEmpty()) continue;
+            if (CuriosCompat.restoreBackpack(player, record, stack)) {
+                entries.remove();
+                changed = true;
+                continue;
+            }
             int savedSlot = record.getByte("Slot") & 255;
             // Inventory NBT separates the hotbar, armor and offhand into different slot ranges.
             int slot = switch (savedSlot) {

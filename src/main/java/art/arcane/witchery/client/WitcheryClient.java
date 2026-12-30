@@ -12,6 +12,9 @@ import art.arcane.witchery.item.BrewBagItem;
 import art.arcane.witchery.item.CircleTalismanItem;
 import art.arcane.witchery.item.SpectralStoneItem;
 import art.arcane.witchery.client.screen.AltarScreen;
+import art.arcane.witchery.client.screen.WitcheryConfigScreen;
+import net.minecraftforge.client.ConfigScreenHandler;
+import net.minecraftforge.fml.ModList;
 import art.arcane.witchery.client.particle.AltarPowerParticle;
 import art.arcane.witchery.client.particle.CauldronParticle;
 import art.arcane.witchery.client.particle.LegacySmokeParticle;
@@ -460,6 +463,9 @@ public final class WitcheryClient {
 
     @SubscribeEvent
     public static void onClientSetup(FMLClientSetupEvent event) {
+        ModList.get().getModContainerById(Witchery.MODID).orElseThrow().registerExtensionPoint(
+                ConfigScreenHandler.ConfigScreenFactory.class,
+                () -> new ConfigScreenHandler.ConfigScreenFactory(WitcheryConfigScreen::new));
         event.enqueueWork(() -> {
             MenuScreens.register(WitcheryMenus.WITCHES_OVEN.get(), WitchesOvenScreen::new);
             MenuScreens.register(WitcheryMenus.ALTAR.get(), AltarScreen::new);

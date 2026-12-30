@@ -69,7 +69,9 @@ public final class WitchClothingModel {
             beltRoot.addOrReplaceChild("right_leg", CubeListBuilder.create(), PartPose.ZERO);
             return LayerDefinition.create(beltMesh, 128, 64);
         }
-        MeshDefinition mesh = HumanoidModel.createMesh(CLOTH, 0);
+        // ItemWitchesClothes used the thinner leggings mesh for both hats.
+        boolean hat = style == Style.WITCH_HAT || style == Style.BABA_HAT;
+        MeshDefinition mesh = HumanoidModel.createMesh(hat ? new CubeDeformation(0.45F) : CLOTH, 0);
         PartDefinition root = mesh.getRoot();
         PartDefinition head = root.getChild("head");
         switch (style) {

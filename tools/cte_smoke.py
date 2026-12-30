@@ -12,7 +12,7 @@ from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 MODS = set("""ancient_obelisks architectury curios dungeon_realm ftblibrary ftbquests ftbteams
-              library_of_exile mca mmorpg mns_compat openloader playeranimator the_harvest""".split())
+              sophisticatedbackpacks sophisticatedcore library_of_exile mca mmorpg mns_compat openloader playeranimator the_harvest""".split())
 PACKAGE = Path("art/arcane/witchery")
 
 
@@ -57,7 +57,9 @@ def prepare(project, instance, mods):
         with jar.open("rb") as source:
             version = hashlib.file_digest(source, "sha256").hexdigest()[:16]
         copy(jar, project / "extra-mods-1.20.1" / f"{mod}-{version}.jar")
-    for name in ("config/ftbquests/quests/chapter_groups.snbt", "config/ftbquests/quests/data.snbt",
+    for name in ("config/openloader/data/cte_configuration/data/curios/tags/items/back.json",
+                 "config/openloader/data/cte_configuration/pack.mcmeta",
+                 "config/ftbquests/quests/chapter_groups.snbt", "config/ftbquests/quests/data.snbt",
                  "defaultconfigs/mine_and_slash_compatibility-server.toml"):
         copy(instance / name, project / "fixture" / name)
     copy(ROOT / "pack/cte2-2.1.4/config", project / "fixture/config")

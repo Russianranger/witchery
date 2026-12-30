@@ -2,7 +2,7 @@ package art.arcane.witchery.vampirism;
 
 import art.arcane.witchery.chronicle.Chronicle;
 import art.arcane.witchery.chronicle.ChronicleRules.Deed;
-import art.arcane.witchery.Witchery;
+import art.arcane.witchery.entity.CreatureAlignment;
 import art.arcane.witchery.capability.WitcheryPlayerData;
 import art.arcane.witchery.capability.WitcheryPlayerDataProvider;
 import art.arcane.witchery.config.WitcheryServerConfig;
@@ -23,7 +23,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.FluidTags;
-import net.minecraft.tags.TagKey;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -49,8 +48,6 @@ import java.util.UUID;
 import java.util.WeakHashMap;
 
 public final class Vampirism {
-    private static final TagKey<EntityType<?>> BOOK_BOSSES = TagKey.create(Registries.ENTITY_TYPE,
-            ResourceLocation.fromNamespaceAndPath(Witchery.MODID, "vampire_book_bosses"));
     private static final ResourceKey<Biome> OMINOUS_WOODS = ResourceKey.create(Registries.BIOME,
             ResourceLocation.fromNamespaceAndPath("biomesoplenty", "ominous_woods"));
     private static final Map<ServerLevel, Map<UUID, Vec3>> CROUCHING_STRIKES = new WeakHashMap<>();
@@ -76,7 +73,7 @@ public final class Vampirism {
     }
 
     public static boolean isBoss(LivingEntity entity) {
-        return entity.getType().is(BOOK_BOSSES);
+        return CreatureAlignment.boss(entity);
     }
 
     public static boolean isInSunlight(LivingEntity entity) {

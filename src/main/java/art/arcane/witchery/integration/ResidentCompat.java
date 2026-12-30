@@ -5,7 +5,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
 
-/** Only bridge type-based recipes. MCA's living residents already extend Villager. */
+/** MCA living residents inherit Villager, but registry-based rules need a common identity. */
 public final class ResidentCompat {
     private ResidentCompat() {}
 
@@ -15,7 +15,14 @@ public final class ResidentCompat {
     }
 
     public static boolean replacesVillager(EntityType<?> type) {
-        return matchesResident(BuiltInRegistries.ENTITY_TYPE.getKey(type))
-                && WitcheryCommonConfig.ALLOW_MOD_INTEGRATION.get();
+        return replacesVillager(BuiltInRegistries.ENTITY_TYPE.getKey(type));
+    }
+
+    public static boolean replacesVillager(ResourceLocation id) {
+        return matchesResident(id) && WitcheryCommonConfig.ALLOW_MOD_INTEGRATION.get();
+    }
+
+    public static ResourceLocation groupId(ResourceLocation id) {
+        return replacesVillager(id) ? BuiltInRegistries.ENTITY_TYPE.getKey(EntityType.VILLAGER) : id;
     }
 }

@@ -302,6 +302,32 @@ public final class FlyingCompanionTests {
     }
 
     @GameTest(template = TEMPLATE, timeoutTicks = 120)
+    public static void timedOutDeliveryRetainsTheParcelAfterReload(GameTestHelper helper) {
+        FlightRoute route = runway(helper);
+        WitchOwl owl = companion(helper, route, WitcheryEntities.OWL.get());
+        route.owner().setItemInHand(HAND, new ItemStack(Items.PAPER).setHoverName(Component.literal("Late letter")));
+        owl.mobInteract(route.owner(), HAND);
+        route.owner().setItemInHand(HAND, locationStone(helper, route));
+        owl.mobInteract(route.owner(), HAND);
+        var saved = owl.saveWithoutId(new CompoundTag());
+        saved.putInt("DeliveryElapsed", 2399);
+        owl.load(saved);
+        launchOwl(route, owl);
+        helper.assertTrue(owl.hasActiveDelivery(), "An in-flight timer must survive reload");
+        helper.succeedWhen(() -> {
+            helper.assertTrue(!owl.hasActiveDelivery() && owl.isOrderedToSit()
+                            && owl.getMainHandItem().getCount() == 1
+                            && owl.getMainHandItem().getHoverName().getString().equals("Late letter")
+                            && !owl.saveWithoutId(new CompoundTag()).contains("WITCWaypoint"),
+                    "The expired route must return home with the original letter and clear the waypoint");
+            helper.assertTrue(helper.getLevel().getEntitiesOfClass(ItemEntity.class,
+                    new AABB(route.origin()).minmax(new AABB(route.destination())).inflate(2),
+                    item -> item.getItem().getHoverName().getString().equals("Late letter")).isEmpty(),
+                    "No loose copy of the returned parcel");
+        });
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 120)
     public static void vanishedRecipientReturnsTheParcelToTheOwl(GameTestHelper helper) {
         FlightRoute route = runway(helper);
         WitchOwl owl = companion(helper, route, WitcheryEntities.OWL.get());

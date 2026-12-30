@@ -4,9 +4,9 @@ Updated 30 December 2026 · [Player guide](docs/CHRONICLE.md) · [Craft to Exile
 
 ## Start here
 
-**Verification** · The current build targets Craft to Exile 2 version **2.1.4** on Forge **47.4.23**. A clean test server using 14 of the pack’s 407 manifest entries passed all **19** selected tests. Fourteen of these also run in the baseline Forge suite. The full baseline suite passed **746 of 746** tests on Forge 47.4.10. These results cover headless development servers. Full-pack client play and migration of an existing save remain unverified.
+**Verification** · Chronicle 3 targets Craft to Exile 2 **2.1.4**, Minecraft **1.20.1**, Forge **47.4.23**. The selected pack server passed **22 of 22** tests using 16 of the pack’s 407 manifest entries. The [client and multiplayer checks](#results-for-chronicle-3) used Forge 47.4.10. Full-pack client play and existing save migration remain unverified.
 
-The working branch is `Russianranger/witchery` → `feature/supernatural-progression`. Base revision `08fb43c3` is the user’s Auram 1.0.8 fork. The development version is **1.0.8-chronicle.2** on Minecraft 1.20.1 and Java 17. This branch has no published release. Its Forge channel uses protocol 105, so server and client need matching builds.
+The working branch is `Russianranger/witchery` → `feature/supernatural-progression`. Base revision `08fb43c3` is the user’s Auram 1.0.8 fork. The development version is **1.0.8-chronicle.3** on Minecraft 1.20.1 and Java 17. This branch has no published release. Its Forge channel uses protocol 105, so server and client need matching builds.
 
 Start in a disposable survival world. Craft a book, ink sac and feather together, open the Field Grimoire, break three mature witch crops and seal the first Journey page. The Chronicle only starts tracking a character when the book is first used. Night challenges require a second opt-in. Hostile patrols and summons require explicit consent on Nights page 2 after sealing Chalk and flame. All added gameplay runs locally with no external service or account.
 
@@ -49,6 +49,22 @@ The [DoomCat 0.1.69 changelog](https://www.curseforge.com/minecraft/mc-mods/witc
 - An owl turns back with its parcel if the recipient disappears or the outbound leg reaches 2,400 ticks. Elapsed time survives saves. Distant landing searches are throttled. Valid deliveries retain their seed-specific item lifetimes.
 - Dream atmosphere updates skip redundant sky work when the mode is unchanged. No performance percentage has been measured. The dedicated GameTest launches exercise server-side class loading. The other fork’s startup crash was not reproduced on this baseline.
 
+## Original Witchery comparison for Chronicle 3
+
+| Priority | Behavior and test coverage |
+| --- | --- |
+| 1. Vampire bosses | `LegacyBossTests` covers every original Witchery mob implementing `IBossDisplayData`. Gulg, Mog and Leonard join the same list used for lethal vampire damage and book pages. Both the existing `witchery:vampire_book_bosses` tag and Forge bosses count. |
+| 2. Paralysis | The same nine mobs keep their movement speed and velocity under Howl. The control cow loses both. |
+| 3. Equipped backpacks | `BackpackTests` exercises Curios, the pack’s Open Loader back-slot tag, six backpack tiers and the contents UUID. Backpacks stay in player-bound storage so nearby players cannot pick them up. |
+| 4. Villager groups | `ResidentGuardianTests` and `ResidentAlarmTests` exercise named MCA residents across a saved group reload. Exact UUIDs stay available for targeted magic. |
+| 5. Beds | `ForgeBedTests` supplies a test-only non-vanilla bed with no part or facing properties. The collector accepts a propertyless bed only at the exact respawn position. A two-block bed must have a verified partner before that partner can supply a sample. |
+| 6. Settings | `ConfigDraftTests` covers staged saves, defaults, nested Chronicle keys, numbers and lists. The screen uses Forge’s own spec and sends no editing packets. Only client settings are editable in multiplayer. |
+| 7. AI, rendering and multiplayer | `FlyingCompanionTests` includes the 2,400-tick limit across a reload. `ObserverTests` captures outgoing Forge payloads for two server players. The opt-in client checks the active renderer maps, terrain models, held items, armor poses and settings. |
+
+The Spirit World session uses the existing physical and Spirit recovery lists for tagged Curios stacks. It records the slot group, index and cosmetic flag alongside the item NBT. Transfer only happens after travel succeeds. Restoration tries the same valid empty slot first, then the vanilla inventory, then leaves the record pending. Login retries only the player’s current side. A manifested player cannot withdraw from either list. The pack-specific item tag is `witchery:dream_backpacks`.
+
+The 1.7.10 source and earlier replay evidence are indexed in the [renderer comparison](PORTING_MANIFEST.md#original-client-renderer-registrations) and [network inventory](PORTING_MANIFEST.md#network-packets-packetpipeline). For the remaining clothes, `ItemWitchesClothes` uses a 0.45 outer scale on the two hats and 0.61 on robes and shoes. `ItemDeathsClothes` hides the gear on invisible wearers. Both models now respect those rules and retain the armor stand display exception. The client check exercises standing, crouching, riding, bow, blocking and young poses, including reuse of the same baked model after invisibility.
+
 ## Build and verification
 
 Use JDK 17 and the wrapper (Gradle 8.8). Use the repository’s local workstation workflow. The ordinary `build` task deploys to a machine-specific directory, so packaging uses the individual tasks below. Run data generation and packaging separately.
@@ -56,11 +72,15 @@ Use JDK 17 and the wrapper (Gradle 8.8). Use the repository’s local workstatio
 ```sh
 ./gradlew --offline runData -x downloadAssets
 ./gradlew --offline jar reobfJar
-python3 tools/pack_chronicle.py --jar build/libs/witchery-1.0.8-chronicle.2.jar --bundle
+python3 tools/pack_chronicle.py --jar build/libs/witchery-1.0.8-chronicle.3.jar --bundle
 ./gradlew --offline runGameTestServer -x downloadAssets
 ```
 
 With an empty Gradle cache, first allow dependency resolution and ensure the local Minecraft assets index exists. The headless checks here used the 1.20.1 index and skipped client asset downloads. The optional ZIP is written to `build/distributions/witchery-chronicle-cte2-2.1.4.zip`. It contains only the six configuration files. The optional `--bundle` flag also writes a private test ZIP with that configuration, one locally built JAR under `mods/` and setup instructions. It checks the version and verifies the embedded JAR’s SHA-256. No third-party dependencies or saves are bundled. Use `python3 tools/pack_chronicle.py --check` for a source-only check. Review any data generator diffs for unrelated ordering changes.
+
+### Client checks
+
+Run `./gradlew -PwitcheryClientChecks runClient` with a display and Minecraft assets. The optional source set uses a new directory under `build/client-checks`. It opens the title-screen settings, starts a temporary flat world, checks the renderer registry and worn models, filters the nested world settings, and exercises Cancel and Save. The client exits after logging `Chronicle client checks passed`. The ordinary client and packaged mod exclude this test code.
 
 ### Pack smoke test
 
@@ -70,14 +90,23 @@ With Python 3.11 or newer, pass the directory containing the pack’s `mods`, `c
 python3 tools/cte_smoke.py "/path/to/Craft to Exile 2"
 ```
 
-The runner builds in a disposable directory, selects 14 local mods by ID, reads the pack’s quest settings, chapter groups and combat preset, then applies this fork’s configuration there. It does not modify the instance or copy any save. Use `--offline` once Forge 47.4.23 and its dependencies are cached. The optional `--gradle` argument accepts an absolute Gradle executable path. The scratch project supplies a default mixin reference map so ForgeGradle translates MCA’s production method names during development. The installed JARs stay intact. The pack tests and their direct references to third-party APIs stay outside the normal mod classpath.
+The runner builds in a disposable directory, selects 16 local mods by ID, reads the pack’s quest settings, chapter groups, Curios back slot rules and combat preset, then applies this fork’s configuration there. It does not modify the instance or copy any save. Use `--offline` once Forge 47.4.23 and its dependencies are cached. The optional `--gradle` argument accepts an absolute Gradle executable path. The scratch project supplies a default mixin reference map so ForgeGradle translates MCA’s production method names during development. The installed JARs stay intact. The pack tests and their direct references to third-party APIs stay outside the normal mod classpath.
 
-The test uses Mine and Slash, its Compatibility add-on, Library of Exile, Dungeon Realm, The Harvest, Ancient Obelisks, Curios, Player Animator, Architectury, MCA, FTB Library, FTB Teams, FTB Quests and Open Loader. It exercises the new chapter in isolation with the pack’s chapter groups. The complete modpack, Better Combat animation and client GUI require separate testing.
+The test uses Mine and Slash, its Compatibility add-on, Library of Exile, Dungeon Realm, The Harvest, Ancient Obelisks, Curios, Sophisticated Core, Sophisticated Backpacks, Player Animator, Architectury, MCA, FTB Library, FTB Teams, FTB Quests and Open Loader. It exercises the new chapter in isolation with the pack’s chapter groups. The complete modpack, Better Combat animation and client GUI require separate testing.
+
+### Results for Chronicle 3
+
+- Java 17 compilation, data generation, reobfuscation, pack checks and ZIP validation passed. The data generator reordered two Critter Snare loot properties. The tracked order is unchanged. The runtime JAR has 4,872 entries, including the optional backpack tag, the updated boss list and the Forge config screen. No QA classes ship.
+- Forge 47.4.23 passed all **22** selected GameTests with 16 dependencies from Craft to Exile 2 version 2.1.4. Open Loader injected both data packs. The inventory run equipped a diamond-tier backpack holding seven diamonds, traveled to Dream, manifested, returned and woke. It checked the original contents UUID and item count, then freed one slot with a ghost pickup pending. Repeating recovery yielded exactly one bag. The other new cases covered both MCA resident types in alarms and Treefyd groups.
+- A focused Forge 47.4.10 server passed all **20** required tests for boss pages and mortality, paralysis, modded beds, config drafts, flying companions and observer packets. The focused checks are part of the baseline suite.
+- A Forge 47.4.10 client with software OpenGL opened a temporary world. The client found 61 entity renderers, 30 block-entity renderers, seven held models and 678 block states. It generated vertices for 13 garments across six poses and checked invisibility and model reuse. The first search test caught a recursive cursor callback. With the guard in place, world access, nested search, Cancel, Save and restoring the initial option passed.
+- Two Forge 47.4.10 survival clients joined the same temporary flat world over IPv4 loopback. The joining client observed the other player’s disguise (form 4 and matching alias) and scale 0.4, attached to and released the scrying camera, regained normal gravity, received an upward push, died, respawned, entered the Nether and returned to the Overworld with the other player visible. This run used an isolated test harness outside the mod. `ObserverTests` keeps separate regression coverage for the outgoing sound, particle, camera, scale, motion and player-data packets.
+- The pack tests use the exported dependency versions in a Forge development environment. The smaller client test uses baseline Forge. These runs leave a full 407-entry pack launch, controller feel, Better Combat animation and existing-world migration for separate playtesting.
 
 ### Results for Chronicle 2
 
 - Java 17 compilation, data generation, reobfuscation, pack validation and test ZIP creation succeeded. The only unrelated data output was a property ordering change to Critter Snare, which was left out. All 39 changed JSON resources matched the packaged JAR. The item model parent and texture references resolved against Minecraft 1.20.1. Rendering still needs a client.
-- **19 of 19 tests passed on Forge 47.4.23** with the 14 mods above. A development run and a fresh temporary world both passed. Mine and Slash unlocked Hunter on a level change from 9 to 10 without resetting the character. MCA supplied both living resident types. FTB Quests loaded all eight linked tasks. Open Loader and Mine and Slash resolved the three dimension ranges.
+- **19 of 19 tests passed on Forge 47.4.23** with the earlier 14-mod set. A development run and a fresh temporary world both passed. Mine and Slash unlocked Hunter on a level change from 9 to 10 without resetting the character. MCA supplied both living resident types. FTB Quests loaded all eight linked tasks. Open Loader and Mine and Slash resolved the three dimension ranges.
 - At first, firing immediately after creating an untracked caster and a fresh mob produced computed damage but no health loss. Clearing only the mob’s immunity also failed. Keep the player in the test level and wait for both sides to finish spawn protection and the mob to finish stat setup. The clean test uses the normal production damage path. No immunity override is shipped.
 - On that clean run, the Blood Scepter reduced the target’s displayed health from 20 to 15.49, Ash Brand to 16.32 and Hollow Bough to 17.58. The caster was at level 30, 40 or 50 respectively and used a separate husk for each attack. Target rolls and defenses vary, so use these measurements only to confirm that the attacks landed.
 - The pack log reported an unavailable client animation layer in Mine and Slash’s PlayerAnimMixin and an unavailable Mojang public key service in the offline environment. Both were nonfatal. Authenticated multiplayer joins, controller navigation and production-client performance remain open.

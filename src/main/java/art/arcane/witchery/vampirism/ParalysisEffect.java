@@ -1,7 +1,6 @@
 package art.arcane.witchery.vampirism;
 
-import art.arcane.witchery.entity.Lilith;
-import art.arcane.witchery.entity.LordOfTorment;
+import art.arcane.witchery.entity.CreatureAlignment;
 import art.arcane.witchery.entity.VillageGuard;
 import art.arcane.witchery.registry.WitcheryEffects;
 import net.minecraft.server.level.ServerLevel;
@@ -20,7 +19,6 @@ import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.common.Tags;
 
 import java.util.Comparator;
 import java.util.List;
@@ -49,7 +47,7 @@ public final class ParalysisEffect extends MobEffect {
     }
 
     private static boolean freezes(LivingEntity entity, int amplifier) {
-        return !(entity instanceof Lilith || entity instanceof LordOfTorment || entity.getType().is(Tags.EntityTypes.BOSSES))
+        return !CreatureAlignment.boss(entity)
                 && (amplifier < 5 || !(entity instanceof Villager || entity instanceof VillageGuard))
                 && (!(entity instanceof Player) || amplifier >= 2);
     }

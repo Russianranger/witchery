@@ -1,0 +1,222 @@
+package art.arcane.witchery.client;
+
+import art.arcane.witchery.Witchery;
+import art.arcane.witchery.client.screen.WitcheryConfigScreen;
+import art.arcane.witchery.config.WitcheryClientConfig;
+import art.arcane.witchery.item.DeathClothingItem;
+import art.arcane.witchery.item.EarmuffsItem;
+import art.arcane.witchery.item.WitchClothingItem;
+import com.mojang.blaze3d.vertex.BufferBuilder;
+import com.mojang.blaze3d.vertex.DefaultVertexFormat;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexFormat;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.EditBox;
+import net.minecraft.client.gui.screens.TitleScreen;
+import net.minecraft.client.model.HumanoidModel;
+import net.minecraft.client.model.geom.ModelLayers;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderDispatcher;
+import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.Difficulty;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ArmorItem;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.GameRules;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.LevelSettings;
+import net.minecraft.world.level.WorldDataConfiguration;
+import net.minecraft.world.level.levelgen.WorldOptions;
+import net.minecraft.world.level.levelgen.presets.WorldPresets;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.ConfigScreenHandler;
+import net.minecraftforge.client.extensions.common.IClientItemExtensions;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.ModList;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.util.ObfuscationReflectionHelper;
+import net.minecraftforge.registries.ForgeRegistries;
+
+import java.util.List;
+import java.util.Map;
+
+/** Only loaded in the opt-in client test run. The test world is disposable. */
+@Mod.EventBusSubscriber(modid = Witchery.MODID, value = Dist.CLIENT)
+public final class ChronicleClientChecks {
+    private static int stage;
+    private static int wait;
+    private static boolean original;
+
+    private static void require(boolean result, String message) {
+        if (!result) throw new AssertionError(message);
+    }
+
+    private static Button button(Minecraft game, String name) {
+        return game.screen.children().stream().filter(Button.class::isInstance).map(Button.class::cast)
+                .filter(b -> b.getMessage().getString().equals(name)).findFirst().orElseThrow();
+    }
+
+    private static void open(Minecraft game) {
+        var info = ModList.get().getModContainerById(Witchery.MODID).orElseThrow().getModInfo();
+        game.setScreen(ConfigScreenHandler.getScreenFactoryFor(info).orElseThrow().apply(game, game.screen));
+        require(game.screen instanceof WitcheryConfigScreen, "Missing Forge config screen");
+    }
+
+    @SubscribeEvent
+    public static void tick(TickEvent.ClientTickEvent event) {
+        if (event.phase != TickEvent.Phase.END || wait-- > 0) return;
+        Minecraft game = Minecraft.getInstance();
+        if (game.getOverlay() != null) return;
+        if (stage == 0 && game.screen instanceof TitleScreen) {
+            stage++;
+            open(game);
+            require(!button(game, "World").active, "World settings available outside a world");
+            wait = 12;
+        } else if (stage == 1) {
+            stage++;
+            game.screen.onClose();
+            var settings = new LevelSettings("Witchery checks", GameType.CREATIVE, false, Difficulty.PEACEFUL,
+                    true, new GameRules(), WorldDataConfiguration.DEFAULT);
+            game.createWorldOpenFlows().createFreshLevel("checks-" + System.currentTimeMillis(), settings,
+                    new WorldOptions(72L, false, false), access -> access.registryOrThrow(Registries.WORLD_PRESET)
+                            .getHolderOrThrow(WorldPresets.FLAT).value().createWorldDimensions());
+        } else if (stage == 2 && game.player != null && game.screen == null && game.player.tickCount > 10) {
+            stage++;
+            checkRenderers(game);
+            checkArmor(game);
+            open(game);
+            require(button(game, "World").active, "World settings unavailable in private game");
+            button(game, "World").onPress();
+            filter(game, "chronicle.enabled");
+            wait = 12;
+        } else if (stage == 3) {
+            stage++;
+            require(game.screen.children().stream().filter(Button.class::isInstance).map(Button.class::cast)
+                    .anyMatch(b -> b.getMessage().getString().startsWith("Chronicle")), "Search lost a nested option");
+            button(game, "Client").onPress();
+            original = WitcheryClientConfig.GUI_ON_LEFT.get();
+            toggleHud(game);
+            button(game, "Cancel").onPress();
+            require(WitcheryClientConfig.GUI_ON_LEFT.get() == original, "Cancel leaked a change");
+            open(game);
+            toggleHud(game);
+            button(game, "Save changes").onPress();
+            require(WitcheryClientConfig.GUI_ON_LEFT.get() != original, "Save did not update the client");
+            open(game);
+            toggleHud(game);
+            button(game, "Save changes").onPress();
+            require(WitcheryClientConfig.GUI_ON_LEFT.get() == original, "Failed to restore the setting");
+            Witchery.LOGGER.info("Chronicle client checks passed");
+            game.stop();
+        }
+    }
+
+    private static void filter(Minecraft game, String text) {
+        game.screen.children().stream().filter(EditBox.class::isInstance).map(EditBox.class::cast)
+                .findFirst().orElseThrow().setValue(text);
+    }
+
+    private static void toggleHud(Minecraft game) {
+        filter(game, "guiOnLeft");
+        button(game, WitcheryClientConfig.GUI_ON_LEFT.get() ? "ON" : "OFF").onPress();
+    }
+
+    private static void checkRenderers(Minecraft game) {
+        Map<?, ?> entities = ObfuscationReflectionHelper.getPrivateValue(EntityRenderDispatcher.class,
+                game.getEntityRenderDispatcher(), "f_114362_");
+        Map<?, ?> blocks = ObfuscationReflectionHelper.getPrivateValue(BlockEntityRenderDispatcher.class,
+                game.getBlockEntityRenderDispatcher(), "f_112251_");
+        int entityCount = 0;
+        for (var key : ForgeRegistries.ENTITY_TYPES.getKeys()) {
+            if (!key.getNamespace().equals(Witchery.MODID)) continue;
+            require(entities.get(ForgeRegistries.ENTITY_TYPES.getValue(key)) != null, "Missing renderer for " + key);
+            entityCount++;
+        }
+        long blockCount = ForgeRegistries.BLOCK_ENTITY_TYPES.getKeys().stream()
+                .filter(key -> key.getNamespace().equals(Witchery.MODID))
+                .filter(key -> blocks.containsKey(ForgeRegistries.BLOCK_ENTITY_TYPES.getValue(key))).count();
+        require(entityCount >= 51 && blockCount >= 30, "Incomplete renderer registration");
+        var missing = game.getModelManager().getMissingModel();
+        for (String path : List.of("witchhand", "deathshand", "brewbag", "huntsmanspear",
+                "mysticbranch", "handbow", "canesword")) {
+            var item = ForgeRegistries.ITEMS.getValue(ResourceLocation.fromNamespaceAndPath(Witchery.MODID, path));
+            require(item != null && game.getItemRenderer().getModel(new ItemStack(item), game.level, game.player, 0)
+                    != missing, "Missing held item model " + path);
+        }
+        int states = 0;
+        for (String path : List.of("stockade", "icestockade", "brewgas", "brewliquid", "vine", "pitgrass")) {
+            var block = ForgeRegistries.BLOCKS.getValue(ResourceLocation.fromNamespaceAndPath(Witchery.MODID, path));
+            require(block != null, "Missing block " + path);
+            for (var state : block.getStateDefinition().getPossibleStates()) {
+                require(game.getBlockRenderer().getBlockModel(state) != missing, "Missing model " + state);
+                states++;
+            }
+        }
+        Witchery.LOGGER.info("Checked {} entity renderers, {} block entity renderers, seven held items and {} states",
+                entityCount, blockCount, states);
+    }
+
+    private static void checkArmor(Minecraft game) {
+        var wearer = game.player;
+        var original = new HumanoidModel<LivingEntity>(game.getEntityModels().bakeLayer(ModelLayers.PLAYER_OUTER_ARMOR));
+        int items = 0;
+        for (var item : ForgeRegistries.ITEMS) {
+            if (!(item instanceof WitchClothingItem || item instanceof DeathClothingItem || item instanceof EarmuffsItem)) continue;
+            var armor = (ArmorItem) item;
+            var stack = new ItemStack(item);
+            var slot = armor.getEquipmentSlot();
+            var texture = ResourceLocation.parse(armor.getArmorTexture(stack, wearer, slot, null));
+            require(game.getResourceManager().getResource(texture).isPresent(), "Missing " + texture);
+            var extension = IClientItemExtensions.of(item);
+            for (int pose = 0; pose < 6; pose++) {
+                original.crouching = pose == 1;
+                original.riding = pose == 2;
+                original.young = pose == 5;
+                original.rightArmPose = switch (pose) {
+                    case 3 -> HumanoidModel.ArmPose.BOW_AND_ARROW;
+                    case 4 -> HumanoidModel.ArmPose.BLOCK;
+                    default -> HumanoidModel.ArmPose.EMPTY;
+                };
+                original.setupAnim(wearer, 1.5F, 0.8F, 4, 25, 15);
+                original.setAllVisible(false);
+                original.head.visible = original.hat.visible = slot == EquipmentSlot.HEAD;
+                original.body.visible = slot == EquipmentSlot.CHEST || slot == EquipmentSlot.LEGS;
+                original.leftArm.visible = original.rightArm.visible = slot == EquipmentSlot.CHEST;
+                original.leftLeg.visible = original.rightLeg.visible = slot == EquipmentSlot.LEGS || slot == EquipmentSlot.FEET;
+                var model = (HumanoidModel<?>) extension.getGenericArmorModel(wearer, stack, slot, original);
+                require(model != original && model.head.xRot == original.head.xRot
+                        && model.rightLeg.xRot == original.rightLeg.xRot && model.rightArm.xRot == original.rightArm.xRot
+                        && model.body.y == original.body.y && model.young == original.young
+                        && vertices(model) > 0, "Missing worn pose " + pose + " for " + item);
+            }
+            if (!(item instanceof EarmuffsItem)) {
+                try {
+                    wearer.setInvisible(true);
+                    var hidden = (HumanoidModel<?>) extension.getGenericArmorModel(wearer, stack, slot, original);
+                    require(vertices(hidden) == 0, "Invisible wearer exposed " + item);
+                } finally {
+                    wearer.setInvisible(false);
+                }
+                require(vertices((HumanoidModel<?>) extension.getGenericArmorModel(wearer, stack, slot, original)) > 0,
+                        "Cached model stayed invisible for " + item);
+            }
+            items++;
+        }
+        require(items >= 13, "Missing registered garments");
+        Witchery.LOGGER.info("Checked {} garments across six poses", items);
+    }
+
+    private static int vertices(HumanoidModel<?> model) {
+        BufferBuilder buffer = new BufferBuilder(8192);
+        buffer.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.NEW_ENTITY);
+        model.renderToBuffer(new PoseStack(), buffer, 0xf000f0, 0, 1, 1, 1, 1);
+        var rendered = buffer.end();
+        int count = rendered.drawState().vertexCount();
+        rendered.release();
+        return count;
+    }
+}

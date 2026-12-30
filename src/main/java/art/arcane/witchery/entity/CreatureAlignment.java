@@ -21,6 +21,10 @@ public final class CreatureAlignment {
     private static final TagKey<EntityType<?>> DEMONIC = TagKey.create(Registries.ENTITY_TYPE,
             ResourceLocation.fromNamespaceAndPath(Witchery.MODID, "demonic"));
 
+    // Retain the existing datapack key. Original IBossDisplayData applied to all boss checks.
+    private static final TagKey<EntityType<?>> BOSSES = TagKey.create(Registries.ENTITY_TYPE,
+            ResourceLocation.fromNamespaceAndPath(Witchery.MODID, "vampire_book_bosses"));
+
     private CreatureAlignment() {}
 
     public static boolean demonic(LivingEntity entity) {
@@ -49,8 +53,7 @@ public final class CreatureAlignment {
     }
 
     public static boolean boss(LivingEntity entity) {
-        return Vampirism.isBoss(entity) || entity.getType().is(Tags.EntityTypes.BOSSES)
-                || entity instanceof HobgoblinGod || entity instanceof Leonard;
+        return entity.getType().is(BOSSES) || entity.getType().is(Tags.EntityTypes.BOSSES);
     }
 
     public static boolean immuneToDisease(LivingEntity entity) {

@@ -1,6 +1,7 @@
 package art.arcane.witchery.entity;
 
 import art.arcane.witchery.item.TaglockItem;
+import art.arcane.witchery.integration.ResidentCompat;
 import art.arcane.witchery.lycanthropy.WerewolfVillagers;
 import art.arcane.witchery.registry.WitcheryEntities;
 import art.arcane.witchery.world.migration.LegacyCreatureNames;
@@ -34,7 +35,9 @@ final class TreefydAllowlist {
             return matchingName(players, player.getGameProfile().getName(), player.getUUID()) != null;
         }
         if (!(entity instanceof Mob mob)) return false;
-        ResourceLocation type = mob.hasCustomName() ? null : BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType());
+        ResourceLocation actual = BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType());
+        ResourceLocation type = mob.hasCustomName() && !ResidentCompat.replacesVillager(actual)
+                ? null : ResidentCompat.groupId(actual);
         return matchingName(species, mob.getName().getString(), type) != null
                 || creatures.containsKey(WerewolfVillagers.originalIdentity(mob));
     }
@@ -50,9 +53,14 @@ final class TreefydAllowlist {
         if (id == null || id.equals(guardian)) return false;
         String name = TaglockItem.boundName(taglock);
         ResourceLocation type = TaglockItem.boundCreatureType(taglock);
+        if (type == null && owner.level() instanceof net.minecraft.server.level.ServerLevel level
+                && TaglockItem.resolveTarget(level, taglock) instanceof Mob mob && ResidentCompat.replacesVillager(mob.getType())) {
+            type = BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType());
+        }
         EntityType<?> herd = herdFor(type, name);
         if (herd != null) {
-            return updateNamed(species, name, BuiltInRegistries.ENTITY_TYPE.getKey(herd), remove);
+            String groupName = herd == EntityType.VILLAGER ? herd.getDescription().getString() : name;
+            return updateNamed(species, groupName, BuiltInRegistries.ENTITY_TYPE.getKey(herd), remove);
         }
         if (remove) return creatures.remove(id) != null;
         return creatures.putIfAbsent(id, name) == null;
@@ -61,7 +69,7 @@ final class TreefydAllowlist {
     @Nullable
     private static EntityType<?> herdFor(@Nullable ResourceLocation id, String name) {
         if (id != null) {
-            EntityType<?> type = BuiltInRegistries.ENTITY_TYPE.get(id);
+            EntityType<?> type = BuiltInRegistries.ENTITY_TYPE.get(ResidentCompat.groupId(id));
             return VANILLA_HERDS.contains(type) || type == WitcheryEntities.GOBLIN.get() ? type : null;
         }
         for (EntityType<?> type : VANILLA_HERDS) {
@@ -151,7 +159,8 @@ final class TreefydAllowlist {
                 EntityType<?> herd = herdFor(null, name);
                 updateNamed(species, name, herd == null ? null : BuiltInRegistries.ENTITY_TYPE.getKey(herd), false);
             } else {
-                species.put(name, ResourceLocation.tryParse(id));
+                var parsed = ResourceLocation.tryParse(id);
+                species.put(name, parsed == null ? null : ResidentCompat.groupId(parsed));
             }
         }
         for (Tag stored : tag.getList("KnownCreatures", Tag.TAG_COMPOUND)) {

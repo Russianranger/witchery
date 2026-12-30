@@ -5,6 +5,7 @@ import art.arcane.witchery.entity.FlyingSpirit;
 import art.arcane.witchery.entity.SleepingBody;
 import art.arcane.witchery.familiar.Familiar;
 import art.arcane.witchery.item.TaglockItem;
+import art.arcane.witchery.integration.ResidentCompat;
 import art.arcane.witchery.lycanthropy.WerewolfVillagers;
 import art.arcane.witchery.registry.WitcheryEntities;
 import art.arcane.witchery.world.migration.LegacyCreatureNames;
@@ -69,12 +70,13 @@ final class FetishAlarm {
                 if (known) observedPlayers.add(name);
                 if (mode == Mode.LISTED_PLAYERS ? known : !known) intruders.add(player);
             } else if (!playersOnly && candidate instanceof Mob mob && !ignored(mob)) {
-                ResourceLocation type = BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType());
+                ResourceLocation actual = BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType());
+                ResourceLocation type = ResidentCompat.groupId(actual);
                 UUID identity = WerewolfVillagers.originalIdentity(mob);
                 String name = mob.getDisplayName().getString();
                 boolean known = false;
                 for (Group group : groups) {
-                    if (group.id != null ? group.id.equals(type) && (!mob.hasCustomName() || group.name.equals(name))
+                    if (group.id != null ? group.id.equals(type) && (!mob.hasCustomName() || ResidentCompat.replacesVillager(actual) || group.name.equals(name))
                             : group.name.equals(name)) {
                         observedGroups.add(group);
                         known = true;
@@ -99,7 +101,8 @@ final class FetishAlarm {
     }
 
     private static boolean ignored(Mob mob) {
-        ResourceLocation type = BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType());
+        ResourceLocation actual = BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType());
+                ResourceLocation type = ResidentCompat.groupId(actual);
         return mob instanceof FlyingSpirit || mob instanceof SleepingBody
                 || type.getNamespace().equals(Witchery.MODID) && type.getPath().startsWith("illusion")
                 || mob instanceof Familiar familiar && familiar.isFamiliar();
@@ -124,7 +127,8 @@ final class FetishAlarm {
 
         String name = TaglockItem.boundName(stack);
         ResourceLocation type = TaglockItem.boundCreatureType(stack);
-        if (type == null && TaglockItem.resolveTarget(level, stack) instanceof Mob mob && !mob.hasCustomName()) {
+        if (type == null && TaglockItem.resolveTarget(level, stack) instanceof Mob mob
+                && (!mob.hasCustomName() || ResidentCompat.replacesVillager(mob.getType()))) {
             type = BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType());
         }
         var group = groupFor(type, name);
@@ -140,12 +144,13 @@ final class FetishAlarm {
 
     @Nullable
     private static Group groupFor(@Nullable ResourceLocation type, String name) {
+        if (type != null) type = ResidentCompat.groupId(type);
         for (EntityType<?> candidate : List.of(EntityType.VILLAGER, EntityType.SHEEP, EntityType.COW, EntityType.MOOSHROOM,
                 EntityType.CHICKEN, EntityType.PIG, EntityType.HORSE, EntityType.BAT, EntityType.SQUID,
                 WitcheryEntities.COVEN_WITCH.get(), WitcheryEntities.GOBLIN.get())) {
             ResourceLocation id = BuiltInRegistries.ENTITY_TYPE.getKey(candidate);
             if (type != null ? type.equals(id) : LegacyCreatureNames.matches(candidate, name)) {
-                return new Group(id, name);
+                return new Group(id, candidate == EntityType.VILLAGER ? candidate.getDescription().getString() : name);
             }
         }
         return null;

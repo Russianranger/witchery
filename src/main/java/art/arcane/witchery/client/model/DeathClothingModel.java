@@ -11,6 +11,8 @@ import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.decoration.ArmorStand;
+import net.minecraftforge.client.ForgeHooksClient;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.client.extensions.common.IClientItemExtensions;
 
@@ -51,6 +53,15 @@ public final class DeathClothingModel {
     public static IClientItemExtensions extension() {
         return new IClientItemExtensions() {
             private HumanoidModel<LivingEntity> baked;
+
+            @Override
+            public HumanoidModel<?> getGenericArmorModel(LivingEntity entity, ItemStack stack, EquipmentSlot slot,
+                                                         HumanoidModel<?> original) {
+                var model = getHumanoidArmorModel(entity, stack, slot, original);
+                ForgeHooksClient.copyModelProperties(original, model);
+                if (entity.isInvisible() && !(entity instanceof ArmorStand)) model.setAllVisible(false);
+                return model;
+            }
 
             @Override
             public HumanoidModel<?> getHumanoidArmorModel(LivingEntity entity, ItemStack stack, EquipmentSlot slot,

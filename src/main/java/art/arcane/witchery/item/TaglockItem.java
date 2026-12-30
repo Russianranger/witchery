@@ -6,6 +6,7 @@ import art.arcane.witchery.block.LeechChestBlock;
 import art.arcane.witchery.block.entity.BloodRoseBlockEntity;
 import art.arcane.witchery.block.entity.LeechChestBlockEntity;
 import art.arcane.witchery.config.WitcheryServerConfig;
+import art.arcane.witchery.integration.ResidentCompat;
 import art.arcane.witchery.lycanthropy.WerewolfVillagers;
 import art.arcane.witchery.registry.WitcheryEntities;
 import art.arcane.witchery.registry.WitcherySounds;
@@ -229,7 +230,9 @@ public final class TaglockItem extends Item {
             }
             return InteractionResult.sidedSuccess(level.isClientSide());
         }
-        if (!(state.getBlock() instanceof BedBlock)) return InteractionResult.PASS;
+        if (!(state.getBlock() instanceof BedBlock) && !state.isBed(level, clicked, context.getPlayer())) {
+            return InteractionResult.PASS;
+        }
         if (context.getPlayer() instanceof ServerPlayer player) {
             collectFromBed(stack, context.getHand(), player, state, clicked);
         }
@@ -238,18 +241,27 @@ public final class TaglockItem extends Item {
 
     private static void collectFromBed(ItemStack stack, InteractionHand hand, ServerPlayer player, BlockState bed, BlockPos clicked) {
         var level = player.serverLevel();
+        // Forge beds need not have vanilla PART or FACING properties. Prefer the exact
+        // respawn position and only consider a second block if it is a verified partner.
+        boolean vanillaLayout = bed.getBlock() instanceof BedBlock;
+        if (!bed.hasProperty(BedBlock.FACING) || !bed.hasProperty(BedBlock.PART)) {
+            if (player.isShiftKeyDown()) bind(player, hand, player);
+            else if (!bindFromRespawn(stack, hand, player, clicked)) failureSound(player);
+            return;
+        }
         var facing = bed.getValue(BedBlock.FACING);
         boolean foot = bed.getValue(BedBlock.PART) == BedPart.FOOT;
         BlockPos other = clicked.relative(foot ? facing : facing.getOpposite());
         BlockState partner = level.getBlockState(other);
-        boolean paired = partner.is(bed.getBlock()) && partner.getValue(BedBlock.FACING) == facing
+        boolean paired = partner.is(bed.getBlock()) && (vanillaLayout || partner.isBed(level, other, player))
+                && partner.getValue(BedBlock.FACING) == facing
                 && partner.getValue(BedBlock.PART) != bed.getValue(BedBlock.PART);
-        boolean coffin = bed.getBlock() instanceof CoffinBlock;
-        if (foot && !coffin && !paired) {
+        boolean checkBoth = !vanillaLayout || bed.getBlock() instanceof CoffinBlock;
+        if (foot && !checkBoth && !paired) {
             failureSound(player);
         } else if (player.isShiftKeyDown()) {
             bind(player, hand, player);
-        } else if (!coffin) {
+        } else if (!checkBoth) {
             if (!bindFromRespawn(stack, hand, player, foot ? other : clicked)) failureSound(player);
         } else if (!bindFromRespawn(stack, hand, player, clicked)
                 && (!paired || !bindFromRespawn(stack, hand, player, other))) {
@@ -319,7 +331,10 @@ public final class TaglockItem extends Item {
             tag.putLong(CREATURE_MOST, uuid.getMostSignificantBits());
             tag.putLong(CREATURE_LEAST, uuid.getLeastSignificantBits());
             tag.putString(CREATURE_NAME, mob.getDisplayName().getString());
-            if (!mob.hasCustomName()) tag.putString(CREATURE_TYPE, BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType()).toString());
+            // MCA gives ordinary residents names. Retain their exact type and individual UUID.
+            if (!mob.hasCustomName() || ResidentCompat.replacesVillager(mob.getType())) {
+                tag.putString(CREATURE_TYPE, BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType()).toString());
+            }
             mob.setPersistenceRequired();
         } else {
             clearBinding(stack, 1);
