@@ -4,9 +4,9 @@ This repository is a breadth-first port of the original Witchery mod from Forge 
 
 ## Chronicle development branch
 
-Craft a book, an ink sac and a feather together, then open the **Field Grimoire** to start the optional campaign. This fork adds seven studies, familiar bonds, eight lunar challenges and an optional Craft to Exile 2 side chapter.
+Craft a book, an ink sac and a feather together, then open the **Field Grimoire** to start the optional campaign. This fork adds seven branching studies, four summonable companion species, eight lunar challenges, opt-in patrols and three bosses with their own equipment. The pack target is **Craft to Exile 2, version 2.1.4** on Forge 47.4.23, with Mine and Slash 6.4.13. The FTB side chapter and dimension rules are optional.
 
-[Player guide](docs/CHRONICLE.md) · [Development handoff and verification](HANDOFF.md) · [Craft to Exile 2.1.4 configuration](pack/cte2-2.1.4/config)
+[Player guide](docs/CHRONICLE.md) · [Development handoff and verification](HANDOFF.md) · [Craft to Exile 2 configuration](pack/cte2-2.1.4/config)
 
 Use the same Chronicle build on the client and server. Release links and historical test counts below describe upstream Witchery. This branch is in development.
 
