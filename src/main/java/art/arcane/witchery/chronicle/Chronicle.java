@@ -118,6 +118,7 @@ public final class Chronicle {
     void toggleWatch() {
         data.putBoolean("watch", !watching());
         if (watching()) startNight();
+        else data.putBoolean("patrols", false);
     }
 
     boolean resolved() {
@@ -132,6 +133,7 @@ public final class Chronicle {
     }
 
     void nightTick() {
+        Encounters.tick(this);
         if (openNight()) {
             startNight();
             Gifts.omen(player, Moon.on(day()), progress());

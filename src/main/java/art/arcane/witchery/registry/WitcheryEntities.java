@@ -48,6 +48,7 @@ import art.arcane.witchery.entity.WitchCat;
 import art.arcane.witchery.entity.WitchHunter;
 import art.arcane.witchery.entity.WitchOwl;
 import art.arcane.witchery.entity.CovenCompanion;
+import art.arcane.witchery.chronicle.NightAdversary;
 import art.arcane.witchery.entity.WitchToad;
 import art.arcane.witchery.entity.WereVillager;
 import art.arcane.witchery.entity.Wolfman;
@@ -133,6 +134,9 @@ public final class WitcheryEntities {
     public static final RegistryObject<EntityType<SpectralFamiliar>> SPECTRAL_FAMILIAR =
             ENTITY_TYPES.register("familiar", () -> EntityType.Builder.of(SpectralFamiliar::new, MobCategory.CREATURE)
                     .sized(0.8F, 0.8F).clientTrackingRange(8).build(Witchery.MODID + ":familiar"));
+    public static final RegistryObject<EntityType<NightAdversary>> NIGHT_ADVERSARY =
+            ENTITY_TYPES.register("night_adversary", () -> EntityType.Builder.of(NightAdversary::new, MobCategory.MONSTER)
+                    .sized(0.6F, 1.95F).clientTrackingRange(8).build(Witchery.MODID + ":night_adversary"));
     public static final RegistryObject<EntityType<CovenCompanion.Raven>> RAVEN_COMPANION =
             ENTITY_TYPES.register("coven_raven", () -> EntityType.Builder.<CovenCompanion.Raven>of(CovenCompanion.Raven::new, MobCategory.CREATURE)
                     .sized(0.55F, 0.8F).clientTrackingRange(8).build(Witchery.MODID + ":coven_raven"));
@@ -333,6 +337,7 @@ public final class WitcheryEntities {
     }
 
     private static void registerEntityAttributes(EntityAttributeCreationEvent event) {
+        event.put(NIGHT_ADVERSARY.get(), NightAdversary.attributes().build());
         event.put(RAVEN_COMPANION.get(), CovenCompanion.attributes().build());
         event.put(SNAKE_COMPANION.get(), CovenCompanion.attributes().build());
         event.put(WOLF_COMPANION.get(), CovenCompanion.attributes().build());

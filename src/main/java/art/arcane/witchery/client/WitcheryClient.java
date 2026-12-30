@@ -399,6 +399,7 @@ public final class WitcheryClient {
         event.registerEntityRenderer(WitcheryEntities.DARK_MARK.get(), DarkMarkRenderer::new);
         event.registerEntityRenderer(WitcheryEntities.WITCH_CAT.get(), WitchCatRenderer::new);
         event.registerEntityRenderer(WitcheryEntities.SPECTRAL_FAMILIAR.get(), SpectralFamiliarRenderer::new);
+        event.registerEntityRenderer(WitcheryEntities.NIGHT_ADVERSARY.get(), art.arcane.witchery.client.renderer.NightAdversaryRenderer::new);
         event.registerEntityRenderer(WitcheryEntities.RAVEN_COMPANION.get(), context -> new CompanionRenderer<>(context, FamiliarBinding.Type.RAVEN));
         event.registerEntityRenderer(WitcheryEntities.SNAKE_COMPANION.get(), context -> new CompanionRenderer<>(context, FamiliarBinding.Type.SNAKE));
         event.registerEntityRenderer(WitcheryEntities.WOLF_COMPANION.get(), context -> new CompanionRenderer<>(context, FamiliarBinding.Type.WOLF));

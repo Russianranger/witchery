@@ -1,4 +1,8 @@
 {
+   "entity.witchery.night_adversary": "Night Adversary",
+   "item.witchery.blood_sigil": "Blood Sigil",
+   "item.witchery.ash_sigil": "Ash Sigil",
+   "item.witchery.veil_sigil": "Veil Sigil",
    "entity.witchery.coven_raven": "Coven Raven",
    "item.witchery.raven_charm": "Raven Charm",
    "entity.witchery.coven_snake": "Coven Snake",

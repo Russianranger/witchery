@@ -144,6 +144,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
 import java.util.ArrayList;
+import art.arcane.witchery.chronicle.Faction;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.LinkedHashMap;
@@ -152,6 +153,13 @@ import java.util.Map;
 
 public final class WitcheryItems {
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, Witchery.MODID);
+    public static final Map<Faction, RegistryObject<Item>> SIGILS = new java.util.EnumMap<>(Faction.class);
+    static {
+        for (var faction : Faction.values()) {
+            SIGILS.put(faction, ITEMS.register(faction.id() + "_sigil", () -> new Item(new Item.Properties())));
+        }
+    }
+
     public static final RegistryObject<Item> RAVEN_CHARM = ITEMS.register("raven_charm",
             () -> new CompanionCharm(WitcheryEntities.RAVEN_COMPANION));
     public static final RegistryObject<Item> SNAKE_CHARM = ITEMS.register("snake_charm",
@@ -281,6 +289,7 @@ public final class WitcheryItems {
         }
         combined.addAll(LEGACY_BLOCK_ITEMS.values());
         combined.add(FIELD_GRIMOIRE);
+        combined.addAll(SIGILS.values());
         combined.addAll(List.of(RAVEN_CHARM, SNAKE_CHARM, WOLF_CHARM, IMP_CHARM));
         return Collections.unmodifiableList(combined);
     }

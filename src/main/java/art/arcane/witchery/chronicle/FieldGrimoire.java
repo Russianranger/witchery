@@ -80,7 +80,7 @@ public final class FieldGrimoire extends Item {
                 switch (tab) {
                     case 0 -> book.chooseOrCast(Path.values()[index]);
                     case 1 -> book.use(Gift.values()[index]);
-                    case 2 -> book.toggleWatch();
+                    case 2 -> Encounters.act(book, index);
                     case 3 -> book.seal(Chapter.values()[index]);
                     case 4 -> Specializations.select(book, index);
                 }
@@ -94,7 +94,7 @@ public final class FieldGrimoire extends Item {
         return switch (tab) {
             case 0 -> Path.values().length;
             case 1 -> Gift.values().length;
-            case 2 -> 1;
+            case 2 -> 2 + Faction.values().length;
             case 3 -> Chapter.values().length;
             default -> 5;
         };
@@ -140,12 +140,13 @@ public final class FieldGrimoire extends Item {
                         action, xp, 16, ready && wait == 0, open);
             }
             case 2 -> {
+                if (index > 0) return Encounters.page(book, index, profile);
                 boolean tomorrow = Math.floorMod(book.time(), 24000) >= 23000;
                 Moon moon = Moon.on(book.day() + (tomorrow ? 1 : 0));
                 boolean enabled = WitcheryServerConfig.CHRONICLE_NIGHTS.get();
                 String status = !enabled ? "Disabled on this server" : !tomorrow && book.resolved()
                         ? "Completed" : book.openNight() ? "Active until dawn" : "Next challenge";
-                return new Page(tab, 0, 1, profile, moon.title, status,
+                return new Page(tab, 0, size(tab), profile, moon.title, status,
                         moon.task + " (" + moon.goal + "). " + moon.omen
                                 + "\nWatch in the Overworld or Nether before dawn. Win two seeds and chapter credit.",
                         book.watching() ? "Stop watching" : "Watch each night",

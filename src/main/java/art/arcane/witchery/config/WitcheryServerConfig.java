@@ -11,6 +11,7 @@ public final class WitcheryServerConfig {
     public static final ForgeConfigSpec SPEC;
     public static final ForgeConfigSpec.BooleanValue CHRONICLE_ENABLED;
     public static final ForgeConfigSpec.BooleanValue CHRONICLE_NIGHTS;
+    public static final ForgeConfigSpec.BooleanValue CHRONICLE_ENCOUNTERS;
     public static final ForgeConfigSpec.BooleanValue EXILE_CHARACTERS;
     public static final ForgeConfigSpec.BooleanValue TRACE_RITES;
     public static final ForgeConfigSpec.BooleanValue ALLOW_DEATHS_HOOD_TO_FREEZE_VICTIMS;
@@ -91,6 +92,8 @@ public final class WitcheryServerConfig {
                 .define("enabled", true);
         CHRONICLE_NIGHTS = builder.comment("Allow players to opt into lunar challenges.")
                 .define("nightEvents", true);
+        CHRONICLE_ENCOUNTERS = builder.comment("Allow separate opt-in hostile patrols and boss summons during night events.")
+                .define("worldEncounters", true);
         EXILE_CHARACTERS = builder.comment("Use Mine and Slash character slots and level gates when installed. Disabling uses a separate local profile.")
                 .define("exileCharacters", true);
         builder.pop();
