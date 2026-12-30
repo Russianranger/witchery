@@ -208,8 +208,9 @@ public final class Chronicle {
         }
         if (remaining("pathAfter") > 0) return false;
         int rank = path.rank(training(path));
-        data.putLong("pathAfter", clock() + cooldown(rank, stage()));
+        data.putLong("pathAfter", clock() + cooldown(rank, stage()) + Specializations.recovery(this));
         Gifts.cast(player, path, rank);
+        Specializations.apply(this);
         return true;
     }
 

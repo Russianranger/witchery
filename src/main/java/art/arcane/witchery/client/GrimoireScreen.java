@@ -10,7 +10,7 @@ import net.minecraft.network.chat.Component;
 
 /** Server supplies all progress and actions. Standard buttons preserve focus navigation. */
 public final class GrimoireScreen extends Screen {
-    private static final String[] TABS = {"Paths", "Familiars", "Nights", "Journey"};
+    private static final String[] TABS = {"Paths", "Familiars", "Nights", "Journey", "Talents"};
     private static final int PAPER = 0xfff1e4bd, INK = 0xff30251e, GREEN = 0xff153e37, GOLD = 0xffdfb768;
     private Page page;
     private int x, y, ticks;
@@ -36,7 +36,7 @@ public final class GrimoireScreen extends Screen {
         y = (height - 212) / 2;
         for (int i = 0; i < TABS.length; i++) {
             int target = i;
-            button(8 + i * 72, 27, 68, TABS[i], () -> request(target, 0, false));
+            button(8 + i * 57, 27, 55, TABS[i], () -> request(target, 0, false));
         }
         button(8, 181, 36, "<", () -> turn(-1));
         button(256, 181, 36, ">", () -> turn(1));
@@ -84,8 +84,8 @@ public final class GrimoireScreen extends Screen {
         g.fill(x + 5, y + 52, x + 295, y + 176, PAPER);
         g.drawString(font, "FIELD GRIMOIRE", x + 11, y + 10, GOLD, false);
         g.drawString(font, page.profile(), x + 288 - font.width(page.profile()), y + 10, PAPER, false);
-        int tab = x + 8 + page.tab() * 72;
-        g.fill(tab, y + 48, tab + 68, y + 50, GOLD);
+        int tab = x + 8 + page.tab() * 57;
+        g.fill(tab, y + 48, tab + 55, y + 50, GOLD);
         g.drawString(font, page.title(), x + 16, y + 62, INK, false);
         g.drawString(font, (page.index() + 1) + " / " + page.total(), x + 250, y + 62, GREEN, false);
         g.drawString(font, page.status(), x + 16, y + 76, 0xff82502a, false);

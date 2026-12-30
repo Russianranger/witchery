@@ -67,7 +67,7 @@ public final class ChronicleTests {
             var id = ResourceLocation.fromNamespaceAndPath("witchery", "chronicle/" + chapter.name().toLowerCase(java.util.Locale.ROOT));
             test.assertTrue(player.server.getAdvancements().getAdvancement(id) != null, "Missing " + id);
         }
-        for (int tab = 0; tab < 4; tab++) {
+        for (int tab = 0; tab < 5; tab++) {
             int size = FieldGrimoire.page(book, tab, 0).total();
             for (int index = 0; index < size; index++) {
                 var expected = FieldGrimoire.page(book, tab, index);
@@ -198,6 +198,48 @@ public final class ChronicleTests {
                 "Character API should report the active slot or use standalone mode");
         test.assertTrue(installed ? profile.key().startsWith("slot_") : profile.key().equals("local"), "Profile key");
         test.assertTrue(Chronicle.get(player, true) == null, "Automated players never start a profile");
+        test.succeed();
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void talentsAreExclusiveAndResetKeepsProgress(GameTestHelper test) {
+        var player = player(test);
+        var profile = new ExileCharacter("slot_1", 80, true);
+        var book = Chronicle.open(player, profile, true);
+        for (var path : Path.values()) {
+            var first = Specializations.Branch.forPath(path, 0);
+            var second = Specializations.Branch.forPath(path, 1);
+            test.assertTrue(first.path == path && second.path == path && first != second, "Two branches per study");
+        }
+        Specializations.select(book, 1);
+        test.assertTrue(Specializations.branch(book) == null, "Rank one is locked");
+        for (int i = 0; i < 5; i++) book.add(Deed.HERB);
+        Specializations.select(book, 0);
+        Specializations.select(book, 1);
+        Specializations.select(book, 3);
+        test.assertTrue(Specializations.branch(book) == Specializations.Branch.HERBALIST
+                && Specializations.vow(book) == null, "Branch is exclusive and vow still locked");
+        for (int i = 0; i < 10; i++) book.add(Deed.HERB);
+        Specializations.select(book, 2);
+        Specializations.select(book, 3);
+        var other = Chronicle.open(player, new ExileCharacter("slot_2", 80, true), true);
+        test.assertTrue(Specializations.branch(other) == null, "Fresh character");
+        book.chooseOrCast(Path.HUNTER);
+        test.assertTrue(Specializations.vow(book) == null, "Fresh study");
+        book.chooseOrCast(Path.HEDGE);
+        test.assertTrue(book.chooseOrCast(Path.HEDGE)
+                && player.getEffect(net.minecraft.world.effect.MobEffects.REGENERATION).getDuration() == 400
+                && player.getEffect(net.minecraft.world.effect.MobEffects.HUNGER).getDuration() == 200, "Solitary Flame");
+        Specializations.select(book, 4);
+        test.assertTrue(Specializations.vow(book) == Specializations.Vow.SOLITUDE, "No free reset");
+        player.setItemInHand(net.minecraft.world.InteractionHand.OFF_HAND,
+                new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.AMETHYST_SHARD));
+        Specializations.select(book, 4);
+        test.assertTrue(player.getOffhandItem().isEmpty() && Specializations.branch(book) == null
+                && book.training(Path.HEDGE) == 15 && !book.chooseOrCast(Path.HEDGE), "Paid reset preserves cooldown");
+        Specializations.select(book, 1);
+        Specializations.select(book, 3);
+        test.assertTrue(Specializations.recovery(book) == 200, "Keeper without a familiar");
         test.succeed();
     }
 

@@ -71,7 +71,7 @@ public final class FieldGrimoire extends Item {
 
         public void handle(ServerPlayer player) {
             if (player == null || !player.isHolding(stack -> stack.getItem() instanceof FieldGrimoire)
-                    || tab < 0 || tab > 3 || index < 0 || index >= size(tab)) return;
+                    || tab < 0 || tab > 4 || index < 0 || index >= size(tab)) return;
             var book = Chronicle.get(player, false);
             if (book == null) return;
             book.observe();
@@ -82,6 +82,7 @@ public final class FieldGrimoire extends Item {
                     case 1 -> book.use(Gift.values()[index]);
                     case 2 -> book.toggleWatch();
                     case 3 -> book.seal(Chapter.values()[index]);
+                    case 4 -> Specializations.select(book, index);
                 }
                 current = page(book, tab, index);
             }
@@ -94,7 +95,8 @@ public final class FieldGrimoire extends Item {
             case 0 -> Path.values().length;
             case 1 -> Gift.values().length;
             case 2 -> 1;
-            default -> Chapter.values().length;
+            case 3 -> Chapter.values().length;
+            default -> 5;
         };
     }
 
@@ -149,6 +151,7 @@ public final class FieldGrimoire extends Item {
                         book.watching() ? "Stop watching" : "Watch each night",
                         tomorrow ? 0 : book.progress(), moon.goal, enabled, open);
             }
+            case 4 -> { return Specializations.page(book, index, profile); }
             default -> {
                 Chapter chapter = Chapter.values()[index];
                 boolean sealed = book.stage() > index;
