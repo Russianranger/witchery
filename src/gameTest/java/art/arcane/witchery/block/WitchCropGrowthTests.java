@@ -38,6 +38,12 @@ public final class WitchCropGrowthTests {
     public static void snowbellsLimitNeedlesAndIgnoreToolFortuneWhenPlayerHarvests(GameTestHelper helper) {
         var level = helper.getLevel();
         var pos = helper.absolutePos(new BlockPos(5, 3, 5));
+        // A newly forced test chunk can accept blocks before dropped entities are queryable.
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(level.isPositionEntityTicking(pos),
+                "The harvest chunk must be tracking drops")).thenExecute(() -> checkSnowbells(helper, level, pos)).thenSucceed();
+    }
+
+    private static void checkSnowbells(GameTestHelper helper, ServerLevel level, BlockPos pos) {
         var crop = (WitchCropBlock) WitchCrop.SNOWBELL.block();
         var miner = new FakePlayer(level, new GameProfile(UUID.randomUUID(), "SnowbellHarvester"));
         var pick = new ItemStack(Items.DIAMOND_PICKAXE);
@@ -55,7 +61,7 @@ public final class WitchCropGrowthTests {
             var entities = level.getEntitiesOfClass(ItemEntity.class, area);
             var drops = entities.stream().map(ItemEntity::getItem).toList();
             helper.assertTrue(count(drops, Items.SNOWBALL) == 1 && count(drops, crop.crop().seed()) <= 3,
-                    "Every mature Snowbell yields one Snowball and up to three seeds even with a Fortune III tool");
+                    "Expected one Snowball and up to three seeds with Fortune III, sample " + sample + " yielded " + drops);
             int needleCount = count(drops, needle);
             helper.assertTrue(needleCount <= 1, "A mature Snowbell can yield at most one Icy Needle");
             needles += needleCount;
@@ -74,7 +80,6 @@ public final class WitchCropGrowthTests {
             brewBonus = count(brewDrops, crop.crop().seed()) > 3;
         }
         helper.assertTrue(brewBonus, "The explicit Harvesting brew loot query can still return more than three seeds");
-        helper.succeed();
     }
 
     private static int count(List<ItemStack> drops, Item item) {
