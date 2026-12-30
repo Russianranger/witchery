@@ -4,6 +4,8 @@ Updated 30 December 2026 · [Player guide](docs/CHRONICLE.md) · [Craft to Exile
 
 ## Start here
 
+**Verified on this branch** · 739 of 739 Forge regression tests passed on 47.4.10. All 11 targeted tests passed on 47.4.23 with the 14-mod Craft to Exile subset. The targeted run includes seven tests from the larger suite. These are headless development-server results. Full-pack client play and migration of an existing save remain unverified.
+
 The working branch is `Russianranger/witchery` → `feature/supernatural-progression`. Base revision `08fb43c3` is the user’s Auram 1.0.8 fork. The development version is **1.0.8-chronicle.1** on Minecraft 1.20.1 and Java 17. This branch has no published release. Its Forge channel uses protocol 104, so server and client need matching builds.
 
 Start in a disposable survival world. Craft a book, ink sac and feather together, open the Field Grimoire, break three mature witch crops and seal the first Journey page. The Chronicle only starts tracking a character when the book is first used. Night challenges require a second opt-in. All added gameplay runs locally with no external service or account.
@@ -69,7 +71,11 @@ The test uses Mine and Slash, its Compatibility add-on, Library of Exile, Dungeo
 - FTB Library from the pack parsed all eight tasks. Across the shipped 21 quest chapters and chapter groups, 2,646 existing IDs were checked against the 17 new IDs. No collisions were found.
 - **The 14-mod Forge 47.4.23 run passed all 11 tests.** Mine and Slash unlocked Hunter on a real test entity’s level change from 9 to 10 with its earlier training intact. MCA 7.6.26 supplied both resident types. FTB Quests 2001.4.22 loaded eight quests and their ordered dependencies and advancement IDs. Open Loader 19.0.5 and the Mine and Slash registry resolved all three dimension IDs and level ranges. When the configuration was outside the test working directory, the two overlay tests correctly failed.
 - The server log reported an unavailable client animation layer from Mine and Slash’s PlayerAnimMixin, and Mojang’s public key service was unavailable in the offline environment. Both were nonfatal. Joining an authenticated multiplayer server has not been tested.
-- The test server uses an in-memory copy of the loaded Witchery settings to avoid file watcher reloads during same-tick config assertions. The Snowbell test waits until its chunk can track the drops before polling entities. Neither change alters production loot or server settings. A full run on a machine with a default Java heap of about 2.4 GiB slowed sharply after 650 cases. Allow the game JVM a larger heap for the full suite, separate from Gradle’s daemon limit.
+- The full Forge 47.4.10 regression run completed all 739 tests successfully in 8 minutes 23 seconds including Gradle startup and world saves. The test server uses an in-memory copy of the loaded Witchery settings to avoid file watcher reloads during same-tick config assertions. The Snowbell test waits until its chunk can track the drops before polling entities. Neither change alters production loot or server settings. A full run on a machine with a default Java heap of about 2.4 GiB slowed sharply after 650 cases. The passing run used the following command in a shell with about 10 GiB available. The game JVM has its own heap limit separate from the daemon. Run one server at a time on memory-constrained hosts.
+
+```sh
+JAVA_TOOL_OPTIONS="-XX:ActiveProcessorCount=8 -Xmx5300m" ./gradlew --offline --max-workers 3 -Dorg.gradle.jvmargs=-Xmx2g runGameTestServer -x downloadAssets --info
+```
 
 ## Next playtest
 
