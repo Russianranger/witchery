@@ -145,6 +145,8 @@ import net.minecraftforge.registries.RegistryObject;
 
 import java.util.ArrayList;
 import art.arcane.witchery.chronicle.Faction;
+import art.arcane.witchery.chronicle.Regalia;
+import art.arcane.witchery.chronicle.RelicFocus;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.LinkedHashMap;
@@ -153,9 +155,16 @@ import java.util.Map;
 
 public final class WitcheryItems {
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, Witchery.MODID);
+    public static final Map<Faction, RegistryObject<Item>> FOCI = new java.util.EnumMap<>(Faction.class);
+    public static final Map<String, RegistryObject<Item>> REGALIA = new LinkedHashMap<>();
     public static final Map<Faction, RegistryObject<Item>> SIGILS = new java.util.EnumMap<>(Faction.class);
     static {
         for (var faction : Faction.values()) {
+            FOCI.put(faction, ITEMS.register(faction.focusId(), () -> new RelicFocus(faction)));
+            for (var type : net.minecraft.world.item.ArmorItem.Type.values()) {
+                String id = faction.id() + "_" + type.name().toLowerCase(java.util.Locale.ROOT);
+                REGALIA.put(id, ITEMS.register(id, () -> new Regalia(faction, type)));
+            }
             SIGILS.put(faction, ITEMS.register(faction.id() + "_sigil", () -> new Item(new Item.Properties())));
         }
     }
@@ -290,6 +299,8 @@ public final class WitcheryItems {
         combined.addAll(LEGACY_BLOCK_ITEMS.values());
         combined.add(FIELD_GRIMOIRE);
         combined.addAll(SIGILS.values());
+        combined.addAll(REGALIA.values());
+        combined.addAll(FOCI.values());
         combined.addAll(List.of(RAVEN_CHARM, SNAKE_CHARM, WOLF_CHARM, IMP_CHARM));
         return Collections.unmodifiableList(combined);
     }

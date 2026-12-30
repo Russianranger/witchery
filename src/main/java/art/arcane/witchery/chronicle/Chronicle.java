@@ -213,6 +213,7 @@ public final class Chronicle {
         data.putLong("pathAfter", clock() + cooldown(rank, stage()) + Specializations.recovery(this));
         Gifts.cast(player, path, rank);
         Specializations.apply(this);
+        Regalia.onGift(this);
         return true;
     }
 

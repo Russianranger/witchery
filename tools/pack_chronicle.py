@@ -33,6 +33,26 @@ def validate(jar):
             "Expected a Minecraft 1.20.1 data pack")
     payload = [QUEST, DATA / "pack.mcmeta"]
     sources = ["data/witchery/recipes/field_grimoire.json", "assets/witchery/models/item/field_grimoire.json"]
+    names = json.loads((RESOURCES / "assets/witchery/lang/en_us.json").read_text(encoding="utf-8"))
+    def check_item(name, craft=False):
+        require("item.witchery." + name in names, f"Missing item name for {name}")
+        sources.append(f"assets/witchery/models/item/{name}.json")
+        if craft:
+            path = f"data/witchery/recipes/{name}.json"
+            recipe = json.loads((RESOURCES / path).read_text(encoding="utf-8"))
+            require(recipe["result"]["item"] == "witchery:" + name, f"Wrong output for {name}")
+            sources.append(path)
+            return sorted(item["item"] for item in recipe["ingredients"])
+    for pet in ("raven", "snake", "wolf", "imp"):
+        check_item(pet + "_charm", craft=True)
+        require("entity.witchery.coven_" + pet in names, f"Missing companion name for {pet}")
+    for faction, focus in (("blood", "blood_scepter"), ("ash", "ash_brand"), ("veil", "hollow_bough")):
+        check_item(faction + "_sigil")
+        check_item(focus)
+        for piece in ("helmet", "chestplate", "leggings", "boots"):
+            ingredients = check_item(faction + "_" + piece, craft=True)
+            require(ingredients == ["minecraft:gold_ingot", f"minecraft:leather_{piece}", f"witchery:{faction}_sigil"],
+                    f"Wrong ingredients for {faction} {piece}")
     for key in KEYS:
         source = f"data/witchery/advancements/chronicle/{key}.json"
         rule = json.loads((RESOURCES / source).read_text(encoding="utf-8"))
@@ -56,7 +76,10 @@ def validate(jar):
             for source in sources:
                 require(json.loads(archive.read(source)) == json.loads((RESOURCES / source).read_text(encoding="utf-8")),
                         f"Stale resource in JAR: {source}")
-            require("art/arcane/witchery/chronicle/FieldGrimoire.class" in archive.namelist(), "Missing grimoire")
+            for entry in ("chronicle/FieldGrimoire", "chronicle/Specializations", "chronicle/NightAdversary",
+                          "chronicle/RelicFocus", "chronicle/Regalia", "integration/ExileCombat", "entity/CovenCompanion",
+                          "client/renderer/CompanionRenderer", "client/renderer/NightAdversaryRenderer"):
+                require(f"art/arcane/witchery/{entry}.class" in archive.namelist(), f"Missing {entry}")
             require(not any(key.startswith("config/ftbquests/") for key in archive.namelist()), "Overlay bundled into mod")
     return payload
 
@@ -67,7 +90,7 @@ def main():
     parser.add_argument("--check", action="store_true", help="Skip ZIP creation")
     args = parser.parse_args()
     payload = validate(args.jar)
-    print("Checked 8 advancement links, 3 dimension ranges and the Arthana moveset.")
+    print("Checked 4 charms, 3 equipment sets, 3 foci, 8 advancement links, 3 dimension ranges and the Arthana moveset.")
     if not args.check:
         target = ROOT / "build/distributions/witchery-chronicle-cte2-2.1.4.zip"
         target.parent.mkdir(exist_ok=True, parents=True)

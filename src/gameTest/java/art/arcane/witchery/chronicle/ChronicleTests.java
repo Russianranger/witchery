@@ -67,7 +67,7 @@ public final class ChronicleTests {
             var id = ResourceLocation.fromNamespaceAndPath("witchery", "chronicle/" + chapter.name().toLowerCase(java.util.Locale.ROOT));
             test.assertTrue(player.server.getAdvancements().getAdvancement(id) != null, "Missing " + id);
         }
-        for (int tab = 0; tab < 5; tab++) {
+        for (int tab = 0; tab < 6; tab++) {
             int size = FieldGrimoire.page(book, tab, 0).total();
             for (int index = 0; index < size; index++) {
                 var expected = FieldGrimoire.page(book, tab, index);

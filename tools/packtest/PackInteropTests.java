@@ -80,6 +80,52 @@ public final class PackInteropTests {
     }
 
     @GameTest(template = "qa_coven_arena")
+    public static void focusesUseLiveMineAndSlashDamage(GameTestHelper test) {
+        var level = test.getLevel();
+        var player = new FakePlayer(level, new GameProfile(UUID.randomUUID(), "RelicTester"));
+        player.setPos(net.minecraft.world.phys.Vec3.atBottomCenterOf(test.absolutePos(new net.minecraft.core.BlockPos(5, 2, 5))));
+        var unit = Load.Unit(player);
+        int initial = unit.getLevel();
+        try {
+            var profile = ExileCharacter.current(player);
+            var book = Chronicle.open(player, profile, true);
+            book.data.putInt("stage", 5);
+            for (var faction : Faction.values()) {
+                unit.setLevel(faction.level - 1);
+                var below = Chronicle.open(player, ExileCharacter.current(player), false);
+                test.assertTrue(RelicFocus.blocked(below, faction) != null, "Early access to " + faction);
+                unit.setLevel(faction.level);
+                book = Chronicle.open(player, ExileCharacter.current(player), false);
+                var focus = (RelicFocus) faction.focus();
+                player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.item.ItemStack(focus));
+                boolean landed = false;
+                // Mine and Slash can evade a hit. Each attempt uses a fresh target.
+                for (int attempt = 0; attempt < 5 && !landed; attempt++) {
+                    var foe = net.minecraft.world.entity.EntityType.ZOMBIE.create(level);
+                    foe.setPos(player.position().add(2, 0, 0));
+                    foe.setNoAi(true);
+                    level.addFreshEntity(foe);
+                    try {
+                        book.data.remove("focusAfter");
+                        float before = foe.getHealth();
+                        var result = focus.cast(book, foe);
+                        test.assertTrue(result != art.arcane.witchery.integration.ExileCombat.Result.UNAVAILABLE,
+                                "Mine and Slash damage API failed for " + faction);
+                        landed = result == art.arcane.witchery.integration.ExileCombat.Result.HIT && foe.getHealth() < before;
+                    } finally {
+                        foe.discard();
+                    }
+                }
+                test.assertTrue(landed && book.remaining("focusAfter") == 8, "No RPG damage for " + faction);
+                book.data.remove("focusAfter");
+            }
+        } finally {
+            unit.setLevel(initial);
+        }
+        test.succeed();
+    }
+
+    @GameTest(template = "qa_coven_arena")
     public static void mineAndSlashLevelChangeUnlocksHunter(GameTestHelper test) {
         var player = new FakePlayer(test.getLevel(), new GameProfile(UUID.randomUUID(), "ChronicleTester"));
         var unit = Load.Unit(player);

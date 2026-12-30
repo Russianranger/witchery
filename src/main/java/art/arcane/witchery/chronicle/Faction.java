@@ -33,6 +33,15 @@ public enum Faction {
     }
 
     public String id() { return name().toLowerCase(Locale.ROOT); }
+    public String focusId() {
+        return switch (this) {
+            case BLOOD -> "blood_scepter";
+            case ASH -> "ash_brand";
+            case VEIL -> "hollow_bough";
+        };
+    }
+
+    Item focus() { return WitcheryItems.FOCI.get(this).get(); }
     Item sigil() { return WitcheryItems.SIGILS.get(this).get(); }
 
     Item weapon() {

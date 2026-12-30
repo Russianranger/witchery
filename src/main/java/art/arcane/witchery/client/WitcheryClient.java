@@ -598,6 +598,8 @@ public final class WitcheryClient {
 
     @SubscribeEvent
     public static void registerItemColors(RegisterColorHandlersEvent.Item event) {
+        WitcheryItems.REGALIA.values().forEach(item -> event.register((stack, tint) ->
+                tint == 0 ? ((art.arcane.witchery.chronicle.Regalia) stack.getItem()).getColor(stack) : -1, item.get()));
         event.register((stack, tint) -> tint == 0 ? BrewBottleItem.color(stack) : -1, WitcheryItems.getRequired("brewbottle").get());
         event.register((stack, tint) -> tint == 0 ? 0x00FF00 : -1, WitcheryItems.getRequired("potion").get());
         event.register((stack, tint) -> tint == 0 ? BrewBottleItem.color(stack) : -1, WitcheryItems.getRequired("bucketbrew").get());

@@ -71,7 +71,7 @@ public final class FieldGrimoire extends Item {
 
         public void handle(ServerPlayer player) {
             if (player == null || !player.isHolding(stack -> stack.getItem() instanceof FieldGrimoire)
-                    || tab < 0 || tab > 4 || index < 0 || index >= size(tab)) return;
+                    || tab < 0 || tab > 5 || index < 0 || index >= size(tab)) return;
             var book = Chronicle.get(player, false);
             if (book == null) return;
             book.observe();
@@ -96,7 +96,8 @@ public final class FieldGrimoire extends Item {
             case 1 -> Gift.values().length;
             case 2 -> 2 + Faction.values().length;
             case 3 -> Chapter.values().length;
-            default -> 5;
+            case 4 -> 5;
+            default -> Faction.values().length;
         };
     }
 
@@ -151,6 +152,17 @@ public final class FieldGrimoire extends Item {
                                 + "\nWatch in the Overworld or Nether before dawn. Win two seeds and chapter credit.",
                         book.watching() ? "Stop watching" : "Watch each night",
                         tomorrow ? 0 : book.progress(), moon.goal, enabled, open);
+            }
+            case 5 -> {
+                var faction = Faction.values()[index];
+                int pieces = Regalia.count(book.player, faction);
+                var focus = faction.focus().getDescription().getString();
+                String status = faction.champion + " • " + faction.seals + " seals" + (pack ? " • Lv " + faction.level : "");
+                return new Page(tab, index, size(tab), profile, focus, status, RelicFocus.skill(faction)
+                        + "\nCraft leather armor with gold and a " + faction.title + " Sigil. Two pieces grant "
+                        + Regalia.blessing(faction).toLowerCase(java.util.Locale.ROOT)
+                        + " on a path cast. Four boost this focus by 25% and save 3s.", pieces + " / 4 worn",
+                        pieces, 4, false, open);
             }
             case 4 -> { return Specializations.page(book, index, profile); }
             default -> {

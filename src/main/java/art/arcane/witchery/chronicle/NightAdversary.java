@@ -104,7 +104,7 @@ public final class NightAdversary extends Monster {
     @Override public void tick() {
         if (level() instanceof ServerLevel server && isAlive()) {
             if (tickCount % 20 == 0 || getTarget() == null) {
-                var player = server.getPlayerByUUID(challenger);
+                var player = challenger == null ? null : server.getPlayerByUUID(challenger);
                 var book = player instanceof ServerPlayer owner ? Chronicle.get(owner, false) : null;
                 if (!belongsTo(book) || !Encounters.active(book)) {
                     discard();
@@ -139,7 +139,11 @@ public final class NightAdversary extends Monster {
         if (killer instanceof TamableAnimal pet) killer = pet.getOwner();
         if (!(killer instanceof ServerPlayer owner)) return;
         var book = Chronicle.get(owner, false);
-        if (belongsTo(book) && Encounters.active(book)) spawnAtLocation(new ItemStack(faction().sigil(), boss() ? 2 : 1));
+        if (belongsTo(book) && Encounters.active(book)) spawnAtLocation(trophy());
+    }
+
+    ItemStack trophy() {
+        return new ItemStack(boss() ? faction().focus() : faction().sigil());
     }
 
     @Override public void startSeenByPlayer(ServerPlayer player) {
