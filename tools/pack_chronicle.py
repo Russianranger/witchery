@@ -7,6 +7,11 @@ from pathlib import Path
 import re
 from zipfile import ZIP_DEFLATED, ZipFile
 
+if __package__:
+    from . import path_quests
+else:
+    import path_quests
+
 ROOT = Path(__file__).resolve().parents[1]
 PACK = ROOT / "pack/cte2-2.1.4"
 CONFIG = PACK / "config"
@@ -32,8 +37,11 @@ def validate(jar):
     require(text.count('type: "advancement"') == len(KEYS), "Expected one advancement per quest")
     require(json.loads((DATA / "pack.mcmeta").read_text(encoding="utf-8"))["pack"]["pack_format"] == 15,
             "Expected a Minecraft 1.20.1 data pack")
-    payload = [QUEST, DATA / "pack.mcmeta"]
-    sources = ["data/witchery/recipes/field_grimoire.json", "assets/witchery/models/item/field_grimoire.json"]
+    payload = [QUEST, path_quests.CHAPTER, DATA / "pack.mcmeta"]
+    extra_ids = re.findall(r'\bid: "([0-7][A-F0-9]{15})"', path_quests.CHAPTER.read_text(encoding="utf-8"))
+    require(len(extra_ids) == 57 and len(set(ids + extra_ids)) == 74, "Duplicate or missing FTB quest IDs")
+    sources = ["assets/witchery/lang/en_us.json"]
+    sources.extend(path_quests.check())
     names = json.loads((RESOURCES / "assets/witchery/lang/en_us.json").read_text(encoding="utf-8"))
     def check_item(name, craft=False):
         require("item.witchery." + name in names, f"Missing item name for {name}")
@@ -44,6 +52,12 @@ def validate(jar):
             require(recipe["result"]["item"] == "witchery:" + name, f"Wrong output for {name}")
             sources.append(path)
             return sorted(item["item"] for item in recipe["ingredients"])
+    require(check_item("field_grimoire", craft=True) ==
+            ["minecraft:book", "minecraft:feather", "minecraft:ink_sac", "minecraft:wheat_seeds"],
+            "Field Grimoire recipe mismatch")
+    require(check_item("book_seven_paths", craft=True) ==
+            ["minecraft:amethyst_shard", "minecraft:book", "minecraft:feather", "minecraft:ink_sac"],
+            "Guidebook recipe mismatch")
     for pet in ("raven", "snake", "wolf", "imp"):
         check_item(pet + "_charm", craft=True)
         require("entity.witchery.coven_" + pet in names, f"Missing companion name for {pet}")
@@ -77,7 +91,8 @@ def validate(jar):
             for source in sources:
                 require(json.loads(archive.read(source)) == json.loads((RESOURCES / source).read_text(encoding="utf-8")),
                         f"Stale resource in JAR: {source}")
-            for entry in ("chronicle/FieldGrimoire", "chronicle/Specializations", "chronicle/NightAdversary",
+            for entry in ("chronicle/FieldGrimoire", "chronicle/Specializations", "chronicle/PathGuide",
+                          "chronicle/TalentPages", "chronicle/PathArt", "chronicle/NightAdversary",
                           "chronicle/RelicFocus", "chronicle/Regalia", "integration/ExileCombat", "entity/CovenCompanion",
                           "client/renderer/CompanionRenderer", "client/renderer/NightAdversaryRenderer"):
                 require(f"art/arcane/witchery/{entry}.class" in archive.namelist(), f"Missing {entry}")
@@ -96,22 +111,27 @@ def test_bundle(jar, payload):
     readme = f"""Witchery Chronicle {version} for Craft to Exile 2 v2.1.4
 Minecraft 1.20.1 · Forge 47.4.23 · Java 17
 
-This private test build includes the mod and six optional pack configuration files.
+Chronicle 4 uses protocol 106. It preserves prior choices with one-time training credit.
+This private test build includes the mod and seven optional pack configuration files.
 Start with a copy of the pack and a fresh world. Back up existing worlds before testing.
 
 1. Close the client and server. Move any previous Witchery JAR out of mods.
 2. Merge mods and config from this archive into the copied instance. Keep other files.
    If you already customized the Chronicle quest or data pack, compare those files first.
 3. Use the same build on the client and server. Select a Mine and Slash character.
-4. Craft a book, ink sac and feather together. Open the Field Grimoire.
+4. Craft a book, ink sac, feather and wheat seeds together. Open the Field Grimoire.
    Check your slot and level, harvest three mature witch crops and seal Journey page 1.
    Nights page 1 enables challenges. Page 2 separately invites hostile patrols after two seals.
-5. To undo this test, return to your original instance and world.
+5. Press U (default) and choose Development. Look for Witchery • The Sleeping Bell and
+   Witchery • The Seven Paths. The latter tracks your choices at ranks 3 through 6.
+6. Craft a second book, ink sac, feather and amethyst shard together to read Witchcraft:
+   The Seven Paths. This is a reference book. Use Talents in the grimoire to make choices.
+7. To undo this test, return to your original instance and world.
 
 For standalone Forge, use only the JAR in mods. The config overlay needs the pack.
 The full modpack client and existing-world migration still need testing.
 
-Player guide
+Read Witchery-Chronicle-Guide.md offline or see the latest player guide
 https://github.com/Russianranger/witchery/blob/feature/supernatural-progression/docs/CHRONICLE.md
 
 SHA-256
@@ -120,6 +140,9 @@ SHA-256
     target = ROOT / "build/distributions" / f"witchery-{version}-cte2-2.1.4-test.zip"
     with ZipFile(target, "w", compression=ZIP_DEFLATED) as bundle:
         bundle.writestr("Witchery-Chronicle-Setup.txt", readme)
+        guide = (ROOT / "docs/CHRONICLE.md").read_text(encoding="utf-8")
+        guide = guide.replace("](../", "](https://github.com/Russianranger/witchery/blob/feature/supernatural-progression/")
+        bundle.writestr("Witchery-Chronicle-Guide.md", guide)
         bundle.write(jar, "mods/" + name)
         for path in payload:
             bundle.write(path, path.relative_to(PACK).as_posix())
@@ -138,7 +161,7 @@ def main():
     if args.bundle and (not args.jar or args.check):
         parser.error("--bundle requires --jar and cannot be combined with --check")
     payload = validate(args.jar)
-    print("Checked 4 charms, 3 equipment sets, 3 foci, 8 advancement links, 3 dimension ranges and the Arthana moveset.")
+    print("Checked 4 charms, 3 equipment sets, 3 foci, 2 books, 36 advancement links, 3 dimension ranges and the Arthana moveset.")
     if not args.check:
         target = ROOT / "build/distributions/witchery-chronicle-cte2-2.1.4.zip"
         target.parent.mkdir(exist_ok=True, parents=True)

@@ -12,7 +12,7 @@
 			description: [
 				"A bell rings beneath the garden. Its note rises each time you pull a root free."
 				""
-				"Craft a Field Grimoire with a book, an ink sac and a feather. Use it once on this character, then break three mature witch crops. Open Journey and seal the first chapter. Seal each later page there too. At five harvests under Hedge Witch, visit Talents to choose a branch."
+				"Craft a Field Grimoire with a book, ink sac, feather and wheat seeds. Use it once on this character, then break three mature witch crops. Open Journey and seal the first chapter. Seal each later page there too. At 15 harvests under Hedge Witch, choose a branch in Talents. See The Seven Paths for optional studies. Replace the seeds with an amethyst shard to craft the guidebook."
 			]
 			icon: "witchery:field_grimoire"
 			id: "65AA001100000001"

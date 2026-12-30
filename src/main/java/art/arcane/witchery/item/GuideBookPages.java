@@ -62,6 +62,11 @@ public final class GuideBookPages {
         var pages = new ArrayList<Page>();
         if (book != Volume.ATLAS) pages.add(new Page(book.title(), List.of(Component.translatable(book.textKey("intro")))));
         switch (book) {
+            case PATHS -> {
+                for (String key : List.of("first", "study", "ranks", "reset", "journal")) pages.add(topic(book, key));
+                art.arcane.witchery.chronicle.PathGuide.append(pages);
+                for (String key : List.of("circle", "pet", "watch", "relics", "recovery")) pages.add(topic(book, key));
+            }
             case FUMES -> {
                 pages.add(topic(book, "jars"));
                 pages.add(topic(book, "saplings"));

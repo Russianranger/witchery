@@ -24,6 +24,7 @@ import net.minecraftforge.gametest.PrefixGameTestTemplate;
 import java.util.UUID;
 
 import static art.arcane.witchery.chronicle.ChronicleRules.*;
+import static art.arcane.witchery.chronicle.Specializations.*;
 
 @GameTestHolder(Witchery.MODID)
 @PrefixGameTestTemplate(false)
@@ -206,40 +207,38 @@ public final class ChronicleTests {
         var player = player(test);
         var profile = new ExileCharacter("slot_1", 80, true);
         var book = Chronicle.open(player, profile, true);
-        for (var path : Path.values()) {
-            var first = Specializations.Branch.forPath(path, 0);
-            var second = Specializations.Branch.forPath(path, 1);
-            test.assertTrue(first.path == path && second.path == path && first != second, "Two branches per study");
-        }
-        Specializations.select(book, 1);
-        test.assertTrue(Specializations.branch(book) == null, "Rank one is locked");
+        select(book, 3, 1);
+        test.assertTrue(training(book, Path.HEDGE).branch() == null, "Rank one is locked");
         for (int i = 0; i < 5; i++) book.add(Deed.HERB);
-        Specializations.select(book, 0);
-        Specializations.select(book, 1);
-        Specializations.select(book, 3);
-        test.assertTrue(Specializations.branch(book) == Specializations.Branch.HERBALIST
-                && Specializations.vow(book) == null, "Branch is exclusive and vow still locked");
+        select(book, 3, 0);
+        test.assertTrue(training(book, Path.HEDGE).branch() == null, "Rank two still has no branch");
         for (int i = 0; i < 10; i++) book.add(Deed.HERB);
-        Specializations.select(book, 2);
-        Specializations.select(book, 3);
+        select(book, 3, 0);
+        select(book, 3, 1);
+        select(book, 4, 1);
+        test.assertTrue(training(book, Path.HEDGE).branch() == Branch.HERBALIST
+                && training(book, Path.HEDGE).vow() == null, "Branch is exclusive and vow still locked");
+        for (int i = 0; i < 15; i++) book.add(Deed.HERB);
+        select(book, 4, 0);
+        select(book, 4, 1);
         var other = Chronicle.open(player, new ExileCharacter("slot_2", 80, true), true);
-        test.assertTrue(Specializations.branch(other) == null, "Fresh character");
+        test.assertTrue(training(other, Path.HEDGE).branch() == null, "Fresh character");
         book.chooseOrCast(Path.HUNTER);
-        test.assertTrue(Specializations.vow(book) == null, "Fresh study");
+        test.assertTrue(training(book, book.active()).vow() == null, "Fresh study");
         book.chooseOrCast(Path.HEDGE);
         test.assertTrue(book.chooseOrCast(Path.HEDGE)
                 && player.getEffect(net.minecraft.world.effect.MobEffects.REGENERATION).getDuration() == 400
                 && player.getEffect(net.minecraft.world.effect.MobEffects.HUNGER).getDuration() == 200, "Solitary Flame");
-        Specializations.select(book, 4);
-        test.assertTrue(Specializations.vow(book) == Specializations.Vow.SOLITUDE, "No free reset");
+        reset(book);
+        test.assertTrue(training(book, Path.HEDGE).vow() == Vow.SOLITUDE, "No free reset");
         player.setItemInHand(net.minecraft.world.InteractionHand.OFF_HAND,
                 new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.AMETHYST_SHARD));
-        Specializations.select(book, 4);
-        test.assertTrue(player.getOffhandItem().isEmpty() && Specializations.branch(book) == null
-                && book.training(Path.HEDGE) == 15 && !book.chooseOrCast(Path.HEDGE), "Paid reset preserves cooldown");
-        Specializations.select(book, 1);
-        Specializations.select(book, 3);
-        test.assertTrue(Specializations.recovery(book) == 200, "Keeper without a familiar");
+        reset(book);
+        test.assertTrue(player.getOffhandItem().isEmpty() && training(book, Path.HEDGE).branch() == null
+                && book.training(Path.HEDGE) == 30 && !book.chooseOrCast(Path.HEDGE), "Paid reset preserves cooldown");
+        select(book, 3, 1);
+        select(book, 4, 1);
+        test.assertTrue(recovery(book) == 200, "Keeper without a familiar");
         test.succeed();
     }
 

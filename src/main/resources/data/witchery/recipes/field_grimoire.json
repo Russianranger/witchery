@@ -4,7 +4,8 @@
   "ingredients": [
     { "item": "minecraft:book" },
     { "item": "minecraft:ink_sac" },
-    { "item": "minecraft:feather" }
+    { "item": "minecraft:feather" },
+    { "item": "minecraft:wheat_seeds" }
   ],
   "result": { "item": "witchery:field_grimoire" }
 }

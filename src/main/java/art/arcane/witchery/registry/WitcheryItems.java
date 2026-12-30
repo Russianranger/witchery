@@ -177,6 +177,8 @@ public final class WitcheryItems {
             () -> new CompanionCharm(WitcheryEntities.WOLF_COMPANION));
     public static final RegistryObject<Item> IMP_CHARM = ITEMS.register("imp_charm",
             () -> new CompanionCharm(WitcheryEntities.IMP_COMPANION));
+    public static final RegistryObject<Item> SEVEN_PATHS = ITEMS.register("book_seven_paths",
+            () -> new GuideBookItem(GuideBookItem.Volume.PATHS));
     public static final RegistryObject<Item> FIELD_GRIMOIRE = ITEMS.register("field_grimoire",
             art.arcane.witchery.chronicle.FieldGrimoire::new);
     public static final RegistryObject<Item> APOTHECARY_SHELF = ITEMS.register("apothecary_shelf",
@@ -298,6 +300,7 @@ public final class WitcheryItems {
         }
         combined.addAll(LEGACY_BLOCK_ITEMS.values());
         combined.add(FIELD_GRIMOIRE);
+        combined.add(SEVEN_PATHS);
         combined.addAll(SIGILS.values());
         combined.addAll(REGALIA.values());
         combined.addAll(FOCI.values());

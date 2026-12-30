@@ -12,6 +12,11 @@ public final class ChronicleRules {
         public String key() { return name().toLowerCase(Locale.ROOT); }
     }
 
+    public static final int MAX_RANK = 6;
+    // Cumulative deeds. Keep the first two thresholds identical to Chronicle 3.
+    private static final int[] TRAINING = {0, 1, 3, 6, 10, 15};
+    private static final int[] RECOVERY_SECONDS = {90, 75, 60, 57, 54, 51};
+
     public enum Path {
         HEDGE("Hedge Witch", 1, Deed.HERB, "Harvest fully grown witch crops", "Cleanse poison and reveal the nearest mature witch crop."),
         HUNTER("Witch Hunter", 10, Deed.HUNT, "Defeat hostile creatures", "Expose nearby hostiles and dispel blindness."),
@@ -42,13 +47,26 @@ public final class ChronicleRules {
             };
         }
 
-        public int target(int rank) {
+        public int threshold(int rank) {
             int base = this == DREAMER ? 1 : this == HEDGE || this == HUNTER ? 5 : 3;
-            return base * (rank == 1 ? 1 : 3);
+            return base * TRAINING[rank - 1];
         }
 
         public int rank(int xp) {
-            return xp >= target(2) ? 3 : xp >= target(1) ? 2 : 1;
+            for (int rank = MAX_RANK; rank > 1; rank--) if (xp >= threshold(rank)) return rank;
+            return 1;
+        }
+
+        public String practice() {
+            return switch (this) {
+                case HEDGE -> "Also clear hunger.";
+                case HUNTER -> "Also clear darkness.";
+                case VAMPIRE -> "Also see in the dark for 20s.";
+                case WOLF -> "Also heal each nearby pet wolf by two hearts.";
+                case NECROMANCER -> "Also weaken the undead you snare for 6s.";
+                case DEMONOLOGIST -> "Also shield your nearby familiar from fire for 15s.";
+                case DREAMER -> "Also clear nausea.";
+            };
         }
     }
 
@@ -147,6 +165,6 @@ public final class ChronicleRules {
     public static int cooldown(int rank, int seals) {
         // Sealing each pair of chapters shortens both recovery times. The final pair grants four seconds.
         int bonus = seals >= Chapter.values().length ? 10 : 2 * (seals / 2);
-        return 20 * (105 - 15 * rank - bonus);
+        return 20 * (RECOVERY_SECONDS[rank - 1] - bonus);
     }
 }

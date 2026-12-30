@@ -59,7 +59,9 @@ public final class Chronicle {
             persistent.put(ROOT, profiles);
             root.put(Player.PERSISTED_NBT_TAG, persistent);
         }
-        return new Chronicle(player, character, data);
+        var book = new Chronicle(player, character, data);
+        if (!data.getBoolean("sixRanks")) Specializations.upgrade(book);
+        return book;
     }
 
     public static void record(ServerPlayer player, Deed deed) {
@@ -67,7 +69,7 @@ public final class Chronicle {
         if (book != null) book.add(deed);
     }
 
-    private long clock() { return player.server.overworld().getGameTime(); }
+    long clock() { return player.server.overworld().getGameTime(); }
     long time() { return player.server.overworld().getDayTime(); }
     long day() { return Math.floorDiv(time(), 24000); }
     int count(Deed deed) { return data.getInt(deed.key()); }
@@ -89,9 +91,14 @@ public final class Chronicle {
         Path path = active();
         if (path.deed == deed && available(path)) {
             int before = training(path);
-            int next = Math.min(path.target(2), before + 1);
+            int next = Math.min(path.threshold(MAX_RANK), before + 1);
             data.putInt("study_" + path.name(), next);
-            if (path.rank(next) > path.rank(before)) notifyPlayer(path.title + " reached rank " + path.rank(next));
+            if (path.rank(next) > path.rank(before)) {
+                int rank = path.rank(next);
+                notifyPlayer(path.title + " reached rank " + rank + (rank == 2 ? " • " + path.practice()
+                        : " • Open Talents to choose a " + Specializations.tier(rank)));
+            }
+            if (path.rank(next) == MAX_RANK) Specializations.onTraining(this);
         }
         if (deed == Deed.HERB || deed == Deed.HUNT || deed == Deed.RITE) {
             if (clock() >= data.getLong("bondAfter") && FamiliarBinding.nearby(player) != null) {
@@ -190,12 +197,17 @@ public final class Chronicle {
     void seal(Chapter chapter) {
         if (!canSeal(chapter)) return;
         data.putInt("stage", stage() + 1);
-        String name = chapter.name().toLowerCase(java.util.Locale.ROOT);
-        var advancement = player.server.getAdvancements().getAdvancement(
-                ResourceLocation.fromNamespaceAndPath(Witchery.MODID, "chronicle/" + name));
-        if (advancement != null) player.getAdvancements().award(advancement, "sealed");
+        award(chapter.name().toLowerCase(java.util.Locale.ROOT));
         player.playNotifySound(SoundEvents.ENCHANTMENT_TABLE_USE, SoundSource.PLAYERS, 0.7F, 1);
         notifyPlayer("Chapter sealed • " + chapter.title);
+    }
+
+    void award(String name) {
+        var advancement = player.server.getAdvancements().getAdvancement(
+                ResourceLocation.fromNamespaceAndPath(Witchery.MODID, "chronicle/" + name));
+        if (advancement != null && !player.getAdvancements().getOrStartProgress(advancement).isDone()) {
+            player.getAdvancements().award(advancement, "sealed");
+        }
     }
 
     int remaining(String key) {

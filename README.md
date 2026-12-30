@@ -4,7 +4,11 @@ This repository is a breadth-first port of the original Witchery mod from Forge 
 
 ## Chronicle development branch
 
-Craft a book, an ink sac and a feather together, then open the **Field Grimoire** to start the optional campaign. This fork adds seven branching studies, four summonable companion species, eight lunar challenges, opt-in patrols and three bosses with their own equipment. The pack target is **Craft to Exile 2, version 2.1.4** on Forge 47.4.23, with Mine and Slash 6.4.13. The FTB side chapter and dimension rules are optional.
+Combine a book, ink sac, feather and wheat seeds to make a **Field Grimoire**. Open it to begin the optional campaign. Replace the seeds with an amethyst shard to craft **Witchcraft: The Seven Paths**, a 35-page guide in the Witchery book interface.
+
+Each of the seven paths has six ranks. Your first choice comes at rank 3, followed by a vow, a technique and a mastery. Four summonable companion species, eight lunar challenges, opt-in patrols and three bosses with their own equipment accompany the studies.
+
+The pack target is **Craft to Exile 2, version 2.1.4** on Forge 47.4.23 with Mine and Slash 6.4.13. Install the optional configuration to see both Witchery chapters in FTB Quests under **Development** (default key **U**). The Sleeping Bell tracks eight campaign seals. The Seven Paths tracks 28 talent decisions. The grimoire always shows your current character’s progress.
 
 [Player guide](docs/CHRONICLE.md) · [Development handoff and verification](HANDOFF.md) · [Craft to Exile 2 configuration](pack/cte2-2.1.4/config)
 

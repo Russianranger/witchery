@@ -1,6 +1,12 @@
 package art.arcane.witchery.client;
 
 import art.arcane.witchery.Witchery;
+import art.arcane.witchery.chronicle.Chronicle;
+import art.arcane.witchery.chronicle.ChronicleRules;
+import art.arcane.witchery.item.GuideBookItem;
+import art.arcane.witchery.item.GuideBookPages;
+import art.arcane.witchery.registry.WitcheryItems;
+import net.minecraft.world.InteractionHand;
 import art.arcane.witchery.client.screen.WitcheryConfigScreen;
 import art.arcane.witchery.config.WitcheryClientConfig;
 import art.arcane.witchery.item.DeathClothingItem;
@@ -50,6 +56,9 @@ public final class ChronicleClientChecks {
     private static int stage;
     private static int wait;
     private static boolean original;
+    private static int bookTicks;
+    private static final List<String> PICKS = List.of("Herbalist", "Solitary Flame", "Gatherer’s Step", "Living Art");
+    private static final List<String> OTHERS = List.of("Briar Ward", "Keeper’s Pact", "Sun Dew", "Twin Art");
 
     private static void require(boolean result, String message) {
         if (!result) throw new AssertionError(message);
@@ -110,8 +119,73 @@ public final class ChronicleClientChecks {
             toggleHud(game);
             button(game, "Save changes").onPress();
             require(WitcheryClientConfig.GUI_ON_LEFT.get() == original, "Failed to restore the setting");
-            Witchery.LOGGER.info("Chronicle client checks passed");
-            game.stop();
+            if (game.screen != null) game.screen.onClose();
+            openBook(game, true);
+            wait = 5;
+        } else if (stage >= 4) {
+            checkBooks(game);
+        }
+    }
+
+    private static void openBook(Minecraft game, boolean guide) {
+        var server = game.getSingleplayerServer();
+        var uuid = game.player.getUUID();
+        server.execute(() -> {
+            var reader = server.getPlayerList().getPlayer(uuid);
+            var stack = new ItemStack((guide ? WitcheryItems.SEVEN_PATHS : WitcheryItems.FIELD_GRIMOIRE).get());
+            reader.setItemInHand(InteractionHand.MAIN_HAND, stack);
+            reader.inventoryMenu.broadcastChanges();
+            stack.use(reader.level(), reader, InteractionHand.MAIN_HAND);
+            if (!guide) {
+                for (int i = 0; i < 75; i++) Chronicle.record(reader, ChronicleRules.Deed.HERB);
+            }
+        });
+    }
+
+    private static boolean showing(Minecraft game, String label, boolean enabled) {
+        return game.screen.children().stream().filter(Button.class::isInstance).map(Button.class::cast)
+                .anyMatch(button -> button.visible && button.active == enabled && button.getMessage().getString().equals(label));
+    }
+
+    private static void checkBooks(Minecraft game) {
+        require(++bookTicks < 600, "Timed out at book step " + stage);
+        if (stage == 4 && game.screen instanceof GuideBookScreen) {
+            require(GuideBookPages.entries(GuideBookItem.Volume.PATHS, game.level, 0).size() == 35, "Guide pages");
+            require(game.screen.keyPressed(org.lwjgl.glfw.GLFW.GLFW_KEY_RIGHT, 0, 0), "Guide page turn");
+            stage++;
+            wait = 5;
+        } else if (stage == 5) {
+            game.screen.onClose();
+            stage++;
+        } else if (stage == 6 && GuideBookItem.bookmark(game.player.getMainHandItem()) == 1) {
+            Witchery.LOGGER.info("Seven Paths guide opened, page turned and bookmark synchronized");
+            openBook(game, false);
+            stage++;
+            wait = 5;
+        } else if (stage == 7 && game.screen instanceof GrimoireScreen) {
+            button(game, "Talents").onPress();
+            stage++;
+            wait = 5;
+        } else if (stage >= 8 && stage <= 15 && game.screen instanceof GrimoireScreen) {
+            int step = (stage - 8) / 2;
+            String pick = PICKS.get(step), other = OTHERS.get(step);
+            boolean choose = stage % 2 == 0;
+            if (!showing(game, pick, choose) || !showing(game, other, choose)) return;
+            if (choose) {
+                button(game, pick).onPress();
+            } else {
+                Witchery.LOGGER.info("R{} accepted {} and locked {}", step + 3, pick, other);
+                if (step == 3) {
+                    game.screen.onClose();
+                    Witchery.LOGGER.info("Chronicle client checks passed");
+                    stage++;
+                    game.stop();
+                    return;
+                }
+                button(game, "R" + (step + 4)).onPress();
+            }
+            stage++;
+            wait = 5;
         }
     }
 
@@ -142,7 +216,7 @@ public final class ChronicleClientChecks {
         require(entityCount >= 51 && blockCount >= 30, "Incomplete renderer registration");
         var missing = game.getModelManager().getMissingModel();
         for (String path : List.of("witchhand", "deathshand", "brewbag", "huntsmanspear",
-                "mysticbranch", "handbow", "canesword")) {
+                "mysticbranch", "handbow", "canesword", "book_seven_paths", "field_grimoire")) {
             var item = ForgeRegistries.ITEMS.getValue(ResourceLocation.fromNamespaceAndPath(Witchery.MODID, path));
             require(item != null && game.getItemRenderer().getModel(new ItemStack(item), game.level, game.player, 0)
                     != missing, "Missing held item model " + path);
@@ -156,7 +230,7 @@ public final class ChronicleClientChecks {
                 states++;
             }
         }
-        Witchery.LOGGER.info("Checked {} entity renderers, {} block entity renderers, seven held items and {} states",
+        Witchery.LOGGER.info("Checked {} entity renderers, {} block entity renderers, nine held items and {} states",
                 entityCount, blockCount, states);
     }
 

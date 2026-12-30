@@ -53,6 +53,35 @@ public final class PackInteropTests {
     }
 
     @GameTest(template = "qa_coven_arena")
+    public static void sevenPathsLoadsIndependentTalentRoutes(GameTestHelper test) {
+        var file = ServerQuestFile.INSTANCE;
+        var chapter = file.getChapter(0x65AA002000000001L);
+        test.assertTrue(chapter != null && chapter.getQuests().size() == 28, "Missing optional talent journal");
+        int row = 0;
+        for (var path : ChronicleRules.Path.values()) {
+            Quest previous = null;
+            int rank = 3;
+            for (String step : List.of("branch", "vow", "art", "mastery")) {
+                var quest = file.getQuest(0x65AA002100000001L + row * 4 + rank - 3);
+                test.assertTrue(quest != null && quest.getQuestChapter() == chapter && quest.getTasks().size() == 1
+                        && quest.getTasksAsList().get(0) instanceof AdvancementTask, "Bad choice task " + path + step);
+                test.assertTrue(quest.streamDependencies().toList().equals(previous == null ? List.of() : List.of(previous)),
+                        "No dependencies on other paths or the main campaign");
+                var tag = new CompoundTag();
+                quest.getTasksAsList().get(0).writeData(tag);
+                var id = ResourceLocation.parse("witchery:chronicle/paths/" + path.name().toLowerCase(Locale.ROOT) + "_" + step);
+                test.assertTrue(id.toString().equals(tag.getString("advancement"))
+                        && test.getLevel().getServer().getAdvancements().getAdvancement(id) != null,
+                        "Resolved talent advancement for " + path + " rank " + rank);
+                previous = quest;
+                rank++;
+            }
+            row++;
+        }
+        test.succeed();
+    }
+
+    @GameTest(template = "qa_coven_arena")
     public static void openLoaderInstallsMineAndSlashRanges(GameTestHelper test) {
         int[][] ranges = {{50, 65}, {65, 80}, {80, 100}};
         int i = 0;

@@ -1,0 +1,580 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "witchery_paths"
+	group: "5F2CCE8075FCC994"
+	icon: "witchery:book_seven_paths"
+	id: "65AA002000000001"
+	order_index: 41
+	quest_links: [ ]
+	quests: [
+		{
+			description: [
+				"At RPG level 1, study Hedge Witch in your Field Grimoire. Break ripe witch crops by hand. Open Talents and choose Herbalist or Briar Ward."
+				""
+				"Reach 15 total training deeds on this study and make the rank 3 choice in Talents."
+				"Craft Witchcraft: The Seven Paths with a book, ink sac, feather and amethyst shard. Each row is optional."
+			]
+			icon: "minecraft:wheat"
+			id: "65AA002100000001"
+			subtitle: "Rank 3 • 15 deeds"
+			tasks: [{
+				advancement: "witchery:chronicle/paths/hedge_branch"
+				criterion: ""
+				id: "65AA002200000001"
+				type: "advancement"
+			}]
+			title: "Hedge Witch • Branch"
+			x: 0.00d
+			y: 0.00d
+		}
+		{
+			dependencies: ["65AA002100000001"]
+			description: [
+				"Swear Solitary Flame for a longer boon with a longer drawback, or Keeper’s Pact for faster recovery near your familiar."
+				""
+				"Reach 30 total training deeds on this study and make the rank 4 choice in Talents."
+			]
+			icon: "minecraft:wheat"
+			id: "65AA002100000002"
+			subtitle: "Rank 4 • 30 deeds"
+			tasks: [{
+				advancement: "witchery:chronicle/paths/hedge_vow"
+				criterion: ""
+				id: "65AA002200000002"
+				type: "advancement"
+			}]
+			title: "Hedge Witch • Vow"
+			x: 2.25d
+			y: 0.00d
+		}
+		{
+			dependencies: ["65AA002100000002"]
+			description: [
+				"Your Hedge Witch branch offers two techniques. Compare the two choices in Talents. Your path gift now invokes the technique you choose."
+				""
+				"Reach 50 total training deeds on this study and make the rank 5 choice in Talents."
+			]
+			icon: "minecraft:wheat"
+			id: "65AA002100000003"
+			subtitle: "Rank 5 • 50 deeds"
+			tasks: [{
+				advancement: "witchery:chronicle/paths/hedge_art"
+				criterion: ""
+				id: "65AA002200000003"
+				type: "advancement"
+			}]
+			title: "Hedge Witch • Technique"
+			x: 4.50d
+			y: 0.00d
+		}
+		{
+			dependencies: ["65AA002100000003"]
+			description: [
+				"Twin Art casts both techniques together. Living Art triggers your chosen technique on a matching deed once per 30 seconds. Your regular cast still works."
+				""
+				"Reach 75 total training deeds on this study and make the rank 6 choice in Talents."
+				"Team quests record past accomplishments. Your Field Grimoire shows your character’s current choices."
+			]
+			icon: "minecraft:wheat"
+			id: "65AA002100000004"
+			subtitle: "Rank 6 • 75 deeds"
+			tasks: [{
+				advancement: "witchery:chronicle/paths/hedge_mastery"
+				criterion: ""
+				id: "65AA002200000004"
+				type: "advancement"
+			}]
+			title: "Hedge Witch • Mastery"
+			x: 6.75d
+			y: 0.00d
+		}
+		{
+			description: [
+				"At RPG level 10, study Witch Hunter in your Field Grimoire. Defeat hostile creatures. Open Talents and choose Tracker or Sentinel."
+				""
+				"Reach 15 total training deeds on this study and make the rank 3 choice in Talents."
+				"Craft Witchcraft: The Seven Paths with a book, ink sac, feather and amethyst shard. Each row is optional."
+			]
+			icon: "minecraft:crossbow"
+			id: "65AA002100000005"
+			subtitle: "Rank 3 • 15 deeds"
+			tasks: [{
+				advancement: "witchery:chronicle/paths/hunter_branch"
+				criterion: ""
+				id: "65AA002200000005"
+				type: "advancement"
+			}]
+			title: "Witch Hunter • Branch"
+			x: 0.00d
+			y: 1.75d
+		}
+		{
+			dependencies: ["65AA002100000005"]
+			description: [
+				"Swear Solitary Flame for a longer boon with a longer drawback, or Keeper’s Pact for faster recovery near your familiar."
+				""
+				"Reach 30 total training deeds on this study and make the rank 4 choice in Talents."
+			]
+			icon: "minecraft:crossbow"
+			id: "65AA002100000006"
+			subtitle: "Rank 4 • 30 deeds"
+			tasks: [{
+				advancement: "witchery:chronicle/paths/hunter_vow"
+				criterion: ""
+				id: "65AA002200000006"
+				type: "advancement"
+			}]
+			title: "Witch Hunter • Vow"
+			x: 2.25d
+			y: 1.75d
+		}
+		{
+			dependencies: ["65AA002100000006"]
+			description: [
+				"Your Witch Hunter branch offers two techniques. Compare the two choices in Talents. Your path gift now invokes the technique you choose."
+				""
+				"Reach 50 total training deeds on this study and make the rank 5 choice in Talents."
+			]
+			icon: "minecraft:crossbow"
+			id: "65AA002100000007"
+			subtitle: "Rank 5 • 50 deeds"
+			tasks: [{
+				advancement: "witchery:chronicle/paths/hunter_art"
+				criterion: ""
+				id: "65AA002200000007"
+				type: "advancement"
+			}]
+			title: "Witch Hunter • Technique"
+			x: 4.50d
+			y: 1.75d
+		}
+		{
+			dependencies: ["65AA002100000007"]
+			description: [
+				"Twin Art casts both techniques together. Living Art triggers your chosen technique on a matching deed once per 30 seconds. Your regular cast still works."
+				""
+				"Reach 75 total training deeds on this study and make the rank 6 choice in Talents."
+				"Team quests record past accomplishments. Your Field Grimoire shows your character’s current choices."
+			]
+			icon: "minecraft:crossbow"
+			id: "65AA002100000008"
+			subtitle: "Rank 6 • 75 deeds"
+			tasks: [{
+				advancement: "witchery:chronicle/paths/hunter_mastery"
+				criterion: ""
+				id: "65AA002200000008"
+				type: "advancement"
+			}]
+			title: "Witch Hunter • Mastery"
+			x: 6.75d
+			y: 1.75d
+		}
+		{
+			description: [
+				"Become a vampire first. At RPG level 20, study Vampire in your Field Grimoire. Drink blood below capacity. Open Talents and choose Bat Veil or Red Feast."
+				""
+				"Reach 9 total training deeds on this study and make the rank 3 choice in Talents."
+				"Craft Witchcraft: The Seven Paths with a book, ink sac, feather and amethyst shard. Each row is optional."
+			]
+			icon: "minecraft:redstone"
+			id: "65AA002100000009"
+			subtitle: "Rank 3 • 9 deeds"
+			tasks: [{
+				advancement: "witchery:chronicle/paths/vampire_branch"
+				criterion: ""
+				id: "65AA002200000009"
+				type: "advancement"
+			}]
+			title: "Vampire • Branch"
+			x: 0.00d
+			y: 3.50d
+		}
+		{
+			dependencies: ["65AA002100000009"]
+			description: [
+				"Swear Solitary Flame for a longer boon with a longer drawback, or Keeper’s Pact for faster recovery near your familiar."
+				""
+				"Reach 18 total training deeds on this study and make the rank 4 choice in Talents."
+			]
+			icon: "minecraft:redstone"
+			id: "65AA00210000000A"
+			subtitle: "Rank 4 • 18 deeds"
+			tasks: [{
+				advancement: "witchery:chronicle/paths/vampire_vow"
+				criterion: ""
+				id: "65AA00220000000A"
+				type: "advancement"
+			}]
+			title: "Vampire • Vow"
+			x: 2.25d
+			y: 3.50d
+		}
+		{
+			dependencies: ["65AA00210000000A"]
+			description: [
+				"Your Vampire branch offers two techniques. Compare the two choices in Talents. Your path gift now invokes the technique you choose."
+				""
+				"Reach 30 total training deeds on this study and make the rank 5 choice in Talents."
+			]
+			icon: "minecraft:redstone"
+			id: "65AA00210000000B"
+			subtitle: "Rank 5 • 30 deeds"
+			tasks: [{
+				advancement: "witchery:chronicle/paths/vampire_art"
+				criterion: ""
+				id: "65AA00220000000B"
+				type: "advancement"
+			}]
+			title: "Vampire • Technique"
+			x: 4.50d
+			y: 3.50d
+		}
+		{
+			dependencies: ["65AA00210000000B"]
+			description: [
+				"Twin Art casts both techniques together. Living Art triggers your chosen technique on a matching deed once per 30 seconds. Your regular cast still works."
+				""
+				"Reach 45 total training deeds on this study and make the rank 6 choice in Talents."
+				"Team quests record past accomplishments. Your Field Grimoire shows your character’s current choices."
+			]
+			icon: "minecraft:redstone"
+			id: "65AA00210000000C"
+			subtitle: "Rank 6 • 45 deeds"
+			tasks: [{
+				advancement: "witchery:chronicle/paths/vampire_mastery"
+				criterion: ""
+				id: "65AA00220000000C"
+				type: "advancement"
+			}]
+			title: "Vampire • Mastery"
+			x: 6.75d
+			y: 3.50d
+		}
+		{
+			description: [
+				"Become a werewolf first. At RPG level 20, study Werewolf in your Field Grimoire. Defeat hostiles while shifted. Open Talents and choose Pack Leader or Lone Stalker."
+				""
+				"Reach 9 total training deeds on this study and make the rank 3 choice in Talents."
+				"Craft Witchcraft: The Seven Paths with a book, ink sac, feather and amethyst shard. Each row is optional."
+			]
+			icon: "minecraft:bone"
+			id: "65AA00210000000D"
+			subtitle: "Rank 3 • 9 deeds"
+			tasks: [{
+				advancement: "witchery:chronicle/paths/wolf_branch"
+				criterion: ""
+				id: "65AA00220000000D"
+				type: "advancement"
+			}]
+			title: "Werewolf • Branch"
+			x: 0.00d
+			y: 5.25d
+		}
+		{
+			dependencies: ["65AA00210000000D"]
+			description: [
+				"Swear Solitary Flame for a longer boon with a longer drawback, or Keeper’s Pact for faster recovery near your familiar."
+				""
+				"Reach 18 total training deeds on this study and make the rank 4 choice in Talents."
+			]
+			icon: "minecraft:bone"
+			id: "65AA00210000000E"
+			subtitle: "Rank 4 • 18 deeds"
+			tasks: [{
+				advancement: "witchery:chronicle/paths/wolf_vow"
+				criterion: ""
+				id: "65AA00220000000E"
+				type: "advancement"
+			}]
+			title: "Werewolf • Vow"
+			x: 2.25d
+			y: 5.25d
+		}
+		{
+			dependencies: ["65AA00210000000E"]
+			description: [
+				"Your Werewolf branch offers two techniques. Compare the two choices in Talents. Your path gift now invokes the technique you choose."
+				""
+				"Reach 30 total training deeds on this study and make the rank 5 choice in Talents."
+			]
+			icon: "minecraft:bone"
+			id: "65AA00210000000F"
+			subtitle: "Rank 5 • 30 deeds"
+			tasks: [{
+				advancement: "witchery:chronicle/paths/wolf_art"
+				criterion: ""
+				id: "65AA00220000000F"
+				type: "advancement"
+			}]
+			title: "Werewolf • Technique"
+			x: 4.50d
+			y: 5.25d
+		}
+		{
+			dependencies: ["65AA00210000000F"]
+			description: [
+				"Twin Art casts both techniques together. Living Art triggers your chosen technique on a matching deed once per 30 seconds. Your regular cast still works."
+				""
+				"Reach 45 total training deeds on this study and make the rank 6 choice in Talents."
+				"Team quests record past accomplishments. Your Field Grimoire shows your character’s current choices."
+			]
+			icon: "minecraft:bone"
+			id: "65AA002100000010"
+			subtitle: "Rank 6 • 45 deeds"
+			tasks: [{
+				advancement: "witchery:chronicle/paths/wolf_mastery"
+				criterion: ""
+				id: "65AA002200000010"
+				type: "advancement"
+			}]
+			title: "Werewolf • Mastery"
+			x: 6.75d
+			y: 5.25d
+		}
+		{
+			description: [
+				"At RPG level 30, study Necromancer in your Field Grimoire. Defeat hostile undead. Open Talents and choose Marrow Guard or Wraith."
+				""
+				"Reach 9 total training deeds on this study and make the rank 3 choice in Talents."
+				"Craft Witchcraft: The Seven Paths with a book, ink sac, feather and amethyst shard. Each row is optional."
+			]
+			icon: "minecraft:skeleton_skull"
+			id: "65AA002100000011"
+			subtitle: "Rank 3 • 9 deeds"
+			tasks: [{
+				advancement: "witchery:chronicle/paths/necromancer_branch"
+				criterion: ""
+				id: "65AA002200000011"
+				type: "advancement"
+			}]
+			title: "Necromancer • Branch"
+			x: 0.00d
+			y: 7.00d
+		}
+		{
+			dependencies: ["65AA002100000011"]
+			description: [
+				"Swear Solitary Flame for a longer boon with a longer drawback, or Keeper’s Pact for faster recovery near your familiar."
+				""
+				"Reach 18 total training deeds on this study and make the rank 4 choice in Talents."
+			]
+			icon: "minecraft:skeleton_skull"
+			id: "65AA002100000012"
+			subtitle: "Rank 4 • 18 deeds"
+			tasks: [{
+				advancement: "witchery:chronicle/paths/necromancer_vow"
+				criterion: ""
+				id: "65AA002200000012"
+				type: "advancement"
+			}]
+			title: "Necromancer • Vow"
+			x: 2.25d
+			y: 7.00d
+		}
+		{
+			dependencies: ["65AA002100000012"]
+			description: [
+				"Your Necromancer branch offers two techniques. Compare the two choices in Talents. Your path gift now invokes the technique you choose."
+				""
+				"Reach 30 total training deeds on this study and make the rank 5 choice in Talents."
+			]
+			icon: "minecraft:skeleton_skull"
+			id: "65AA002100000013"
+			subtitle: "Rank 5 • 30 deeds"
+			tasks: [{
+				advancement: "witchery:chronicle/paths/necromancer_art"
+				criterion: ""
+				id: "65AA002200000013"
+				type: "advancement"
+			}]
+			title: "Necromancer • Technique"
+			x: 4.50d
+			y: 7.00d
+		}
+		{
+			dependencies: ["65AA002100000013"]
+			description: [
+				"Twin Art casts both techniques together. Living Art triggers your chosen technique on a matching deed once per 30 seconds. Your regular cast still works."
+				""
+				"Reach 45 total training deeds on this study and make the rank 6 choice in Talents."
+				"Team quests record past accomplishments. Your Field Grimoire shows your character’s current choices."
+			]
+			icon: "minecraft:skeleton_skull"
+			id: "65AA002100000014"
+			subtitle: "Rank 6 • 45 deeds"
+			tasks: [{
+				advancement: "witchery:chronicle/paths/necromancer_mastery"
+				criterion: ""
+				id: "65AA002200000014"
+				type: "advancement"
+			}]
+			title: "Necromancer • Mastery"
+			x: 6.75d
+			y: 7.00d
+		}
+		{
+			description: [
+				"At RPG level 40, study Demonologist in your Field Grimoire. Defeat Nether foes or demons. Open Talents and choose Hellsmith or Cinder Pact."
+				""
+				"Reach 9 total training deeds on this study and make the rank 3 choice in Talents."
+				"Craft Witchcraft: The Seven Paths with a book, ink sac, feather and amethyst shard. Each row is optional."
+			]
+			icon: "minecraft:blaze_rod"
+			id: "65AA002100000015"
+			subtitle: "Rank 3 • 9 deeds"
+			tasks: [{
+				advancement: "witchery:chronicle/paths/demonologist_branch"
+				criterion: ""
+				id: "65AA002200000015"
+				type: "advancement"
+			}]
+			title: "Demonologist • Branch"
+			x: 0.00d
+			y: 8.75d
+		}
+		{
+			dependencies: ["65AA002100000015"]
+			description: [
+				"Swear Solitary Flame for a longer boon with a longer drawback, or Keeper’s Pact for faster recovery near your familiar."
+				""
+				"Reach 18 total training deeds on this study and make the rank 4 choice in Talents."
+			]
+			icon: "minecraft:blaze_rod"
+			id: "65AA002100000016"
+			subtitle: "Rank 4 • 18 deeds"
+			tasks: [{
+				advancement: "witchery:chronicle/paths/demonologist_vow"
+				criterion: ""
+				id: "65AA002200000016"
+				type: "advancement"
+			}]
+			title: "Demonologist • Vow"
+			x: 2.25d
+			y: 8.75d
+		}
+		{
+			dependencies: ["65AA002100000016"]
+			description: [
+				"Your Demonologist branch offers two techniques. Compare the two choices in Talents. Your path gift now invokes the technique you choose."
+				""
+				"Reach 30 total training deeds on this study and make the rank 5 choice in Talents."
+			]
+			icon: "minecraft:blaze_rod"
+			id: "65AA002100000017"
+			subtitle: "Rank 5 • 30 deeds"
+			tasks: [{
+				advancement: "witchery:chronicle/paths/demonologist_art"
+				criterion: ""
+				id: "65AA002200000017"
+				type: "advancement"
+			}]
+			title: "Demonologist • Technique"
+			x: 4.50d
+			y: 8.75d
+		}
+		{
+			dependencies: ["65AA002100000017"]
+			description: [
+				"Twin Art casts both techniques together. Living Art triggers your chosen technique on a matching deed once per 30 seconds. Your regular cast still works."
+				""
+				"Reach 45 total training deeds on this study and make the rank 6 choice in Talents."
+				"Team quests record past accomplishments. Your Field Grimoire shows your character’s current choices."
+			]
+			icon: "minecraft:blaze_rod"
+			id: "65AA002100000018"
+			subtitle: "Rank 6 • 45 deeds"
+			tasks: [{
+				advancement: "witchery:chronicle/paths/demonologist_mastery"
+				criterion: ""
+				id: "65AA002200000018"
+				type: "advancement"
+			}]
+			title: "Demonologist • Mastery"
+			x: 6.75d
+			y: 8.75d
+		}
+		{
+			description: [
+				"Wake from the Dream once to unlock this study. At RPG level 50, study Dream Walker in your Field Grimoire. Return safely from later visits to the Dream. Open Talents and choose Mist Walker or Oracle."
+				""
+				"Reach 3 total training deeds on this study and make the rank 3 choice in Talents."
+				"Craft Witchcraft: The Seven Paths with a book, ink sac, feather and amethyst shard. Each row is optional."
+			]
+			icon: "minecraft:phantom_membrane"
+			id: "65AA002100000019"
+			subtitle: "Rank 3 • 3 deeds"
+			tasks: [{
+				advancement: "witchery:chronicle/paths/dreamer_branch"
+				criterion: ""
+				id: "65AA002200000019"
+				type: "advancement"
+			}]
+			title: "Dream Walker • Branch"
+			x: 0.00d
+			y: 10.50d
+		}
+		{
+			dependencies: ["65AA002100000019"]
+			description: [
+				"Swear Solitary Flame for a longer boon with a longer drawback, or Keeper’s Pact for faster recovery near your familiar."
+				""
+				"Reach 6 total training deeds on this study and make the rank 4 choice in Talents."
+			]
+			icon: "minecraft:phantom_membrane"
+			id: "65AA00210000001A"
+			subtitle: "Rank 4 • 6 deeds"
+			tasks: [{
+				advancement: "witchery:chronicle/paths/dreamer_vow"
+				criterion: ""
+				id: "65AA00220000001A"
+				type: "advancement"
+			}]
+			title: "Dream Walker • Vow"
+			x: 2.25d
+			y: 10.50d
+		}
+		{
+			dependencies: ["65AA00210000001A"]
+			description: [
+				"Your Dream Walker branch offers two techniques. Compare the two choices in Talents. Your path gift now invokes the technique you choose."
+				""
+				"Reach 10 total training deeds on this study and make the rank 5 choice in Talents."
+			]
+			icon: "minecraft:phantom_membrane"
+			id: "65AA00210000001B"
+			subtitle: "Rank 5 • 10 deeds"
+			tasks: [{
+				advancement: "witchery:chronicle/paths/dreamer_art"
+				criterion: ""
+				id: "65AA00220000001B"
+				type: "advancement"
+			}]
+			title: "Dream Walker • Technique"
+			x: 4.50d
+			y: 10.50d
+		}
+		{
+			dependencies: ["65AA00210000001B"]
+			description: [
+				"Twin Art casts both techniques together. Living Art triggers your chosen technique on a matching deed once per 30 seconds. Your regular cast still works."
+				""
+				"Reach 15 total training deeds on this study and make the rank 6 choice in Talents."
+				"Team quests record past accomplishments. Your Field Grimoire shows your character’s current choices."
+			]
+			icon: "minecraft:phantom_membrane"
+			id: "65AA00210000001C"
+			subtitle: "Rank 6 • 15 deeds"
+			tasks: [{
+				advancement: "witchery:chronicle/paths/dreamer_mastery"
+				criterion: ""
+				id: "65AA00220000001C"
+				type: "advancement"
+			}]
+			title: "Dream Walker • Mastery"
+			x: 6.75d
+			y: 10.50d
+		}
+	]
+	title: "Witchery • The Seven Paths"
+}

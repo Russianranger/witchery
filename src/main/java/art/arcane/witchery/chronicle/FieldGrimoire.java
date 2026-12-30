@@ -25,6 +25,7 @@ public final class FieldGrimoire extends Item {
     @Override
     public void appendHoverText(ItemStack stack, Level level, List<Component> text, TooltipFlag flags) {
         text.add(Component.literal("Use to study • Sneak and use to cast"));
+        text.add(Component.literal("Guide • Book + ink sac + feather + amethyst shard"));
     }
 
     @Override
@@ -45,17 +46,40 @@ public final class FieldGrimoire extends Item {
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
     }
 
+    public record Choices(String context, String left, String leftText, String right, String rightText, int selected) {
+        public String label(int side) { return side == 0 ? left : right; }
+        public String description(int side) { return side == 0 ? leftText : rightText; }
+
+        private void write(FriendlyByteBuf out) {
+            out.writeUtf(context, 96);
+            for (String value : List.of(left, leftText, right, rightText)) out.writeUtf(value, 160);
+            out.writeByte(selected);
+        }
+        private static Choices read(FriendlyByteBuf in) {
+            return new Choices(in.readUtf(96), in.readUtf(160), in.readUtf(160), in.readUtf(160), in.readUtf(160), in.readByte());
+        }
+    }
+
     public record Page(int tab, int index, int total, String profile, String title, String status, String text,
-                       String action, int progress, int goal, boolean enabled, boolean open) {
+                       String action, int progress, int goal, boolean enabled, boolean open, Choices choices) {
+        Page(int tab, int index, int total, String profile, String title, String status, String text,
+             String action, int progress, int goal, boolean enabled, boolean open) {
+            this(tab, index, total, profile, title, status, text, action, progress, goal, enabled, open, null);
+        }
+
+        public boolean paired() { return choices != null && !choices.left().isEmpty(); }
+        public String command(int side) { return choices == null ? action : choices.context() + "/" + side; }
+
         public void write(FriendlyByteBuf out) {
             out.writeByte(tab).writeByte(index).writeByte(total);
             for (String line : List.of(profile, title, status, text, action)) out.writeUtf(line, 512);
-            out.writeVarInt(progress).writeVarInt(goal).writeBoolean(enabled).writeBoolean(open);
+            out.writeVarInt(progress).writeVarInt(goal).writeBoolean(enabled).writeBoolean(open).writeBoolean(choices != null);
+            if (choices != null) choices.write(out);
         }
         public static Page read(FriendlyByteBuf buf) {
             return new Page(buf.readUnsignedByte(), buf.readUnsignedByte(), buf.readUnsignedByte(),
                     buf.readUtf(512), buf.readUtf(512), buf.readUtf(512), buf.readUtf(512), buf.readUtf(512),
-                    buf.readVarInt(), buf.readVarInt(), buf.readBoolean(), buf.readBoolean());
+                    buf.readVarInt(), buf.readVarInt(), buf.readBoolean(), buf.readBoolean(), buf.readBoolean() ? Choices.read(buf) : null);
         }
     }
 
@@ -63,10 +87,17 @@ public final class FieldGrimoire extends Item {
     public record Request(int tab, int index, String profile, String action) {
         public void write(FriendlyByteBuf out) {
             out.writeByte(tab).writeByte(index);
-            out.writeUtf(profile, 64).writeUtf(action, 64);
+            out.writeUtf(profile, 64).writeUtf(action, 100);
         }
         public static Request read(FriendlyByteBuf buf) {
-            return new Request(buf.readUnsignedByte(), buf.readUnsignedByte(), buf.readUtf(64), buf.readUtf(64));
+            return new Request(buf.readUnsignedByte(), buf.readUnsignedByte(), buf.readUtf(64), buf.readUtf(100));
+        }
+
+        boolean matches(Page current) {
+            if (tab != current.tab() || index != current.index() || action.isEmpty()
+                    || !current.enabled() || !current.profile().equals(profile)) return false;
+            return current.paired() ? action.equals(current.command(0)) || action.equals(current.command(1))
+                    : action.equals(current.command(-1));
         }
 
         public void handle(ServerPlayer player) {
@@ -76,13 +107,13 @@ public final class FieldGrimoire extends Item {
             if (book == null) return;
             book.observe();
             Page current = page(book, tab, index);
-            if (!action.isEmpty() && current.enabled() && current.action().equals(action) && current.profile().equals(profile)) {
+            if (matches(current)) {
                 switch (tab) {
                     case 0 -> book.chooseOrCast(Path.values()[index]);
                     case 1 -> book.use(Gift.values()[index]);
                     case 2 -> Encounters.act(book, index);
                     case 3 -> book.seal(Chapter.values()[index]);
-                    case 4 -> Specializations.select(book, index);
+                    case 4 -> TalentPages.act(book, current, action);
                 }
                 current = page(book, tab, index);
             }
@@ -96,7 +127,7 @@ public final class FieldGrimoire extends Item {
             case 1 -> Gift.values().length;
             case 2 -> 2 + Faction.values().length;
             case 3 -> Chapter.values().length;
-            case 4 -> 5;
+            case 4 -> TalentPages.COUNT;
             default -> Faction.values().length;
         };
     }
@@ -120,11 +151,15 @@ public final class FieldGrimoire extends Item {
                         : wait > 0 ? "Recovering • " + wait + "s" : "Cast gift";
                 String need = book.character.level() < path.level ? "Requires RPG level " + path.level
                         : path == Path.DREAMER ? "Wake from the Dream first" : "Requires this transformation";
+                var build = Specializations.training(book, path);
+                String tip = !allowed ? "" : !chosen ? "Select this path to train it."
+                        : build.next() <= rank ? "Talents R" + build.next() + " • Choose a " + Specializations.tier(build.next()) + "."
+                        : build.mastery() != null ? build.branch().title + " • " + build.mastery().title
+                        : rank < 3 ? "Choose your branch at rank 3." : "Next choice at rank " + build.next() + ".";
                 return new Page(tab, index, size(tab), profile, path.title,
-                        !allowed ? need : (chosen ? "Studying" : "Available") + " • Rank " + rank + " / 3",
-                        path.gift + "\n" + (rank == 3 ? "Mastered" : path.task + " while studying.")
-                                + (pack ? "\nOpens at level " + path.level + "." : ""), action, xp,
-                        path.target(rank), allowed && (!chosen || wait == 0), open);
+                        !allowed ? need : (chosen ? "Studying" : "Available") + " • Rank " + rank + " / " + MAX_RANK,
+                        path.gift + "\n" + path.task + ".\n" + tip, action, xp,
+                        path.threshold(Math.min(MAX_RANK, rank + 1)), allowed && (!chosen || wait == 0), open);
             }
             case 1 -> {
                 Gift gift = Gift.values()[index];
@@ -164,7 +199,7 @@ public final class FieldGrimoire extends Item {
                         + " on a path cast. Four boost this focus by 25% and save 3s.", pieces + " / 4 worn",
                         pieces, 4, false, open);
             }
-            case 4 -> { return Specializations.page(book, index, profile); }
+            case 4 -> { return TalentPages.page(book, index, profile); }
             default -> {
                 Chapter chapter = Chapter.values()[index];
                 boolean sealed = book.stage() > index;

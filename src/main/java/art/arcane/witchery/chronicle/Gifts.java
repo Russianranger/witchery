@@ -34,18 +34,21 @@ final class Gifts {
     }
 
     static void cast(ServerPlayer player, Path path, int rank) {
-        int seconds = 6 + 4 * rank;
+        int seconds = 6 + 4 * Math.min(3, rank) + 2 * Math.max(0, rank - 3);
         switch (path) {
             case HEDGE -> {
                 player.removeEffect(MobEffects.POISON);
+                if (rank >= 2) player.removeEffect(MobEffects.HUNGER);
                 herbs(player, rank);
             }
             case HUNTER -> {
                 player.removeEffect(MobEffects.BLINDNESS);
+                if (rank >= 2) player.removeEffect(MobEffects.DARKNESS);
                 mark(player, rank, mob -> mob instanceof Enemy, MobEffects.GLOWING);
             }
             case VAMPIRE -> {
                 give(player, MobEffects.INVISIBILITY, seconds);
+                if (rank >= 2) give(player, MobEffects.NIGHT_VISION, 20);
                 mark(player, rank, mob -> mob.getMobType() != MobType.UNDEAD, MobEffects.GLOWING);
             }
             case WOLF -> {
@@ -53,14 +56,24 @@ final class Gifts {
                 for (Wolf wolf : player.serverLevel().getEntitiesOfClass(Wolf.class,
                         player.getBoundingBox().inflate(14), wolf -> wolf.isOwnedBy(player))) {
                     give(wolf, MobEffects.MOVEMENT_SPEED, seconds);
+                    if (rank >= 2 && wolf.isAlive()) wolf.heal(4);
                 }
             }
-            case NECROMANCER -> mark(player, rank, mob -> mob.getMobType() == MobType.UNDEAD, MobEffects.MOVEMENT_SLOWDOWN);
+            case NECROMANCER -> mark(player, rank, mob -> mob.getMobType() == MobType.UNDEAD,
+                    MobEffects.MOVEMENT_SLOWDOWN, rank >= 2);
             case DEMONOLOGIST -> {
                 player.clearFire();
                 give(player, MobEffects.FIRE_RESISTANCE, seconds);
+                if (rank >= 2) {
+                    var pet = FamiliarBinding.nearby(player);
+                    if (pet != null) {
+                        pet.clearFire();
+                        give(pet, MobEffects.FIRE_RESISTANCE, 15);
+                    }
+                }
             }
             case DREAMER -> {
+                if (rank >= 2) player.removeEffect(MobEffects.CONFUSION);
                 give(player, MobEffects.SLOW_FALLING, seconds);
                 give(player, MobEffects.NIGHT_VISION, seconds + 12);
                 mark(player, rank, Mob::isInvisible, MobEffects.GLOWING);
@@ -113,10 +126,15 @@ final class Gifts {
     }
 
     private static void mark(ServerPlayer player, int rank, Predicate<Mob> matches, MobEffect effect) {
+        mark(player, rank, matches, effect, false);
+    }
+
+    private static void mark(ServerPlayer player, int rank, Predicate<Mob> matches, MobEffect effect, boolean weaken) {
         int left = 3 * rank;
         for (Mob mob : player.serverLevel().getEntitiesOfClass(Mob.class, player.getBoundingBox().inflate(6 + 3 * rank),
                 mob -> mob.isAlive() && !player.isAlliedTo(mob) && matches.test(mob))) {
             give(mob, effect, 3 + 2 * rank);
+            if (weaken) give(mob, MobEffects.WEAKNESS, 6);
             if (--left == 0) break;
         }
     }

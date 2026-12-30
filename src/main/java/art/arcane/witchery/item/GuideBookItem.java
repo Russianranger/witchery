@@ -32,7 +32,8 @@ public final class GuideBookItem extends Item {
         SYMBOLOGY("book_symbology", 107),
         CONJURATION("book_conjuration_and_fetishes", 127),
         ATLAS("bookbiomes2", -1),
-        CAULDRON("cauldronbook", -1);
+        CAULDRON("cauldronbook", -1),
+        PATHS("book_seven_paths", -1);
 
         private final String path;
         private final int legacyDamage;
