@@ -9,6 +9,7 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
@@ -23,7 +24,6 @@ import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.common.ForgeMod;
-import net.minecraftforge.common.util.FakePlayerFactory;
 import net.minecraftforge.fluids.FluidType;
 import org.jetbrains.annotations.Nullable;
 
@@ -45,6 +45,10 @@ public final class BrewDroplet extends ThrowableProjectile implements ItemSuppli
     @Override
     protected void defineSynchedData() {
         entityData.define(COLOR, 0x88AAFF);
+    }
+
+    public void setSummoner(ServerPlayer player) {
+        getPersistentData().putUUID("WITCRaisingOwner", player.getUUID());
     }
 
     public void setBrew(CompoundTag brew) {
@@ -133,8 +137,10 @@ public final class BrewDroplet extends ThrowableProjectile implements ItemSuppli
         if (!(level() instanceof ServerLevel server)) return;
         if (mixture != null) {
             if (hit instanceof BlockHitResult block) {
-                mixture.applyToBlock(server, block.getBlockPos(), block.getDirection(), 1, true,
-                        FakePlayerFactory.getMinecraft(server), impact);
+                var data = getPersistentData();
+                var owner = data.hasUUID("WITCRaisingOwner")
+                        ? server.getServer().getPlayerList().getPlayer(data.getUUID("WITCRaisingOwner")) : null;
+                mixture.applyRainToBlock(server, block.getBlockPos(), block.getDirection(), impact, owner);
             } else if (hit instanceof EntityHitResult entity && entity.getEntity() instanceof LivingEntity living) {
                 mixture.applyRitualExposure(server, living, 1, impact);
             }

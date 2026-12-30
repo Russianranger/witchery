@@ -1,15 +1,12 @@
 package art.arcane.witchery.chronicle;
 
-import art.arcane.witchery.entity.CreatureAlignment;
 import art.arcane.witchery.familiar.FamiliarBinding;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.animal.Wolf;
-import net.minecraft.world.entity.monster.Enemy;
 
 import java.util.function.Consumer;
 
@@ -103,6 +100,39 @@ enum PathArt {
         this.cast = cast;
     }
 
+    String perk() {
+        return switch (this) {
+            case SUN_DEW -> "The drink bonus rises to 50%.";
+            case GATHERER -> "The drink cap rises to 120s extra.";
+            case BRAMBLE -> "The splash bonus rises to 50%.";
+            case ROOTS -> "An extended splash gives you two extra hearts for 8s, once per 20s.";
+            case SNARE -> "Bolts also slow the target for 4s.";
+            case LANTERN -> "Bolt hits give you night vision for 15s.";
+            case BASTION -> "Bolt hits give you resistance for 6s.";
+            case GATE -> "Bolts also slow the target for 4s.";
+            case GLIDE -> "Feeding adds 12s of slow falling.";
+            case DUSK -> "Feeding adds 10s of speed.";
+            case CHALICE -> "Feeding adds two extra hearts for 10s.";
+            case FANG -> "Feeding adds 6s of strength.";
+            case HOWL -> "Healed wolves gain speed for 10s.";
+            case DEN -> "Healed wolves resist damage for 10s.";
+            case POUNCE -> "The kill also grants 6s of strength.";
+            case SILENCE -> "The kill also grants 6s of invisibility.";
+            case OSSUARY -> "Rally adds two extra hearts for 20s.";
+            case PURIFY -> "Rally puts out fires and heals 50% instead of 25%.";
+            case HAUNT -> "A Shadow hit weakens its target for 6s.";
+            case WISP -> "Shadow reach from a minion rises from 10 to 14 blocks.";
+            case PLATE -> "Imp ownership now costs 15 levels.";
+            case HAMMER -> "Demon prices fall by 20% instead of 10%.";
+            case UPDRAFT -> "Your imp spell wait falls to 90s.";
+            case COAL -> "Your own imp’s timed self-contracts last 50% longer.";
+            case TIDE -> "The cast adds 12s of faster swimming.";
+            case THREAD -> "The cast adds 6s of invisibility.";
+            case SIGHT -> "Recover one charge per two spent.";
+            case DAWN -> "Casting adds two extra hearts for 10s, once per 15s.";
+        };
+    }
+
     void invoke(ServerPlayer player) { cast.accept(player); }
 
     private static void give(LivingEntity target, MobEffect effect, int seconds) {
@@ -139,9 +169,7 @@ enum PathArt {
     private static void hinder(ServerPlayer player, MobEffect effect, int seconds, int amplifier) {
         int left = 6;
         for (Mob mob : player.serverLevel().getEntitiesOfClass(Mob.class, player.getBoundingBox().inflate(8),
-                mob -> mob instanceof Enemy && mob.isAlive() && !mob.isAlliedTo(player) && !player.isAlliedTo(mob)
-                        && !(mob instanceof TamableAnimal pet && pet.isTame()) && !CreatureAlignment.boss(mob)
-                        && mob.distanceToSqr(player) <= 64)) {
+                mob -> PathPerks.hostile(player, mob) && mob.distanceToSqr(player) <= 64)) {
             give(mob, effect, seconds, amplifier);
             if (--left == 0) break;
         }

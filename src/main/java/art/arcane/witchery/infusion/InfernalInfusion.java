@@ -1,5 +1,6 @@
 package art.arcane.witchery.infusion;
 
+import art.arcane.witchery.chronicle.GraveHost;
 import art.arcane.witchery.entity.CreatureAlignment;
 import art.arcane.witchery.entity.Demon;
 import art.arcane.witchery.entity.Imp;
@@ -116,6 +117,7 @@ public final class InfernalInfusion {
         if (!player.isShiftKeyDown() && hit instanceof EntityHitResult entity
                 && entity.getEntity() instanceof LivingEntity target && target.isAlive() && !target.isSpectator()
                 && orderAttack(undead, target)) {
+            GraveHost.ordered(player, target);
             particles(target, ParticleTypes.CRIT);
             player.serverLevel().playSound(null, target.blockPosition(), SoundEvents.ZOMBIE_DEATH, player.getSoundSource(), 0.5F, 1);
         } else if (hit instanceof BlockHitResult block && hit.getType() == HitResult.Type.BLOCK
@@ -178,6 +180,16 @@ public final class InfernalInfusion {
         CompoundTag data = mob.getPersistentData();
         return data.hasUUID(OWNER_UUID) ? data.getUUID(OWNER_UUID).equals(player.getUUID())
                 : data.getString(OWNER_NAME).equals(player.getGameProfile().getName());
+    }
+
+    @Nullable
+    public static ServerPlayer ownerOf(Mob mob) {
+        if (!(mob.level() instanceof ServerLevel level)) return null;
+        CompoundTag data = mob.getPersistentData();
+        var players = level.getServer().getPlayerList();
+        ServerPlayer owner = data.hasUUID(OWNER_UUID) ? players.getPlayer(data.getUUID(OWNER_UUID))
+                : players.getPlayerByName(data.getString(OWNER_NAME));
+        return owner != null && owner.level() == level ? owner : null;
     }
 
     public static void bind(Mob mob, ServerPlayer player) {
@@ -282,11 +294,8 @@ public final class InfernalInfusion {
         @Override
         public boolean canUse() {
             if (!mob.hasEffect(WitcheryEffects.ENSLAVED.get()) || !(mob.level() instanceof ServerLevel level)) return false;
-            CompoundTag data = mob.getPersistentData();
-            var players = level.getServer().getPlayerList();
-            ServerPlayer owner = data.hasUUID(OWNER_UUID) ? players.getPlayer(data.getUUID(OWNER_UUID))
-                    : players.getPlayerByName(data.getString(OWNER_NAME));
-            if (owner == null || owner.level() != level) return false;
+            ServerPlayer owner = ownerOf(mob);
+            if (owner == null) return false;
             attacker = owner.getLastHurtByMob();
             observedHurt = owner.getLastHurtByMobTimestamp();
             return observedHurt != lastHurt && canAttack(attacker, TargetingConditions.DEFAULT);

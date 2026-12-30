@@ -1,5 +1,6 @@
 package art.arcane.witchery.block.entity;
 
+import art.arcane.witchery.chronicle.GraveHost;
 import art.arcane.witchery.block.WitchesCauldronBlock;
 import art.arcane.witchery.brewing.BrewBottling;
 import art.arcane.witchery.brewing.BrewColor;
@@ -66,6 +67,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
+import java.util.UUID;
 
 public final class WitchesCauldronBlockEntity extends BlockEntity {
     public static final int DEFAULT_LIQUID_COLOR = 3432410;
@@ -98,6 +100,8 @@ public final class WitchesCauldronBlockEntity extends BlockEntity {
     private int ritualTicks;
     private boolean powered;
     private boolean brewRitual;
+    // Only the player who threw the trigger can claim undead. Never infer an owner from proximity.
+    @Nullable private UUID raisingOwner;
     private boolean legacyRitualPending;
     private int comparatorSignal;
     private int clientBrewColor = -1;
@@ -355,7 +359,8 @@ public final class WitchesCauldronBlockEntity extends BlockEntity {
         }
         boolean leonard = BrewRituals.leonardNearby(server, pos);
         var result = BrewRituals.pulse(server, pos, mixture, mixture.bottleTag(saveOfferings(ingredients)), stackAt(lastBrewAction()),
-                ritualTicks - RITUAL_WARMUP_PULSES, leonard);
+                ritualTicks - RITUAL_WARMUP_PULSES, leonard,
+                raisingOwner == null ? null : server.getServer().getPlayerList().getPlayer(raisingOwner));
         switch (result) {
             case FAILED -> endBrewRitual(server, FAILED_RITUAL_COLOR);
             case TOO_FAR -> endBrewRitual(server, DISTANT_TARGET_COLOR);
@@ -392,6 +397,7 @@ public final class WitchesCauldronBlockEntity extends BlockEntity {
             if (!refundRitualTrigger(server, index)) return;
         }
         brewRitual = false;
+        raisingOwner = null;
         ritualTicks = 0;
         refreshMixture(server);
     }
@@ -535,6 +541,11 @@ public final class WitchesCauldronBlockEntity extends BlockEntity {
         } else {
             int consumed = addIngredient(server, offered);
             if (consumed == 0) return;
+            if (brewRitual) {
+                raisingOwner = item.getOwner() instanceof ServerPlayer player && GraveHost.canRaise(player)
+                        ? player.getUUID() : null;
+                setChanged();
+            }
             ItemStack remainder = offered.getCraftingRemainingItem();
             if (consumed == offered.getCount()) item.discard();
             else item.setItem(offered.copyWithCount(offered.getCount() - consumed));
@@ -933,6 +944,7 @@ public final class WitchesCauldronBlockEntity extends BlockEntity {
         ritualTrigger = null;
         fixedTriggerPosition = -1;
         brewRitual = false;
+        raisingOwner = null;
         legacyRitualPending = false;
         powered = false;
         tank.setFluid(FluidStack.EMPTY);
@@ -1001,6 +1013,7 @@ public final class WitchesCauldronBlockEntity extends BlockEntity {
                 && (tag.getBoolean("LegacyRitualPending") || originalBrew.getBoolean("RitualTriggered"));
         boolean savedCast = ritual == null && !legacyRitualPending && tag.getBoolean("RitualTriggered");
         brewRitual = savedCast && canCastWith(stackAt(lastBrewAction()));
+        raisingOwner = brewRitual && tag.hasUUID("RaisingOwner") ? tag.getUUID("RaisingOwner") : null;
         if (savedCast && !brewRitual && !ingredients.isEmpty() && stackAt(ingredients.size() - 1).isEmpty()) {
             legacyRitualPending = true;
         }
@@ -1021,6 +1034,7 @@ public final class WitchesCauldronBlockEntity extends BlockEntity {
             if (fixedTriggerPosition >= 0) tag.putInt("RitualTriggerPosition", fixedTriggerPosition);
         }
         if (brewRitual) tag.putBoolean("RitualTriggered", true);
+        if (brewRitual && raisingOwner != null) tag.putUUID("RaisingOwner", raisingOwner);
         if (legacyRitualPending) tag.putBoolean("LegacyRitualPending", true);
         if (casting() || ritualTicks > 0) {
             tag.putInt("RitualTicks", ritualTicks);

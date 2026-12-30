@@ -134,6 +134,15 @@ public final class PackInteropTests {
             Load.Unit(foe).SetMobLevelAtSpawn(player);
             targets.add(foe);
         }
+        unit.setLevel(60);
+        for (int x : List.of(1, 5)) {
+            var husk = net.minecraft.world.entity.EntityType.HUSK.create(level);
+            husk.setPos(player.position().add(x, 0, 0));
+            husk.setNoAi(true);
+            level.addFreshEntity(husk);
+            Load.Unit(husk).SetMobLevelAtSpawn(player);
+            targets.add(husk);
+        }
         // Spawn protection and the initial RPG stat calculation must finish on both sides.
         test.startSequence().thenWaitUntil(() -> test.assertTrue(unit.immuneTicks <= 0
                 && targets.stream().allMatch(target -> target.tickCount >= 30 && Load.Unit(target).immuneTicks <= 0
@@ -162,6 +171,26 @@ public final class PackInteropTests {
                     test.assertTrue(current.remaining("focusAfter") == 8, "Expected focus cooldown");
                     current.data.remove("focusAfter");
                 }
+
+                unit.setLevel(60);
+                player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, net.minecraft.world.item.ItemStack.EMPTY);
+                var host = Chronicle.open(player, ExileCharacter.current(player), false);
+                var path = ChronicleRules.Path.NECROMANCER;
+                host.data.putString("path", path.name());
+                host.data.putInt("study_" + path.name(), path.threshold(3));
+                Specializations.select(host, 3, 1);
+                var member = targets.get(targets.size() - 2);
+                var enemy = targets.get(targets.size() - 1);
+                art.arcane.witchery.infusion.InfernalInfusion.bind(member, player);
+                member.setTarget(enemy);
+                float before = enemy.getHealth();
+                var strike = GraveHost.strike(host, enemy);
+                Witchery.LOGGER.info("Wraith host at RPG level {} gave {} on target health {} -> {}", unit.getLevel(),
+                        strike, before, enemy.getHealth());
+                test.assertTrue(strike == art.arcane.witchery.integration.ExileCombat.Result.HIT && enemy.getHealth() < before,
+                        "Bound undead failed to inflict Mine and Slash damage");
+                test.assertTrue(host.remaining("hostAfter") == 3 && GraveHost.strike(host, enemy)
+                        == art.arcane.witchery.integration.ExileCombat.Result.MISSED, "Orders must share the host cooldown");
             } finally {
                 unit.setLevel(initial);
                 targets.forEach(net.minecraft.world.entity.Entity::discard);

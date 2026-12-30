@@ -51,7 +51,7 @@
 		{
 			dependencies: ["65AA002100000002"]
 			description: [
-				"Your Hedge Witch branch offers two techniques. Compare the two choices in Talents. Your path gift now invokes the technique you choose."
+				"Your Hedge Witch branch offers two techniques. Compare the two choices in Talents. Use the Craft page to compare the linked Witchery perks. Your gift invokes the chosen technique."
 				""
 				"Reach 50 total training deeds on this study and make the rank 5 choice in Talents."
 			]
@@ -71,7 +71,7 @@
 		{
 			dependencies: ["65AA002100000003"]
 			description: [
-				"Twin Art casts both techniques together. Living Art triggers your chosen technique on a matching deed once per 30 seconds. Your regular cast still works."
+				"Twin Art casts both techniques together and keeps both Witchery perks. Living Art triggers your chosen technique on a matching deed once per 30 seconds. Your regular cast still works."
 				""
 				"Reach 75 total training deeds on this study and make the rank 6 choice in Talents."
 				"Team quests record past accomplishments. Your Field Grimoire shows your character’s current choices."
@@ -132,7 +132,7 @@
 		{
 			dependencies: ["65AA002100000006"]
 			description: [
-				"Your Witch Hunter branch offers two techniques. Compare the two choices in Talents. Your path gift now invokes the technique you choose."
+				"Your Witch Hunter branch offers two techniques. Compare the two choices in Talents. Use the Craft page to compare the linked Witchery perks. Your gift invokes the chosen technique."
 				""
 				"Reach 50 total training deeds on this study and make the rank 5 choice in Talents."
 			]
@@ -152,7 +152,7 @@
 		{
 			dependencies: ["65AA002100000007"]
 			description: [
-				"Twin Art casts both techniques together. Living Art triggers your chosen technique on a matching deed once per 30 seconds. Your regular cast still works."
+				"Twin Art casts both techniques together and keeps both Witchery perks. Living Art triggers your chosen technique on a matching deed once per 30 seconds. Your regular cast still works."
 				""
 				"Reach 75 total training deeds on this study and make the rank 6 choice in Talents."
 				"Team quests record past accomplishments. Your Field Grimoire shows your character’s current choices."
@@ -213,7 +213,7 @@
 		{
 			dependencies: ["65AA00210000000A"]
 			description: [
-				"Your Vampire branch offers two techniques. Compare the two choices in Talents. Your path gift now invokes the technique you choose."
+				"Your Vampire branch offers two techniques. Compare the two choices in Talents. Use the Craft page to compare the linked Witchery perks. Your gift invokes the chosen technique."
 				""
 				"Reach 30 total training deeds on this study and make the rank 5 choice in Talents."
 			]
@@ -233,7 +233,7 @@
 		{
 			dependencies: ["65AA00210000000B"]
 			description: [
-				"Twin Art casts both techniques together. Living Art triggers your chosen technique on a matching deed once per 30 seconds. Your regular cast still works."
+				"Twin Art casts both techniques together and keeps both Witchery perks. Living Art triggers your chosen technique on a matching deed once per 30 seconds. Your regular cast still works."
 				""
 				"Reach 45 total training deeds on this study and make the rank 6 choice in Talents."
 				"Team quests record past accomplishments. Your Field Grimoire shows your character’s current choices."
@@ -294,7 +294,7 @@
 		{
 			dependencies: ["65AA00210000000E"]
 			description: [
-				"Your Werewolf branch offers two techniques. Compare the two choices in Talents. Your path gift now invokes the technique you choose."
+				"Your Werewolf branch offers two techniques. Compare the two choices in Talents. Use the Craft page to compare the linked Witchery perks. Your gift invokes the chosen technique."
 				""
 				"Reach 30 total training deeds on this study and make the rank 5 choice in Talents."
 			]
@@ -314,7 +314,7 @@
 		{
 			dependencies: ["65AA00210000000F"]
 			description: [
-				"Twin Art casts both techniques together. Living Art triggers your chosen technique on a matching deed once per 30 seconds. Your regular cast still works."
+				"Twin Art casts both techniques together and keeps both Witchery perks. Living Art triggers your chosen technique on a matching deed once per 30 seconds. Your regular cast still works."
 				""
 				"Reach 45 total training deeds on this study and make the rank 6 choice in Talents."
 				"Team quests record past accomplishments. Your Field Grimoire shows your character’s current choices."
@@ -334,7 +334,7 @@
 		}
 		{
 			description: [
-				"At RPG level 30, study Necromancer in your Field Grimoire. Defeat hostile undead. Open Talents and choose Marrow Guard or Wraith."
+				"At RPG level 30, study Necromancer in your Field Grimoire. Defeat hostile undead or let your nearby bound undead finish hostile mobs. Open Talents and choose Marrow Guard or Wraith."
 				""
 				"Reach 9 total training deeds on this study and make the rank 3 choice in Talents."
 				"Craft Witchcraft: The Seven Paths with a book, ink sac, feather and amethyst shard. Each row is optional."
@@ -375,7 +375,7 @@
 		{
 			dependencies: ["65AA002100000012"]
 			description: [
-				"Your Necromancer branch offers two techniques. Compare the two choices in Talents. Your path gift now invokes the technique you choose."
+				"Your Necromancer branch offers two techniques. Compare the two choices in Talents. Use the Craft page to compare the linked Witchery perks. Your gift invokes the chosen technique."
 				""
 				"Reach 30 total training deeds on this study and make the rank 5 choice in Talents."
 			]
@@ -395,7 +395,7 @@
 		{
 			dependencies: ["65AA002100000013"]
 			description: [
-				"Twin Art casts both techniques together. Living Art triggers your chosen technique on a matching deed once per 30 seconds. Your regular cast still works."
+				"Twin Art casts both techniques together and keeps both Witchery perks. Living Art triggers your chosen technique on a matching deed once per 30 seconds. Your regular cast still works."
 				""
 				"Reach 45 total training deeds on this study and make the rank 6 choice in Talents."
 				"Team quests record past accomplishments. Your Field Grimoire shows your character’s current choices."
@@ -415,7 +415,7 @@
 		}
 		{
 			description: [
-				"At RPG level 40, study Demonologist in your Field Grimoire. Defeat Nether foes or demons. Open Talents and choose Hellsmith or Cinder Pact."
+				"At RPG level 40, study Demonologist in your Field Grimoire. Hunt Nether foes or demons, trade with demons, bind an imp or cast a contract through your own imp. Open Talents and choose Hellsmith or Cinder Pact."
 				""
 				"Reach 9 total training deeds on this study and make the rank 3 choice in Talents."
 				"Craft Witchcraft: The Seven Paths with a book, ink sac, feather and amethyst shard. Each row is optional."
@@ -456,7 +456,7 @@
 		{
 			dependencies: ["65AA002100000016"]
 			description: [
-				"Your Demonologist branch offers two techniques. Compare the two choices in Talents. Your path gift now invokes the technique you choose."
+				"Your Demonologist branch offers two techniques. Compare the two choices in Talents. Use the Craft page to compare the linked Witchery perks. Your gift invokes the chosen technique."
 				""
 				"Reach 30 total training deeds on this study and make the rank 5 choice in Talents."
 			]
@@ -476,7 +476,7 @@
 		{
 			dependencies: ["65AA002100000017"]
 			description: [
-				"Twin Art casts both techniques together. Living Art triggers your chosen technique on a matching deed once per 30 seconds. Your regular cast still works."
+				"Twin Art casts both techniques together and keeps both Witchery perks. Living Art triggers your chosen technique on a matching deed once per 30 seconds. Your regular cast still works."
 				""
 				"Reach 45 total training deeds on this study and make the rank 6 choice in Talents."
 				"Team quests record past accomplishments. Your Field Grimoire shows your character’s current choices."
@@ -537,7 +537,7 @@
 		{
 			dependencies: ["65AA00210000001A"]
 			description: [
-				"Your Dream Walker branch offers two techniques. Compare the two choices in Talents. Your path gift now invokes the technique you choose."
+				"Your Dream Walker branch offers two techniques. Compare the two choices in Talents. Use the Craft page to compare the linked Witchery perks. Your gift invokes the chosen technique."
 				""
 				"Reach 10 total training deeds on this study and make the rank 5 choice in Talents."
 			]
@@ -557,7 +557,7 @@
 		{
 			dependencies: ["65AA00210000001B"]
 			description: [
-				"Twin Art casts both techniques together. Living Art triggers your chosen technique on a matching deed once per 30 seconds. Your regular cast still works."
+				"Twin Art casts both techniques together and keeps both Witchery perks. Living Art triggers your chosen technique on a matching deed once per 30 seconds. Your regular cast still works."
 				""
 				"Reach 15 total training deeds on this study and make the rank 6 choice in Talents."
 				"Team quests record past accomplishments. Your Field Grimoire shows your character’s current choices."

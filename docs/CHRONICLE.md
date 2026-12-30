@@ -1,6 +1,8 @@
 # The Field Grimoire
 
-*Witchery Chronicle · Forge 1.20.1 · 1.0.8-chronicle.4 · Craft to Exile 2 v2.1.4*
+*Witchery Chronicle · Forge 1.20.1 · 1.0.8-chronicle.5 · Craft to Exile 2 v2.1.4*
+
+[Open the 13-page illustrated guide](Witchery-Seven-Paths-Guide.pdf) for the seven talent trees, summoning diagrams, contracts, potion examples and Mystic Branch gesture.
 
 A witch can spend the day gathering mandrake with a toad, follow the dead after sunset, then prepare a protective circle before dawn. The Field Grimoire records that work. The campaign can be finished as a mortal. Vampire and werewolf studies use Witchery’s existing transformations.
 
@@ -34,8 +36,8 @@ Choose one active study in **Paths**. Only that study trains, and you must still
 | Witch Hunter | 10 | Defeat hostile creatures | 5 / 15 / 30 / 50 / 75 | Expose nearby hostiles and dispel blindness. | Clear darkness. |
 | Vampire | 20 | Drink blood while below capacity | 3 / 9 / 18 / 30 / 45 | Slip from sight and sense nearby living prey. Requires vampirism. | See in the dark for 20s. |
 | Werewolf | 20 | Hunt hostiles while transformed | 3 / 9 / 18 / 30 / 45 | Rally nearby tamed wolves and sprint together. Requires lycanthropy. | Heal each nearby pet wolf by two hearts. |
-| Necromancer | 30 | Defeat undead | 3 / 9 / 18 / 30 / 45 | Ensnare nearby undead with a slowing shroud. | Weaken the undead you snare for 6s. |
-| Demonologist | 40 | Defeat Nether foes or demons | 3 / 9 / 18 / 30 / 45 | Smother flames and shelter yourself from fire. | Shield your nearby familiar from fire for 15s. |
+| Necromancer | 30 | Defeat hostile undead or let your nearby bound undead kill hostile mobs | 3 / 9 / 18 / 30 / 45 | Slow enemy undead. Heal nearby bound undead for 25% of maximum health. | Weaken snared undead for 6s. Fighting minions can trigger a shared Shadow strike every 4s. |
+| Demonologist | 40 | Defeat Nether foes or demons, trade with a demon, sign for imp ownership or have your imp cast a contract | 3 / 9 / 18 / 30 / 45 | Smother flames and shelter yourself from fire. | Shield a nearby familiar from fire for 15s. Demon trades cost 10% less. |
 | Dream Walker | 50 | Return safely from the Dream | 1 / 3 / 6 / 10 / 15 | Fall gently, see at night and illuminate hidden foes. | Clear nausea. |
 
 Become a vampire or werewolf before selecting that study. For Dream Walker, first return from the Dream to unlock the study. Subsequent returns with that path active count toward training.
@@ -51,7 +53,7 @@ Open **Talents** to compare the two options on each page. Choose in order. You c
 | 3 | Pick a branch. Each cast gives a boon for 12s and a drawback for 6s, even if you find no targets. |
 | 4 | Take **Solitary Flame** to extend the boon to 20s and the drawback to 10s. Or take **Keeper’s Pact** for 15s faster recovery with your summoned familiar within 16 blocks and a 10s penalty when it is absent. |
 | 5 | Pick one of the two techniques for your branch. It activates with your gift. |
-| 6 | **Twin Art** activates both branch techniques on every cast. **Living Art** keeps one technique and also triggers it when you perform your training deed, at most once per 30s, even at full training. This extra use triggers only the technique. |
+| 6 | **Twin Art** activates both branch techniques on every cast and grants both matching Witchery perks. **Living Art** keeps one technique and also triggers it when you perform your training deed, at most once per 30s, even at full training. This extra use triggers only the technique. |
 
 For example, a **Werewolf** with 9 hunts can take **Pack Leader**. After 18 hunts, **Keeper’s Pact** rewards bringing a familiar. At 30, **War Howl** strengthens the pack. At 45, **Twin Art** adds **Den Ward** to every howl, while **Living Art** lets a qualifying kill trigger **War Howl** between casts.
 
@@ -77,6 +79,52 @@ For example, a **Werewolf** with 9 hunts can take **Pack Leader**. After 18 hunt
 **Retraining.** Hold an amethyst shard in your off hand and select **Talents → Reset → Spend shard to reset**. This clears all four decisions for your active path. You keep training, other paths, current effects and cooldowns. You can immediately choose again up to your earned rank.
 
 **Older characters.** On first use, an earned Chronicle 3 branch receives enough training to retain it at rank 3. An earned vow receives enough for rank 4. This includes inactive studies in that character slot. Open the grimoire on each character after upgrading. Make a world backup before trying the new build.
+
+## Witchery actions and talents
+
+Select **Talents → Craft** to preview the two branches. After choosing a branch, return to Craft to compare its two technique perks. Each rank 3 branch gives you a benefit when you use the matching Witchery mechanic. At rank 5 your choice adds one perk. Twin Art enables both perks on that branch. Living Art keeps one and triggers its grimoire technique on a training deed, even at full training. Only your active, available study earns credit and grants new benefits.
+
+| Branch | Rank 3 action | First technique perk | Second technique perk |
+| --- | --- | --- | --- |
+| Herbalist | Timed boons in Witchery brew bottles you drink last 25% longer, up to 60s extra. | **Sun Dew** · The drink bonus rises to 50%. | **Gatherer’s Step** · The drink cap rises to 120s extra. |
+| Briar Ward | Timed harmful splash brews on hostile mobs last 25% longer, up to 10s extra. | **Bramble Ring** · The splash bonus rises to 50%. | **Deep Roots** · An extended splash gives you two extra hearts for 8s, once per 20s. |
+| Tracker | Witchery bolts mark hostile mobs with Glowing for 8s. | **Hunter’s Snare** · Bolts also slow the target for 4s. | **Lantern Eye** · Bolt hits give you night vision for 15s. |
+| Sentinel | Witchery bolts weaken hostile mobs for 6s. | **Last Stand** · Bolt hits give you resistance for 6s. | **Hold the Gate** · Bolts also slow the target for 4s. |
+| Bat Veil | Gaining blood below capacity grants 6s of invisibility. Once per 20s. | **Night Glide** · Feeding adds 12s of slow falling. | **Dusk Shroud** · Feeding adds 10s of speed. |
+| Red Feast | Gaining blood below capacity heals one heart. Once per 20s. | **Crimson Cup** · Feeding adds two extra hearts for 10s. | **Fang and Claw** · Feeding adds 6s of strength. |
+| Pack Leader | Shifted kills heal your pet wolves within 14 blocks by two hearts. Once per 15s. | **War Howl** · Healed wolves gain speed for 10s. | **Den Ward** · Healed wolves resist damage for 10s. |
+| Lone Stalker | Shifted kills grant 8s of speed. Once per 15s. | **Pounce** · The kill also grants 6s of strength. | **Silent Hunt** · The kill also grants 6s of invisibility. |
+| Marrow Guard | Your rally also gives bound undead 20s of resistance. | **Ossuary** · Rally adds two extra hearts for 20s. | **Pale Remedy** · Rally puts out fires and heals 50% instead of 25%. |
+| Wraith | Rally grants undead 20s of speed. Shadow strikes recover in 3s instead of 4s. | **Haunt** · A Shadow hit weakens its target for 6s. | **Wisp Walk** · Shadow reach from a minion rises from 10 to 14 blocks. |
+| Hellsmith | A signed imp ownership contract costs 20 XP levels instead of 25. | **Molten Plate** · Imp ownership now costs 15 levels. | **Forge Hammer** · Demon prices fall by 20% instead of 10%. |
+| Cinder Pact | Your own imp can cast a signed spell after 120s instead of 180s. | **Updraft** · Your imp spell wait falls to 90s. | **Coal Heart** · Your own imp’s timed self-contracts last 50% longer. |
+| Mist Walker | Launch a Mystic Branch projectile for 8s of slow falling. Once per 12s. | **Rising Tide** · The cast adds 12s of faster swimming. | **Silk Thread** · The cast adds 6s of invisibility. |
+| Oracle | Recover one infusion charge per four spent launching Mystic Branch projectiles. | **Second Sight** · Recover one charge per two spent. | **Waking Ward** · Casting adds two extra hearts for 10s, once per 15s. |
+
+### Brew bottles, bolts and the Mystic Branch
+
+- Use bottled Witchery cauldron brews. The duration change applies to timed benefits you drink or timed harm from an immediate splash that lands on an enemy mob. Vanilla potions, instant effects, gas clouds, taglocks and ritual pulses keep their usual effects. For a 180s speed brew, Herbalist gives 225s. Sun Dew gives 240s after the cap. Twin Art with both Herbalist techniques gives 270s.
+- Sneak and hold use to load the Witch Hunter’s Crossbow with bolts. Release use while standing to fire. A successful hit on a surviving enemy can trigger the perk. Bolt, splash and Shadow bonuses skip players, allies, tamed or enslaved targets and bosses.
+- With a charged infusion, hold use on the Mystic Branch. Draw **→ → ↑ ← ↑ →** to cast Stupefy and release. You must afford the full cost before casting. Only paid projectile launches qualify. Oracle saves partial refunds in quarter charges. With Second Sight, two casts costing five each take you from 20 to 17 to 15. Switching paths or retraining does not erase a partial refund.
+
+### Raise a fighting company
+
+1. Activate **Necromancer**. Throw a Brew of Raising at the top of a block or finish a cauldron raising ritual yourself. For the latter, personally drop the Tongue of Dog trigger with this path active and stay online for the summon. A dispenser or a bystander cannot claim the summon. Normal ritual lifetimes and loot rules still apply.
+2. For a command stone, perform the [Necromantic Stone rite](../src/main/resources/data/witchery/recipes/rite_of_necromantic_stone.json) at night. Use a small ritual circle and 1,000 altar power with an attuned stone, bone, rotten flesh, wood ash, an iron sword and spectral dust.
+3. For spirits, make another command stone. The [Spectral Stone rite](../src/main/resources/data/witchery/recipes/rite_of_necromancy_spectral_stone.json) consumes one of them. Use a small ritual circle at night, 6,000 power, the stone, congealed spirit, condensed fear, spectral dust and a boline. Bind nearby spirits of one kind with the [binding rite](../src/main/resources/data/witchery/recipes/rite_of_necromancy_bind_spectral_stone.json) in a medium ritual circle using 5,000 power, the empty Spectral Stone, spectral dust and a boline. Hold use until the chime. Aim within 16 blocks and release.
+4. Use the Necromantic Stone on a foe within 15 blocks to order an attack, or target the top of a block to move your undead. Cast your grimoire gift to rally your nearby bound undead. It helps two at rank 1 and one more each rank up to five. It prioritizes fighters, then closer minions. Your slowing shroud spares bound undead.
+5. From rank 2, an order or a fighting minion can trigger a shared **Shadow strike**. Stay within 16 blocks of the minion and 24 of a visible hostile. The minion needs line of sight and a target within 10 blocks, or 14 with Wisp Walk. The entire squad shares one 4s timer, or 3s with Wraith. The base hit is 4 plus rank plus up to 3 for additional squad members. Mine and Slash scales the magic staff hit with your RPG level. Many summons cannot multiply its frequency. A nearby minion’s own killing blow on a hostile within 24 blocks trains your study without adding a player kill to your campaign.
+
+### Demons and imp contracts
+
+The Imp Charm calls a familiar. For a contract, perform the [Rite of Imp Summoning](../src/main/resources/data/witchery/recipes/rite_of_imp_summoning.json). Use a medium infernal circle, 5,000 power, refined evil, Infernal Blood, an ender pearl and an attuned stone.
+
+1. Sign a Contract of Ownership with a filled Taglock Kit bound to you and use it on the untamed imp. You need 25 **vanilla XP levels**, 20 with Hellsmith or 15 with Molten Plate. Your RPG level is separate.
+2. Offer valuables until affection reaches 20. Two diamonds and one ghast tear suffice. A powered imp refuses spell contracts. Wait for the power to expire or use an Icy Needle.
+3. For Fiery Tolerance, craft another Contract of Ownership with blaze powder and sign the spell contract using your taglock. Give it to your imp. A return gift or spell starts the wait. Cinder Pact shortens the spell wait from 180s to 120s. Updraft reduces it to 90s. Ordinary gift exchanges retain their usual wait.
+4. Coal Heart extends your own imp’s timed spells on **you**. Fiery Tolerance lasts 22½ minutes in place of 15. Evaporation, Fiery Touch and Melting Touch last 15 minutes in place of 10. Living Flame and other targets are unchanged.
+
+A demon merchant discounts the first price by 10% at rank 2 or 20% with Forge Hammer. The saving rounds up, stacks with the Devil’s Tongue Charm and leaves at least one item due. Completed trades, paid ownership contracts and successful spell contracts with your imp each train Demonologist in survival. They grant no campaign kill credit.
 
 ## Familiars
 

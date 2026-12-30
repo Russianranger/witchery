@@ -16,7 +16,7 @@ public final class GrimoireScreen extends Screen {
     private int x, y, ticks;
     private boolean pending;
     private Button action;
-    private final Button[] steps = new Button[7];
+    private final Button[] steps = new Button[8];
     private final Button[] options = new Button[2];
 
     private GrimoireScreen(Page page) {
@@ -42,7 +42,8 @@ public final class GrimoireScreen extends Screen {
         }
         for (int i = 0; i < steps.length; i++) {
             int rank = i;
-            steps[i] = button(10 + i * 38, 54, i == 6 ? 52 : 36, i == 6 ? "Reset" : "R" + (i + 1),
+            steps[i] = button(10 + i * 32 + (i == 7 ? 13 : 0), 54, i < 6 ? 30 : 43,
+                    i < 6 ? "R" + (i + 1) : i == 6 ? "Reset" : "Craft",
                     () -> request(4, rank, ""));
             steps[i].setHeight(17);
         }
@@ -123,7 +124,7 @@ public final class GrimoireScreen extends Screen {
     }
 
     private void renderTalents(GuiGraphics g) {
-        int step = 10 + 38 * page.index();
+        int step = steps[page.index()].getX() - x;
         g.fill(x + step, y + 71, x + step + steps[page.index()].getWidth(), y + 73, GREEN);
         g.drawString(font, page.title(), x + 14, y + 77, GREEN, false);
         g.drawString(font, page.status(), x + 14, y + 89, 0xff733c1f, false);

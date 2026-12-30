@@ -132,7 +132,8 @@ final class Gifts {
     private static void mark(ServerPlayer player, int rank, Predicate<Mob> matches, MobEffect effect, boolean weaken) {
         int left = 3 * rank;
         for (Mob mob : player.serverLevel().getEntitiesOfClass(Mob.class, player.getBoundingBox().inflate(6 + 3 * rank),
-                mob -> mob.isAlive() && !player.isAlliedTo(mob) && matches.test(mob))) {
+                mob -> mob.isAlive() && !player.isAlliedTo(mob)
+                        && !mob.hasEffect(art.arcane.witchery.registry.WitcheryEffects.ENSLAVED.get()) && matches.test(mob))) {
             give(mob, effect, 3 + 2 * rank);
             if (weaken) give(mob, MobEffects.WEAKNESS, 6);
             if (--left == 0) break;

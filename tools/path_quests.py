@@ -13,8 +13,8 @@ PATHS = (
     (1, "hunter", "Witch Hunter", 10, "crossbow", "Defeat hostile creatures", 5, "Tracker", "Sentinel"),
     (2, "vampire", "Vampire", 20, "redstone", "Drink blood below capacity", 3, "Bat Veil", "Red Feast"),
     (3, "wolf", "Werewolf", 20, "bone", "Defeat hostiles while shifted", 3, "Pack Leader", "Lone Stalker"),
-    (4, "necromancer", "Necromancer", 30, "skeleton_skull", "Defeat hostile undead", 3, "Marrow Guard", "Wraith"),
-    (5, "demonologist", "Demonologist", 40, "blaze_rod", "Defeat Nether foes or demons", 3, "Hellsmith", "Cinder Pact"),
+    (4, "necromancer", "Necromancer", 30, "skeleton_skull", "Defeat hostile undead or let your nearby bound undead finish hostile mobs", 3, "Marrow Guard", "Wraith"),
+    (5, "demonologist", "Demonologist", 40, "blaze_rod", "Hunt Nether foes or demons, trade with demons, bind an imp or cast a contract through your own imp", 3, "Hellsmith", "Cinder Pact"),
     (6, "dreamer", "Dream Walker", 50, "phantom_membrane", "Return safely from later visits to the Dream", 1, "Mist Walker", "Oracle"),
 )
 STEPS = (
@@ -40,8 +40,8 @@ def resources():
         steps = (
             f"{prerequisite}At RPG level {level}, study {path} in your Field Grimoire. {deed}. Open Talents and choose {first} or {second}.",
             "Swear Solitary Flame for a longer boon with a longer drawback, or Keeper’s Pact for faster recovery near your familiar.",
-            f"Your {path} branch offers two techniques. Compare the two choices in Talents. Your path gift now invokes the technique you choose.",
-            "Twin Art casts both techniques together. Living Art triggers your chosen technique on a matching deed once per 30 seconds. Your regular cast still works.",
+            f"Your {path} branch offers two techniques. Compare the two choices in Talents. Use the Craft page to compare the linked Witchery perks. Your gift invokes the chosen technique.",
+            "Twin Art casts both techniques together and keeps both Witchery perks. Living Art triggers your chosen technique on a matching deed once per 30 seconds. Your regular cast still works.",
         )
         for col, (kind, label, multiple) in enumerate(STEPS):
             index = 4 * number + col + 1

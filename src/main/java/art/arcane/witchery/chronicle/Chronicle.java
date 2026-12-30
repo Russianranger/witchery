@@ -90,15 +90,9 @@ public final class Chronicle {
         data.putInt(deed.key(), Math.min(10000, count(deed) + 1));
         Path path = active();
         if (path.deed == deed && available(path)) {
-            int before = training(path);
-            int next = Math.min(path.threshold(MAX_RANK), before + 1);
-            data.putInt("study_" + path.name(), next);
-            if (path.rank(next) > path.rank(before)) {
-                int rank = path.rank(next);
-                notifyPlayer(path.title + " reached rank " + rank + (rank == 2 ? " • " + path.practice()
-                        : " • Open Talents to choose a " + Specializations.tier(rank)));
-            }
-            if (path.rank(next) == MAX_RANK) Specializations.onTraining(this);
+            train(path);
+            if (path == Path.VAMPIRE) PathPerks.fed(this);
+            if (path == Path.WOLF) PathPerks.hunted(this);
         }
         if (deed == Deed.HERB || deed == Deed.HUNT || deed == Deed.RITE) {
             if (clock() >= data.getLong("bondAfter") && FamiliarBinding.nearby(player) != null) {
@@ -111,6 +105,20 @@ public final class Chronicle {
             }
         }
         if (deed != Deed.NIGHT) progressNight(deed);
+    }
+
+    // Trades and minion kills train a study without fabricating campaign kills or nightly victories.
+    void train(Path path) {
+        if (path != active() || !available(path)) return;
+        int before = training(path);
+        int next = Math.min(path.threshold(MAX_RANK), before + 1);
+        data.putInt("study_" + path.name(), next);
+        if (path.rank(next) > path.rank(before)) {
+            int rank = path.rank(next);
+            notifyPlayer(path.title + " reached rank " + rank + (rank == 2 ? " • " + path.practice()
+                    : " • Open Talents to choose a " + Specializations.tier(rank)));
+        }
+        if (path.rank(next) == MAX_RANK) Specializations.onTraining(this);
     }
 
     String species() {
@@ -224,6 +232,7 @@ public final class Chronicle {
         int rank = path.rank(training(path));
         data.putLong("pathAfter", clock() + cooldown(rank, stage()) + Specializations.recovery(this));
         Gifts.cast(player, path, rank);
+        if (path == Path.NECROMANCER) GraveHost.rally(this);
         Specializations.apply(this);
         Regalia.onGift(this);
         return true;

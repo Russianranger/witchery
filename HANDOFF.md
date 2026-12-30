@@ -1,12 +1,12 @@
 # Witchery Chronicle development handoff
 
-Updated 30 December 2026 · [Player guide](docs/CHRONICLE.md) · [Craft to Exile configuration](pack/cte2-2.1.4/config)
+Updated 30 December 2026 · [Player guide](docs/CHRONICLE.md) · [Visual talent trees](docs/Witchery-Seven-Paths-Guide.pdf) · [Craft to Exile configuration](pack/cte2-2.1.4/config)
 
 ## Start here
 
-**Chronicle 4** targets Craft to Exile 2 **2.1.4**, Minecraft **1.20.1**, Forge **47.4.23**. It expands each of the seven studies to six ranks, four decisions starting at rank 3, a reference book and a second optional FTB Quests chapter. See [current verification](#results-for-chronicle-4) for what was exercised. The 33 standalone tests, 30 pack tests and client checks passed. The previous full suite numbers below refer to Chronicle 3.
+**Chronicle 5** targets Craft to Exile 2 **2.1.4**, Minecraft **1.20.1**, Forge **47.4.23**. It connects all 14 branches and 28 techniques to existing Witchery actions. See [player instructions](docs/CHRONICLE.md#witchery-actions-and-talents) and [current verification](#results-for-chronicle-5). Earlier test counts below apply only to those revisions.
 
-The working branch is `Russianranger/witchery` → `feature/supernatural-progression`. Base revision `08fb43c3` is the user’s Auram 1.0.8 fork. The development version is **1.0.8-chronicle.4** on Minecraft 1.20.1 and Java 17. This branch has no published release. Its Forge channel uses protocol 106, so server and client need matching builds.
+The working branch is `Russianranger/witchery` → `feature/supernatural-progression`. Base revision `08fb43c3` is the user’s Auram 1.0.8 fork. The development version is **1.0.8-chronicle.5** on Minecraft 1.20.1 and Java 17. This branch has no published release. Its Forge channel uses protocol 107, so server and client need matching builds.
 
 Start in a disposable survival world. Combine a book, ink sac, feather and wheat seeds, open the Field Grimoire, break three mature witch crops and seal the first Journey page. The Chronicle only starts tracking a character when the book is first used. Night challenges require a second opt-in. Hostile patrols and summons require explicit consent on Nights page 2 after sealing Chalk and flame. All added gameplay runs locally with no external service or account.
 
@@ -34,6 +34,14 @@ Make **Witchcraft: The Seven Paths** with a book, ink sac, feather and amethyst 
 | RPG bridge | [ExileCharacter](src/main/java/art/arcane/witchery/integration/ExileCharacter.java) | A read-only lookup of `Load.Unit(Entity).getLevel()` and `Load.player(Player).characters.current`. RPG lookup errors pause the profile and log one warning. Without Mine and Slash, the standalone profile ignores level gates. [ExileCombat](src/main/java/art/arcane/witchery/integration/ExileCombat.java) adapts focus hits separately. |
 | Guidebook | [PathGuide](src/main/java/art/arcane/witchery/chronicle/PathGuide.java) and [GuideBookPages](src/main/java/art/arcane/witchery/item/GuideBookPages.java) | The Seven Paths uses the same page, contents and bookmark system as the other Witchery books. Thresholds and techniques come from the gameplay definitions. The Field Grimoire recipe now takes wheat seeds so vanilla Book and Quill stays craftable. |
 | Optional overlay | [Pack files](pack/cte2-2.1.4/config) | The Sleeping Bell tracks eight seals. The Seven Paths tracks 28 optional choices, one independent row per study. Both use Development (group `5F2CCE8075FCC994`). Open Loader supplies three Mine and Slash dimension records and a Better Combat dagger moveset for the Arthana. |
+
+## Chronicle 5 mechanics
+
+- [PathPerks](src/main/java/art/arcane/witchery/chronicle/PathPerks.java) reads only an existing active, eligible character. [PerkTests](src/gameTest/java/art/arcane/witchery/chronicle/PerkTests.java) exercises real callbacks with isolated server players. Branch and technique descriptions drive the reference book and the new Craft tab. The server validates choices in order as before. Training-only events call Chronicle.train so trades, contracts and minion kills cannot advance the campaign’s kill counts.
+- [GraveHost](src/main/java/art/arcane/witchery/chronicle/GraveHost.java) uses the original enslaved effect plus InfernalInfusion ownership. The player tick checks an eligible host once per second, with a maximum of five minions considered for the shared hit. Explicit orders check immediately against the same timer. The Mine and Slash bridge never retries a failed RPG attack as vanilla damage. This is bonus damage credited to the owner. Ordinary minion AI and attacks remain intact.
+- A Necromancer who drops the cauldron trigger is recorded as a UUID on the casting block entity. BrewRituals passes the online summoner only to raising. Terrain changes retain their original fake player. Rain droplets carry the UUID in Forge persistent data. Unattributed or transported brews never guess a nearby owner. Spectral Stone and direct raising already bind the player. Binding and XP costs are ordinary Witchery and Minecraft state shared outside the Chronicle slot.
+- New per-slot state consists of wandQuarters and the rootsAfter, feedAfter, huntAfter, wandAfter and hostAfter game-time deadlines. Old slots start with zeroes. The existing imp LastGiftTime uses real elapsed time. Switching or retraining does not reset any timer. The client and server must both use protocol 107 because Talents now has eight pages.
+- Use the optional overlay from this revision for current talent text. It keeps the two chapters, 36 tasks and advancement IDs stable. No external service, new dependency or extra quest currency is required.
 
 ## Save and balance boundaries
 
@@ -76,7 +84,7 @@ Use JDK 17 and the wrapper (Gradle 8.8). Use the repository’s local workstatio
 ```sh
 ./gradlew --offline runData -x downloadAssets
 ./gradlew --offline jar reobfJar
-python3 tools/pack_chronicle.py --jar build/libs/witchery-1.0.8-chronicle.4.jar --bundle
+python3 tools/pack_chronicle.py --jar build/libs/witchery-1.0.8-chronicle.5.jar --bundle
 ./gradlew --offline -PwitcheryGameTestGroup=actors -PwitcheryGameTestHeap=5g runGameTestServer -x downloadAssets
 ./gradlew --offline -PwitcheryGameTestGroup=world -PwitcheryGameTestHeap=5g runGameTestServer -x downloadAssets
 ./gradlew --offline -PwitcheryGameTestGroup=brews -PwitcheryGameTestHeap=5g runGameTestServer -x downloadAssets
@@ -111,6 +119,25 @@ python3 tools/cte_smoke.py "/path/to/Craft to Exile 2"
 The runner builds in a disposable directory, selects 16 local mods by ID, reads the pack’s quest settings, chapter groups, Curios back slot rules and combat preset, then applies this fork’s configuration there. It does not modify the instance or copy any save. Use `--offline` once Forge 47.4.23 and its dependencies are cached. The optional `--gradle` argument accepts an absolute Gradle executable path. The scratch project supplies a default mixin reference map so ForgeGradle translates MCA’s production method names during development. The installed JARs stay intact. The pack tests and their direct references to third-party APIs stay outside the normal mod classpath.
 
 The test uses Mine and Slash, its Compatibility add-on, Library of Exile, Dungeon Realm, The Harvest, Ancient Obelisks, Curios, Sophisticated Core, Sophisticated Backpacks, Player Animator, Architectury, MCA, FTB Library, FTB Teams, FTB Quests and Open Loader. It exercises both Witchery chapters in isolation with the pack’s chapter groups. The complete modpack, Better Combat animation and client GUI require separate testing.
+
+### Results for Chronicle 5
+
+The private test bundle targets Craft to Exile 2 v2.1.4. Java 17 and ForgeGradle compiled the main sources, normal GameTests and optional client checks. The reobfuscated JAR passed the bundle resource checks. The ZIP has one JAR, two FTB chapters, five Open Loader files, a setup note, the Markdown guide and the 13-page PDF. The PDF has 85 internal links. Its seven sets of deed thresholds, 14 branch names and 28 technique names were checked against the game data.
+
+| Check | Outcome |
+| --- | --- |
+| Standalone Forge 47.4.10 | All 82 selected GameTests passed. This includes Chronicle, brew and ritual regression cases, imp contracts, bolt behavior, inventory, book navigation and observer checks. The six new tests use isolated server players. Imp and wolf owner checks register their player in the level during the test. |
+| Craft to Exile 2 subset on Forge 47.4.23 | All 36 GameTests passed using 16 real pack dependencies. FTB Quests loaded 2 chapters and 36 tasks. The run includes live level gates, three dimensions, the three foci, the six action tests, backpack travel and resident compatibility. |
+| Mine and Slash 6.4.13 | A rank 3 Wraith’s bound husk triggered a Shadow hit at RPG level 60. The target went from 20.0 to 16.79 health. The immediate follow-up was blocked on the same three-second timer. This sample verifies the damage route. Balance still needs playtesting. |
+| Client on Forge 47.4.10 | The scripted check ran under Xvfb before the cauldron owner fix. It checked 61 entity renderers, 30 block entity renderers, 678 states, nine held items and 13 garments in six poses. It opened the reference book, synchronized a bookmark, selected talents and reached Craft. The final server changes compiled with the same client sources. |
+
+Use the Gradle tasks above for a fresh run. The checks here used warmed, isolated ForgeGradle projects and the generated userdev server launch classpaths. The pack run overlaid freshly compiled changed classes on the prepared fixture. Terrain from disposable test worlds was reused, with fresh player and entity data. Offline client authentication, icon and optional pack asset warnings occurred. An earlier fixture logged a Sophisticated Core configuration watcher warning during startup. The overlay does not distribute that config. A full modpack client, long combat sessions, two-player live play, physical item-drop ownership through a cauldron restart, and a real save upgrade remain unverified. The raising test exercises the ritual pulse and rally with a supplied summoner.
+
+| File | SHA-256 |
+| --- | --- |
+| `witchery-1.0.8-chronicle.5.jar` | `f9cce44a3eaa08e2d66350f828373039edbcf15db6a2728556ee1b621db5cf42` |
+| `witchery-1.0.8-chronicle.5-cte2-2.1.4-test.zip` | `e2fd19f6639058d816c6f4c47278e504b8d087ce91ce78728ca4c851262ea59d` |
+| `Witchery-Seven-Paths-Guide.pdf` | `3d0a796cd8b7e120b3d8c6ffeb491db7bef6874b73cc08ef4c705021ad8fd304` |
 
 ### Results for Chronicle 4
 
@@ -156,7 +183,14 @@ The [tested code](https://github.com/Russianranger/witchery/commit/8a82b4d5b584b
 JAVA_TOOL_OPTIONS="-XX:ActiveProcessorCount=8 -Xmx5300m" ./gradlew --offline --max-workers 3 -Dorg.gradle.jvmargs=-Xmx2g runGameTestServer -x downloadAssets --info
 ```
 
-## Next playtest
+## Chronicle 5 survival checks
+
+1. Test a 180s speed bottle before and after Herbalist, Sun Dew and Twin Art. Check 180, 225, 240 and 270 seconds. Confirm ordinary potions and ritual gas keep their original duration. Fire two base Stupefy projectiles as a Second Sight Oracle with 20 charges. Check 17, then 15. Relog between casts to verify the half charge.
+2. Have two players drop separate Tongue of Dog triggers into their own cauldrons. Watch each player rally only their own timed undead. Repeat with a dispenser, an interrupted rite, a Spectral Stone and a Brew of Raising. Check targets behind walls, a player ally, bosses, and repeated Necromantic Stone commands. Compare host damage at RPG levels 30, 60 and 90 with and without three extra minions. The owner and target still pass through RPG mitigation.
+3. Confirm the second customer sees full demon prices, including after the first disconnects. Check an unsigned contract, a different signatory, low XP, power, affection, the shared imp wait and Cinder Pact spells targeting another player. The charm companion must never offer these contracts.
+4. Check the Craft tab with every branch and both masteries, reset at rank 6, swap character and return. Confirm no free second cooldown, no free cast on a menu click and no grimoire progress lost. Compare any older hand-edited quest files before merging the overlay.
+
+## Wider pack playtest
 
 1. Duplicate a real Craft to Exile 2 v2.1.4 instance and test with a fresh world. Compare normal boot and dedicated join with the same Chronicle JAR. Check the six tabs at small GUI scale, gamepad navigation, long labels, cooldown refresh, closing on lag and shift-use. Read the 35-page guide, compare the two choice cards on each rank and inspect both FTB chapters alongside the original pack content. Grimoire content is currently English.
 2. Earn the garden seal, die, reconnect and switch slots twice. Confirm the correct active study and cooldown. Compare individual seals against a two-player FTB team. Upgrade a copy of a real Chronicle 3 save with active and inactive branches. Check the R3 and R4 training credit once per slot. Test deletion and re-creation of a slot separately.

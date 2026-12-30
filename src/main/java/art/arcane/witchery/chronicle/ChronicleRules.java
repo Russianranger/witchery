@@ -22,8 +22,8 @@ public final class ChronicleRules {
         HUNTER("Witch Hunter", 10, Deed.HUNT, "Defeat hostile creatures", "Expose nearby hostiles and dispel blindness."),
         VAMPIRE("Vampire", 20, Deed.FEED, "Drink blood while below capacity", "Slip from sight and sense nearby living prey. Requires vampirism."),
         WOLF("Werewolf", 20, Deed.WOLF, "Hunt hostiles while transformed", "Rally nearby tamed wolves and sprint together. Requires lycanthropy."),
-        NECROMANCER("Necromancer", 30, Deed.UNDEAD, "Defeat undead", "Ensnare nearby undead with a slowing shroud."),
-        DEMONOLOGIST("Demonologist", 40, Deed.INFERNAL, "Defeat Nether foes or demons", "Smother flames and shelter yourself from fire."),
+        NECROMANCER("Necromancer", 30, Deed.UNDEAD, "Kill undead or let nearby bound undead kill foes", "Slow undead and rally your own within 16 blocks for 25% healing."),
+        DEMONOLOGIST("Demonologist", 40, Deed.INFERNAL, "Defeat Nether foes or demons, trade with a demon or sign imp deals", "Smother flames and shelter yourself from fire."),
         DREAMER("Dream Walker", 50, Deed.DREAM, "Return safely from the Dream", "Fall gently, see at night and illuminate hidden foes.");
 
         public final String title, task, gift;
@@ -63,8 +63,8 @@ public final class ChronicleRules {
                 case HUNTER -> "Also clear darkness.";
                 case VAMPIRE -> "Also see in the dark for 20s.";
                 case WOLF -> "Also heal each nearby pet wolf by two hearts.";
-                case NECROMANCER -> "Also weaken the undead you snare for 6s.";
-                case DEMONOLOGIST -> "Also shield your nearby familiar from fire for 15s.";
+                case NECROMANCER -> "Weaken snared undead for 6s. Fighting minions trigger a shared Shadow hit every 4s.";
+                case DEMONOLOGIST -> "Shield a nearby familiar from fire for 15s. Demon trades cost 10% less.";
                 case DREAMER -> "Also clear nausea.";
             };
         }

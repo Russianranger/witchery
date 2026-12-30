@@ -1,5 +1,6 @@
 package art.arcane.witchery.brewing;
 
+import art.arcane.witchery.chronicle.PathPerks;
 import art.arcane.witchery.block.BrambleBlock;
 import art.arcane.witchery.block.WitchSaplingBlock;
 import art.arcane.witchery.block.WitchWoodType;
@@ -564,28 +565,34 @@ public final class BrewMixture {
     }
 
     void applyRitualToBlock(ServerLevel level, BlockPos pos, int coven) {
-        applyRitualToBlock(level, pos, coven, 1, null);
+        applyRitualToBlock(level, pos, coven, 1, null, null);
     }
 
-    boolean applyRitualToBlock(ServerLevel level, BlockPos pos, int coven, int pulse, @Nullable BrewTransposition.Site destination) {
+    boolean applyRitualToBlock(ServerLevel level, BlockPos pos, int coven, int pulse,
+                               @Nullable BrewTransposition.Site destination, @Nullable ServerPlayer summoner) {
         return applyToBlock(level, pos, Direction.UP, splashRadius(), true, FakePlayerFactory.getMinecraft(level),
                 coven, Vec3.atLowerCornerOf(pos),
-                false, true, pulse, destination);
+                false, true, pulse, destination, summoner);
     }
 
-    void applyGasRitualToBlock(ServerLevel level, BlockPos pos, int coven) {
+    void applyGasRitualToBlock(ServerLevel level, BlockPos pos, int coven, @Nullable ServerPlayer summoner) {
         applyToBlock(level, pos, Direction.UP, 1, true, FakePlayerFactory.getMinecraft(level),
-                coven, Vec3.atLowerCornerOf(pos), false, false);
+                coven, Vec3.atLowerCornerOf(pos), false, false, 0, null, summoner);
+    }
+
+    public void applyRainToBlock(ServerLevel level, BlockPos pos, Direction face, Vec3 impact, @Nullable ServerPlayer summoner) {
+        applyToBlock(level, pos, face, 1, true, FakePlayerFactory.getMinecraft(level), 0, impact,
+                false, true, 0, null, summoner);
     }
 
     private void applyToBlock(ServerLevel level, BlockPos pos, Direction face, int radius, boolean ritual,
                               @Nullable Player caster, int coven, Vec3 impact, boolean liquid, boolean fullExposure) {
-        applyToBlock(level, pos, face, radius, ritual, caster, coven, impact, liquid, fullExposure, 0, null);
+        applyToBlock(level, pos, face, radius, ritual, caster, coven, impact, liquid, fullExposure, 0, null, null);
     }
 
     private boolean applyToBlock(ServerLevel level, BlockPos pos, Direction face, int radius, boolean ritual,
                                  @Nullable Player caster, int coven, Vec3 impact, boolean liquid, boolean fullExposure,
-                                 int pulse, @Nullable BrewTransposition.Site destination) {
+                                 int pulse, @Nullable BrewTransposition.Site destination, @Nullable ServerPlayer summoner) {
         boolean ongoing = false;
         for (BrewEffect effect : effects) {
             if (!(effect instanceof ActionApplication application) || !application.affectsBlocks) continue;
@@ -604,8 +611,9 @@ public final class BrewMixture {
                 case BAT_BURST -> BrewCreatureEffects.releaseBats(level, pos.relative(face), (fullExposure ? 10 : 1) + strength);
                 case FROG_TONGUE -> BrewCreatureEffects.frogTongue(level, impact, radius, caster, strength);
                 case POISON_TOAD -> BrewCreatureEffects.poisonToad(level, Vec3.atCenterOf(pos).add(0, 2, 0), strength);
+                // Attribute only the summons. Terrain changes keep the ritual's normal protection identity.
                 case RAISING -> BrewImpacts.raiseFromCauldron(level, pos, face, strength, ritual,
-                        caster instanceof ServerPlayer player ? player : null);
+                        summoner != null ? summoner : caster instanceof ServerPlayer player ? player : null);
                 case FLOWERS -> BrewFarming.flowers(level, pos, radius, strength, caster);
                 case FERTILIZATION -> BrewFarming.fertilize(level, pos, radius, strength, caster);
                 case HARVESTING -> BrewFarming.harvest(level, pos, radius, strength, caster);
@@ -676,11 +684,17 @@ public final class BrewMixture {
 
     public void applySplash(LivingEntity target, Entity source, @Nullable LivingEntity caster, double scale,
                             boolean glancing, Vec3 impact) {
-        apply(target, source, caster, scale, scale * 0.5, false, glancing, -1, false, impact);
+        apply(target, source, caster, scale, scale * 0.5, false, glancing, -1, false, impact, null,
+                PathPerks.bottle(caster, target, true));
+    }
+
+    public void drink(LivingEntity drinker) {
+        apply(drinker, drinker, drinker, 1, 1, false, false, -1, false, null, null,
+                PathPerks.bottle(drinker, drinker, false));
     }
 
     void applyTaglock(LivingEntity target, ServerPlayer caster, int coven, @Nullable BrewTransposition.Site destination) {
-        apply(target, caster, caster, 1, 1, false, false, coven, true, target.position(), destination);
+        apply(target, caster, caster, 1, 1, false, false, coven, true, target.position(), destination, null);
     }
 
     public void applyRitualExposure(ServerLevel level, LivingEntity target, int coven, Vec3 impact) {
@@ -691,12 +705,13 @@ public final class BrewMixture {
     private void apply(LivingEntity target, @Nullable Entity source, @Nullable LivingEntity caster,
                        double strengthScale, double durationScale, boolean blocksHarmfulEffects, boolean glancing,
                        int ritualCoven, boolean taglock, @Nullable Vec3 impact) {
-        apply(target, source, caster, strengthScale, durationScale, blocksHarmfulEffects, glancing, ritualCoven, taglock, impact, null);
+        apply(target, source, caster, strengthScale, durationScale, blocksHarmfulEffects, glancing, ritualCoven, taglock, impact, null, null);
     }
 
     private void apply(LivingEntity target, @Nullable Entity source, @Nullable LivingEntity caster,
                        double strengthScale, double durationScale, boolean blocksHarmfulEffects, boolean glancing,
-                       int ritualCoven, boolean taglock, @Nullable Vec3 impact, @Nullable BrewTransposition.Site destination) {
+                       int ritualCoven, boolean taglock, @Nullable Vec3 impact, @Nullable BrewTransposition.Site destination,
+                       @Nullable PathPerks.Bottle talent) {
         // The edge of an instant splash has zero exposure and can still trigger actions.
         if (target.isDeadOrDying() || durationScale < 0) return;
         int strengthLimit = ritualCoven < 0 ? Integer.MAX_VALUE : ritualStrengthLimit(ritualCoven);
@@ -718,7 +733,9 @@ public final class BrewMixture {
                 } else {
                     boolean extended = taglock && application.taglockTicks > 0;
                     int duration = extended ? application.taglockTicks : Mth.ceil(application.ticks * durationScale);
-                    target.addEffect(application.instance(duration, amplifier, extended || application.ambient), source);
+                    int ticks = talent == null ? duration : talent.duration(application.effect, duration);
+                    if (target.addEffect(application.instance(ticks, amplifier, extended || application.ambient), source)
+                            && talent != null) talent.applied(duration, ticks);
                 }
             } else if (effect instanceof ActionApplication application) {
                 int strength = Math.min(application.strength, strengthLimit);

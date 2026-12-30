@@ -1,5 +1,6 @@
 package art.arcane.witchery.infusion;
 
+import art.arcane.witchery.chronicle.PathPerks;
 import art.arcane.witchery.entity.SymbolProjectile;
 import art.arcane.witchery.entity.ThrownBrew;
 import art.arcane.witchery.integration.BloodMagicCompat;
@@ -167,6 +168,7 @@ public enum SymbolSpell {
         int charge = cost << (effectLevel - 1);
         if (!creative && !InfusionEnergy.canSpend(player, charge)) return;
 
+        boolean launched = false;
         switch (this) {
             case CARNOSA_DIEM -> {
                 float health = player.getMaxHealth() * 0.1F;
@@ -203,11 +205,15 @@ public enum SymbolSpell {
             }
             default -> {
                 if (!level.addFreshEntity(new SymbolProjectile(level, player, this, effectLevel))) return;
+                launched = true;
                 level.levelEvent(LevelEvent.SOUND_GHAST_FIREBALL,
                         new BlockPos((int) player.getX(), (int) player.getY(), (int) player.getZ()), 0);
             }
         }
-        if (!creative) InfusionEnergy.spend(player, charge);
+        if (!creative) {
+            boolean paid = InfusionEnergy.spend(player, charge);
+            if (paid && launched) PathPerks.wand(player, charge);
+        }
     }
 
     private static void heal(ServerLevel level, LivingEntity target) {

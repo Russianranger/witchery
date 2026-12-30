@@ -61,22 +61,26 @@ public final class ImpSpellContractItem extends Item {
         }
 
         public boolean activate(LivingEntity target) {
+            return activate(target, false);
+        }
+
+        public boolean activate(LivingEntity target, boolean extended) {
             return switch (this) {
                 case LIVING_FLAME -> target.level() instanceof ServerLevel level && summonBlaze(level, target.blockPosition());
                 case FIERY_TOLERANCE -> {
-                    target.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 18_000));
+                    target.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, extended ? 27_000 : 18_000));
                     yield true;
                 }
-                case EVAPORATION -> grant(target, ImpContractEffects.EVAPORATION);
-                case FIERY_TOUCH -> grant(target, ImpContractEffects.FIERY_TOUCH);
-                case MELTING_TOUCH -> grant(target, ImpContractEffects.MELTING_TOUCH);
+                case EVAPORATION -> grant(target, ImpContractEffects.EVAPORATION, extended);
+                case FIERY_TOUCH -> grant(target, ImpContractEffects.FIERY_TOUCH, extended);
+                case MELTING_TOUCH -> grant(target, ImpContractEffects.MELTING_TOUCH, extended);
             };
         }
     }
 
-    private static boolean grant(LivingEntity target, ImpContractEffects effect) {
+    private static boolean grant(LivingEntity target, ImpContractEffects effect, boolean extended) {
         if (!(target instanceof ServerPlayer player)) return false;
-        effect.grant(player);
+        effect.grant(player, extended);
         return true;
     }
 

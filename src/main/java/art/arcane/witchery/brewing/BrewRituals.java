@@ -67,6 +67,11 @@ public final class BrewRituals {
 
     public static Result pulse(ServerLevel source, BlockPos origin, BrewMixture mixture, CompoundTag brew,
                                ItemStack trigger, int pulse, boolean leonard) {
+        return pulse(source, origin, mixture, brew, trigger, pulse, leonard, null);
+    }
+
+    public static Result pulse(ServerLevel source, BlockPos origin, BrewMixture mixture, CompoundTag brew,
+                               ItemStack trigger, int pulse, boolean leonard, @Nullable ServerPlayer summoner) {
         if (trigger.getItem() instanceof TaglockItem) {
             var targeted = BrewMixture.forTaglock(brew);
             return targeted == null ? Result.FAILED : taglockCast(source, origin, targeted, trigger, leonard);
@@ -87,17 +92,18 @@ public final class BrewRituals {
                     if (destination == null || !canReachDimension(source, destination.level(), leonard, coven)) yield Result.TOO_FAR;
                     loadArea(destination.level(), destination.pos(), 3);
                 }
-                yield mixture.applyRitualToBlock(level, target, coven, pulse, destination) ? Result.ONGOING : Result.COMPLETE;
+                yield mixture.applyRitualToBlock(level, target, coven, pulse, destination, summoner)
+                        ? Result.ONGOING : Result.COMPLETE;
             }
             case GAS -> {
                 if (level != source || !target.equals(origin)) {
                     level.getChunkSource().addRegionTicket(CAST_TICKET, new ChunkPos(target), 3, target);
                 }
-                gasWave(level, target, mixture, pulse - 1, coven);
+                gasWave(level, target, mixture, pulse - 1, coven, summoner);
                 yield pulse < 8 + mixture.extent() * 8 ? Result.ONGOING : Result.COMPLETE;
             }
             case LIQUID -> {
-                rain(source, level, origin, brew, 16 + 8 * mixture.extent());
+                rain(source, level, origin, brew, 16 + 8 * mixture.extent(), summoner);
                 yield pulse < 10 + mixture.lifetime() * 5 ? Result.ONGOING : Result.COMPLETE;
             }
             case DRINK -> Result.FAILED;
@@ -181,23 +187,24 @@ public final class BrewRituals {
         }
     }
 
-    private static void gasWave(ServerLevel level, BlockPos center, BrewMixture mixture, int radius, int coven) {
+    private static void gasWave(ServerLevel level, BlockPos center, BrewMixture mixture, int radius, int coven,
+                                @Nullable ServerPlayer summoner) {
         if (radius == 0) {
-            gasColumn(level, center, mixture, coven);
+            gasColumn(level, center, mixture, coven, summoner);
             return;
         }
         int x = radius;
         int z = 0;
         int error = 1 - radius;
         while (x >= z) {
-            gasColumn(level, center.offset(x, 0, z), mixture, coven);
-            gasColumn(level, center.offset(z, 0, x), mixture, coven);
-            gasColumn(level, center.offset(-x, 0, z), mixture, coven);
-            gasColumn(level, center.offset(-z, 0, x), mixture, coven);
-            gasColumn(level, center.offset(-x, 0, -z), mixture, coven);
-            gasColumn(level, center.offset(-z, 0, -x), mixture, coven);
-            gasColumn(level, center.offset(x, 0, -z), mixture, coven);
-            gasColumn(level, center.offset(z, 0, -x), mixture, coven);
+            gasColumn(level, center.offset(x, 0, z), mixture, coven, summoner);
+            gasColumn(level, center.offset(z, 0, x), mixture, coven, summoner);
+            gasColumn(level, center.offset(-x, 0, z), mixture, coven, summoner);
+            gasColumn(level, center.offset(-z, 0, x), mixture, coven, summoner);
+            gasColumn(level, center.offset(-x, 0, -z), mixture, coven, summoner);
+            gasColumn(level, center.offset(-z, 0, -x), mixture, coven, summoner);
+            gasColumn(level, center.offset(x, 0, -z), mixture, coven, summoner);
+            gasColumn(level, center.offset(z, 0, -x), mixture, coven, summoner);
             z++;
             if (error < 0) {
                 error += 2 * z + 1;
@@ -208,13 +215,14 @@ public final class BrewRituals {
         }
     }
 
-    private static void gasColumn(ServerLevel level, BlockPos column, BrewMixture mixture, int coven) {
+    private static void gasColumn(ServerLevel level, BlockPos column, BrewMixture mixture, int coven,
+                                  @Nullable ServerPlayer summoner) {
         if (!level.getWorldBorder().isWithinBounds(column)) return;
         for (int distance = 0; distance < 8; distance++) {
             if (hasOpenSurface(level, column.above(distance))
                     || distance > 0 && hasOpenSurface(level, column.below(distance))) {
                 // The surface admits the column, but the original wave acts at the target's height.
-                applyGasAtColumn(level, column, mixture, coven);
+                applyGasAtColumn(level, column, mixture, coven, summoner);
                 return;
             }
         }
@@ -224,9 +232,10 @@ public final class BrewRituals {
         return !level.isOutsideBuildHeight(ground.getY()) && !level.isEmptyBlock(ground) && level.isEmptyBlock(ground.above());
     }
 
-    private static void applyGasAtColumn(ServerLevel level, BlockPos column, BrewMixture mixture, int coven) {
+    private static void applyGasAtColumn(ServerLevel level, BlockPos column, BrewMixture mixture, int coven,
+                                         @Nullable ServerPlayer summoner) {
         WitcheryNetwork.sendRiteWaveSurface(level, column, false, false);
-        if (level.getRandom().nextDouble() < 0.01D) mixture.applyGasRitualToBlock(level, column, coven);
+        if (level.getRandom().nextDouble() < 0.01D) mixture.applyGasRitualToBlock(level, column, coven, summoner);
         Vec3 center = Vec3.atLowerCornerOf(column);
         AABB contacts = new AABB(center, center).inflate(1.5);
         for (LivingEntity target : level.getEntitiesOfClass(LivingEntity.class, contacts,
@@ -235,7 +244,8 @@ public final class BrewRituals {
         }
     }
 
-    private static void rain(ServerLevel source, ServerLevel destination, BlockPos cauldron, CompoundTag brew, int radius) {
+    private static void rain(ServerLevel source, ServerLevel destination, BlockPos cauldron, CompoundTag brew, int radius,
+                             @Nullable ServerPlayer summoner) {
         // The Waystone selects the dimension. The cauldron supplies the horizontal center and random rolls.
         var random = source.getRandom();
         int halfQuantity = radius / 4;
@@ -257,6 +267,7 @@ public final class BrewRituals {
             var droplet = WitcheryEntities.BREW_DROPLET.get().create(destination);
             if (droplet == null) continue;
             droplet.setBrew(brew);
+            if (summoner != null) droplet.setSummoner(summoner);
             droplet.setPos(column.getX(), height, column.getZ());
             destination.addFreshEntity(droplet);
         }

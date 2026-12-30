@@ -27,9 +27,13 @@ public enum ImpContractEffects {
     }
 
     public void grant(ServerPlayer player) {
+        grant(player, false);
+    }
+
+    public void grant(ServerPlayer player, boolean extended) {
         CompoundTag playerData = persisted(player);
         CompoundTag effects = playerData.getCompound(EFFECTS_TAG);
-        effects.putInt(key, DURATION);
+        effects.putInt(key, extended ? DURATION * 3 / 2 : DURATION);
         playerData.put(EFFECTS_TAG, effects);
         player.getPersistentData().put(Player.PERSISTED_NBT_TAG, playerData);
     }

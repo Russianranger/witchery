@@ -1,5 +1,6 @@
 package art.arcane.witchery.entity;
 
+import art.arcane.witchery.chronicle.PathPerks;
 import art.arcane.witchery.infusion.InfusionEnergy;
 import art.arcane.witchery.item.WitcheryIngredient;
 import art.arcane.witchery.registry.WitcheryEntities;
@@ -235,6 +236,7 @@ public final class WitcheryBolt extends AbstractArrow {
     @Override
     protected void doPostHurtEffects(LivingEntity target) {
         target.invulnerableTime = 0;
+        if (getOwner() instanceof net.minecraft.server.level.ServerPlayer player) PathPerks.bolt(player, target);
     }
 
     public void applyLegacyPunch(LivingEntity target) {

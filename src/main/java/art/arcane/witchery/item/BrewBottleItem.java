@@ -148,7 +148,7 @@ public final class BrewBottleItem extends Item {
             player.awardStat(Stats.ITEM_USED.get(this));
         }
         if (!level.isClientSide) {
-            mixture.apply(drinker, drinker, drinker, 1, 1);
+            mixture.drink(drinker);
             drinker.gameEvent(GameEvent.DRINK);
         }
         if (drinker instanceof Player player && player.getAbilities().instabuild) return stack;

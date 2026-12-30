@@ -29,10 +29,19 @@ public final class PathGuide {
                 if (i > 2) steps.append(" / ");
                 steps.append(path.threshold(i));
             }
+            String advice = switch (path) {
+                case HEDGE -> "Only timed potion effects from bottled cauldron brews qualify. No lingering clouds, taglocks or rituals.";
+                case HUNTER -> "Use a Witchery handbow with bolts. Branch perks require successful hits against hostile mobs.";
+                case VAMPIRE -> "First become a vampire. Gaining blood at full capacity gives no credit or perks.";
+                case WOLF -> "Become a werewolf. Shift and defeat hostiles. Kill perks use one 15s timer.";
+                case NECROMANCER -> "Raise undead by brew or cauldron, or bind spirits in a Spectral Stone and release them. Aim a Necromantic Stone at a foe. Rally helps up to two undead at R1, then one more per rank to five. For Shadow, keep sight of a foe within 24 blocks, also visible within 10 blocks of a minion.";
+                case DEMONOLOGIST -> "Trade with a demon or bind an imp using a signed contract. Give your imp shiny gifts to reach 20 affection. A powered imp refuses spells. Completing a trade, signing ownership or casting a contract with your imp counts as one study deed.";
+                case DREAMER -> "Return from the Dream once before training. Draw projectile symbols with a Mystic Branch. You must pay full infusion cost before any refund.";
+            };
             pages.add(page(path.title, "RPG level " + path.level + " in Craft to Exile 2. " + path.task + ".",
                     "Total deeds for ranks 2 to 6\n" + steps,
                     "R1 • " + path.gift, "R2 • " + path.practice(),
-                    "R3 • " + left.title + " or " + right.title + ". Read the next two pages before choosing."));
+                    "R3 • " + left.title + " or " + right.title + ". Read the next two pages before choosing.", advice));
             pages.add(branch(left));
             pages.add(branch(right));
         }
@@ -41,8 +50,9 @@ public final class PathGuide {
     private static Page branch(Branch branch) {
         return page(branch.title, branch.path.title + " • Rank 3",
                 branch.boon + " for 12s. Suffer " + branch.cost + " for 6s.",
-                "At rank 5 choose one", branch.left.title + " • " + branch.left.text,
-                branch.right.title + " • " + branch.right.text);
+                "Witchery perk • " + branch.perk(),
+                "At rank 5 choose one", branch.left.title + " • " + branch.left.text, branch.left.perk(),
+                branch.right.title + " • " + branch.right.text, branch.right.perk());
     }
 
     private static Page page(String title, String... lines) {

@@ -4,10 +4,10 @@ import static art.arcane.witchery.chronicle.ChronicleRules.*;
 import static art.arcane.witchery.chronicle.FieldGrimoire.*;
 import static art.arcane.witchery.chronicle.Specializations.*;
 
-/** One page per rank, followed by a paid reset. The two options are always visible together. */
+/** One page per rank, a paid reset and a reference page for linked perks. The two options are always visible together. */
 final class TalentPages {
     private TalentPages() {}
-    static final int COUNT = MAX_RANK + 1;
+    static final int COUNT = MAX_RANK + 2;
 
     static Page page(Chronicle book, int index, String profile) {
         Path path = book.active();
@@ -19,6 +19,15 @@ final class TalentPages {
         String progress = rank == MAX_RANK ? "Fully trained" : xp + " / " + goal + " deeds";
         String context = path.name() + "/" + build.context();
         if (step == COUNT) {
+            Branch left = Branch.forPath(path, 0), right = Branch.forPath(path, 1), chosen = build.branch();
+            String info = chosen == null
+                    ? left.title + " • " + left.perk() + "\n" + right.title + " • " + right.perk()
+                    : chosen.perk() + "\n" + chosen.left.title + " • " + chosen.left.perk()
+                        + "\n" + chosen.right.title + " • " + chosen.right.perk();
+            String title = chosen == null ? "Branch perks • Preview" : chosen.title + " • R3 and R5 perks";
+            return new Page(4, index, COUNT, profile, header, title, info, progress, xp, goal, false, false);
+        }
+        if (index == MAX_RANK) {
             boolean canPay = canReset(book);
             String action = !available ? "Path unavailable" : build.branch() == null ? "No branch chosen"
                     : canPay ? "Spend shard to reset" : "Hold shard offhand";
@@ -41,7 +50,7 @@ final class TalentPages {
         else if (choices.selected() >= 0) state = "Chosen • " + choices.label(choices.selected());
         else if (build.next() < step) state = "Choose your " + tier(build.next()) + " first";
         else if (rank < step) state = "Needs " + path.threshold(step) + " total deeds";
-        else state = "Choose one";
+        else state = step == 3 || step == 5 ? "Choose one • Craft shows perks" : "Choose one";
         return new Page(4, index, COUNT, profile, header, "R" + step + " " + tier(step) + " • " + state,
                 "", progress, xp, goal, enabled, false, choices);
     }

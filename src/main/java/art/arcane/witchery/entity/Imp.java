@@ -1,5 +1,6 @@
 package art.arcane.witchery.entity;
 
+import art.arcane.witchery.chronicle.PathPerks;
 import art.arcane.witchery.item.ImpSpellContractItem;
 import art.arcane.witchery.item.TaglockItem;
 import art.arcane.witchery.item.WitcheryIngredient;
@@ -179,13 +180,15 @@ public final class Imp extends TamableAnimal {
             say(player, TaglockItem.isBound(stack) ? "wrong_signer" : "unsigned");
             return;
         }
-        if (!player.getAbilities().instabuild && player.experienceLevel < OWNERSHIP_COST) {
-            say(player, "no_experience", OWNERSHIP_COST);
+        int cost = PathPerks.ownershipCost(player, OWNERSHIP_COST);
+        if (!player.getAbilities().instabuild && player.experienceLevel < cost) {
+            say(player, "no_experience", cost);
             return;
         }
         consume(player, stack);
-        player.giveExperienceLevels(-OWNERSHIP_COST);
+        player.giveExperienceLevels(-cost);
         tame(player);
+        PathPerks.bargain(player);
         setTarget(null);
         getNavigation().stop();
         setPersistenceRequired();
@@ -229,17 +232,19 @@ public final class Imp extends TamableAnimal {
             say(player, "spell_powered");
         } else if (affection < 20) {
             say(player, "spell_disliked");
-        } else if (!giftReady(player, now)) {
+        } else if (!player.getAbilities().instabuild && now <= lastGiftTime + (isOwnedBy(player)
+                ? PathPerks.spellWait(player, GIFT_COOLDOWN) : GIFT_COOLDOWN)) {
             say(player, "spell_wait");
         } else {
             var target = TaglockItem.isBoundTo(stack, player) ? player : TaglockItem.resolveTarget(player.serverLevel(), stack);
             if (target == null || !target.isAlive()) {
                 say(player, "spell_missing_target", TaglockItem.boundName(stack));
-            } else if (!spell.activate(target)) {
+            } else if (!spell.activate(target, target == player && isOwnedBy(player) && PathPerks.longerContract(player))) {
                 say(player, "spell_failed");
             } else {
                 lastGiftTime = now;
                 consume(player, stack);
+                if (isOwnedBy(player)) PathPerks.bargain(player);
                 say(player, "spell_cast", target.getDisplayName());
             }
         }

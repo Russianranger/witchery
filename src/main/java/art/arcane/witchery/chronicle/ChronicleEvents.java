@@ -2,6 +2,11 @@ package art.arcane.witchery.chronicle;
 
 import art.arcane.witchery.Witchery;
 import art.arcane.witchery.entity.Demon;
+import art.arcane.witchery.infusion.InfernalInfusion;
+import art.arcane.witchery.registry.WitcheryEffects;
+import net.minecraft.world.entity.Mob;
+import net.minecraftforge.event.entity.living.LivingDeathEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
 import art.arcane.witchery.lycanthropy.Lycanthropy;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.MobType;
@@ -24,7 +29,7 @@ public final class ChronicleEvents {
     }
 
     public static void kill(ServerPlayer player, net.minecraft.world.entity.LivingEntity target) {
-        if (!(target instanceof Enemy || target instanceof Demon)) return;
+        if (!(target instanceof Enemy || target instanceof Demon) || target.hasEffect(WitcheryEffects.ENSLAVED.get())) return;
         Chronicle book = Chronicle.get(player, false);
         if (book == null) return;
         book.add(Deed.HUNT);
@@ -33,12 +38,23 @@ public final class ChronicleEvents {
         if (Lycanthropy.isShifted(player)) book.add(Deed.WOLF);
     }
 
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void minionKill(LivingDeathEvent event) {
+        if (event.getSource().getEntity() instanceof Mob mob && mob.getMobType() == MobType.UNDEAD
+                && mob.hasEffect(WitcheryEffects.ENSLAVED.get())) {
+            var owner = InfernalInfusion.ownerOf(mob);
+            if (owner != null) GraveHost.killed(owner, mob, event.getEntity());
+        }
+    }
+
     @SubscribeEvent
     public static void tick(TickEvent.PlayerTickEvent event) {
-        if (event.phase != TickEvent.Phase.END || !(event.player instanceof ServerPlayer player)
-                || (player.tickCount + player.getId()) % 200 != 0
-                || !ChronicleRules.isNight(player.server.overworld().getDayTime())) return;
+        if (event.phase != TickEvent.Phase.END || !(event.player instanceof ServerPlayer player)) return;
+        int tick = player.tickCount + player.getId();
+        if (tick % 20 != 0) return;
         Chronicle book = Chronicle.get(player, false);
-        if (book != null) book.nightTick();
+        if (book == null) return;
+        if (book.active() == ChronicleRules.Path.NECROMANCER) GraveHost.strike(book, null);
+        if (tick % 200 == 0 && ChronicleRules.isNight(player.server.overworld().getDayTime())) book.nightTick();
     }
 }

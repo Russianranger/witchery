@@ -62,6 +62,25 @@ final class Specializations {
             this.right = right;
         }
 
+        String perk() {
+            return switch (this) {
+                case HERBALIST -> "Timed boons in Witchery brew bottles you drink last 25% longer, up to 60s extra.";
+                case BRIAR -> "Timed harmful splash brews on hostile mobs last 25% longer, up to 10s extra.";
+                case TRACKER -> "Witchery bolts mark hostile mobs with Glowing for 8s.";
+                case SENTINEL -> "Witchery bolts weaken hostile mobs for 6s.";
+                case BAT -> "Gaining blood below capacity grants 6s of invisibility. Once per 20s.";
+                case FEAST -> "Gaining blood below capacity heals one heart. Once per 20s.";
+                case ALPHA -> "Shifted kills heal your pet wolves within 14 blocks by two hearts. Once per 15s.";
+                case STALKER -> "Shifted kills grant 8s of speed. Once per 15s.";
+                case MARROW -> "Your rally also gives bound undead 20s of resistance.";
+                case WRAITH -> "Rally grants undead 20s of speed. Shadow strikes recover in 3s instead of 4s.";
+                case FORGE -> "A signed imp ownership contract costs 20 XP levels instead of 25.";
+                case CINDER -> "Your own imp can cast a signed spell after 120s instead of 180s.";
+                case MIST -> "Launch a Mystic Branch projectile for 8s of slow falling. Once per 12s.";
+                case ORACLE -> "Recover one infusion charge per four spent launching Mystic Branch projectiles.";
+            };
+        }
+
         static Branch forPath(Path path, int index) {
             for (Branch branch : values()) if (branch.path == path && index-- == 0) return branch;
             throw new IllegalArgumentException("No branch for " + path);
@@ -80,7 +99,7 @@ final class Specializations {
     }
 
     enum Mastery {
-        TWIN("Twin Art", "Cast both techniques of your branch together whenever you use your path gift."),
+        TWIN("Twin Art", "Cast both branch techniques together and keep both of their Witchery perks."),
         LIVING("Living Art", "Your training deed also triggers your chosen technique once per 30s.");
 
         final String title, text;
@@ -133,6 +152,11 @@ final class Specializations {
     }
 
     record Training(int rank, Branch branch, Vow vow, PathArt art, Mastery mastery) {
+        boolean knows(PathArt technique) {
+            return art == technique || mastery == Mastery.TWIN && branch != null
+                    && (branch.left == technique || branch.right == technique);
+        }
+
         int next() { return branch == null ? 3 : vow == null ? 4 : art == null ? 5 : mastery == null ? 6 : 7; }
 
         boolean canChoose(int tier) { return tier >= 3 && tier <= MAX_RANK && rank >= tier && next() == tier; }

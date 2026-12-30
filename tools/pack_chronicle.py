@@ -92,7 +92,7 @@ def validate(jar):
                 require(json.loads(archive.read(source)) == json.loads((RESOURCES / source).read_text(encoding="utf-8")),
                         f"Stale resource in JAR: {source}")
             for entry in ("chronicle/FieldGrimoire", "chronicle/Specializations", "chronicle/PathGuide",
-                          "chronicle/TalentPages", "chronicle/PathArt", "chronicle/NightAdversary",
+                          "chronicle/TalentPages", "chronicle/PathArt", "chronicle/PathPerks", "chronicle/GraveHost", "chronicle/NightAdversary",
                           "chronicle/RelicFocus", "chronicle/Regalia", "integration/ExileCombat", "entity/CovenCompanion",
                           "client/renderer/CompanionRenderer", "client/renderer/NightAdversaryRenderer"):
                 require(f"art/arcane/witchery/{entry}.class" in archive.namelist(), f"Missing {entry}")
@@ -111,7 +111,7 @@ def test_bundle(jar, payload):
     readme = f"""Witchery Chronicle {version} for Craft to Exile 2 v2.1.4
 Minecraft 1.20.1 · Forge 47.4.23 · Java 17
 
-Chronicle 4 uses protocol 106. It preserves prior choices with one-time training credit.
+Chronicle 5 uses protocol 107. It preserves prior choices with one-time training credit.
 This private test build includes the mod and seven optional pack configuration files.
 Start with a copy of the pack and a fresh world. Back up existing worlds before testing.
 
@@ -125,12 +125,13 @@ Start with a copy of the pack and a fresh world. Back up existing worlds before 
 5. Press U (default) and choose Development. Look for Witchery • The Sleeping Bell and
    Witchery • The Seven Paths. The latter tracks your choices at ranks 3 through 6.
 6. Craft a second book, ink sac, feather and amethyst shard together to read Witchcraft:
-   The Seven Paths. This is a reference book. Use Talents in the grimoire to make choices.
+   The Seven Paths. This is a reference book. Choose in Talents. Select Craft there to review your perks.
 7. To undo this test, return to your original instance and world.
 
 For standalone Forge, use only the JAR in mods. The config overlay needs the pack.
 The full modpack client and existing-world migration still need testing.
 
+Open Witchery-Seven-Paths-Guide.pdf for the talent trees and ritual instructions.
 Read Witchery-Chronicle-Guide.md offline or see the latest player guide
 https://github.com/Russianranger/witchery/blob/feature/supernatural-progression/docs/CHRONICLE.md
 
@@ -138,7 +139,10 @@ SHA-256
 {digest}  mods/{name}
 """
     target = ROOT / "build/distributions" / f"witchery-{version}-cte2-2.1.4-test.zip"
+    trees = ROOT / "docs/Witchery-Seven-Paths-Guide.pdf"
+    require(trees.read_bytes().startswith(b"%PDF-"), "Missing illustrated guide")
     with ZipFile(target, "w", compression=ZIP_DEFLATED) as bundle:
+        bundle.write(trees, trees.name)
         bundle.writestr("Witchery-Chronicle-Setup.txt", readme)
         guide = (ROOT / "docs/CHRONICLE.md").read_text(encoding="utf-8")
         guide = guide.replace("](../", "](https://github.com/Russianranger/witchery/blob/feature/supernatural-progression/")

@@ -1,5 +1,6 @@
 package art.arcane.witchery.entity;
 
+import art.arcane.witchery.chronicle.PathPerks;
 import art.arcane.witchery.item.WitcheryIngredient;
 import art.arcane.witchery.registry.WitcheryItems;
 import art.arcane.witchery.world.DreamTravel;
@@ -233,13 +234,6 @@ public final class Demon extends AbstractGolem implements RangedAttackMob, Merch
         }
         if (player instanceof ServerPlayer) {
             setTradingPlayer(player);
-            if (hasTongueCharm(player)) {
-                for (MerchantOffer offer : getOffers()) {
-                    ItemStack buy = offer.getBaseCostA();
-                    int discount = buy.is(Items.GOLD_INGOT) ? 5 : buy.is(Items.EMERALD) ? 2 : buy.is(Items.DIAMOND) ? 0 : 1;
-                    offer.setSpecialPriceDiff(-discount);
-                }
-            }
             openTradingScreen(player, getDisplayName(), 0);
         }
         return InteractionResult.sidedSuccess(level().isClientSide());
@@ -252,7 +246,17 @@ public final class Demon extends AbstractGolem implements RangedAttackMob, Merch
     @Override
     public void setTradingPlayer(@Nullable Player player) {
         customer = player;
-        if (offers != null && player == null) offers.forEach(MerchantOffer::resetSpecialPriceDiff);
+        if (offers != null) offers.forEach(MerchantOffer::resetSpecialPriceDiff);
+        if (!(player instanceof ServerPlayer server)) return;
+        int percent = PathPerks.merchantPercent(server);
+        boolean charm = hasTongueCharm(player);
+        if (percent == 0 && !charm) return;
+        for (MerchantOffer offer : getOffers()) {
+            ItemStack buy = offer.getBaseCostA();
+            int discount = charm ? (buy.is(Items.GOLD_INGOT) ? 5 : buy.is(Items.EMERALD) ? 2 : buy.is(Items.DIAMOND) ? 0 : 1) : 0;
+            int bargain = (buy.getCount() * percent + 99) / 100;
+            offer.setSpecialPriceDiff(-Math.min(buy.getCount() - 1, discount + bargain));
+        }
     }
 
     @Override
@@ -320,6 +324,7 @@ public final class Demon extends AbstractGolem implements RangedAttackMob, Merch
     @Override
     public void notifyTrade(MerchantOffer offer) {
         offer.increaseUses();
+        if (customer instanceof ServerPlayer player) PathPerks.bargain(player);
         ItemStack currency = offer.getBaseCostA();
         if (!isClientSide() && (currency.is(Items.MAGMA_CREAM) || currency.is(Items.BLAZE_ROD))) {
             playSound(SoundEvents.WITHER_SHOOT);

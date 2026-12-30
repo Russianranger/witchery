@@ -166,6 +166,12 @@ public final class ChronicleClientChecks {
             button(game, "Talents").onPress();
             stage++;
             wait = 5;
+        } else if (stage == 16 && game.screen instanceof GrimoireScreen && showing(game, "Craft", false)) {
+            require(showing(game, "Reset", true), "Craft must not open the retraining page");
+            game.screen.onClose();
+            Witchery.LOGGER.info("Chronicle client checks passed with the Craft reference page");
+            stage++;
+            game.stop();
         } else if (stage >= 8 && stage <= 15 && game.screen instanceof GrimoireScreen) {
             int step = (stage - 8) / 2;
             String pick = PICKS.get(step), other = OTHERS.get(step);
@@ -176,10 +182,9 @@ public final class ChronicleClientChecks {
             } else {
                 Witchery.LOGGER.info("R{} accepted {} and locked {}", step + 3, pick, other);
                 if (step == 3) {
-                    game.screen.onClose();
-                    Witchery.LOGGER.info("Chronicle client checks passed");
+                    button(game, "Craft").onPress();
                     stage++;
-                    game.stop();
+                    wait = 5;
                     return;
                 }
                 button(game, "R" + (step + 4)).onPress();
