@@ -40,6 +40,25 @@ sourceSets {
     }
 }
 
+// A fresh GameTest world per group bounds the number of test chunks saved at shutdown.
+// Keep the default unfiltered. New packages go to the world group unless assigned below.
+def selectedTests = project.findProperty('witcheryGameTestGroup')
+if (selectedTests != null) {
+    def root = 'art/arcane/witchery/'
+    def groups = [
+        actors: ['entity', 'vampirism', 'item', 'network', 'config', 'integration', 'lycanthropy'],
+        brews: ['brewing', 'world/migration']
+    ].collectEntries { name, paths -> [name, paths.collect { root + it + '/**' }] }
+
+    if (selectedTests == 'world') {
+        sourceSets.gameTest.java.exclude(groups.values().flatten())
+    } else if (groups.containsKey(selectedTests)) {
+        sourceSets.gameTest.java.include(groups[selectedTests] + [root + 'GameTestConfigIsolation.java'])
+    } else {
+        throw new GradleException('witcheryGameTestGroup must be actors, world or brews')
+    }
+}
+
 println "Java: ${System.getProperty 'java.version'}, JVM: ${System.getProperty 'java.vm.version'} (${System.getProperty 'java.vendor'}), Arch: ${System.getProperty 'os.arch'}"
 minecraft {
     mappings channel: mapping_channel, version: mapping_version
@@ -86,6 +105,11 @@ minecraft {
         }
 
         gameTestServer {
+            // Keep the stress suite's heap independent of the Gradle daemon and packaged game.
+            jvmArg '-XX:+ExitOnOutOfMemoryError'
+            if (project.hasProperty('witcheryGameTestHeap')) {
+                jvmArg "-Xmx${project.property('witcheryGameTestHeap')}"
+            }
             workingDirectory layout.buildDirectory.dir("run-gametest/${UUID.randomUUID()}").get().asFile
             property 'forge.enabledGameTestNamespaces', mod_id
             mods {

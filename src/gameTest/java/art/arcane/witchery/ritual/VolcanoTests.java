@@ -20,22 +20,26 @@ public final class VolcanoTests {
         var inside = helper.spawnWithNoFreeWill(EntityType.PIG, local);
         var outside = helper.spawnWithNoFreeWill(EntityType.PIG, local);
         var under = helper.spawnWithNoFreeWill(EntityType.PIG, local);
-        inside.setPos(center.getX() + 1.15, center.getY() + 0.50, center.getZ() + 0.15);
-        outside.setPos(center.getX() + 2.15, center.getY() + 0.50, center.getZ() + 0.15);
-        under.setPos(center.getX() + 1.15, center.getY() + 0.05, center.getZ() + 0.15);
-        var progress = new LandscapeRites.Progress(ItemRiteRecipe.Action.RAISE_PORTABLE_VOLCANO,
-                null, center, 1, null, false, 0);
+        // The rite queries the level's entity index. Position the pigs just before the single pulse.
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(level.getEntity(inside.getUUID()) == inside
+                        && level.getEntity(outside.getUUID()) == outside && level.getEntity(under.getUUID()) == under,
+                "All three pigs must be tracked before the volcano grows")).thenExecute(() -> {
+            inside.setPos(center.getX() + 1.15, center.getY() + 0.50, center.getZ() + 0.15);
+            outside.setPos(center.getX() + 2.15, center.getY() + 0.50, center.getZ() + 0.15);
+            under.setPos(center.getX() + 1.15, center.getY() + 0.05, center.getZ() + 0.15);
+            var progress = new LandscapeRites.Progress(ItemRiteRecipe.Action.RAISE_PORTABLE_VOLCANO,
+                    null, center, 1, null, false, 0);
 
-        level.getRandom().setSeed(29);
-        LandscapeRites.pulse(level, center, progress, 0, null, Runnable::run, true);
-        helper.assertTrue(inside.getY() == center.getY() + 1.50
-                        && outside.getY() == center.getY() + 0.50 && under.getY() == center.getY() + 0.05,
-                "Expected only the first pig to rise one block above " + center + ", got "
-                        + inside.getY() + ", " + outside.getY() + ", " + under.getY());
-        inside.discard();
-        outside.discard();
-        under.discard();
-        helper.succeed();
+            level.getRandom().setSeed(29);
+            LandscapeRites.pulse(level, center, progress, 0, null, Runnable::run, true);
+            helper.assertTrue(inside.getY() == center.getY() + 1.50
+                            && outside.getY() == center.getY() + 0.50 && under.getY() == center.getY() + 0.05,
+                    "Expected only the first pig to rise one block above " + center + ", got "
+                            + inside.getY() + ", " + outside.getY() + ", " + under.getY());
+            inside.discard();
+            outside.discard();
+            under.discard();
+        }).thenSucceed();
     }
 
     @GameTest(template = "qa_coven_arena", batch = "witchery_volcano_outlet")

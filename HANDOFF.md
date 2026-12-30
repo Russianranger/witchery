@@ -4,7 +4,7 @@ Updated 30 December 2026 · [Player guide](docs/CHRONICLE.md) · [Craft to Exile
 
 ## Start here
 
-**Verification** · Chronicle 3 targets Craft to Exile 2 **2.1.4**, Minecraft **1.20.1**, Forge **47.4.23**. The baseline server passed **754 of 754** required tests on Forge 47.4.10. The selected pack server passed **22 of 22** tests using 16 of the pack’s 407 manifest entries. The [client and multiplayer checks](#results-for-chronicle-3) used Forge 47.4.10. Full-pack client play and existing save migration remain unverified.
+**Verification** · Chronicle 3 targets Craft to Exile 2 **2.1.4**, Minecraft **1.20.1**, Forge **47.4.23**. On Forge 47.4.10, **754 of 754** required tests passed in three groups, each with a clean shutdown. Run the [grouped checks](#build-and-verification) on memory-limited machines. The selected pack server passed **22 of 22** tests using 16 of the pack’s 407 manifest entries. The [client and multiplayer checks](#results-for-chronicle-3) used Forge 47.4.10. Full-pack client play and existing save migration remain unverified.
 
 The working branch is `Russianranger/witchery` → `feature/supernatural-progression`. Base revision `08fb43c3` is the user’s Auram 1.0.8 fork. The development version is **1.0.8-chronicle.3** on Minecraft 1.20.1 and Java 17. This branch has no published release. Its Forge channel uses protocol 105, so server and client need matching builds.
 
@@ -73,8 +73,20 @@ Use JDK 17 and the wrapper (Gradle 8.8). Use the repository’s local workstatio
 ./gradlew --offline runData -x downloadAssets
 ./gradlew --offline jar reobfJar
 python3 tools/pack_chronicle.py --jar build/libs/witchery-1.0.8-chronicle.3.jar --bundle
-./gradlew --offline runGameTestServer -x downloadAssets
+./gradlew --offline -PwitcheryGameTestGroup=actors -PwitcheryGameTestHeap=5g runGameTestServer -x downloadAssets
+./gradlew --offline -PwitcheryGameTestGroup=world -PwitcheryGameTestHeap=5g runGameTestServer -x downloadAssets
+./gradlew --offline -PwitcheryGameTestGroup=brews -PwitcheryGameTestHeap=5g runGameTestServer -x downloadAssets
 ```
+
+The three runs use fresh worlds so each server saves fewer test arenas on shutdown. The groups cover the same 754 tests. Only the shared config helper is included in every group.
+
+| Group | Scope | Tests |
+| --- | --- | ---: |
+| `actors` | Entities, items, transformations, networking, configuration and integration | 243 |
+| `world` | Blocks, rites, dimensions, Chronicle and the remaining packages | 262 |
+| `brews` | Brewing and legacy world migration | 249 |
+
+Omit `-PwitcheryGameTestGroup` for the full suite in one world. New packages default to `world`. Omit `-PwitcheryGameTestHeap` to use the JVM default. The example allows up to 5 GiB per test server. Leave room for Gradle, native memory and the operating system. These options leave the client, normal server and shipped mod unchanged. HotSpot now exits the test process on heap exhaustion, even if a worker fails after the assertions finish. Check for both the test summary and a clean server exit.
 
 With an empty Gradle cache, first allow dependency resolution and ensure the local Minecraft assets index exists. The headless checks here used the 1.20.1 index and skipped client asset downloads. The optional ZIP is written to `build/distributions/witchery-chronicle-cte2-2.1.4.zip`. It contains only the six configuration files. The optional `--bundle` flag also writes a private test ZIP with that configuration, one locally built JAR under `mods/` and setup instructions. It checks the version and verifies the embedded JAR’s SHA-256. No third-party dependencies or saves are bundled. Use `python3 tools/pack_chronicle.py --check` for a source-only check. Review any data generator diffs for unrelated ordering changes.
 
@@ -100,7 +112,9 @@ The [tested code](https://github.com/Russianranger/witchery/commit/8a82b4d5b584b
 
 - Java 17 compilation, data generation, reobfuscation, pack checks and ZIP validation passed. The data generator reordered two Critter Snare loot properties. The tracked order is unchanged. The runtime JAR has 4,872 entries, including the optional backpack tag, the updated boss list and the Forge config screen. No QA classes ship.
 - Forge 47.4.23 passed all **22** selected GameTests with 16 dependencies from Craft to Exile 2 version 2.1.4. Open Loader injected both data packs. The inventory run equipped a diamond-tier backpack holding seven diamonds, traveled to Dream, manifested, returned and woke. It checked the original contents UUID and item count, then freed one slot with a ghost pickup pending. Repeating recovery yielded exactly one bag. The other new cases covered both MCA resident types in alarms and Treefyd groups.
-- All **754 required tests passed** in one fresh Forge 47.4.10 run across 378 batches. The final run used an isolated copy of the compiled classes and resources. Keep packaging in a separate directory during long tests, since Gradle can replace classes a running development server will need later. The server logged slow ticks under the constrained heap. Use a separate session to measure gameplay performance.
+- Two single-world runs passed all **754 required tests** across 378 batches on Forge 47.4.10. Neither finished shutdown cleanly. With a 3,580 MiB heap, a Minecraft lighting worker hit a Java heap error during the final save. I stopped that run. With a 7 GiB heap, the process was killed during the same save (exit 137). The logs showed slow ticks. This stress test provides no gameplay performance figures.
+- The grouped rerun passed **243/243** actor tests, **262/262** world tests and **249/249** brewing and migration tests. Each server saved its own disposable world and exited with status 0 using a 5 GiB heap limit. The isolated launcher used the same compiled gameplay code and loaded only the test classes for each group. Gradle selected the same sources. All three groups also compiled independently. Keep packaging in a separate directory during long runs, since Gradle may replace files.
+- The first isolated world run caught a timing assumption in `VolcanoTests`. It pulsed a rite immediately after spawning three pigs. The fixture now waits until the level tracks all three before setting their precise positions and triggering one pulse. The expected locations and production rite are unchanged.
 - A focused Forge 47.4.10 server passed all **20** required tests for boss pages and mortality, paralysis, modded beds, config drafts, flying companions and observer packets. The focused checks are part of the baseline suite.
 - A Forge 47.4.10 client with software OpenGL opened a temporary world. The client found 61 entity renderers, 30 block-entity renderers, seven held models and 678 block states. It generated vertices for 13 garments across six poses and checked invisibility and model reuse. The first search test caught a recursive cursor callback. With the guard in place, world access, nested search, Cancel, Save and restoring the initial option passed.
 - Two Forge 47.4.10 survival clients joined the same temporary flat world over IPv4 loopback. The joining client observed the other player’s disguise (form 4 and matching alias) and scale 0.4, attached to and released the scrying camera, regained normal gravity, received an upward push, died, respawned, entered the Nether and returned to the Overworld with the other player visible. This run used an isolated test harness outside the mod. `ObserverTests` keeps separate regression coverage for the outgoing sound, particle, camera, scale, motion and player-data packets.
