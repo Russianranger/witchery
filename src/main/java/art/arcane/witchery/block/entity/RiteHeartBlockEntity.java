@@ -590,7 +590,7 @@ public final class RiteHeartBlockEntity extends BlockEntity {
             }
             PriorIncarnation.recover(level, pos);
             sacrificed.clear();
-            traceCompletion(level);
+            onCompleted(level);
             nextCast(level);
             return;
         }
@@ -701,7 +701,7 @@ public final class RiteHeartBlockEntity extends BlockEntity {
             var recharge = RiteUpkeep.Timed.recharge(rite.id(), covenSize, initiator);
             if (!legacy || recharge.rechargeNearby(level, pos)) upkeep.add(recharge);
         }
-        traceCompletion(level);
+        onCompleted(level);
         if (talismanPattern == 0) nextCast(level);
         if (legacy && (manifestation || infusionType > 0)) {
             WitcheryNetwork.sendInfusionRite(level, Vec3.atLowerCornerOf(pos), manifestation);
@@ -807,7 +807,7 @@ public final class RiteHeartBlockEntity extends BlockEntity {
         storm = storm.pulse(level);
         if (storm == null) {
             sacrificed.clear();
-            traceCompletion(level);
+            onCompleted(level);
             nextCast(level);
         }
     }
@@ -827,7 +827,7 @@ public final class RiteHeartBlockEntity extends BlockEntity {
         var progress = LandscapeRites.pulse(level, heart, ready, covenSize, null, terrainChanges::add);
         if (progress != null) upkeep.add(RiteUpkeep.Timed.landscape(activeRite, covenSize, initiator, progress));
         sacrificed.clear();
-        traceCompletion(level);
+        onCompleted(level);
         nextCast(level);
     }
 
@@ -1118,8 +1118,13 @@ public final class RiteHeartBlockEntity extends BlockEntity {
                 BuiltInRegistries.ITEM.getKey(stack.getItem()), origin.distanceTo(Vec3.atLowerCornerOf(getBlockPos())));
     }
 
-    private void traceCompletion(ServerLevel level) {
-        if (!cancellationPending) traceRite(level, activeRite, "cast", "COMPLETED");
+    private void onCompleted(ServerLevel level) {
+        if (cancellationPending) return;
+        traceRite(level, activeRite, "cast", "COMPLETED");
+        ServerPlayer player = initiator == null ? null : level.getServer().getPlayerList().getPlayer(initiator);
+        if (player != null && player.level() == level) {
+            art.arcane.witchery.chronicle.Chronicle.record(player, art.arcane.witchery.chronicle.ChronicleRules.Deed.RITE);
+        }
     }
 
     private void traceRite(ServerLevel level, Object rite, String step, Object result) {

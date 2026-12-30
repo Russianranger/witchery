@@ -151,6 +151,8 @@ import java.util.Map;
 
 public final class WitcheryItems {
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, Witchery.MODID);
+    public static final RegistryObject<Item> FIELD_GRIMOIRE = ITEMS.register("field_grimoire",
+            art.arcane.witchery.chronicle.FieldGrimoire::new);
     public static final RegistryObject<Item> APOTHECARY_SHELF = ITEMS.register("apothecary_shelf",
             () -> new BlockItem(WitcheryBlocks.APOTHECARY_SHELF.get(), new Item.Properties()));
     public static final Map<String, RegistryObject<Item>> LEGACY_ITEMS = new LinkedHashMap<>();
@@ -269,6 +271,7 @@ public final class WitcheryItems {
             }
         }
         combined.addAll(LEGACY_BLOCK_ITEMS.values());
+        combined.add(FIELD_GRIMOIRE);
         return Collections.unmodifiableList(combined);
     }
 

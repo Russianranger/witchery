@@ -472,6 +472,7 @@ public final class WitcheryEventHooks {
         if (event.getSource().getEntity() instanceof ServerPlayer killer) {
             Vampirism.onKilled(event.getEntity(), killer, event.getSource());
             WolfTrials.onKilled(event.getEntity(), killer, event.getSource());
+            art.arcane.witchery.chronicle.ChronicleEvents.kill(killer, event.getEntity());
         }
     }
 

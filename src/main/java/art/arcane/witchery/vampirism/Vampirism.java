@@ -1,5 +1,7 @@
 package art.arcane.witchery.vampirism;
 
+import art.arcane.witchery.chronicle.Chronicle;
+import art.arcane.witchery.chronicle.ChronicleRules.Deed;
 import art.arcane.witchery.Witchery;
 import art.arcane.witchery.capability.WitcheryPlayerData;
 import art.arcane.witchery.capability.WitcheryPlayerDataProvider;
@@ -288,6 +290,7 @@ public final class Vampirism {
         boolean advanced = false;
         if (change > 0) {
             data.setBloodPower(data.getBloodPower() + change);
+            Chronicle.record(player, Deed.FEED);
             if (WitcheryServerConfig.ALLOW_VAMPIRE_QUESTS.get() && data.getVampireLevel() == 1
                     && data.getBloodPower() == data.getMaxBloodPower()) {
                 advance(player, data);

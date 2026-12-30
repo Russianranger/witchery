@@ -1,11 +1,14 @@
 package art.arcane.witchery.block;
 
+import art.arcane.witchery.chronicle.Chronicle;
+import art.arcane.witchery.chronicle.ChronicleRules.Deed;
 import art.arcane.witchery.entity.Mandrake;
 import art.arcane.witchery.network.WitcheryNetwork;
 import art.arcane.witchery.registry.WitcheryEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
@@ -140,5 +143,6 @@ public final class WitchCropBlock extends CropBlock {
             EnchantmentHelper.setEnchantments(enchantments, tool);
         }
         super.playerDestroy(level, player, pos, state, blockEntity, tool);
+        if (isMaxAge(state) && player instanceof ServerPlayer serverPlayer) Chronicle.record(serverPlayer, Deed.HERB);
     }
 }

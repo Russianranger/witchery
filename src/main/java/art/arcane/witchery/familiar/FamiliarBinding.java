@@ -90,6 +90,19 @@ public final class FamiliarBinding {
         return record.getBoolean("FamiliarSummoned") && record.getInt("FamiliarType") > 0;
     }
 
+    /** The pet must actually be loaded beside its owner. Never pull a remote familiar across dimensions. */
+    @Nullable
+    public static TamableAnimal nearby(ServerPlayer player) {
+        CompoundTag saved = record(player);
+        UUID id = familiarId(saved);
+        if (id != null && saved.getBoolean("FamiliarSummoned")
+                && player.serverLevel().getEntity(id) instanceof TamableAnimal animal
+                && animal instanceof Familiar familiar && familiar.isFamiliar() && animal.isAlive()
+                && player.getUUID().equals(animal.getOwnerUUID()) && animal.distanceToSqr(player) <= 16 * 16
+                && Type.forAnimal(animal) == Type.forId(saved.getInt("FamiliarType"))) return animal;
+        return null;
+    }
+
     public static boolean hasCurseMastery(ServerPlayer player) {
         return hasMastery(player, Type.CAT);
     }

@@ -1,5 +1,7 @@
 package art.arcane.witchery.world;
 
+import art.arcane.witchery.chronicle.Chronicle;
+import art.arcane.witchery.chronicle.ChronicleRules.Deed;
 import art.arcane.witchery.block.entity.FetishBlockEntity;
 import art.arcane.witchery.ritual.FetishBinding;
 
@@ -451,6 +453,7 @@ public final class DreamTravel {
         session.putBoolean("Nightmare", false);
         session.putBoolean("Demonic", false);
         persistent.putBoolean(SPIRIT_WALKING, false);
+        Chronicle.record(player, Deed.DREAM);
         persistent.remove(MANIFESTED);
         player.clearFire();
         syncStyle(player, 0, false);

@@ -9,6 +9,9 @@ import java.util.Map;
 
 public final class WitcheryServerConfig {
     public static final ForgeConfigSpec SPEC;
+    public static final ForgeConfigSpec.BooleanValue CHRONICLE_ENABLED;
+    public static final ForgeConfigSpec.BooleanValue CHRONICLE_NIGHTS;
+    public static final ForgeConfigSpec.BooleanValue EXILE_CHARACTERS;
     public static final ForgeConfigSpec.BooleanValue TRACE_RITES;
     public static final ForgeConfigSpec.BooleanValue ALLOW_DEATHS_HOOD_TO_FREEZE_VICTIMS;
     public static final ForgeConfigSpec.BooleanValue DOUBLE_FUME_FILTER_CHANCE;
@@ -83,6 +86,14 @@ public final class WitcheryServerConfig {
 
     static {
         ForgeConfigSpec.Builder builder = new ForgeConfigSpec.Builder();
+        builder.push("chronicle");
+        CHRONICLE_ENABLED = builder.comment("Enable optional progression for players who open the field grimoire.")
+                .define("enabled", true);
+        CHRONICLE_NIGHTS = builder.comment("Allow players to opt into lunar challenges.")
+                .define("nightEvents", true);
+        EXILE_CHARACTERS = builder.comment("Use Mine and Slash character slots and level gates when installed. Disabling uses a separate local profile.")
+                .define("exileCharacters", true);
+        builder.pop();
         TRACE_RITES = builder.comment("Log Circle Magic offerings, completions, and failures to the server log.")
                 .define("traceRites", false);
         DOUBLE_FUME_FILTER_CHANCE = builder

@@ -31,6 +31,7 @@ import net.minecraftforge.network.NetworkDirection;
 import net.minecraftforge.network.NetworkEvent;
 import net.minecraftforge.network.NetworkRegistry;
 import net.minecraftforge.network.PacketDistributor;
+import art.arcane.witchery.chronicle.FieldGrimoire;
 import net.minecraftforge.network.simple.SimpleChannel;
 import net.minecraftforge.fml.DistExecutor;
 import org.jetbrains.annotations.Nullable;
@@ -49,7 +50,7 @@ import java.util.function.Function;
 import java.util.function.Supplier;
 
 public final class WitcheryNetwork {
-    private static final String PROTOCOL_VERSION = "103";
+    private static final String PROTOCOL_VERSION = "104";
     private static final int MAX_USERNAME_LENGTH = 64;
     private static final int MAX_PLAYER_SKIN_LENGTH = 256;
     private static final int MAX_MARKUP_CHAPTER_LENGTH = 32;
@@ -195,7 +196,7 @@ public final class WitcheryNetwork {
                     context.get().setPacketHandled(true);
                 })
                 .add();
-        CHANNEL.messageBuilder(CreatureIdentityPacket.class, discriminator, NetworkDirection.PLAY_TO_CLIENT)
+        CHANNEL.messageBuilder(CreatureIdentityPacket.class, discriminator++, NetworkDirection.PLAY_TO_CLIENT)
                 .encoder((message, buffer) -> {
                     buffer.writeVarInt(message.entityId());
                     buffer.writeUUID(message.entityUuid());
@@ -208,6 +209,28 @@ public final class WitcheryNetwork {
                     context.get().setPacketHandled(true);
                 })
                 .add();
+        CHANNEL.messageBuilder(FieldGrimoire.Page.class, discriminator++, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(FieldGrimoire.Page::write)
+                .decoder(FieldGrimoire.Page::read)
+                .consumerMainThread((message, context) -> {
+                    runClient(() -> art.arcane.witchery.client.GrimoireScreen.show(message));
+                    context.get().setPacketHandled(true);
+                }).add();
+        CHANNEL.messageBuilder(FieldGrimoire.Request.class, discriminator, NetworkDirection.PLAY_TO_SERVER)
+                .encoder(FieldGrimoire.Request::write)
+                .decoder(FieldGrimoire.Request::read)
+                .consumerMainThread((message, context) -> {
+                    message.handle(context.get().getSender());
+                    context.get().setPacketHandled(true);
+                }).add();
+    }
+
+    public static void sendGrimoire(ServerPlayer player, FieldGrimoire.Page page) {
+        CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), page);
+    }
+
+    public static void requestGrimoire(FieldGrimoire.Request request) {
+        CHANNEL.sendToServer(request);
     }
 
     public static Collection<LegacyRegistryData.LegacyPacketIntent> intents() {

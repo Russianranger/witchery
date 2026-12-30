@@ -313,11 +313,16 @@ public final class FlyingCompanionTests {
         route.owner().setItemInHand(HAND, stone);
         owl.mobInteract(route.owner(), HAND);
         pig.discard();
+        owl.load(owl.saveWithoutId(new CompoundTag()));
         launchOwl(route, owl);
         helper.assertTrue(owl.hasActiveDelivery(), "Route should launch before checking its recipient");
-        helper.succeedWhen(() -> helper.assertTrue(!owl.hasActiveDelivery() && owl.isOrderedToSit()
-                        && owl.getMainHandItem().is(Items.PAPER),
-                "Undeliverable mail must stay on the owl instead of dropping at home"));
+        helper.succeedWhen(() -> {
+            helper.assertTrue(!owl.hasActiveDelivery() && owl.isOrderedToSit()
+                            && owl.getMainHandItem().is(Items.PAPER) && owl.getMainHandItem().getCount() == 1,
+                    "Undeliverable mail must stay on the owl after reloading");
+            helper.assertTrue(helper.getLevel().getEntitiesOfClass(ItemEntity.class, new AABB(route.origin()).inflate(2),
+                    drop -> drop.getItem().is(Items.PAPER)).isEmpty(), "No duplicate letter on the ground");
+        });
     }
 
     @GameTest(template = TEMPLATE, timeoutTicks = 320)
@@ -337,12 +342,9 @@ public final class FlyingCompanionTests {
                 "The owl should throw its Ink at the bound pig"));
     }
 
-    @GameTest(template = TEMPLATE, batch = "witchery_owl_undeliverable_parcels", timeoutTicks = 160)
-    public static void owlsDropTheSavedParcelsAtHomeWhenTheRecipientIsMissing(GameTestHelper helper) {
+    @GameTest(template = TEMPLATE, batch = "witchery_owl_seed_parcels", timeoutTicks = 160)
+    public static void owlsPreserveSeedLifetimesWhenDeliveringToValidHomeWaystones(GameTestHelper helper) {
         FlightRoute route = runway(helper);
-        var stone = new ItemStack(WitcheryIngredient.CREATURE_BOUND_WAYSTONE.item());
-        var absentPig = EntityType.PIG.create(helper.getLevel());
-        TaglockItem.bindSignature(stone, absentPig);
         BlockPos mindrakeHome = route.origin();
         BlockPos mandrakeHome = mindrakeHome.east(6);
         WitchOwl mindrakeOwl = companion(helper, route, WitcheryEntities.OWL.get());
@@ -353,10 +355,12 @@ public final class FlyingCompanionTests {
             var crop = owl == mindrakeOwl ? WitchCrop.MINDRAKE : WitchCrop.MANDRAKE;
             route.owner().setItemInHand(HAND, new ItemStack(crop.seed()));
             owl.mobInteract(route.owner(), HAND);
-            route.owner().setItemInHand(HAND, stone.copy());
+            var stone = new ItemStack(WitcheryIngredient.BOUND_WAYSTONE.item());
+            WaystoneItem.bindLocation(stone, helper.getLevel(), owl.blockPosition().below());
+            route.owner().setItemInHand(HAND, stone);
             owl.mobInteract(route.owner(), HAND);
             CompoundTag saved = owl.saveWithoutId(new CompoundTag());
-            helper.assertTrue(saved.contains("WITCWaypoint"), "The unavailable recipient should still give the owl a saved route");
+            helper.assertTrue(saved.contains("WITCWaypoint"), "The local waystone should give the owl a saved route");
             owl.load(saved);
             launchOwl(route, owl);
         }
