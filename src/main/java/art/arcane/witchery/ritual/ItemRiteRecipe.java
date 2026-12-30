@@ -1,5 +1,6 @@
 package art.arcane.witchery.ritual;
 
+import art.arcane.witchery.integration.ResidentCompat;
 import art.arcane.witchery.block.RitualGlyphBlock;
 import art.arcane.witchery.block.entity.GrassperBlockEntity;
 import art.arcane.witchery.item.ArthanaItem;
@@ -310,7 +311,9 @@ public record ItemRiteRecipe(ResourceLocation id, List<Ingredient> sacrifices, L
         AABB area = legacy ? legacyOfferingBounds(pos) : new AABB(pos).inflate(radius, 1, radius);
         Vec3 origin = legacy ? Vec3.atLowerCornerOf(pos) : Vec3.atBottomCenterOf(pos);
         return level.getEntitiesOfClass(Mob.class, area, mob -> mob.isAlive()
-                        && (mob.getType() == livingOffering || legacy && livingOffering == EntityType.ZOMBIE && mob instanceof Zombie)
+                        && (mob.getType() == livingOffering
+                        || livingOffering == EntityType.VILLAGER && ResidentCompat.replacesVillager(mob.getType())
+                        || legacy && livingOffering == EntityType.ZOMBIE && mob instanceof Zombie)
                         && mob.distanceToSqr(origin) <= radius * radius)
                 .stream().findFirst().orElse(null);
     }

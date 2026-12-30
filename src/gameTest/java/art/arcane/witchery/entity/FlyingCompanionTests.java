@@ -301,6 +301,25 @@ public final class FlyingCompanionTests {
         });
     }
 
+    @GameTest(template = TEMPLATE, timeoutTicks = 120)
+    public static void vanishedRecipientReturnsTheParcelToTheOwl(GameTestHelper helper) {
+        FlightRoute route = runway(helper);
+        WitchOwl owl = companion(helper, route, WitcheryEntities.OWL.get());
+        Pig pig = stationaryPig(helper, route);
+        route.owner().setItemInHand(HAND, new ItemStack(Items.PAPER));
+        owl.mobInteract(route.owner(), HAND);
+        var stone = new ItemStack(WitcheryIngredient.CREATURE_BOUND_WAYSTONE.item());
+        TaglockItem.bindSignature(stone, pig);
+        route.owner().setItemInHand(HAND, stone);
+        owl.mobInteract(route.owner(), HAND);
+        pig.discard();
+        launchOwl(route, owl);
+        helper.assertTrue(owl.hasActiveDelivery(), "Route should launch before checking its recipient");
+        helper.succeedWhen(() -> helper.assertTrue(!owl.hasActiveDelivery() && owl.isOrderedToSit()
+                        && owl.getMainHandItem().is(Items.PAPER),
+                "Undeliverable mail must stay on the owl instead of dropping at home"));
+    }
+
     @GameTest(template = TEMPLATE, timeoutTicks = 320)
     public static void owlThrowsInkAtItsBoundCreature(GameTestHelper helper) {
         FlightRoute route = runway(helper);

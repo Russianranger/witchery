@@ -36,6 +36,7 @@ final class OwlDeliveryGoal extends Goal {
     private ItemStack waypoint = ItemStack.EMPTY;
     private Vec3 home = Vec3.ZERO;
     private boolean returning;
+    private int flightTicks;
 
     OwlDeliveryGoal(WitchOwl owl) {
         this.owl = owl;
@@ -45,6 +46,7 @@ final class OwlDeliveryGoal extends Goal {
     boolean assign(ItemStack stone) {
         if (destination((ServerLevel) owl.level(), stone) == null && !TaglockItem.isBound(stone)) return false;
         waypoint = stone.copyWithCount(1);
+        flightTicks = 0;
         home = owl.position();
         returning = false;
         owl.setDelivering(true);
@@ -86,8 +88,12 @@ final class OwlDeliveryGoal extends Goal {
         ServerLevel level = (ServerLevel) owl.level();
         if (owl.tickCount % 20 == 0) holdChunk(level, owl.chunkPosition());
         if (owl.getMainHandItem().isEmpty()) returning = true;
+        // A vanished recipient is not a delivery at the launch point. Keep the parcel.
         Vec3 target = returning ? home : destination(level, waypoint);
-        if (target == null) target = home;
+        if (target == null || !returning && ++flightTicks >= 2400) {
+            returning = true;
+            target = home;
+        }
         double distance = owl.distanceToSqr(target);
         if (distance <= 1) {
             owl.getNavigation().stop();
@@ -101,9 +107,9 @@ final class OwlDeliveryGoal extends Goal {
             }
             return;
         }
-        if ((float) Math.sqrt(distance) >= 128) {
+        if (distance >= 128 * 128 && owl.tickCount % 10 == 0) {
             // The old waypoint jump uses the Void Bramble's surface search around the destination.
-            BlockPos column = new BlockPos((int) target.x, (int) target.y, (int) target.z);
+            BlockPos column = BlockPos.containing(target);
             Vec3 arrival = WitcheryTeleport.findRandomSurface(owl, level, column, 16);
             if (arrival != null && WitcheryTeleport.moveWithPortalCues(owl, level, arrival)) {
                 holdChunk(level, owl.chunkPosition());
@@ -161,6 +167,7 @@ final class OwlDeliveryGoal extends Goal {
         tag.putDouble("HomeX", home.x);
         tag.putDouble("HomeY", home.y);
         tag.putDouble("HomeZ", home.z);
+        tag.putInt("DeliveryElapsed", flightTicks);
         tag.putBoolean("ReturningFromDelivery", returning);
     }
 
@@ -170,6 +177,7 @@ final class OwlDeliveryGoal extends Goal {
         home = new Vec3(tag.getDouble("HomeX"), tag.getDouble("HomeY"), tag.getDouble("HomeZ"));
         if (!WaystoneItem.isBoundWaystone(waypoint) || !Double.isFinite(home.x) || !Double.isFinite(home.y)
                 || !Double.isFinite(home.z)) waypoint = ItemStack.EMPTY;
+        flightTicks = Math.max(0, Math.min(2400, tag.getInt("DeliveryElapsed")));
         returning = tag.getBoolean("ReturningFromDelivery");
         owl.setDelivering(!waypoint.isEmpty());
     }

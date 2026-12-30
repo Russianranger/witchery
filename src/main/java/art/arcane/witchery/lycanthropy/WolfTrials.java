@@ -27,7 +27,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MobType;
 import net.minecraft.world.entity.animal.Wolf;
 import net.minecraft.world.entity.monster.Enemy;
-import net.minecraft.world.entity.monster.ZombifiedPiglin;
 import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.event.ForgeEventFactory;
@@ -81,12 +80,17 @@ public final class WolfTrials {
             if (data.getWolfmanQuestState() != WolfmanQuestState.STARTED) return;
             boolean advances = switch (rank) {
                 case 5 -> victim instanceof Enemy && !killer.onGround();
-                case 8 -> victim instanceof ZombifiedPiglin && Lycanthropy.isWolfman(killer);
+                case 8 -> isNetherHuntTarget(victim.getType()) && Lycanthropy.isWolfman(killer);
                 case 9 -> victim instanceof Villager || victim instanceof Player;
                 default -> false;
             };
             if (advances) advance(data, Trial.atRank(rank));
         });
+    }
+
+    public static boolean isNetherHuntTarget(EntityType<?> type) {
+        return type == EntityType.ZOMBIFIED_PIGLIN || type == EntityType.PIGLIN
+                || type == EntityType.PIGLIN_BRUTE || type == EntityType.HOGLIN;
     }
 
     private static void feed(ServerPlayer killer, LivingEntity victim) {

@@ -1,5 +1,6 @@
 package art.arcane.witchery.infusion;
 
+import art.arcane.witchery.integration.ResidentCompat;
 import art.arcane.witchery.entity.ThrownBrew;
 import art.arcane.witchery.item.WitcheryIngredient;
 import art.arcane.witchery.network.WitcheryNetwork;
@@ -96,6 +97,7 @@ public enum CreaturePower {
 
     @Nullable
     public static CreaturePower forCreature(EntityType<?> type) {
+        if (ResidentCompat.replacesVillager(type)) return VILLAGER;
         return BY_ENTITY.get(BuiltInRegistries.ENTITY_TYPE.getKey(type));
     }
 

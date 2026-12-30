@@ -46,8 +46,10 @@ public final class DreamAtmosphere {
     }
 
     public static void updateClient(Level level, int mode) {
+        int next = Mth.clamp(mode, 0, 2);
+        if (clientLevel.get() == level && next == clientMode) return;
         if (clientLevel.get() != level) clientLevel = new WeakReference<>(level);
-        clientMode = Mth.clamp(mode, 0, 2);
+        clientMode = next;
         level.updateSkyBrightness();
     }
 }
