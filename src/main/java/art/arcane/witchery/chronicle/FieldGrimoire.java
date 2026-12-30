@@ -132,7 +132,7 @@ public final class FieldGrimoire extends Item {
                 String action = !near ? "Call your familiar" : !ready ?
                         (gift.bond == 0 ? "Needs " + gift.title : "Bond " + gift.bond + " needed")
                         : wait > 0 ? "Resting • " + wait + "s" : "Ask for help";
-                return new Page(tab, index, size(tab), profile, gift.title + (gift.bond > 0 ? " aspect" : ""),
+                return new Page(tab, index, size(tab), profile, gift.title + (gift.bond > 0 && !gift.name().equals(species) ? " aspect" : ""),
                         near ? species + " • Bond rank " + bondRank(xp) : "No familiar within 16 blocks",
                         gift.description + "\nHunt, harvest witch crops or finish rites together. One bond point per 10s.",
                         action, xp, 16, ready && wait == 0, open);

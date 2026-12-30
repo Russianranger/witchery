@@ -47,6 +47,7 @@ import art.arcane.witchery.entity.WitchBroom;
 import art.arcane.witchery.entity.WitchCat;
 import art.arcane.witchery.entity.WitchHunter;
 import art.arcane.witchery.entity.WitchOwl;
+import art.arcane.witchery.entity.CovenCompanion;
 import art.arcane.witchery.entity.WitchToad;
 import art.arcane.witchery.entity.WereVillager;
 import art.arcane.witchery.entity.Wolfman;
@@ -132,6 +133,18 @@ public final class WitcheryEntities {
     public static final RegistryObject<EntityType<SpectralFamiliar>> SPECTRAL_FAMILIAR =
             ENTITY_TYPES.register("familiar", () -> EntityType.Builder.of(SpectralFamiliar::new, MobCategory.CREATURE)
                     .sized(0.8F, 0.8F).clientTrackingRange(8).build(Witchery.MODID + ":familiar"));
+    public static final RegistryObject<EntityType<CovenCompanion.Raven>> RAVEN_COMPANION =
+            ENTITY_TYPES.register("coven_raven", () -> EntityType.Builder.<CovenCompanion.Raven>of(CovenCompanion.Raven::new, MobCategory.CREATURE)
+                    .sized(0.55F, 0.8F).clientTrackingRange(8).build(Witchery.MODID + ":coven_raven"));
+    public static final RegistryObject<EntityType<CovenCompanion.Snake>> SNAKE_COMPANION =
+            ENTITY_TYPES.register("coven_snake", () -> EntityType.Builder.<CovenCompanion.Snake>of(CovenCompanion.Snake::new, MobCategory.CREATURE)
+                    .sized(0.65F, 0.38F).clientTrackingRange(8).build(Witchery.MODID + ":coven_snake"));
+    public static final RegistryObject<EntityType<CovenCompanion.Wolf>> WOLF_COMPANION =
+            ENTITY_TYPES.register("coven_wolf", () -> EntityType.Builder.<CovenCompanion.Wolf>of(CovenCompanion.Wolf::new, MobCategory.CREATURE)
+                    .sized(0.7F, 0.9F).clientTrackingRange(8).build(Witchery.MODID + ":coven_wolf"));
+    public static final RegistryObject<EntityType<CovenCompanion.Imp>> IMP_COMPANION =
+            ENTITY_TYPES.register("coven_imp", () -> EntityType.Builder.<CovenCompanion.Imp>of(CovenCompanion.Imp::new, MobCategory.CREATURE)
+                    .sized(0.5F, 0.8F).fireImmune().clientTrackingRange(8).build(Witchery.MODID + ":coven_imp"));
     public static final RegistryObject<EntityType<WitchOwl>> OWL =
             ENTITY_TYPES.register("owl", () -> EntityType.Builder.of(WitchOwl::new, MobCategory.CREATURE)
                     .sized(0.6F, 0.8F).clientTrackingRange(8).build(Witchery.MODID + ":owl"));
@@ -320,6 +333,10 @@ public final class WitcheryEntities {
     }
 
     private static void registerEntityAttributes(EntityAttributeCreationEvent event) {
+        event.put(RAVEN_COMPANION.get(), CovenCompanion.attributes().build());
+        event.put(SNAKE_COMPANION.get(), CovenCompanion.attributes().build());
+        event.put(WOLF_COMPANION.get(), CovenCompanion.attributes().build());
+        event.put(IMP_COMPANION.get(), CovenCompanion.attributes().build());
         for (RegistryObject<? extends EntityType<? extends Mob>> entry : LEGACY_ENTITIES.values()) {
             var attributes = entry == MANDRAKE ? Mandrake.attributes()
                     : entry == MINDRAKE ? Mindrake.attributes()

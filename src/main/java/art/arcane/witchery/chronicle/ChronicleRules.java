@@ -70,7 +70,7 @@ public final class ChronicleRules {
         }
 
         public boolean usable(String species, int trust) {
-            return bond == 0 ? name().equals(species) : !species.isEmpty() && trust >= bond;
+            return name().equals(species) || (bond > 0 && !species.isEmpty() && trust >= bond);
         }
     }
 
@@ -103,7 +103,7 @@ public final class ChronicleRules {
         ROOTS("The witch’s garden", 1, Deed.HERB, 3, "Break three mature witch crops. Belladonna, garlic and mandrake all count."),
         CHALK("Chalk and flame", 10, Deed.RITE, 1, "Power an altar and complete a circle rite."),
         MOON("Moonlit trials", 20, Deed.NIGHT, 1, "Resolve one night event. You can remain mortal."),
-        COVEN("A trusted companion", 30, Deed.BIND, 1, "Bind or call a cat, owl or toad and open this book near it."),
+        COVEN("A trusted companion", 30, Deed.BIND, 1, "Open this book near any bound familiar. Charms summon tame pets for the binding rite."),
         FIRE("Through fire", 40, Deed.INFERNAL, 5, "Hunt hostiles in the Nether or defeat summoned demons."),
         DREAM("The sleeping bell", 50, Deed.DREAM, 1, "Visit the Dream and wake safely. Take an Icy Needle."),
         VEIL("Beyond the veil", 65, Deed.END, 1, "Reach the End on this character."),

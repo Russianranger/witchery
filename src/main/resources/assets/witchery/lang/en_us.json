@@ -1,4 +1,13 @@
 {
+   "entity.witchery.coven_raven": "Coven Raven",
+   "item.witchery.raven_charm": "Raven Charm",
+   "entity.witchery.coven_snake": "Coven Snake",
+   "item.witchery.snake_charm": "Snake Charm",
+   "entity.witchery.coven_wolf": "Coven Wolf",
+   "item.witchery.wolf_charm": "Wolf Charm",
+   "entity.witchery.coven_imp": "Coven Imp",
+   "item.witchery.imp_charm": "Imp Charm",
+   "tooltip.witchery.companion_charm": "Use on solid ground, then perform the binding rite.",
    "item.witchery.field_grimoire": "Field Grimoire",
    "biome.witchery.mirror": "Mirror",
    "biome.witchery.torment": "Torment",

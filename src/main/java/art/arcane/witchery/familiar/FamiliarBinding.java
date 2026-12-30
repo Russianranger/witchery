@@ -1,6 +1,7 @@
 package art.arcane.witchery.familiar;
 
 import art.arcane.witchery.entity.WitchCat;
+import art.arcane.witchery.entity.CovenCompanion;
 import art.arcane.witchery.entity.WitchOwl;
 import art.arcane.witchery.entity.WitchPet;
 import art.arcane.witchery.entity.WitchToad;
@@ -48,7 +49,11 @@ public final class FamiliarBinding {
         TOAD(2, () -> WitcheryEntities.TOAD.get(), List.of("Casper", "Wart", "Langston", "Croaker", "Prince Charming",
                 "Frog-n-stien", "Randolph", "Evileye", "Churchill", "Santa", "Dillinger", "Spuds")),
         OWL(3, () -> WitcheryEntities.OWL.get(), List.of("Archimedes", "Dumbledornithologist", "Al Travis", "Baltimore",
-                "Cornelius", "Hadwig", "Hoot", "Merlin", "Owl Capone", "Pigwidgeon", "Athena", "Albertine"));
+                "Cornelius", "Hadwig", "Hoot", "Merlin", "Owl Capone", "Pigwidgeon", "Athena", "Albertine")),
+        RAVEN(4, () -> WitcheryEntities.RAVEN_COMPANION.get(), List.of("Rook", "Quill", "Corvid")),
+        SNAKE(5, () -> WitcheryEntities.SNAKE_COMPANION.get(), List.of("Asp", "Ripple", "Jade")),
+        WOLF(6, () -> WitcheryEntities.WOLF_COMPANION.get(), List.of("Briar", "Flint", "Ash")),
+        IMP(7, () -> WitcheryEntities.IMP_COMPANION.get(), List.of("Pip", "Cinder", "Coal"));
 
         private final int id;
         private final Supplier<? extends EntityType<? extends TamableAnimal>> entity;
@@ -70,12 +75,17 @@ public final class FamiliarBinding {
                 case 1 -> CAT;
                 case 2 -> TOAD;
                 case 3 -> OWL;
+                case 4 -> RAVEN;
+                case 5 -> SNAKE;
+                case 6 -> WOLF;
+                case 7 -> IMP;
                 default -> null;
             };
         }
 
         @Nullable
         private static Type forAnimal(TamableAnimal animal) {
+            if (animal instanceof CovenCompanion pet) return pet.species();
             if (animal instanceof Cat) return CAT;
             if (animal instanceof WitchToad) return TOAD;
             if (animal instanceof WitchOwl) return OWL;

@@ -44,6 +44,7 @@ import art.arcane.witchery.brewing.GrotesqueEffect;
 import art.arcane.witchery.item.AnointingPasteItem;
 import art.arcane.witchery.item.BoundPoppetItem;
 import art.arcane.witchery.item.ArthanaItem;
+import art.arcane.witchery.item.CompanionCharm;
 import art.arcane.witchery.item.BolineItem;
 import art.arcane.witchery.item.BrewBagItem;
 import art.arcane.witchery.item.BlockEntityDisplayItem;
@@ -151,6 +152,14 @@ import java.util.Map;
 
 public final class WitcheryItems {
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, Witchery.MODID);
+    public static final RegistryObject<Item> RAVEN_CHARM = ITEMS.register("raven_charm",
+            () -> new CompanionCharm(WitcheryEntities.RAVEN_COMPANION));
+    public static final RegistryObject<Item> SNAKE_CHARM = ITEMS.register("snake_charm",
+            () -> new CompanionCharm(WitcheryEntities.SNAKE_COMPANION));
+    public static final RegistryObject<Item> WOLF_CHARM = ITEMS.register("wolf_charm",
+            () -> new CompanionCharm(WitcheryEntities.WOLF_COMPANION));
+    public static final RegistryObject<Item> IMP_CHARM = ITEMS.register("imp_charm",
+            () -> new CompanionCharm(WitcheryEntities.IMP_COMPANION));
     public static final RegistryObject<Item> FIELD_GRIMOIRE = ITEMS.register("field_grimoire",
             art.arcane.witchery.chronicle.FieldGrimoire::new);
     public static final RegistryObject<Item> APOTHECARY_SHELF = ITEMS.register("apothecary_shelf",
@@ -272,6 +281,7 @@ public final class WitcheryItems {
         }
         combined.addAll(LEGACY_BLOCK_ITEMS.values());
         combined.add(FIELD_GRIMOIRE);
+        combined.addAll(List.of(RAVEN_CHARM, SNAKE_CHARM, WOLF_CHARM, IMP_CHARM));
         return Collections.unmodifiableList(combined);
     }
 
