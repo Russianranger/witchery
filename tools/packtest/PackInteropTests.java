@@ -79,50 +79,66 @@ public final class PackInteropTests {
         test.succeed();
     }
 
-    @GameTest(template = "qa_coven_arena")
+    @GameTest(template = "qa_coven_arena", timeoutTicks = 180)
     public static void focusesUseLiveMineAndSlashDamage(GameTestHelper test) {
         var level = test.getLevel();
         var player = new FakePlayer(level, new GameProfile(UUID.randomUUID(), "RelicTester"));
-        player.setPos(net.minecraft.world.phys.Vec3.atBottomCenterOf(test.absolutePos(new net.minecraft.core.BlockPos(5, 2, 5))));
+        var pos = test.absolutePos(new net.minecraft.core.BlockPos(5, 2, 5));
+        player.setPos(net.minecraft.world.phys.Vec3.atBottomCenterOf(pos));
+        level.addNewPlayer(player);
         var unit = Load.Unit(player);
         int initial = unit.getLevel();
-        try {
-            var profile = ExileCharacter.current(player);
-            var book = Chronicle.open(player, profile, true);
-            book.data.putInt("stage", 5);
-            for (var faction : Faction.values()) {
-                unit.setLevel(faction.level - 1);
-                var below = Chronicle.open(player, ExileCharacter.current(player), false);
-                test.assertTrue(RelicFocus.blocked(below, faction) != null, "Early access to " + faction);
-                unit.setLevel(faction.level);
-                book = Chronicle.open(player, ExileCharacter.current(player), false);
-                var focus = (RelicFocus) faction.focus();
-                player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.item.ItemStack(focus));
-                boolean landed = false;
-                // Mine and Slash can evade a hit. Each attempt uses a fresh target.
-                for (int attempt = 0; attempt < 5 && !landed; attempt++) {
-                    var foe = net.minecraft.world.entity.EntityType.ZOMBIE.create(level);
-                    foe.setPos(player.position().add(2, 0, 0));
-                    foe.setNoAi(true);
-                    level.addFreshEntity(foe);
-                    try {
-                        book.data.remove("focusAfter");
-                        float before = foe.getHealth();
-                        var result = focus.cast(book, foe);
-                        test.assertTrue(result != art.arcane.witchery.integration.ExileCombat.Result.UNAVAILABLE,
-                                "Mine and Slash damage API failed for " + faction);
-                        landed = result == art.arcane.witchery.integration.ExileCombat.Result.HIT && foe.getHealth() < before;
-                    } finally {
-                        foe.discard();
-                    }
-                }
-                test.assertTrue(landed && book.remaining("focusAfter") == 8, "No RPG damage for " + faction);
-                book.data.remove("focusAfter");
-            }
-        } finally {
-            unit.setLevel(initial);
+        var targets = new java.util.ArrayList<net.minecraft.world.entity.monster.Husk>();
+        var book = Chronicle.open(player, ExileCharacter.current(player), true);
+        book.data.putInt("stage", 5);
+        for (int x = 0; x <= 5; x++) {
+            level.setBlockAndUpdate(pos.offset(x, -1, 0), net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
+            for (int y = 0; y <= 2; y++) level.setBlockAndUpdate(pos.offset(x, y, 0),
+                    net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
         }
-        test.succeed();
+        for (var faction : Faction.values()) {
+            unit.setLevel(faction.level);
+            var foe = net.minecraft.world.entity.EntityType.HUSK.create(level);
+            foe.setPos(player.position().add(2 + faction.ordinal(), 0, 0));
+            foe.setNoAi(true);
+            level.addFreshEntity(foe);
+            Load.Unit(foe).SetMobLevelAtSpawn(player);
+            targets.add(foe);
+        }
+        // Spawn protection and the initial RPG stat calculation must finish on both sides.
+        test.startSequence().thenWaitUntil(() -> test.assertTrue(unit.immuneTicks <= 0
+                && targets.stream().allMatch(target -> target.tickCount >= 30 && Load.Unit(target).immuneTicks <= 0
+                && !Load.Unit(target).needsToBeGivenStats()), "Waiting for Mine and Slash combatants"))
+        .thenExecute(() -> {
+            try {
+                for (var faction : Faction.values()) {
+                    var foe = targets.get(faction.ordinal());
+                    unit.setLevel(faction.level - 1);
+                    var below = Chronicle.open(player, ExileCharacter.current(player), false);
+                    test.assertTrue(RelicFocus.blocked(below, faction) != null, "Early access to " + faction);
+                    unit.setLevel(faction.level);
+                    var current = Chronicle.open(player, ExileCharacter.current(player), false);
+                    var focus = (RelicFocus) faction.focus();
+                    player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.item.ItemStack(focus));
+                    test.assertTrue(RelicFocus.blocked(current, faction) == null && player.hasLineOfSight(foe),
+                            "Focus readiness and sight check failed");
+                    float before = foe.getHealth();
+                    var result = focus.cast(current, foe);
+                    Witchery.LOGGER.info("{} focus at RPG level {} gave {} on target health {} -> {}", faction,
+                            unit.getLevel(), result, before, foe.getHealth());
+                    test.assertTrue(result != art.arcane.witchery.integration.ExileCombat.Result.UNAVAILABLE,
+                            "Mine and Slash damage API failed for " + faction);
+                    test.assertTrue(result == art.arcane.witchery.integration.ExileCombat.Result.HIT && foe.getHealth() < before,
+                            "No RPG damage for " + faction);
+                    test.assertTrue(current.remaining("focusAfter") == 8, "Expected focus cooldown");
+                    current.data.remove("focusAfter");
+                }
+            } finally {
+                unit.setLevel(initial);
+                targets.forEach(net.minecraft.world.entity.Entity::discard);
+                level.removePlayerImmediately(player, net.minecraft.world.entity.Entity.RemovalReason.DISCARDED);
+            }
+        }).thenSucceed();
     }
 
     @GameTest(template = "qa_coven_arena")

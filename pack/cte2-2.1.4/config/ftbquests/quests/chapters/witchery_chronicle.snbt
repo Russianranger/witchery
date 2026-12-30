@@ -12,7 +12,7 @@
 			description: [
 				"A bell rings beneath the garden. Its note rises each time you pull a root free."
 				""
-				"Craft a Field Grimoire with a book, an ink sac and a feather. Use it once on this character, then break three mature witch crops. Open Journey and seal the first chapter. Seal each later page there too."
+				"Craft a Field Grimoire with a book, an ink sac and a feather. Use it once on this character, then break three mature witch crops. Open Journey and seal the first chapter. Seal each later page there too. At five harvests under Hedge Witch, visit Talents to choose a branch."
 			]
 			icon: "witchery:field_grimoire"
 			id: "65AA001100000001"
@@ -32,7 +32,7 @@
 			description: [
 				"The second note comes from the far side of a chalk line."
 				""
-				"Finish a circle rite as its caster. Try the Rite of Protection with a small ritual circle, a feather, redstone and 500 altar power. Each pair of seals quickens your gifts."
+				"Finish a circle rite as its caster. Try the Rite of Protection with a small ritual circle, a feather, redstone and 500 altar power. Each pair of seals quickens your gifts. After this seal you can invite hostile patrols on Nights page 2. This is optional."
 			]
 			icon: "witchery:field_grimoire"
 			id: "65AA001100000002"
@@ -72,7 +72,7 @@
 			description: [
 				"The bell has fallen silent. Your companion still hears it."
 				""
-				"Bind a tamed cat, toad or owl with Witchery, then open the book within 16 blocks of your summoned familiar. Hunt, harvest and perform rites together to uncover its four aspects."
+				"Bind a tamed cat, toad, owl or charm companion. Raven, Snake, Wolf and Imp Charms summon tame pets for the binding rite. Open the grimoire within 16 blocks of your familiar. Check Bonds to use its gift."
 			]
 			icon: "witchery:field_grimoire"
 			id: "65AA001100000004"
@@ -92,7 +92,7 @@
 			description: [
 				"The bell was cast in a place where water cannot follow."
 				""
-				"Defeat five hostiles in the Nether or slay demons. Study Demonologist for fire protection. Mine and Slash still governs your weapon damage."
+				"Defeat five hostiles in the Nether or slay demons. Study Demonologist for fire protection. The Warden of Ash answers two Ash Sigils on Nights page 4 once you have four seals. See Relics for armor bonuses."
 			]
 			icon: "witchery:field_grimoire"
 			id: "65AA001100000005"
@@ -112,7 +112,7 @@
 			description: [
 				"You find the bell in a dream. The crack in its side is a doorway."
 				""
-				"Use a Brew of Sleeping and return from the Dream. Bring an Icy Needle to wake up. This opens the Dream Walker path."
+				"Use a Brew of Sleeping and return from the Dream. Bring an Icy Needle to wake up. This opens the Dream Walker path. With five seals you can also challenge the Hollow Matron with two Veil Sigils."
 			]
 			icon: "witchery:field_grimoire"
 			id: "65AA001100000006"

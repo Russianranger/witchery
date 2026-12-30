@@ -53,6 +53,53 @@ public final class EncounterTests {
     }
 
     @GameTest(template = "qa_coven_arena")
+    public static void summonsChargeOnlyForALiveBossAndLockOtherFactions(GameTestHelper test) {
+        var level = test.getLevel();
+        var world = (net.minecraft.world.level.storage.PrimaryLevelData) level.getServer().getWorldData();
+        var spawning = level.getGameRules().getRule(net.minecraft.world.level.GameRules.RULE_DOMOBSPAWNING);
+        boolean wasSpawning = spawning.get();
+        var difficulty = level.getDifficulty();
+        long daytime = level.getDayTime();
+        var pos = test.absolutePos(new BlockPos(6, 2, 5));
+        var player = new FakePlayer(level, new GameProfile(UUID.randomUUID(), "Summoner"));
+        player.setPos(Vec3.atBottomCenterOf(pos.east(3)));
+        var book = Chronicle.open(player, new ExileCharacter("slot_0", 50, true), true);
+        book.data.putInt("stage", 5);
+        book.data.putBoolean("watch", true);
+        Encounters.act(book, 1);
+        player.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Faction.BLOOD.sigil(), 3));
+        NightAdversary boss = null;
+        try {
+            world.setDifficulty(net.minecraft.world.Difficulty.NORMAL);
+            level.setDayTime(15000);
+            spawning.set(true, level.getServer());
+            level.setBlockAndUpdate(pos.below(), Blocks.STONE.defaultBlockState());
+            level.setBlockAndUpdate(pos, Blocks.STONE.defaultBlockState());
+            test.assertTrue(FieldGrimoire.page(book, 2, 2).enabled() && !FieldGrimoire.page(book, 2, 3).enabled(),
+                    "Matching sigils required");
+            test.assertTrue(Encounters.summonAt(book, Faction.BLOOD, pos) == null && player.getOffhandItem().getCount() == 3
+                    && !book.data.contains("bossDay"), "Obstructed ground must not consume or lock");
+            level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
+            level.setBlockAndUpdate(pos.above(), Blocks.AIR.defaultBlockState());
+            boss = Encounters.summonAt(book, Faction.BLOOD, pos);
+            test.assertTrue(boss != null && boss.isAlive() && boss.getTarget() == player
+                    && player.getOffhandItem().getCount() == 1, "One active boss costs two sigils");
+            player.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Faction.VEIL.sigil(), 2));
+            test.assertTrue(!FieldGrimoire.page(book, 2, 4).enabled() && !book.resolved(), "Shared boss limit only");
+            level.setDayTime(23000);
+            test.assertTrue(!Encounters.active(book), "Dawn ends the fight");
+            level.setDayTime(39000);
+            test.assertTrue(FieldGrimoire.page(book, 2, 4).enabled() && !boss.belongsTo(book), "New night, new budget");
+        } finally {
+            if (boss != null) boss.discard();
+            level.setDayTime(daytime);
+            world.setDifficulty(difficulty);
+            spawning.set(wasSpawning, level.getServer());
+        }
+        test.succeed();
+    }
+
+    @GameTest(template = "qa_coven_arena")
     public static void adversariesKeepTheirOwnerSlotAndExpiry(GameTestHelper test) {
         var level = test.getLevel();
         var player = new FakePlayer(level, new GameProfile(UUID.randomUUID(), "Challenger"));

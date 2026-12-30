@@ -1,6 +1,7 @@
-"""Check the optional CTE overlay and build an archive containing only its configuration."""
+"""Check the CTE overlay and optionally package the local mod for a private test instance."""
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -84,11 +85,58 @@ def validate(jar):
     return payload
 
 
+def test_bundle(jar, payload):
+    version = re.search(r"^mod_version=(.+)$", (ROOT / "gradle.properties").read_text(), re.MULTILINE)[1].strip()
+    with ZipFile(jar) as archive:
+        metadata = archive.read("META-INF/mods.toml").decode("utf-8")
+        require(f'version="{version}"' in metadata, "Wrong Witchery version for this branch")
+        require(archive.testzip() is None, "Unreadable JAR")
+    name = f"witchery-{version}.jar"
+    digest = hashlib.sha256(jar.read_bytes()).hexdigest()
+    readme = f"""Witchery Chronicle {version} for Craft to Exile 2 v2.1.4
+Minecraft 1.20.1 · Forge 47.4.23 · Java 17
+
+This private test build includes the mod and six optional pack configuration files.
+Start with a copy of the pack and a fresh world. Back up existing worlds before testing.
+
+1. Close the client and server. Move any previous Witchery JAR out of mods.
+2. Merge mods and config from this archive into the copied instance. Keep other files.
+   If you already customized the Chronicle quest or data pack, compare those files first.
+3. Use the same build on the client and server. Select a Mine and Slash character.
+4. Craft a book, ink sac and feather together. Open the Field Grimoire.
+   Check your slot and level, harvest three mature witch crops and seal Journey page 1.
+   Nights page 1 enables challenges. Page 2 separately invites hostile patrols after two seals.
+5. To undo this test, return to your original instance and world.
+
+For standalone Forge, use only the JAR in mods. The config overlay needs the pack.
+The full modpack client and existing-world migration still need testing.
+
+Player guide
+https://github.com/Russianranger/witchery/blob/feature/supernatural-progression/docs/CHRONICLE.md
+
+SHA-256
+{digest}  mods/{name}
+"""
+    target = ROOT / "build/distributions" / f"witchery-{version}-cte2-2.1.4-test.zip"
+    with ZipFile(target, "w", compression=ZIP_DEFLATED) as bundle:
+        bundle.writestr("Witchery-Chronicle-Setup.txt", readme)
+        bundle.write(jar, "mods/" + name)
+        for path in payload:
+            bundle.write(path, path.relative_to(PACK).as_posix())
+    with ZipFile(target) as bundle:
+        require(bundle.testzip() is None and hashlib.sha256(bundle.read("mods/" + name)).hexdigest() == digest,
+                "Invalid test bundle")
+    print(target)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--jar", type=Path, help="Also check the built mod's resources")
     parser.add_argument("--check", action="store_true", help="Skip ZIP creation")
+    parser.add_argument("--bundle", action="store_true", help="Package the supplied JAR and configuration for testing")
     args = parser.parse_args()
+    if args.bundle and (not args.jar or args.check):
+        parser.error("--bundle requires --jar and cannot be combined with --check")
     payload = validate(args.jar)
     print("Checked 4 charms, 3 equipment sets, 3 foci, 8 advancement links, 3 dimension ranges and the Arthana moveset.")
     if not args.check:
@@ -98,6 +146,8 @@ def main():
             for path in payload:
                 archive.write(path, path.relative_to(PACK).as_posix())
         print(target)
+        if args.bundle:
+            test_bundle(args.jar, payload)
 
 
 if __name__ == "__main__":

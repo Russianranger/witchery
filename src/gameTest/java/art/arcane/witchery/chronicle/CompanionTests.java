@@ -25,11 +25,17 @@ public final class CompanionTests {
     public static void allFourCompanionsBindAndReturn(GameTestHelper test) {
         var level = test.getLevel();
         var pos = test.absolutePos(new BlockPos(5, 2, 5));
-        test.startSequence().thenWaitUntil(() -> test.assertTrue(level.isPositionEntityTicking(pos),
-                "Waiting for the familiar arena")).thenExecute(() -> {
-            var owner = new FakePlayer(level, new GameProfile(UUID.randomUUID(), "Keeper"));
-            owner.setPos(Vec3.atBottomCenterOf(pos.east(2)));
-            level.addNewPlayer(owner);
+        // The template supplies a floor only. Clear any existing terrain at the actual call site.
+        level.setBlockAndUpdate(pos.below(), net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
+        level.setBlockAndUpdate(pos, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
+        level.setBlockAndUpdate(pos.above(), net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
+        var owner = new FakePlayer(level, new GameProfile(UUID.randomUUID(), "Keeper"));
+        owner.setPos(Vec3.atBottomCenterOf(pos.east(2)));
+        level.addNewPlayer(owner);
+        var area = new net.minecraft.world.phys.AABB(pos).inflate(7, 0, 7);
+        test.startSequence().thenWaitUntil(() -> test.assertTrue(level.isPositionEntityTicking(pos)
+                && level.getEntitiesOfClass(net.minecraft.server.level.ServerPlayer.class, area).contains(owner),
+                "Waiting for both pet and owner to be tracked by the calling circle")).thenExecute(() -> {
             try {
                 for (var type : List.of(FamiliarBinding.Type.RAVEN, FamiliarBinding.Type.SNAKE,
                         FamiliarBinding.Type.WOLF, FamiliarBinding.Type.IMP)) {
@@ -50,6 +56,7 @@ public final class CompanionTests {
                             && skill.usable("CAT", skill.bond), "Native and cross-species talents");
                     boolean flies = type == FamiliarBinding.Type.IMP || type == FamiliarBinding.Type.RAVEN;
                     test.assertTrue((pet.getNavigation() instanceof FlyingPathNavigation) == flies, "Correct navigation");
+                    test.assertTrue(level.noCollision(pet), "Calling point blocked by " + level.getBlockState(pos) + " at " + pet.getBoundingBox());
                     FamiliarBinding.dismiss(owner, pet);
                     test.assertTrue(pet.isRemoved() && FamiliarBinding.nearby(owner) == null, "Dismiss " + type);
                     test.assertTrue(FamiliarBinding.callNear(level, pos, false), "Recall " + type);
@@ -59,7 +66,7 @@ public final class CompanionTests {
                     FamiliarBinding.dismiss(owner, recalled);
                 }
             } finally {
-                owner.discard();
+                level.removePlayerImmediately(owner, net.minecraft.world.entity.Entity.RemovalReason.DISCARDED);
             }
         }).thenSucceed();
     }

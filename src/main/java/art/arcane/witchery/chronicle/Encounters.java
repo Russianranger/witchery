@@ -66,11 +66,7 @@ final class Encounters {
             if (blocked(book, faction) != null) return;
             if (deploy(book, faction, true) == 0) {
                 book.notifyPlayer("No clear ground nearby. Try an open field. You kept both sigils.");
-                return;
             }
-            book.data.putLong("bossDay", book.day());
-            book.player.getOffhandItem().shrink(2);
-            book.notifyPlayer(faction.champion + " answers the challenge!");
         }
     }
 
@@ -111,9 +107,22 @@ final class Encounters {
             if (!level.hasChunksAt(column.offset(-2, 0, -2), column.offset(2, 0, 2))) continue;
             var pos = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, column);
             if (Math.abs(pos.getY() - column.getY()) > 6 || !level.getWorldBorder().isWithinBounds(pos)) continue;
-            if (spawnAt(book, faction, boss, pos) != null) count++;
+            var foe = boss ? summonAt(book, faction, pos) : spawnAt(book, faction, false, pos);
+            if (foe != null) count++;
         }
         return count;
+    }
+
+    static NightAdversary summonAt(Chronicle book, Faction faction, BlockPos pos) {
+        if (blocked(book, faction) != null) return null;
+        var offering = book.player.getOffhandItem();
+        var foe = spawnAt(book, faction, true, pos);
+        if (foe != null) {
+            book.data.putLong("bossDay", book.day());
+            offering.shrink(2);
+            book.notifyPlayer(faction.champion + " answers the challenge!");
+        }
+        return foe;
     }
 
     static NightAdversary spawnAt(Chronicle book, Faction faction, boolean boss, BlockPos pos) {
