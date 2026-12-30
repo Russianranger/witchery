@@ -2,6 +2,14 @@
 
 This repository is a breadth-first port of the original Witchery mod from Forge 1.7.10 to Forge 1.20.1.
 
+## Chronicle development branch
+
+Craft a book, an ink sac and a feather together, then open the **Field Grimoire** to start the optional campaign. This fork adds seven studies, familiar bonds, eight lunar challenges and an optional Craft to Exile 2 side chapter.
+
+[Player guide](docs/CHRONICLE.md) · [Development handoff and verification](HANDOFF.md) · [Craft to Exile 2.1.4 configuration](pack/cte2-2.1.4/config)
+
+Use the same Chronicle build on the client and server. Release links and historical test counts below describe upstream Witchery. This branch is in development.
+
 ## Local-only builds and testing
 
 **Always build, test, and package Witchery on the local workstation.** Contributors and coding agents should use Java 17, the workstation’s CPU cores, and the existing Gradle cache. This applies to one-off checks, pull requests, and release builds. Do not add or run GitHub Actions workflows for Witchery. Use GitHub to host the source, review changes, and publish locally built JARs.

@@ -1,0 +1,19 @@
+{
+  "all_drop_multi": 1.0,
+  "dimension_id": "witchery:torment",
+  "exp_multi": 1.0,
+  "max_lvl": 100,
+  "min_lvl": 80,
+  "mob_lvl_per_distance": 100,
+  "mob_strength_multi": 1.4,
+  "mob_tier": 3,
+  "scale_to_nearest_player": true,
+  "min_lvl_area": 100,
+  "secondary_lvl_range": {
+    "max": 100,
+    "min": 90
+  },
+  "stats": {
+    "stats": []
+  }
+}

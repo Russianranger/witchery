@@ -1,0 +1,172 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "witchery_chronicle"
+	group: "5F2CCE8075FCC994"
+	icon: "witchery:field_grimoire"
+	id: "65AA001000000001"
+	order_index: 40
+	quest_links: [ ]
+	quests: [
+		{
+			description: [
+				"A bell rings beneath the garden. Its note rises each time you pull a root free."
+				""
+				"Craft a Field Grimoire with a book, an ink sac and a feather. Use it once on this character, then break three mature witch crops. Open Journey and seal the first chapter. Seal each later page there too."
+			]
+			icon: "witchery:field_grimoire"
+			id: "65AA001100000001"
+			subtitle: "RPG level 1"
+			tasks: [{
+				advancement: "witchery:chronicle/roots"
+				criterion: ""
+				id: "65AA001200000001"
+				type: "advancement"
+			}]
+			title: "A bell under the soil"
+			x: 0.00d
+			y: 0.0d
+		}
+		{
+			dependencies: ["65AA001100000001"]
+			description: [
+				"The second note comes from the far side of a chalk line."
+				""
+				"Finish a circle rite as its caster. Try the Rite of Protection with a small ritual circle, a feather, redstone and 500 altar power. Each pair of seals quickens your gifts."
+			]
+			icon: "witchery:field_grimoire"
+			id: "65AA001100000002"
+			subtitle: "RPG level 10"
+			tasks: [{
+				advancement: "witchery:chronicle/chalk"
+				criterion: ""
+				id: "65AA001200000002"
+				type: "advancement"
+			}]
+			title: "Draw the threshold"
+			x: 1.75d
+			y: 0.0d
+		}
+		{
+			dependencies: ["65AA001100000002"]
+			description: [
+				"On the third night, someone answers."
+				""
+				"Select Watch each night on the Nights page. Finish one challenge in the Overworld or Nether before dawn. Your character can remain mortal. If the server has disabled night events, check Journey for the alternative."
+			]
+			icon: "witchery:field_grimoire"
+			id: "65AA001100000003"
+			subtitle: "RPG level 20"
+			tasks: [{
+				advancement: "witchery:chronicle/moon"
+				criterion: ""
+				id: "65AA001200000003"
+				type: "advancement"
+			}]
+			title: "Keep the night watch"
+			x: 3.50d
+			y: 0.0d
+		}
+		{
+			dependencies: ["65AA001100000003"]
+			description: [
+				"The bell has fallen silent. Your companion still hears it."
+				""
+				"Bind a tamed cat, toad or owl with Witchery, then open the book within 16 blocks of your summoned familiar. Hunt, harvest and perform rites together to uncover its four aspects."
+			]
+			icon: "witchery:field_grimoire"
+			id: "65AA001100000004"
+			subtitle: "RPG level 30"
+			tasks: [{
+				advancement: "witchery:chronicle/coven"
+				criterion: ""
+				id: "65AA001200000004"
+				type: "advancement"
+			}]
+			title: "A second heartbeat"
+			x: 5.25d
+			y: 0.0d
+		}
+		{
+			dependencies: ["65AA001100000004"]
+			description: [
+				"The bell was cast in a place where water cannot follow."
+				""
+				"Defeat five hostiles in the Nether or slay demons. Study Demonologist for fire protection. Mine and Slash still governs your weapon damage."
+			]
+			icon: "witchery:field_grimoire"
+			id: "65AA001100000005"
+			subtitle: "RPG level 40"
+			tasks: [{
+				advancement: "witchery:chronicle/fire"
+				criterion: ""
+				id: "65AA001200000005"
+				type: "advancement"
+			}]
+			title: "An echo in the ash"
+			x: 5.25d
+			y: 1.75d
+		}
+		{
+			dependencies: ["65AA001100000005"]
+			description: [
+				"You find the bell in a dream. The crack in its side is a doorway."
+				""
+				"Use a Brew of Sleeping and return from the Dream. Bring an Icy Needle to wake up. This opens the Dream Walker path."
+			]
+			icon: "witchery:field_grimoire"
+			id: "65AA001100000006"
+			subtitle: "RPG level 50"
+			tasks: [{
+				advancement: "witchery:chronicle/dream"
+				criterion: ""
+				id: "65AA001200000006"
+				type: "advancement"
+			}]
+			title: "The sleeping bell"
+			x: 3.50d
+			y: 1.75d
+		}
+		{
+			dependencies: ["65AA001100000006"]
+			description: [
+				"Its last note drifts only as far as the edge of the world."
+				""
+				"Enter the End with an active Chronicle profile or open the grimoire there. Dream Walker can soften a landing, but it cannot save you from the void."
+			]
+			icon: "witchery:field_grimoire"
+			id: "65AA001100000007"
+			subtitle: "RPG level 65"
+			tasks: [{
+				advancement: "witchery:chronicle/veil"
+				criterion: ""
+				id: "65AA001200000007"
+				type: "advancement"
+			}]
+			title: "Beyond the veil"
+			x: 1.75d
+			y: 1.75d
+		}
+		{
+			dependencies: ["65AA001100000007"]
+			description: [
+				"On your return you hear the first note again. This time a new witch is planting a garden."
+				""
+				"Resolve six night events in total. Earlier victories count. Seal the final page to reach the full ten-second recovery bonus. The grimoire tracks individual characters even when the quest book is shared."
+			]
+			icon: "witchery:field_grimoire"
+			id: "65AA001100000008"
+			subtitle: "RPG level 80"
+			tasks: [{
+				advancement: "witchery:chronicle/elder"
+				criterion: ""
+				id: "65AA001200000008"
+				type: "advancement"
+			}]
+			title: "The keeper of the bell"
+			x: 0.00d
+			y: 1.75d
+		}
+	]
+	title: "Witchery • The Sleeping Bell"
+}
