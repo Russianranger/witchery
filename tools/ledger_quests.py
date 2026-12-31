@@ -155,6 +155,23 @@ for n, name in enumerate(("Crimson Chancellor", "Ashen Judge", "Last Sister"), 1
 goal("crown", "Crown of the Three", "Invoke the Crown after overcoming all three champions.")
 
 
+chapter("glass", "Glass and Ash", "amethyst_shard", 15)
+goal("findGlass", "Clouded glass", "Use the Field Grimoire on a placed crystal ball.")
+goal("inviteBaba", "A guest at midnight", "Invite Baba Yaga at the glass on an Overworld night with pumpkin pie and 500 altar power.")
+for key, reagent in (("SIGHT", "an amethyst shard"), ("WAX", "honeycomb"), ("RIME", "packed ice")):
+    goal("lesson_" + key, "Lesson of " + key.title(), "Give your friendly Baba Yaga " + reagent + " by hand.")
+goal("drinkGlass", "A second sight", "Drink a cauldron brew made with amethyst, honeycomb, packed ice or an inversion of these.")
+goal("weaveOmen", "A borrowed future", "With no pending reading, weave a personal fortune at the glass using a Lucid Thread.")
+goal("pressWax", "An unbroken seal", "Press honeycomb into a protective seal at the crystal ball.")
+goal("traceTithe", "Cold warning", "Trace Leonard’s tithe at the glass with packed ice.")
+goal("breakTithe", "The debt refused", "Stand inside Leonard’s tithe with your vision active to shatter his soul shield.")
+goal("carry_urn", "An infernal prize", "Carry Leonard’s Urn in your inventory.", "item:leonardsurn")
+goal("urnArt", "A change of style", "Select a new urn discipline at the crystal ball.")
+goal("urnShot", "A spell in a bottle", "Cast a splash brew from a filled urn with paid infusion.")
+goal("urnPact", "Kindred pact", "Learn all three lessons, link a Binding Chamber, carry an upgraded urn and offer a Demon Heart at the glass.")
+goal("urnChorus", "In harmony", "Equip Kindred. Cast from two different wells within six seconds to trigger the chorus.")
+
+
 def resources():
     paths = {}
     index = []
@@ -186,7 +203,7 @@ def resources():
                           f'\t\t\tx: {(i-1)%5*2.0:.2f}d', f'\t\t\ty: {(i-1)//5*2.0:.2f}d', '\t\t}'])
         lines.extend(['\t]', f'\ttitle: "Witchery • {chapter_name}"', '}', ''])
         paths[CHAPTERS / (name + ".snbt")] = "\n".join(lines)
-    if len(index) != 199:
+    if len(index) != 214:
         raise ValueError("Unexpected field note count")
     paths[DATA / "ledger/goals.json"] = json.dumps(index, indent=2, ensure_ascii=False) + "\n"
     return paths
@@ -203,8 +220,8 @@ def validate(write=False):
         if file.is_relative_to(RESOURCES):
             result.append(file.relative_to(RESOURCES).as_posix())
     ids = [key for path in CHAPTERS.glob("witchery*.snbt") for key in re.findall(r'\bid: "([A-F0-9]{16})"', path.read_text(encoding="utf-8"))]
-    if len(ids) != len(set(ids)) or len(ids) != 485:
-        raise ValueError("Expected 15 unique chapters, 235 quests and 235 tasks")
+    if len(ids) != len(set(ids)) or len(ids) != 516:
+        raise ValueError("Expected 16 unique chapters, 250 quests and 250 tasks")
     return result
 
 
@@ -212,4 +229,4 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write", action="store_true")
     validate(parser.parse_args().write)
-    print("Checked 199 field notes and 13 chapters.")
+    print("Checked 214 field notes and 14 chapters.")

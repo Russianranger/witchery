@@ -1,6 +1,10 @@
 package art.arcane.witchery.item;
 
 import art.arcane.witchery.brewing.BrewMixture;
+import art.arcane.witchery.infusion.SymbolSpell;
+import art.arcane.witchery.world.DreamTravel;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.TooltipFlag;
 import art.arcane.witchery.menu.LeonardsUrnMenu;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.Tag;
@@ -57,19 +61,43 @@ public final class LeonardsUrnItem extends Item {
         return mixture != null && mixture.splash() ? mixture : null;
     }
 
-    public static ItemStack readSpell(Player player, int slot) {
-        for (ItemStack stack : player.getInventory().items) {
-            if (!(stack.getItem() instanceof LeonardsUrnItem)) continue;
-            var contents = contents(stack);
-            return slot >= 0 && slot < contents.size() ? contents.get(slot) : ItemStack.EMPTY;
-        }
+    public static ItemStack active(Player player) {
+        if (player.getMainHandItem().getItem() instanceof LeonardsUrnItem) return player.getMainHandItem();
+        if (player.getOffhandItem().getItem() instanceof LeonardsUrnItem) return player.getOffhandItem();
+        for (var stack : player.getInventory().items)
+            if (stack.getItem() instanceof LeonardsUrnItem) return stack;
         return ItemStack.EMPTY;
+    }
+
+    public static int selected(ItemStack stack) {
+        return stack.hasTag() ? Mth.clamp(stack.getTag().getInt("UrnWell"), 0, tier(stack)) : 0;
+    }
+
+    public static ItemStack readSpell(Player player, int slot) {
+        var urn = active(player);
+        if (urn.isEmpty() || slot < 0 || slot > tier(urn)) return ItemStack.EMPTY;
+        return contents(urn).get(slot);
+    }
+
+    @Override public void appendHoverText(ItemStack stack, Level level, List<Component> lines, TooltipFlag flags) {
+        lines.add(Component.literal("Well " + (selected(stack) + 1) + " of " + (tier(stack) + 1) + " • splash brews"));
+        lines.add(Component.literal("Sneak-use • Mystic Branch in off hand"));
+        lines.add(Component.literal("Disciplines • Field Grimoire on crystal ball"));
     }
 
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack urn = player.getItemInHand(hand);
         if (hand != InteractionHand.MAIN_HAND) return InteractionResultHolder.pass(urn);
+        if (player.isShiftKeyDown() && player.getOffhandItem().getItem() instanceof MysticBranchItem) {
+            if (player instanceof ServerPlayer server && !server.isSpectator() && !DreamTravel.isSpiritWalking(server)
+                    && !server.getCooldowns().isOnCooldown(this)) {
+                int well = selected(urn);
+                SymbolSpell.urnSpell(well).cast(server.serverLevel(), server, 1, player.getOffhandItem());
+                server.getCooldowns().addCooldown(this, 12);
+            }
+            return InteractionResultHolder.sidedSuccess(urn, level.isClientSide);
+        }
         if (player instanceof ServerPlayer server) {
             int slot = player.getInventory().selected;
             NetworkHooks.openScreen(server, new SimpleMenuProvider(

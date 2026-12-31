@@ -4,15 +4,17 @@ This repository is a breadth-first port of the original Witchery mod from Forge 
 
 ## Standalone edition · Java 17 and Forge 1.20.1
 
-Combine a book, ink sac, feather and wheat seeds to make a **Field Grimoire**. Open it to begin the optional campaign. Replace the seeds with an amethyst shard to craft **Witchcraft: The Seven Paths**, a 67-page guide in the Witchery book interface.
+Combine a book, ink sac, feather and wheat seeds to make a **Field Grimoire**. Open it to begin the optional campaign. Replace the seeds with an amethyst shard to craft **Witchcraft: The Seven Paths**, a 74-page guide in the Witchery book interface.
 
 Each of the seven paths has six ranks. Your first choice comes at rank 3, followed by a vow, a technique and a mastery. Four summonable companion species, eight lunar challenges, opt-in patrols and three bosses with their own equipment accompany the studies.
+
+**Chronicle 9** adds [Glass and Ash](docs/GLASS.md). Use the Field Grimoire on a crystal ball to invite Baba Yaga. Learn three lessons, prepare for Leonard’s tithe, brew six effects and specialize his urn. See pages 68–74 of The Seven Paths. Fourteen furnishings now face the player and all eight Gravewatch heads have distinct models.
 
 **Chronicle 8** adds the [field ledger](docs/LEDGER.md) and [flight, fieldwork and spirit paths](docs/SKYCRAFT.md). Open **Field Grimoire → Ledger** to run a coven, link a homestead, prepare rites, train companions, command the dead and investigate supernatural events. Pages 52–67 of The Seven Paths introduce the new systems. In **Field notes**, search for **Reward** to claim a prize for each completed chapter.
 
 **Chronicle 7** adds [modular brooms, Mystic Branch fittings and Hobgoblin work orders](docs/WORKSHOP.md). See pages 42–51 of The Seven Paths for workshop recipes and controls.
 
-**Chronicle 6** adds [undead transport, Gravewatch, lucid threads, mirror trials and living bark](docs/EXPEDITIONS.md). Pages 36–41 of The Seven Paths explain these systems. Install `witchery-1.1.0-standalone.8.jar` in the mods folder on both sides. Use only one edition. This branch runs with Minecraft and Forge alone. For the pack with Mine and Slash and FTB Quests, use the [Craft to Exile 2 branch](https://github.com/Russianranger/witchery/tree/feature/supernatural-progression).
+**Chronicle 6** adds [undead transport, Gravewatch, lucid threads, mirror trials and living bark](docs/EXPEDITIONS.md). Pages 36–41 of The Seven Paths explain these systems. Install `witchery-1.1.0-standalone.9.jar` in the mods folder on both sides. Use only one edition. This branch runs with Minecraft and Forge alone. For the pack with Mine and Slash and FTB Quests, use the [Craft to Exile 2 branch](https://github.com/Russianranger/witchery/tree/feature/supernatural-progression).
 
 Chronicle 5 ties the 14 branches and 28 techniques to Witchery actions. Raise and rally undead, direct a Shadow strike with the Necromantic Stone, negotiate demon trades, sign imp contracts, extend bottled brews or recover Mystic Branch charges. Bolts, feeding and shifted kills have their own perks. Open **Talents → Craft** in game or read the [illustrated guide](docs/Witchery-Seven-Paths-Guide.pdf) and [action reference](docs/CHRONICLE.md#witchery-actions-and-talents).
 

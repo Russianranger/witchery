@@ -1,0 +1,221 @@
+{
+	filename: "witchery_glass"
+	group: "5F2CCE8075FCC994"
+	icon: "minecraft:amethyst_shard"
+	id: "65AB000E00000000"
+	order_index: 55
+	quest_links: [ ]
+	quests: [
+		{
+			description: ["Use the Field Grimoire on a placed crystal ball."]
+			icon: "minecraft:amethyst_shard"
+			id: "65AB000E00010001"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/findglass"
+				criterion: ""
+				id: "65AB000E00020001"
+				type: "advancement"
+			}]
+			title: "Clouded glass"
+			x: 0.00d
+			y: 0.00d
+		}
+		{
+			description: ["Invite Baba Yaga at the glass on an Overworld night with pumpkin pie and 500 altar power."]
+			icon: "minecraft:amethyst_shard"
+			id: "65AB000E00010002"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/invitebaba"
+				criterion: ""
+				id: "65AB000E00020002"
+				type: "advancement"
+			}]
+			title: "A guest at midnight"
+			x: 2.00d
+			y: 0.00d
+		}
+		{
+			description: ["Give your friendly Baba Yaga an amethyst shard by hand."]
+			icon: "minecraft:amethyst_shard"
+			id: "65AB000E00010003"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/lesson_sight"
+				criterion: ""
+				id: "65AB000E00020003"
+				type: "advancement"
+			}]
+			title: "Lesson of Sight"
+			x: 4.00d
+			y: 0.00d
+		}
+		{
+			description: ["Give your friendly Baba Yaga honeycomb by hand."]
+			icon: "minecraft:amethyst_shard"
+			id: "65AB000E00010004"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/lesson_wax"
+				criterion: ""
+				id: "65AB000E00020004"
+				type: "advancement"
+			}]
+			title: "Lesson of Wax"
+			x: 6.00d
+			y: 0.00d
+		}
+		{
+			description: ["Give your friendly Baba Yaga packed ice by hand."]
+			icon: "minecraft:amethyst_shard"
+			id: "65AB000E00010005"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/lesson_rime"
+				criterion: ""
+				id: "65AB000E00020005"
+				type: "advancement"
+			}]
+			title: "Lesson of Rime"
+			x: 8.00d
+			y: 0.00d
+		}
+		{
+			description: ["Drink a cauldron brew made with amethyst, honeycomb, packed ice or an inversion of these."]
+			icon: "minecraft:amethyst_shard"
+			id: "65AB000E00010006"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/drinkglass"
+				criterion: ""
+				id: "65AB000E00020006"
+				type: "advancement"
+			}]
+			title: "A second sight"
+			x: 0.00d
+			y: 2.00d
+		}
+		{
+			description: ["With no pending reading, weave a personal fortune at the glass using a Lucid Thread."]
+			icon: "minecraft:amethyst_shard"
+			id: "65AB000E00010007"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/weaveomen"
+				criterion: ""
+				id: "65AB000E00020007"
+				type: "advancement"
+			}]
+			title: "A borrowed future"
+			x: 2.00d
+			y: 2.00d
+		}
+		{
+			description: ["Press honeycomb into a protective seal at the crystal ball."]
+			icon: "minecraft:amethyst_shard"
+			id: "65AB000E00010008"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/presswax"
+				criterion: ""
+				id: "65AB000E00020008"
+				type: "advancement"
+			}]
+			title: "An unbroken seal"
+			x: 4.00d
+			y: 2.00d
+		}
+		{
+			description: ["Trace Leonard’s tithe at the glass with packed ice."]
+			icon: "minecraft:amethyst_shard"
+			id: "65AB000E00010009"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/tracetithe"
+				criterion: ""
+				id: "65AB000E00020009"
+				type: "advancement"
+			}]
+			title: "Cold warning"
+			x: 6.00d
+			y: 2.00d
+		}
+		{
+			description: ["Stand inside Leonard’s tithe with your vision active to shatter his soul shield."]
+			icon: "minecraft:amethyst_shard"
+			id: "65AB000E0001000A"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/breaktithe"
+				criterion: ""
+				id: "65AB000E0002000A"
+				type: "advancement"
+			}]
+			title: "The debt refused"
+			x: 8.00d
+			y: 2.00d
+		}
+		{
+			description: ["Carry Leonard’s Urn in your inventory."]
+			icon: "witchery:leonardsurn"
+			id: "65AB000E0001000B"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/carry_urn"
+				criterion: ""
+				id: "65AB000E0002000B"
+				type: "advancement"
+			}]
+			title: "An infernal prize"
+			x: 0.00d
+			y: 4.00d
+		}
+		{
+			description: ["Select a new urn discipline at the crystal ball."]
+			icon: "minecraft:amethyst_shard"
+			id: "65AB000E0001000C"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/urnart"
+				criterion: ""
+				id: "65AB000E0002000C"
+				type: "advancement"
+			}]
+			title: "A change of style"
+			x: 2.00d
+			y: 4.00d
+		}
+		{
+			description: ["Cast a splash brew from a filled urn with paid infusion."]
+			icon: "minecraft:amethyst_shard"
+			id: "65AB000E0001000D"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/urnshot"
+				criterion: ""
+				id: "65AB000E0002000D"
+				type: "advancement"
+			}]
+			title: "A spell in a bottle"
+			x: 4.00d
+			y: 4.00d
+		}
+		{
+			description: ["Learn all three lessons, link a Binding Chamber, carry an upgraded urn and offer a Demon Heart at the glass."]
+			icon: "minecraft:amethyst_shard"
+			id: "65AB000E0001000E"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/urnpact"
+				criterion: ""
+				id: "65AB000E0002000E"
+				type: "advancement"
+			}]
+			title: "Kindred pact"
+			x: 6.00d
+			y: 4.00d
+		}
+		{
+			description: ["Equip Kindred. Cast from two different wells within six seconds to trigger the chorus."]
+			icon: "minecraft:amethyst_shard"
+			id: "65AB000E0001000F"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/urnchorus"
+				criterion: ""
+				id: "65AB000E0002000F"
+				type: "advancement"
+			}]
+			title: "In harmony"
+			x: 8.00d
+			y: 4.00d
+		}
+	]
+	title: "Witchery • Glass and Ash"
+}

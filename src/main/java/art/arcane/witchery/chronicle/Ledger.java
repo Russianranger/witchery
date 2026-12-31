@@ -18,13 +18,14 @@ public final class Ledger {
         HEXES("Poppets"), BOND("Familiar"), HOST("Undead host"), VAULT("Soul ledger"),
         ENVOYS("Factions"), OMENS("World events"), WEAVE("Living armour"), GARDEN("Apothecary"),
         BLOOD("Blood and moon"), PACT("Patrons"), REALMS("Expeditions"), FINALS("Legends"),
-        GUIDE("Field notes"), SKY("Flight and glyphs");
+        GUIDE("Field notes"), SKY("Flight and glyphs"), GLASS("Glass and ash");
 
         final String title;
         Section(String title) { this.title = title; }
     }
     public record Line(String label, String detail, String key) {}
     public record View(int section, String title, String profile, List<Line> lines, String result) {
+        public boolean crystal() { return section == Section.GLASS.ordinal(); }
         public void write(FriendlyByteBuf out) {
             out.writeByte(section); out.writeUtf(title, 80).writeUtf(profile, 64).writeUtf(result, 200);
             out.writeVarInt(lines.size());
@@ -99,6 +100,7 @@ public final class Ledger {
             case WEAVE, BLOOD, PACT -> Lineages.page(this);
             case GUIDE -> FieldNotes.page(this);
             case SKY -> Skycraft.page(this);
+            case GLASS -> Divination.page(this);
         }
     }
 
@@ -119,6 +121,7 @@ public final class Ledger {
             case PACT -> "Contracts, debts and boons";
             case REALMS -> "Dream, Mirror and Torment challenges";
             case FINALS -> "Trials of mastery and legendary rewards";
+            case GLASS -> "Baba Yaga, crystal readings and Leonard’s urn";
             case SKY -> "Passengers, cargo, glyph memory and counterspells";
             default -> "Search goals and check earned seals";
         };

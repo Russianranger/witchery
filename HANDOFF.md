@@ -1,19 +1,69 @@
 # Witchery Chronicle development handoff
 
-Updated 30 December 2026 · [Player guide](docs/CHRONICLE.md) · [Field ledger](docs/LEDGER.md) · [Flight, fieldwork and spirit paths](docs/SKYCRAFT.md) · [Visual talent trees](docs/Witchery-Seven-Paths-Guide.pdf)
+Updated 30 December 2026 · [Player guide](docs/CHRONICLE.md) · [Glass and Ash](docs/GLASS.md) · [Field ledger](docs/LEDGER.md) · [Flight, fieldwork and spirit paths](docs/SKYCRAFT.md) · [Visual talent trees](docs/Witchery-Seven-Paths-Guide.pdf)
 
 ## Start here
 
-**Chronicle 8 standalone** runs on Minecraft 1.20.1, Forge 47.4.10 and Java 17. Install only the standalone JAR in `mods` on both sides. The built-in journal uses the local profile. This edition uses Forge combat and has no RPG-level checks, pack dependencies or external configuration to install. Ignore the level gates and FTB chapter instructions in the original illustrated guide.
+**Chronicle 9 standalone** runs on Minecraft 1.20.1, Forge 47.4.10 and Java 17. Install only the standalone JAR in `mods` on both sides. The built-in journal uses the local profile. This edition uses Forge combat and has no RPG-level checks, pack dependencies or external configuration to install. Ignore the level gates and FTB chapter instructions in the original illustrated guide.
 
 | Edition | Branch | Version | Network channel |
 | --- | --- | --- | --- |
-| Craft to Exile 2 | `feature/supernatural-progression` | `1.1.0-chronicle.8` | 110 |
-| Standalone | `feature/standalone-witchery` | `1.1.0-standalone.8` | 110S |
+| Craft to Exile 2 | `feature/supernatural-progression` | `1.1.0-chronicle.9` | 111 |
+| Standalone | `feature/standalone-witchery` | `1.1.0-standalone.9` | 111S |
 
 These are private test builds. Keep the client and server on one matching edition. Back up the complete instance and world. Replace the old JAR and start with a fresh survival world. Never load both editions together. To roll back an upgraded save, restore the full backup. The two profiles do not migrate into one another.
 
-Combine a book, ink sac, feather and wheat seeds. Open **Field Grimoire → Ledger**. Test the first shift in the [field ledger](docs/LEDGER.md#your-first-shift), including a pause with redstone. Open Field notes and search for **Reward** to see chapter progress. For the campaign, break three mature witch crops and seal the first Journey page. Nights and hostile patrols require separate consent. Replace the seeds with an amethyst shard to make **Witchcraft: The Seven Paths**. Its new entries start on page 52, keeping the first 51 pages in place.
+Combine a book, ink sac, feather and wheat seeds. Open **Field Grimoire → Ledger**. Test the first shift in the [field ledger](docs/LEDGER.md#your-first-shift), including a pause with redstone. Open Field notes and search for **Reward** to see chapter progress. For the campaign, break three mature witch crops and seal the first Journey page. Nights and hostile patrols require separate consent. Replace the seeds with an amethyst shard to make **Witchcraft: The Seven Paths**. The original bookmarks remain valid. The new material starts on page 68 and ends on page 74.
+
+## Chronicle 9 release notes
+
+Start with the [Glass and Ash guide](docs/GLASS.md). Bring pumpkin pie, an amethyst shard, honeycomb and packed ice. After the Rite of the Crystal Ball, use a Field Grimoire on the ball at night in the Overworld. Invite Baba Yaga with 500 altar power and offer each reagent by hand. The three lessons open different ways to prepare for Leonard. Defeating him supplies the first urn. A second urn and a linked Binding Chamber make the Kindred pact possible.
+
+### Where to make changes
+
+| System | Implementation and rules |
+| --- | --- |
+| Divination | CrystalBallBlock opens the book at the ball. Divination checks the active profile, range, loaded dimension, permissions, redstone, reagents, charge and recovery on the server. A rejected guest spawn returns the offering and power. Normal readings, taglocks and waystones retain their existing controls. |
+| Baba Yaga | An invited guest is peaceful, lasts up to 90 seconds and only teaches her inviter’s current character. She grants no boss spoils. A friendly original visitor can also teach. Hostile briars give time to move and can be countered with Seer’s Eye or Wax Seal. |
+| Brews and Leonard | BrewMixture and OracleBrew implement three pairs of cauldron effects. A fermented spider eye goes before the reagent. Leonard saves his tithe and shield timer. A Rimeglass splash or a single vision opens a six-second window for all players. An unused Wax Seal absorbs one curse. |
+| Urn | LeonardsUrnMenu checks the locked stack and well capacity. The selected well travels on the item. Quick casts and the original gestures go through SymbolSpell. UrnArts applies Needle, Shelter, Cadence or Kindred only if learned. A paid cast advances a combination. Switching disciplines clears it. |
+| Profiles | Lessons, urn disciplines, invitations, preparation timers, notes and rewards follow the character. The original fortune-telling skill and the pending prediction remain player-wide. Existing effects follow the usual Minecraft entity rules. Team quest credit never grants a lesson or a second prize. |
+| Homestead | StationBlock caches rotated collision shapes. Twelve linked stations and two benches have individual models. Gravewatch mirrors its saved ward into its block state, including on the first tick after loading an old tower. Keep existing ward ordinals stable. |
+
+The catalogue now contains 214 field notes in 14 chapters. The optional Craft to Exile 2 overlay has 250 quests in 16 chapters including the Journey and talent trees. The extra 15 goals use the last chapter. Preserve the ordering and IDs of existing chapters. The standalone ZIP has no pack configuration.
+
+### Build and verify
+
+Use Java 17 and Gradle 8.8. Keep the two builds in separate directories. Run the generators without arguments to check the committed resources. Pass `--write` only to regenerate resources after editing the definitions. The bundle checks compare the generated files to the JAR.
+
+```sh
+python3 tools/station_models.py
+python3 tools/ledger_quests.py
+./gradlew --offline -PwitcheryGameTestGroup=chronicle runGameTestServer jar reobfJar compileClientTestJava -x downloadAssets
+./gradlew --offline -PwitcheryClientChecks runClient -x downloadAssets
+python3 tools/pack_chronicle.py --jar build/libs/witchery-1.1.0-standalone.9.jar --bundle
+```
+
+- Both editions passed 73 of 73 focused GameTests on Forge 47.4.10. The 14 new tests cover cauldron inversion, bottled and splash delivery, shield timing across reloads, ownership, missing supplies, stale selections, paid casts, alternating wells, a linked chamber and station state.
+- A separate plain Forge run passed 58 of 58 original tests. It included PredictionSaveTests, LeonardPhaseTests, SymbolSpellTests, CauldronMisfortuneTests, CauldronTargetingTests, PortableBrewSaveTests and the seven older cases below.
+- The Craft to Exile 2 v2.1.4 server fixture passed 84 of 84 on Forge 47.4.23. This includes the shared suite and 11 integration checks with 16 selected mods. FTB loaded all 16 chapters and 250 quests. Reproduce this on the pack branch with `python3 tools/cte_smoke.py /path/to/cte-instance --offline`.
+- Two Forge development clients on a virtual display checked 742 states, 66 held items, 61 entity and 30 block entity renderers, clothing poses, the 74-page book, journal, server responses and both workshops. A separate local scene provided screenshots of the actual new models and menus.
+- Both test ZIPs were checked for a single reobfuscated JAR, matching version, guide files, advancement targets and intact resources. Only the pack archive contains the 21 optional configuration files.
+
+### Compatibility checks to keep separate
+
+- In the selected RPG environment, a plain three-point heal took the test player from four health to twenty. OracleBrew.restore keeps the normal heal event and limits the gain on the new pulses and Leonard’s recovery. The Kindred test checks the amount, alternating wells and the recovery period.
+- A separate exploratory run of the wider Forge tests with the pack mods loaded exposed seven failing assertions. All seven also failed in isolation on the previous pack commit `02f533e` with those mods and passed outside the mod set on Forge 47.4.10. They cover acid damage attribution, Grave infusion healing, Torment damage limits, Banshee targeting, grave glyph tracking, bat damage and demon strike range. The exploratory run stopped early. Check these interactions in the complete pack before changing original combat rules.
+- Test a backed-up Chronicle 8 save with a linked Hearth and a non-default Gravewatch. Confirm owner, tier, charge and shape after a reload. Try two real players, a character swap during a visit, conflicting claims, a protected area and an interrupted tithe. The complete 407-entry client and long survival campaigns still need playtesting.
+
+| Private build | SHA-256 |
+| --- | --- |
+| `witchery-1.1.0-standalone.9.jar` | `5e3e509aad0ea93c8983da3c47764fe8bf628b099ceb188a1fda1454bbc9ef8a` |
+| `witchery-1.1.0-standalone.9-test.zip` | `1331137a592e5246b6a02354e20416a17ceeaad900c54a909a5f9f58316215fb` |
+
+## Earlier builds
+
+The sections below preserve historical results and checksums. Use the Chronicle 9 instructions above for current testing.
 
 ## Chronicle 8 release notes
 
@@ -55,8 +105,6 @@ python3 tools/pack_chronicle.py --jar build/libs/witchery-1.1.0-standalone.8.jar
 | --- | --- |
 | `witchery-1.1.0-standalone.8.jar` | `f99d78da973830f7fe660c110b2a8944bc1292a3290e483f3a8598afb534ec32` |
 | `witchery-1.1.0-standalone.8-test.zip` | `6fe1a119f5218b9f8ca440c370be2fa6406299650a0645e30ea0ce3cce89ab76` |
-
-The following sections record earlier milestones. Use the versions, checksums and installation instructions above for Chronicle 8.
 
 ## Chronicle 7 workshop
 

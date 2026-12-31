@@ -107,6 +107,42 @@ public final class Predictions {
 
     private Predictions() {}
 
+    public enum Fortune {
+        IRON(Kind.IRON, "Shower of iron"), OWL(Kind.OWL_RESCUE, "Owl rescue"), TREASURE(Kind.TREASURE, "Buried treasure");
+        final Kind kind;
+        public final String name;
+        Fortune(Kind kind, String name) { this.kind = kind; this.name = name; }
+    }
+
+    public static boolean attuned(ServerPlayer player) {
+        return player.isCreative() || persisted(player).getBoolean(SKILL);
+    }
+
+    public static String forecast(ServerPlayer player) {
+        var list = readings(player);
+        if (list.isEmpty()) return "The glass is clear.";
+        var kind = Kind.byId(list.getCompound(0).getInt(ID));
+        return kind == null ? "Clouded" : Component.translatable(MESSAGE + kind.message, player.getDisplayName()).getString();
+    }
+
+    /** Do not erase or reorder imported readings, nor reroll a thread that has not resolved yet. */
+    public static boolean clear(ServerPlayer player) { return readings(player).isEmpty(); }
+
+    public static boolean weave(ServerPlayer player, Fortune chosen) {
+        if (!clear(player)) return false;
+        var data = persisted(player);
+        var root = data.getCompound(ROOT);
+        var reading = new CompoundTag();
+        reading.putInt(ID, chosen.kind.id);
+        reading.putLong(TIME, timeInTicks());
+        var list = new ListTag();
+        list.add(reading);
+        root.put(LIST, list);
+        data.put(ROOT, root);
+        player.getPersistentData().put(Player.PERSISTED_NBT_TAG, data);
+        return true;
+    }
+
     public static void attune(ServerPlayer player) {
         CompoundTag persisted = persisted(player);
         persisted.putBoolean(SKILL, true);

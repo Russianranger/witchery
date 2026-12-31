@@ -1,6 +1,6 @@
 # Flight, fieldwork and the spirit paths
 
-These instructions apply to both editions of Chronicle 8. Start with the **Field Grimoire** in either hand. Press **Ledger**, open a section, hover over an entry for its full requirements and click it to act. **Index** returns to the categories. **Book** returns to the grimoire. Supplies are taken from plain, unmodified stacks in your main inventory unless a step names a hand or an equipped item.
+These instructions apply to both editions of Chronicle 9. Start with the **Field Grimoire** in either hand. Press **Ledger**, open a section, hover over an entry for its full requirements and click it to act. **Index** returns to the categories. **Book** returns to the grimoire. Supplies are taken from plain, unmodified stacks in your main inventory unless a step names a hand or an equipped item.
 
 ## Flying together
 
@@ -106,4 +106,4 @@ Search **Ritual study** for a rite or ingredient. Checkmarks count the offerings
 
 Link an Observatory and an Arcane Library. Stand under open sky in the Overworld during the indicated window to research a sky seal with paper and a specimen. Dawn uses mandrake root, rain uses belladonna, thunder uses spectral dust and an eclipse night uses a Prism Shard. Spend glowstone dust to prepare it alongside a normal modifier. Completing an outdoor rite under matching skies spends the seal. Other successful rites preserve it.
 
-Search **Field notes** for **Reward**. Each of the thirteen new chapters offers one Lucid Thread and three bottles of enchanting when every goal is recorded on your character. Claim in the ledger in either edition. The optional quest overlay follows the same milestones.
+Search **Field notes** for **Reward**. Each of the fourteen chapters offers one Lucid Thread and three bottles of enchanting when every goal is recorded on your character. Claim in the ledger in either edition. The optional quest overlay follows the same milestones.

@@ -70,6 +70,7 @@ public final class Gravewatch extends BlockEntity {
         if (owner.isShiftKeyDown() && !held.hasTag()) {
             for (var head : Ward.values()) if (held.is(head.catalyst) && head != ward) {
                 ward = head;
+                updateHead();
                 if (!owner.isCreative()) held.shrink(1);
                 setChanged();
                 var book = Chronicle.get(owner, false);
@@ -118,7 +119,16 @@ public final class Gravewatch extends BlockEntity {
         setChanged();
     }
 
+    private void updateHead() {
+        var state = getBlockState();
+        if (level instanceof ServerLevel && state.hasProperty(GravewatchBlock.HEAD)
+                && state.getValue(GravewatchBlock.HEAD) != ward.ordinal())
+            level.setBlock(worldPosition, state.setValue(GravewatchBlock.HEAD, ward.ordinal()), 2);
+    }
+
+    // The block entity remains authoritative, including legacy saves and NBT placement.
     static void tick(Level level, BlockPos pos, BlockState state, Gravewatch watch) {
+        if (state.getValue(GravewatchBlock.HEAD) != watch.ward.ordinal()) watch.updateHead();
         if (!(level instanceof ServerLevel server) || watch.keeper == null || (!watch.primed && watch.tier == 0)) return;
         long time = level.getGameTime() + (pos.asLong() ^ pos.asLong() >>> 32);
         if (time % 10 == 0 && server.getPlayerByUUID(watch.keeper) instanceof ServerPlayer player)

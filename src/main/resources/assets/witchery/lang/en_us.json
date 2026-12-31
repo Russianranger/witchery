@@ -1,4 +1,10 @@
 {
+   "effect.witchery.seers_eye": "Seer’s Eye",
+   "effect.witchery.gloaming": "Gloaming",
+   "effect.witchery.wax_seal": "Wax Seal",
+   "effect.witchery.soul_choir": "Soul Choir",
+   "effect.witchery.rimeglass": "Rimeglass",
+   "effect.witchery.ash_mantle": "Ash Mantle",
   "block.witchery.covenant_hearth": "Covenant Hearth",
   "block.witchery.grand_altar": "Grand Altar",
   "block.witchery.spirit_well": "Spirit Well",

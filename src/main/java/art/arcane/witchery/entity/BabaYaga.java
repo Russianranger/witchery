@@ -1,13 +1,19 @@
 package art.arcane.witchery.entity;
 
+import art.arcane.witchery.chronicle.Divination;
+import art.arcane.witchery.chronicle.OracleBrew;
 import art.arcane.witchery.item.WitcheryIngredient;
 import art.arcane.witchery.network.WitcheryNetwork;
 import art.arcane.witchery.registry.WitcheryDamageTypes;
+import art.arcane.witchery.registry.WitcheryEffects;
 import art.arcane.witchery.registry.WitcheryItems;
 import art.arcane.witchery.registry.WitcherySounds;
+import java.util.List;
+import java.util.UUID;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -15,6 +21,8 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.BossEvent;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -53,9 +61,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.List;
-import java.util.UUID;
-
 public final class BabaYaga extends Monster implements RangedAttackMob {
     private static final int INNATE_ARMOR = 4;
     private static final AttributeModifier DRINKING_PENALTY = new AttributeModifier(
@@ -72,6 +77,9 @@ public final class BabaYaga extends Monster implements RangedAttackMob {
     private String ownerName = "";
     @Nullable private UUID ownerId;
     private int visitTicks;
+    private String guestProfile = "";
+    @Nullable private Vec3 briarCenter;
+    private int briarTicks;
     private int drinkTicks;
     private int teleportCooldown = 100;
 
@@ -104,6 +112,27 @@ public final class BabaYaga extends Monster implements RangedAttackMob {
         setPersistenceRequired();
     }
 
+    /** A requested lesson is a guest, not a farmable boss or a weapon against other players. */
+    public void invite(ServerPlayer player, String profile) {
+        bind(player);
+        guestProfile = profile;
+        setInvulnerable(true);
+        setNoAi(true);
+        xpReward = 0;
+        boss.setVisible(false);
+    }
+
+    public boolean teaches(String profile) {
+        return guestProfile.isEmpty() || guestProfile.equals(profile);
+    }
+
+    @Override protected InteractionResult mobInteract(Player player, InteractionHand hand) {
+        if (level().isClientSide) return InteractionResult.SUCCESS;
+        if (player instanceof ServerPlayer owner && isOwnedBy(owner)
+                && Divination.teach(owner, this, player.getItemInHand(hand))) return InteractionResult.CONSUME;
+        return super.mobInteract(player, hand);
+    }
+
     public boolean isOwnedBy(LivingEntity entity) {
         return entity instanceof Player player && (ownerId != null ? ownerId.equals(player.getUUID())
                 : !ownerName.isEmpty() && ownerName.equalsIgnoreCase(player.getGameProfile().getName()));
@@ -111,7 +140,7 @@ public final class BabaYaga extends Monster implements RangedAttackMob {
 
     @Override
     public boolean canAttack(LivingEntity target) {
-        return !isOwnedBy(target) && super.canAttack(target);
+        return guestProfile.isEmpty() && !isOwnedBy(target) && super.canAttack(target);
     }
 
     @Override
@@ -132,6 +161,7 @@ public final class BabaYaga extends Monster implements RangedAttackMob {
     @Override
     public void aiStep() {
         if (level() instanceof ServerLevel server && isAlive()) {
+            if (guestProfile.isEmpty() && ownerId == null && ownerName.isEmpty() && !isNoAi()) briars(server);
             updatePotion();
             updateTargetAndTeleport();
             updateVisit(server);
@@ -194,10 +224,45 @@ public final class BabaYaga extends Monster implements RangedAttackMob {
         }
     }
 
+    private void briars(ServerLevel level) {
+        if (briarCenter == null) {
+            if (tickCount % 240 != 0 || !(getTarget() instanceof ServerPlayer p) || distanceToSqr(p) > 24 * 24) return;
+            briarCenter = p.position();
+            briarTicks = 50;
+            p.displayClientMessage(Component.literal("Baba Yaga • Step out of the briar ring!"), true);
+            playSound(WitcherySounds.COVEN_CACKLE.get(), 1, 1);
+        }
+        if (briarTicks % 5 == 0) {
+            for (int i = 0; i < 16; i++) {
+                double angle = i * Math.PI / 8;
+                level.sendParticles(ParticleTypes.WITCH, briarCenter.x + 3 * Math.cos(angle), briarCenter.y + .15,
+                        briarCenter.z + 3 * Math.sin(angle), 2, .04, .1, .04, .01);
+            }
+        }
+        if (--briarTicks > 0) return;
+        if (getTarget() instanceof ServerPlayer p && p.isAlive() && !p.isSpectator() && !p.isCreative()
+                && p.position().distanceToSqr(briarCenter) <= 9 && !p.hasEffect(WitcheryEffects.SEERS_EYE.get())
+                && !OracleBrew.intercept(p)) {
+            p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 2), this);
+            p.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 50), this);
+        }
+        briarCenter = null;
+    }
+
     private void updateVisit(ServerLevel level) {
         if (ownerId == null && ownerName.isEmpty()) return;
         visitTicks++;
         Player owner = level.players().stream().filter(this::isOwnedBy).findFirst().orElse(null);
+        if (!guestProfile.isEmpty()) {
+            if (visitTicks >= 1800 || owner == null || !owner.isAlive() || distanceToSqr(owner) > 32 * 32) {
+                departure(level);
+                discard();
+            } else if (visitTicks % 20 == 0) {
+                getLookControl().setLookAt(owner);
+                level.sendParticles(ParticleTypes.ENCHANT, getX(), getY(.7), getZ(), 6, .4, .5, .4, .1);
+            }
+            return;
+        }
         if (owner == null) return;
         if (visitTicks % 100 == 0 && distanceToSqr(owner) < 64) {
             WitcheryIngredient gift = GIFTS.get(random.nextInt(VISIT_GIFT_COUNT));
@@ -212,6 +277,9 @@ public final class BabaYaga extends Monster implements RangedAttackMob {
 
     @Override
     public boolean hurt(DamageSource source, float amount) {
+        if (!guestProfile.isEmpty()) {
+            return (source.is(DamageTypes.GENERIC_KILL) || source.is(DamageTypes.FELL_OUT_OF_WORLD)) && super.hurt(source, amount);
+        }
         if (source.getEntity() == this || !isAlive()) return false;
         boolean spectral = source.is(WitcheryDamageTypes.SPECTRAL_TOUCH);
         boolean magic = source.is(DamageTypes.MAGIC) || source.is(DamageTypes.INDIRECT_MAGIC) || source.is(DamageTypes.THORNS);
@@ -314,6 +382,7 @@ public final class BabaYaga extends Monster implements RangedAttackMob {
 
     @Override
     protected void dropCustomDeathLoot(DamageSource source, int looting, boolean recentlyHit) {
+        if (!guestProfile.isEmpty()) return;
         super.dropCustomDeathLoot(source, looting, recentlyHit);
         int offerings = 2 + random.nextInt(3);
         for (int i = 0; i < offerings; i++) {
@@ -370,6 +439,7 @@ public final class BabaYaga extends Monster implements RangedAttackMob {
         tag.putString("Owner", ownerName);
         if (ownerId != null) tag.putUUID("OwnerUUID", ownerId);
         tag.putInt("VisitTicks", visitTicks);
+        if (!guestProfile.isEmpty()) tag.putString("GuestProfile", guestProfile);
         tag.putInt("DrinkTicks", drinkTicks);
     }
 
@@ -381,6 +451,9 @@ public final class BabaYaga extends Monster implements RangedAttackMob {
         ownerName = tag.getString("Owner");
         ownerId = tag.hasUUID("OwnerUUID") ? tag.getUUID("OwnerUUID") : null;
         visitTicks = tag.getInt("VisitTicks");
+        guestProfile = tag.getString("GuestProfile");
+        if (!guestProfile.isEmpty()) xpReward = 0;
+        boss.setVisible(guestProfile.isEmpty());
         drinkTicks = tag.getInt("DrinkTicks");
         setDrinkingSpeed();
         boss.setName(getDisplayName());

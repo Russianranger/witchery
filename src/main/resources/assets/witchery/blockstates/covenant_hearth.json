@@ -1,7 +1,20 @@
 {
   "variants": {
-    "": {
-      "model": "witchery:block/covenant_hearth"
+    "facing=south": {
+      "model": "witchery:block/covenant_hearth",
+      "y": 0
+    },
+    "facing=west": {
+      "model": "witchery:block/covenant_hearth",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "witchery:block/covenant_hearth",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "witchery:block/covenant_hearth",
+      "y": 270
     }
   }
 }
