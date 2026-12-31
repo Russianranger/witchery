@@ -79,7 +79,7 @@ public final class CompanionCare {
                 if (foe == null) { l.result = "The snake needs a visible enemy"; return; }
                 give(foe, POISON, 7); give(foe, MOVEMENT_SLOWDOWN, 6);
             }
-            case "WOLF" -> { give(p, MOVEMENT_SPEED, 10); give(pet, DAMAGE_BOOST, 12); pet.heal(4); }
+            case "WOLF" -> { give(p, MOVEMENT_SPEED, 10); give(pet, DAMAGE_BOOST, 12); OracleBrew.restore(pet, 4); }
             case "IMP" -> { give(p, FIRE_RESISTANCE, 18); if (foe != null) foe.setSecondsOnFire(4); }
             default -> { return; }
         }

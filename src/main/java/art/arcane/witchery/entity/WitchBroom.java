@@ -91,6 +91,10 @@ public final class WitchBroom extends Entity {
 
     public boolean tandem() { return tandem; }
 
+    public boolean courierRig() {
+        return brush == OTTER_BRUSH || shaft == SUMMIT_SHAFT || shaft == SWALLOW_SHAFT;
+    }
+
     public boolean setTandem(ServerPlayer player, boolean enable) {
         if (!pilotedBy(player) || !cargo().isEmpty() || getPassengers().size() > 1) return false;
         tandem = enable;

@@ -107,7 +107,7 @@ public final class Sanctum {
         var p = b.player;
         for (var wolf : p.level().getEntitiesOfClass(Wolf.class, p.getBoundingBox().inflate(12),
                 w -> w.isOwnedBy(p) && w.isAlive() && !w.isOrderedToSit())) {
-            wolf.heal(rank);
+            OracleBrew.restore(wolf, rank);
             give(wolf, MOVEMENT_SPEED, 4 * rank);
         }
     }

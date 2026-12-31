@@ -84,7 +84,7 @@ final class Crossroads {
             if (phase != 150) return;
             switch (theme) {
                 case 0 -> PathPerks.give(b.player, POISON, 3);
-                case 1 -> boss.heal(4);
+                case 1 -> OracleBrew.restore(boss, 4);
                 case 2 -> b.player.setSecondsOnFire(2);
                 case 3 -> PathPerks.give(b.player, MOVEMENT_SLOWDOWN, 3);
                 case 4 -> PathPerks.give(boss, DAMAGE_BOOST, 4);

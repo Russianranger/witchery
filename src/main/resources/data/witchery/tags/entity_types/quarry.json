@@ -1,0 +1,23 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:skeleton",
+    "minecraft:zombie",
+    "minecraft:husk",
+    "minecraft:stray",
+    "minecraft:pillager",
+    "minecraft:spider",
+    "minecraft:drowned",
+    "minecraft:creeper",
+    "minecraft:witch",
+    "minecraft:phantom",
+    {
+      "id": "alexsmobs:bone_serpent",
+      "required": false
+    },
+    {
+      "id": "illagerinvasion:inquisitor",
+      "required": false
+    }
+  ]
+}

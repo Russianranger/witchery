@@ -257,7 +257,7 @@ public final class Skycraft {
             if (!stack.is(Items.ARROW) || stack.hasTag()) continue;
             stack.shrink(1);
             b.data.putLong("diveWait", b.clock() + 80);
-            ExileCombat.strike(p, enemy.get(), "Shadow", 4, b.character.inPack() ? b.character.level() : 1);
+            ExileCombat.strike(ExileCombat.Channel.FLIGHT, p, enemy.get(), "Shadow", 4, b.character.inPack() ? b.character.level() : 1);
             var end = enemy.get().getEyePosition();
             for (int i = 1; i <= 14; i++) {
                 var at = p.getEyePosition().lerp(end, i / 14.0);

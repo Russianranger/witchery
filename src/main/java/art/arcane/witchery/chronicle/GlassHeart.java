@@ -34,11 +34,13 @@ public final class GlassHeart extends Item {
                 return MirrorChart.fail(user, held, "The Glass Heart needs a Prism Shard and 90 seconds to recover.");
             owner.getCooldowns().addCooldown(this, 1800);
             owner.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 400, 1));
-            var dead = level.getEntitiesOfClass(Mob.class, owner.getBoundingBox().inflate(16), mob -> GraveHost.bound(owner, mob));
-            dead.sort(Comparator.comparingDouble(mob -> mob.distanceToSqr(owner)));
+            var dead = level.getEntitiesOfClass(Mob.class, owner.getBoundingBox().inflate(16), mob -> GraveHost.bound(owner, mob)
+                    && (mob.isOnFire() || mob.getHealth() < mob.getMaxHealth()));
+            dead.sort(Comparator.<Mob>comparingInt(m -> m.isOnFire() ? 0 : 1)
+                    .thenComparingDouble(m -> m.getHealth() / m.getMaxHealth()).thenComparingDouble(m -> m.distanceToSqr(owner)));
             for (var mob : dead.subList(0, Math.min(dead.size(), 5))) {
                 mob.clearFire();
-                mob.heal(mob.getMaxHealth() * 0.30F);
+                OracleBrew.restore(mob, mob.getMaxHealth() * 0.30F);
                 owner.serverLevel().sendParticles(ParticleTypes.END_ROD, mob.getX(), mob.getY(0.6), mob.getZ(),
                         10, 0.3, 0.4, 0.3, 0.04);
             }

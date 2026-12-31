@@ -29,9 +29,27 @@ import java.util.UUID;
 @PrefixGameTestTemplate(false)
 public final class PackInteropTests {
     @GameTest(template = "qa_coven_arena")
+    public static void atlasParticipantsAndReplay(GameTestHelper test) {
+        test.assertTrue(ExileAtlas.subscribed, "Server map-clear callback registered");
+        var a = PerkTests.reader(test);
+        var b = PerkTests.reader(test);
+        var observer = PerkTests.reader(test);
+        var clear = new com.robertx22.dungeon_realm.api.OnMapFullyClearedEvent(
+                "fixture", List.of(a.player, b.player), false, false, test.getLevel(), a.player.blockPosition());
+        String run = UUID.randomUUID().toString();
+        ExileAtlas.credit(clear, run);
+        test.assertTrue(a.data.getBoolean("routeClue") && b.data.getBoolean("routeClue")
+                && !observer.data.getBoolean("routeClue"), "Only participants get a route choice");
+        a.data.remove("routeClue");
+        ExileAtlas.credit(clear, run);
+        test.assertTrue(!a.data.getBoolean("routeClue"), "Replaying a clear cannot replace a spent clue");
+        test.succeed();
+    }
+
+    @GameTest(template = "qa_coven_arena")
     public static void fieldNotesMatchEveryQuest(GameTestHelper test) {
         var file = ServerQuestFile.INSTANCE;
-        int[] sizes = {12, 15, 15, 12, 15, 18, 12, 15, 15, 20, 15, 20, 15, 15};
+        int[] sizes = {12, 15, 15, 12, 15, 18, 12, 15, 15, 20, 15, 20, 15, 15, 24};
         var goals = FieldNotes.GOALS.values().iterator();
         for (int i = 0; i < sizes.length; ++i) {
             long id = 0x65AB000000000000L + ((long) (i + 1) << 32);

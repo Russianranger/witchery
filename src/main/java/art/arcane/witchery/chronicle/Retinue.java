@@ -109,7 +109,7 @@ final class Retinue {
         if (l.section == Ledger.Section.VAULT) { SoulReliquary.ledger(l); return; }
         var squad = squad(b);
         int used = spent(b, squad), max = command(b);
-        l.note("Command " + used + "/" + max, "Only promoted roles spend command. Nearest troops receive priority.");
+        l.note("Command " + used + "/" + max, "Pinned troop first, then nearest. Promotions spend command while in formation.");
         for (String formation : FORMATIONS)
             l.row((d.getString("formation").equals(formation) ? "★ " : "") + formation, "Order your nearby bound undead", formation, true, () -> {
                 d.putString("formation", formation);
@@ -122,7 +122,19 @@ final class Retinue {
         Role old = role(mob, b);
         String target = mob.getUUID().toString();
         l.note("Nearest • " + mob.getName().getString(), old == null ? "Unpromoted" : old.name());
-        if (old != null) CompanionCare.veteran(l, mob);
+        boolean pinned = d.hasUUID("leadTroop") && mob.getUUID().equals(d.getUUID("leadTroop"));
+        if (old != null) {
+            CompanionCare.veteran(l, mob);
+            l.row(pinned ? "Release priority" : "Prioritize nearest • " + old.cost + " command",
+                    "One promoted troop can take first command when deployed.", "lead" + target + pinned, true, () -> {
+                        if (pinned) d.remove("leadTroop"); else d.putUUID("leadTroop", mob.getUUID());
+                    });
+        }
+        for (var member : squad) {
+            var r = role(member, b);
+            if (r != null) l.note((d.hasUUID("leadTroop") && member.getUUID().equals(d.getUUID("leadTroop")) ? "★ " : "")
+                    + member.getName().getString(), r + " • " + r.cost + " command • " + (int)member.getHealth() + " health");
+        }
         l.row("Stand down", "Remove this troop’s promotion", "clear" + target, old != null, () -> mob.getPersistentData().remove("RetinueRole"));
         for (var role : Role.values()) {
             l.row(role + " • " + role.cost, role.gift + " • Soul Forge • " + role.cost + " iron ingots",
@@ -152,6 +164,10 @@ final class Retinue {
         String formation = b.data.getString("formation");
         if (formation.isEmpty() || b.active() != NECROMANCER || !b.available(NECROMANCER)) return;
         var members = squad(b);
+        if (b.data.hasUUID("leadTroop")) {
+            var priority = b.data.getUUID("leadTroop");
+            members.sort(Comparator.comparing(mob -> !priority.equals(mob.getUUID())));
+        }
         int left = command(b), i = 0;
         var enemy = formation.equals("Assault") && !members.isEmpty() ? foe(b) : null;
         for (var mob : members) {
@@ -169,9 +185,9 @@ final class Retinue {
                     case REAPER -> give(mob, DAMAGE_BOOST, 4);
                     case ARCHER -> { if (hostile) give(target, WEAKNESS, 3); }
                     case RUNNER -> give(mob, JUMP, 4);
-                    case CHAPLAIN -> { if (hostile) p.heal(1); }
+                    case CHAPLAIN -> { if (hostile) OracleBrew.restore(p, 1); }
                     case KNIGHT -> { give(mob, DAMAGE_BOOST, 4); give(mob, DAMAGE_RESISTANCE, 4); }
-                    case LICH -> members.forEach(ally -> ally.heal(1));
+                    case LICH -> members.forEach(ally -> OracleBrew.restore(ally, 1));
                 }
             }
             double theta = Math.PI * 2 * i / members.size();
@@ -196,7 +212,7 @@ final class Retinue {
         CompanionCare.accompany(b, pet, species, order);
         String collar = "collar_" + species;
         if (pet.getHealth() < pet.getMaxHealth() / 2 && b.data.getInt(collar) > 0) {
-            pet.heal(8);
+            OracleBrew.restore(pet, 8);
             b.data.putInt(collar, b.data.getInt(collar) - 1);
         }
         if (order.equals("Guard") || order.equals("Scout")) {

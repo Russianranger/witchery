@@ -1,0 +1,20 @@
+modLoader="javafml"
+loaderVersion="[52,)"
+license="All Rights Reserved"
+[[mods]]
+modId="witchery"
+version="$version"
+displayName="Witchery Standalone • Preview"
+description="A field preview of the 1.21.1 port. Use a fresh save."
+[[dependencies.witchery]]
+modId="forge"
+mandatory=true
+versionRange="[52.1.2,53)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.witchery]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.21.1,1.21.2)"
+ordering="NONE"
+side="BOTH"

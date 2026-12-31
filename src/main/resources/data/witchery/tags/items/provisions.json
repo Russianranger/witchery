@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:bread",
+    "minecraft:baked_potato",
+    "minecraft:cooked_beef",
+    {
+      "id": "farmersdelight:hamburger",
+      "required": false
+    }
+  ]
+}

@@ -33,7 +33,20 @@ import java.util.function.Supplier;
 public final class JadeCompat implements IWailaPlugin {
     @Override
     public void registerClient(IWailaClientRegistration registration) {
+        registration.registerBlockComponent(new StationHelp(), art.arcane.witchery.chronicle.EstateStation.class);
         registration.addRayTraceCallback(new DisguiseCallback(registration::blockAccessor, registration::entityAccessor));
+    }
+
+    private static final class StationHelp implements snownee.jade.api.IBlockComponentProvider {
+        public net.minecraft.resources.ResourceLocation getUid() {
+            return net.minecraft.resources.ResourceLocation.parse("witchery:estate_help");
+        }
+        public void appendTooltip(snownee.jade.api.ITooltip tooltip, BlockAccessor accessor,
+                                  snownee.jade.api.config.IPluginConfig config) {
+            if (WitcheryCommonConfig.ALLOW_MOD_INTEGRATION.get()
+                    && accessor.getBlockState().getBlock() instanceof art.arcane.witchery.chronicle.EstateStation estate)
+                tooltip.add(net.minecraft.network.chat.Component.literal(estate.useHint()));
+        }
     }
 
     private static final class DisguiseCallback implements JadeRayTraceCallback {

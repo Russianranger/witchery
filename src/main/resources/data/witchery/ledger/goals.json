@@ -1496,5 +1496,173 @@
     "title": "In harmony",
     "text": "Equip Kindred. Cast from two different wells within six seconds to trigger the chorus.",
     "trigger": ""
+  },
+  {
+    "chapter": "At the Crossroads",
+    "key": "sewn",
+    "title": "Stitches",
+    "text": "Sew a field charm.",
+    "trigger": ""
+  },
+  {
+    "chapter": "At the Crossroads",
+    "key": "pannier",
+    "title": "Cargo manifest",
+    "text": "Stow a plain stack on your broom.",
+    "trigger": ""
+  },
+  {
+    "chapter": "At the Crossroads",
+    "key": "flyHarvest",
+    "title": "Low pass",
+    "text": "Harvest a mature crop with a fitted broom.",
+    "trigger": ""
+  },
+  {
+    "chapter": "At the Crossroads",
+    "key": "invokePet",
+    "title": "A familiar voice",
+    "text": "Invoke a companion’s species ability.",
+    "trigger": ""
+  },
+  {
+    "chapter": "At the Crossroads",
+    "key": "friendCOVENS",
+    "title": "Circle of friends",
+    "text": "Reach five standing with Covens.",
+    "trigger": ""
+  },
+  {
+    "chapter": "At the Crossroads",
+    "key": "stillHour",
+    "title": "Still Hour",
+    "text": "Prepare Still Hour at a crystal ball after learning Frost.",
+    "trigger": ""
+  },
+  {
+    "chapter": "At the Crossroads",
+    "key": "shelter",
+    "title": "Before sunrise",
+    "text": "Land a direct Rimeglass splash on a zombie villager.",
+    "trigger": ""
+  },
+  {
+    "chapter": "At the Crossroads",
+    "key": "frostRim",
+    "title": "A careful measure",
+    "text": "Frost a cauldron rim with a bottle of Rimeglass.",
+    "trigger": ""
+  },
+  {
+    "chapter": "At the Crossroads",
+    "key": "localOrder",
+    "title": "Local knowledge",
+    "text": "Finish an assignment under Local affairs.",
+    "trigger": ""
+  },
+  {
+    "chapter": "At the Crossroads",
+    "key": "jobFARM",
+    "title": "Foreman • Farm",
+    "text": "Finish the farm assignment at the Witching Post.",
+    "trigger": ""
+  },
+  {
+    "chapter": "At the Crossroads",
+    "key": "jobFORESTRY",
+    "title": "Foreman • Forestry",
+    "text": "Finish the forestry assignment at the Witching Post.",
+    "trigger": ""
+  },
+  {
+    "chapter": "At the Crossroads",
+    "key": "jobSORT",
+    "title": "Foreman • Sort",
+    "text": "Finish the sort assignment at the Witching Post.",
+    "trigger": ""
+  },
+  {
+    "chapter": "At the Crossroads",
+    "key": "jobBREW",
+    "title": "Foreman • Brew",
+    "text": "Finish the brew assignment at the Witching Post.",
+    "trigger": ""
+  },
+  {
+    "chapter": "At the Crossroads",
+    "key": "jobTEND",
+    "title": "Foreman • Tend",
+    "text": "Finish the tend assignment at the Witching Post.",
+    "trigger": ""
+  },
+  {
+    "chapter": "At the Crossroads",
+    "key": "jobEXCAVATE",
+    "title": "Foreman • Excavate",
+    "text": "Finish the excavate assignment at the Witching Post.",
+    "trigger": ""
+  },
+  {
+    "chapter": "At the Crossroads",
+    "key": "jobMASONRY",
+    "title": "Foreman • Masonry",
+    "text": "Finish the masonry assignment at the Witching Post.",
+    "trigger": ""
+  },
+  {
+    "chapter": "At the Crossroads",
+    "key": "jobREPAIR",
+    "title": "Foreman • Repair",
+    "text": "Finish the repair assignment at the Witching Post.",
+    "trigger": ""
+  },
+  {
+    "chapter": "At the Crossroads",
+    "key": "jobALLOY",
+    "title": "Foreman • Alloy",
+    "text": "Finish the alloy assignment at the Witching Post.",
+    "trigger": ""
+  },
+  {
+    "chapter": "At the Crossroads",
+    "key": "winCURSE",
+    "title": "Village curse",
+    "text": "Accept and finish the village curse event before dawn.",
+    "trigger": ""
+  },
+  {
+    "chapter": "At the Crossroads",
+    "key": "winDEN",
+    "title": "Vampire den",
+    "text": "Accept and finish the vampire den event before dawn.",
+    "trigger": ""
+  },
+  {
+    "chapter": "At the Crossroads",
+    "key": "winBLIGHT",
+    "title": "Blighted farm",
+    "text": "Accept and finish the blighted farm event before dawn.",
+    "trigger": ""
+  },
+  {
+    "chapter": "At the Crossroads",
+    "key": "winCAMP",
+    "title": "Hobgoblin camp",
+    "text": "Accept and finish the hobgoblin camp event before dawn.",
+    "trigger": ""
+  },
+  {
+    "chapter": "At the Crossroads",
+    "key": "winBREACH",
+    "title": "Spirit breach",
+    "text": "Accept and finish the spirit breach event before dawn.",
+    "trigger": ""
+  },
+  {
+    "chapter": "At the Crossroads",
+    "key": "winRIVAL",
+    "title": "Rival circle",
+    "text": "Accept and finish the rival circle event before dawn.",
+    "trigger": ""
   }
 ]

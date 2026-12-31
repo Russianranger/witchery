@@ -66,11 +66,26 @@ final class Lineages {
         var b = l.b;
         var d = b.data;
         if (l.section == Ledger.Section.WEAVE) {
+            var belt = b.player.getItemBySlot(EquipmentSlot.LEGS);
+            if (belt.getItem() instanceof art.arcane.witchery.item.BarkBeltItem)
+                l.note("Bark Belt • graft " + art.arcane.witchery.item.BarkBeltItem.grade(belt) + "/3",
+                        art.arcane.witchery.item.BarkBeltItem.visibleCharges(b.player) + " charges • stand on natural ground to regrow. Graft at a powered altar.");
             ItemStack piece = chest(b);
             if (!(piece.getItem() instanceof ArmorItem)) { l.note("Equip chest armour", "Fit a lining at a Soul Forge."); return; }
             var tag = lining(b);
             if (tag != null) {
                 l.note(tag.getString("name") + " • growth " + tier(tag), "Shield " + tag.getInt("shield") + "/" + 4 * tier(tag));
+                if (Weave.BARK.title.equals(tag.getString("name"))) {
+                    int wait = b.remaining("wounded");
+                    l.note(wait > 0 ? "Recovering • " + wait + "s" : "Living Bark • root on foot",
+                            "Stand still to regrow. Combat interrupts growth for five seconds. Choose a habit at growth 5.");
+                    if (tier(tag) == 5) {
+                        boolean trail = tag.getBoolean("trail");
+                        l.row(trail ? "Walking bark" : "Deep roots", "Switch at the Soul Forge • walk for half recovery or root on soil for double.",
+                                "habit" + trail, Homestead.linked(b, EstateStation.Kind.SOUL_FORGE),
+                                () -> tag.putBoolean("trail", !trail));
+                    }
+                }
                 int cost = 1 << tier(tag);
                 l.row("Cultivate • " + cost + " amethyst shards", "Spend stored shield to grow. Requires a full shield and Soul Forge.",
                         "grow" + tag.getString("name") + tier(tag), tier(tag) < 5 && tag.getInt("shield") >= 4 * tier(tag)
@@ -119,6 +134,13 @@ final class Lineages {
             long wait = "Subjugate".equals(terms) ? 600 : "Loyal".equals(terms) ? 1800 : 1200;
             l.note(name.isEmpty() ? "No patron" : name + " • debt " + debt + "/3",
                     "Sign at a Binding Chamber. Each boon incurs a debt. Demon trades repay one.");
+            if (!name.isEmpty()) l.note("Local service • repay one debt on settlement", switch (name) {
+                case "EMBERS" -> "Burn a spirit offering during the commission.";
+                case "SOULS" -> "Settle a village watch.";
+                case "SECRETS" -> "Resolve a contract with Tracker or Oracle.";
+                case "DESIRE" -> "Deliver a courier parcel.";
+                default -> "Complete a storm commission.";
+            });
             for (var patron : Patron.values()) {
                 boolean signed = patron.name().equals(name);
                 String price = patron.fee.getDescription().getString();
@@ -181,7 +203,16 @@ final class Lineages {
         tag.putDouble("x", p.getX());
         tag.putDouble("y", p.getY());
         tag.putDouble("z", p.getZ());
-        if (rooted && b.remaining("wounded") == 0) charge(tag, 1);
+        if (b.remaining("wounded") > 0) return;
+        boolean trail = tier(tag) == 5 && tag.getBoolean("trail");
+        if (rooted) {
+            boolean soil = p.level().getBlockState(p.blockPosition().below()).is(net.minecraft.tags.BlockTags.DIRT);
+            charge(tag, FieldRules.bark(true, tier(tag) == 5, trail, soil, false));
+        } else if (trail && p.onGround() && !p.isPassenger() && !p.isFallFlying() && !p.getAbilities().flying) {
+            boolean step = tag.getBoolean("step");
+            tag.putBoolean("step", !step);
+            charge(tag, FieldRules.bark(false, true, true, false, step));
+        }
     }
     static void charge(CompoundTag tag, int amount) {
         tag.putInt("shield", Math.min(tier(tag) * 4, tag.getInt("shield") + amount));
@@ -213,7 +244,7 @@ final class Lineages {
         if (Weave.DREAM.title.equals(type)) give(b.player, INVISIBILITY, 2);
         if (Weave.SILK.title.equals(type)) give(attacker, MOVEMENT_SLOWDOWN, 3);
         if (Weave.MOON.title.equals(type)) give(b.player, MOVEMENT_SPEED, 3);
-        if (Weave.BLOOD.title.equals(type) && absorbed >= 3) b.player.heal(1);
+        if (Weave.BLOOD.title.equals(type) && absorbed >= 3) OracleBrew.restore(b.player, 1);
     }
     static void hit(Chronicle b, LivingEntity target) {
         var p = b.player;
@@ -235,7 +266,7 @@ final class Lineages {
                 case ALPHA -> {
                     for (var wolf : p.level().getEntitiesOfClass(Wolf.class, p.getBoundingBox().inflate(16),
                             w -> p.getUUID().equals(w.getOwnerUUID()))) {
-                        wolf.heal(4);
+                        OracleBrew.restore(wolf, 4);
                         give(wolf, DAMAGE_BOOST, 10);
                     }
                 }

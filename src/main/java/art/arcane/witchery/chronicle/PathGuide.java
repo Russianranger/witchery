@@ -85,7 +85,7 @@ public final class PathGuide {
         pages.add(page("Finish the wand", "Tracker outlines enemies. Rime slows them. Both need direct hits on ordinary hostile mobs. Lodestone adds four blocks to Accio’s pickup radius. Warden doubles Protego and Flagrate reach.",
                 "Try Compass, Stillwater and Lodestone on salvage trips. Swift, Comet and Rime suit pursuits."));
         pages.add(page("The field ledger", "Open your Field Grimoire and press Ledger. Search a section or scroll to turn pages. Hover over an entry for its requirements.",
-                "Field notes records 199 goals. Use plain ingredients in your main inventory. Press Book to return to the grimoire."));
+                "Field Notes tracks " + FieldNotes.GOALS.size() + " goals. Use plain ingredients in your main inventory. Press Book to return to the grimoire."));
         pages.add(page("A place to gather", "Lay three smooth stone across the bottom row. Place a campfire between two amethyst shards and a brick above it.",
                 "Use the grimoire on this Hearth. Link other stations the same way within 16 blocks. A redstone signal pauses work."));
         pages.add(page("A witch’s duties", "Bind a familiar, fulfil a witch’s request and choose a duty in Coven. A Warden needs only a linked Hearth.",

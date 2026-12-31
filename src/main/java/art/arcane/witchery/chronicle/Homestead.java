@@ -108,6 +108,20 @@ final class Homestead {
                 "bread", home && food + amount <= (granary ? 128 : 32), () -> {
                     if (l.pay(Items.BREAD, 1)) d.putInt("provisions", food + amount);
                 });
+        boolean bin = d.getBoolean("storeGoods");
+        int price = 50 - (linked(b, GRAND_ALTAR) ? 10 : 0) - ("Shadow".equals(d.getString("doctrine")) ? 10 : 0);
+        String status = !home ? "Return to your Hearth" : food == 0 ? "Out of provisions"
+                : p.level().hasNeighborSignal(BlockPos.of(d.getLong(COVENANT_HEARTH.id()))) ? "Paused by redstone"
+                : "Next shift in " + b.remaining("nextShift") + "s";
+        l.row(bin ? "Store goods at Hearth" : "Deliver to inventory", status + " • " + price +
+                        " power per worker. Toggle storage. Bins reserve 8 free spaces per shift.", "stock" + bin, home,
+                () -> d.putBoolean("storeGoods", !bin));
+        for (var duty : Duty.values()) {
+            String key = "goods_" + duty;
+            int qty = d.getInt(key);
+            if (qty > 0) l.row("Collect • " + duty + " " + qty + "/64", duty.goods().getDescription().getString(),
+                    key + qty, home, () -> { d.remove(key); l.give(duty.goods(), qty); });
+        }
         boolean reserve = d.getBoolean("reserve");
         l.row("Power priority • " + (reserve ? "Defence" : "Labour"),
                 "Switch priority. Defence keeps the last 500 power for wards.", "priority" + reserve, home,
@@ -201,7 +215,8 @@ final class Homestead {
             String name = CovenWitch.memberName(p, (offset + i) % count);
             var m = worker(b, name);
             var job = duty(m);
-            if (job == null || m.contains("returns") || !linked(b, job.station) || altar.power() < cost + reserve
+            if (job == null || (d.getBoolean("storeGoods") && d.getInt("goods_" + job) > 56)
+                    || m.contains("returns") || !linked(b, job.station) || altar.power() < cost + reserve
                     || !altar.consumePower(cost)) continue;
             d.putLong("nextShift", b.clock() + 1200);
             d.putInt("priority", (offset + i + 1) % count);
@@ -213,13 +228,15 @@ final class Homestead {
             int amount = 1 + (xp >= 12 ? 1 : 0) + (rank(b) == 6 ? 1 : 0);
             if (trait(name) == 0 && xp == 24) amount++;
             if ("Nature".equals(doctrine) && job.station == GREENHOUSE) amount *= 2;
-            ItemHandlerHelper.giveItemToPlayer(p, new net.minecraft.world.item.ItemStack(job.goods(), amount));
+            if (d.getBoolean("storeGoods")) d.putInt("goods_" + job, d.getInt("goods_" + job) + amount);
+            else ItemHandlerHelper.giveItemToPlayer(p, new net.minecraft.world.item.ItemStack(job.goods(), amount));
             if (job == Duty.WARDEN) PathPerks.give(p, MobEffects.DAMAGE_RESISTANCE, 15);
             if (job == Duty.BEASTKEEPER) {
                 var pet = art.arcane.witchery.familiar.FamiliarBinding.nearby(p);
-                if (pet != null) pet.heal(6);
+                if (pet != null) OracleBrew.restore(pet, 6);
             }
             if ("Flame".equals(doctrine)) PathPerks.give(p, MobEffects.DIG_SPEED, 20);
+            LocalAffairs.shift(b, job);
             FieldNotes.mark(b, "work");
         }
     }

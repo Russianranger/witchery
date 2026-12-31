@@ -92,6 +92,9 @@ public final class WitchesCauldronBlock extends BaseEntityBlock {
             }
             return InteractionResult.PASS;
         }
+        if (player instanceof ServerPlayer server && !held.isEmpty()
+                && level.getBlockEntity(pos) instanceof WitchesCauldronBlockEntity pot && pot.measure(server, hand))
+            return InteractionResult.CONSUME;
         boolean waterBottle = BrewingContainers.isWaterBottle(held);
         boolean emptyBucket = held.is(Items.BUCKET);
         if (waterBottle || emptyBucket || held.is(Items.WATER_BUCKET) || held.getItem() instanceof BrewBucketItem) {
