@@ -163,7 +163,10 @@ public final class PathPerks {
 
     public static int merchantPercent(ServerPlayer player) {
         var build = build(player, Path.DEMONOLOGIST);
-        return build == null || build.rank() < 2 ? 0 : build.knows(HAMMER) ? 20 : 10;
+        var book = active(player, Path.DEMONOLOGIST);
+        int extra = book != null && (Retinue.has(book, "Broker") || book.remaining("pactEnd") > 0
+                && "DESIRE".equals(book.data.getString("patron"))) ? 5 : 0;
+        return extra + (build == null || build.rank() < 2 ? 0 : build.knows(HAMMER) ? 20 : 10);
     }
 
     public static long spellWait(ServerPlayer player, long normal) {
@@ -178,6 +181,10 @@ public final class PathPerks {
 
     public static void bargain(ServerPlayer player) {
         var book = active(player, Path.DEMONOLOGIST);
-        if (book != null && !player.getAbilities().instabuild) book.train(Path.DEMONOLOGIST);
+        if (book != null && !player.getAbilities().instabuild) {
+            book.train(Path.DEMONOLOGIST);
+            Lineages.repay(book);
+            FieldNotes.mark(book, "trade");
+        }
     }
 }

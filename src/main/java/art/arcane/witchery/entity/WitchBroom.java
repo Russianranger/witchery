@@ -45,6 +45,7 @@ public final class WitchBroom extends Entity {
     private double acceleration = INITIAL_ACCELERATION;
     private ItemStack equipment = ItemStack.EMPTY;
     private Fitting shaft, brush, charm;
+    private boolean tandem;
     private boolean owlRider;
     private boolean soaringRider;
     private int interpolationTicks;
@@ -79,6 +80,64 @@ public final class WitchBroom extends Entity {
         brush = Socket.BRUSH.on(equipment);
         charm = Socket.CHARM.on(equipment);
         setBrushColor(BroomItem.brushColor(stack));
+    }
+
+    /** The saddle and pannier share one space. Cargo stays inside the actual equipped stack. */
+    public boolean pilotedBy(ServerPlayer player) {
+        var state = getPersistentData();
+        return isAlive() && getFirstPassenger() == player && state.hasUUID("BroomKeeper")
+                && state.getUUID("BroomKeeper").equals(player.getUUID());
+    }
+
+    public boolean tandem() { return tandem; }
+
+    public boolean setTandem(ServerPlayer player, boolean enable) {
+        if (!pilotedBy(player) || !cargo().isEmpty() || getPassengers().size() > 1) return false;
+        tandem = enable;
+        return true;
+    }
+
+    public ItemStack cargo() {
+        var bag = equipment.getTagElement("WitcheryPannier");
+        return bag == null ? ItemStack.EMPTY : ItemStack.of(bag);
+    }
+
+    public boolean transfer(ServerPlayer player, ItemStack offered) {
+        if (!pilotedBy(player) || tandem || getPassengers().size() != 1 || player.isSpectator()) return false;
+        var goods = cargo();
+        if (!goods.isEmpty()) {
+            equipment.removeTagKey("WitcheryPannier");
+            net.minecraftforge.items.ItemHandlerHelper.giveItemToPlayer(player, goods);
+        } else {
+            if ((offered != player.getOffhandItem() && offered != player.getMainHandItem())
+                    || offered.isEmpty() || offered.hasTag() || !offered.isStackable()
+                    || !offered.getItem().canFitInsideContainerItems()
+                    || offered.getCapability(net.minecraftforge.common.capabilities.ForgeCapabilities.ITEM_HANDLER).isPresent()
+                    || offered.serializeNBT().contains("ForgeCaps")) return false;
+            if (equipment.isEmpty()) equipment = getPickResult();
+            equipment.getOrCreateTag().put("WitcheryPannier", offered.save(new CompoundTag()));
+            offered.setCount(0);
+            player.getInventory().setChanged();
+        }
+        return true;
+    }
+
+    @Override protected boolean canAddPassenger(Entity guest) {
+        if (!isVehicle()) return super.canAddPassenger(guest);
+        if (!tandem || getPassengers().size() != 1 || !(getFirstPassenger() instanceof ServerPlayer pilot)
+                || !pilotedBy(pilot) || !cargo().isEmpty()) return false;
+        return guest instanceof ServerPlayer visitor && !visitor.isSpectator()
+                || guest == FamiliarBinding.nearby(pilot);
+    }
+
+    @Override protected void positionRider(Entity passenger, Entity.MoveFunction move) {
+        if (passenger == getFirstPassenger()) {
+            super.positionRider(passenger, move);
+        } else if (hasPassenger(passenger)) {
+            var offset = new Vec3(0, 0, -0.92).yRot(-getFirstPassenger().getYRot() * Mth.DEG_TO_RAD);
+            move.accept(passenger, getX() + offset.x,
+                    getY() + getPassengersRidingOffset() + passenger.getMyRidingOffset(), getZ() + offset.z);
+        }
     }
 
     public void setBrushColor(int color) {
@@ -118,7 +177,7 @@ public final class WitchBroom extends Entity {
     @Override
     protected void addPassenger(Entity passenger) {
         super.addPassenger(passenger);
-        if (passenger instanceof ServerPlayer rider) {
+        if (passenger == getFirstPassenger() && passenger instanceof ServerPlayer rider) {
             owlRider = FamiliarBinding.hasBroomMastery(rider);
             soaringRider = InfusedBrews.hasSoaring(rider);
         }
@@ -126,14 +185,27 @@ public final class WitchBroom extends Entity {
 
     @Override
     protected void removePassenger(Entity passenger) {
+        boolean pilot = passenger == getFirstPassenger();
         super.removePassenger(passenger);
+        if (pilot) {
+            tandem = false;
+            if (isVehicle()) ejectPassengers();
+        }
         if (charm == DOWN_CHARM && passenger instanceof ServerPlayer player && player.isAlive())
             player.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 120, 0, false, false));
     }
 
     @Override
     public InteractionResult interact(Player player, InteractionHand hand) {
-        if (isVehicle() || !isAlive()) return InteractionResult.PASS;
+        if (!isAlive()) return InteractionResult.PASS;
+        if (isVehicle()) {
+            if (hand != InteractionHand.MAIN_HAND || player.isSecondaryUseActive() || player.isPassenger()
+                    || !player.getMainHandItem().isEmpty()) return InteractionResult.PASS;
+            return level().isClientSide ? InteractionResult.SUCCESS
+                    : player.startRiding(this) ? InteractionResult.CONSUME : InteractionResult.PASS;
+        }
+        if (!level().isClientSide && !cargo().isEmpty() && getPersistentData().hasUUID("BroomKeeper")
+                && !getPersistentData().getUUID("BroomKeeper").equals(player.getUUID())) return InteractionResult.FAIL;
         if (hand == InteractionHand.MAIN_HAND && player.isShiftKeyDown() && player.getMainHandItem().isEmpty()
                 && !player.isSpectator() && player.mayBuild() && level().mayInteract(player, blockPosition())) {
             if (!level().isClientSide) {
@@ -232,6 +304,8 @@ public final class WitchBroom extends Entity {
         if (tickCount % 100 == 0 && passenger instanceof ServerPlayer rider) soaringRider = InfusedBrews.hasSoaring(rider);
         if (charm != null && tickCount % 20 == 0 && passenger instanceof ServerPlayer rider && rider.isAlive())
             assist(rider);
+        if (tickCount % 20 == 0 && passenger instanceof ServerPlayer pilot && pilotedBy(pilot))
+            art.arcane.witchery.chronicle.Skycraft.flight(pilot, this, charm);
         fly(passenger);
         pushNearbyBrooms(passenger);
     }
@@ -308,6 +382,7 @@ public final class WitchBroom extends Entity {
         if (shaft == HARE_SHAFT) speedLimit *= 0.8;
         if (shaft == SWALLOW_SHAFT) speedLimit *= 0.9;
         if (skimming) speedLimit *= 1.2;
+        if (getPassengers().size() > 1 || equipment.getTagElement("WitcheryPannier") != null) speedLimit *= 0.75;
         double speed = velocity.horizontalDistance();
         if (speed > speedLimit) {
             velocity = velocity.scale(speedLimit / speed);
@@ -356,12 +431,14 @@ public final class WitchBroom extends Entity {
 
     @Override
     protected void addAdditionalSaveData(CompoundTag tag) {
+        if (tandem && getPassengers().size() > 1) tag.putBoolean("WitcheryTandem", true);
         if (!equipment.isEmpty()) tag.put("WorkshopBroom", equipment.save(new CompoundTag()));
         if (brushColor() >= 0) tag.putByte(BroomItem.BRUSH_COLOR, (byte) brushColor());
     }
 
     @Override
     protected void readAdditionalSaveData(CompoundTag tag) {
+        tandem = tag.getBoolean("WitcheryTandem");
         if (tag.contains("WorkshopBroom", Tag.TAG_COMPOUND)) equip(ItemStack.of(tag.getCompound("WorkshopBroom")));
         if (tag.contains(BroomItem.BRUSH_COLOR, Tag.TAG_ANY_NUMERIC)) setBrushColor(tag.getByte(BroomItem.BRUSH_COLOR));
         if (!hasCustomName() && !tag.getString("CustomName").isEmpty()) {

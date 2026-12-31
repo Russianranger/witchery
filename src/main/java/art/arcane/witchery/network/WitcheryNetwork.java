@@ -32,6 +32,7 @@ import net.minecraftforge.network.NetworkEvent;
 import net.minecraftforge.network.NetworkRegistry;
 import net.minecraftforge.network.PacketDistributor;
 import art.arcane.witchery.chronicle.FieldGrimoire;
+import art.arcane.witchery.chronicle.Ledger;
 import net.minecraftforge.network.simple.SimpleChannel;
 import net.minecraftforge.fml.DistExecutor;
 import org.jetbrains.annotations.Nullable;
@@ -50,7 +51,7 @@ import java.util.function.Function;
 import java.util.function.Supplier;
 
 public final class WitcheryNetwork {
-    private static final String PROTOCOL_VERSION = "109S";
+    private static final String PROTOCOL_VERSION = "110S";
     private static final int MAX_USERNAME_LENGTH = 64;
     private static final int MAX_PLAYER_SKIN_LENGTH = 256;
     private static final int MAX_MARKUP_CHAPTER_LENGTH = 32;
@@ -216,13 +217,35 @@ public final class WitcheryNetwork {
                     runClient(() -> art.arcane.witchery.client.GrimoireScreen.show(message));
                     context.get().setPacketHandled(true);
                 }).add();
-        CHANNEL.messageBuilder(FieldGrimoire.Request.class, discriminator, NetworkDirection.PLAY_TO_SERVER)
+        CHANNEL.messageBuilder(FieldGrimoire.Request.class, discriminator++, NetworkDirection.PLAY_TO_SERVER)
                 .encoder(FieldGrimoire.Request::write)
                 .decoder(FieldGrimoire.Request::read)
                 .consumerMainThread((message, context) -> {
                     message.handle(context.get().getSender());
                     context.get().setPacketHandled(true);
                 }).add();
+        CHANNEL.messageBuilder(Ledger.View.class, discriminator++, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(Ledger.View::write)
+                .decoder(Ledger.View::read)
+                .consumerMainThread((message, context) -> {
+                    runClient(() -> art.arcane.witchery.client.LedgerScreen.show(message));
+                    context.get().setPacketHandled(true);
+                }).add();
+        CHANNEL.messageBuilder(Ledger.Request.class, discriminator, NetworkDirection.PLAY_TO_SERVER)
+                .encoder(Ledger.Request::write)
+                .decoder(Ledger.Request::read)
+                .consumerMainThread((message, context) -> {
+                    message.handle(context.get().getSender());
+                    context.get().setPacketHandled(true);
+                }).add();
+    }
+
+    public static void sendLedger(ServerPlayer player, Ledger.View page) {
+        CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), page);
+    }
+
+    public static void requestLedger(Ledger.Request request) {
+        CHANNEL.sendToServer(request);
     }
 
     public static void sendGrimoire(ServerPlayer player, FieldGrimoire.Page page) {

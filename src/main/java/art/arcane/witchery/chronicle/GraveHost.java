@@ -98,6 +98,12 @@ public final class GraveHost {
                 || owner.isAlliedTo(victim) || victim.isAlliedTo(owner) || !bound(owner, minion)
                 || victim.level() != owner.level() || victim.distanceToSqr(owner) > 24 * 24) return;
         var book = PathPerks.active(owner, NECROMANCER);
-        if (book != null) book.train(NECROMANCER);
+        if (book != null) {
+            book.train(NECROMANCER);
+            if (Retinue.role(minion, book) != null && !CreatureAlignment.boss(victim)) {
+                var tag = minion.getPersistentData();
+                tag.putInt("HostKills", Math.min(24, tag.getInt("HostKills") + 1));
+            }
+        }
     }
 }

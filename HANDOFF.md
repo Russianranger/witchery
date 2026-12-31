@@ -1,21 +1,62 @@
 # Witchery Chronicle development handoff
 
-Updated 30 December 2026 · [Player guide](docs/CHRONICLE.md) · [Visual talent trees](docs/Witchery-Seven-Paths-Guide.pdf) · [Craft to Exile configuration](pack/cte2-2.1.4/config)
+Updated 30 December 2026 · [Player guide](docs/CHRONICLE.md) · [Field ledger](docs/LEDGER.md) · [Flight, fieldwork and spirit paths](docs/SKYCRAFT.md) · [Visual talent trees](docs/Witchery-Seven-Paths-Guide.pdf)
 
 ## Start here
 
-**Chronicle 7 standalone** runs on Minecraft 1.20.1, Forge 47.4.10 and Java 17. This branch uses the local profile, standard player damage and the Field Grimoire journal. No external RPG, quest mod or pack overlay is needed. Use the [expedition guide](docs/EXPEDITIONS.md) and the [standalone field guide](docs/CHRONICLE.md). The shared PDF covers original talent trees. RPG levels and pack quests in it do not apply to standalone.
+**Chronicle 8 standalone** runs on Minecraft 1.20.1, Forge 47.4.10 and Java 17. Install only the standalone JAR in `mods` on both sides. The built-in journal uses the local profile. This edition uses Forge combat and has no RPG-level checks, pack dependencies or external configuration to install. Ignore the level gates and FTB chapter instructions in the original illustrated guide.
 
-| Edition | Branch | Version | Channel |
+| Edition | Branch | Version | Network channel |
 | --- | --- | --- | --- |
-| Craft to Exile 2 | `feature/supernatural-progression` | `1.0.9-chronicle.7` | 109 |
-| Standalone | `feature/standalone-witchery` | `1.0.9-standalone.7` | 109S |
+| Craft to Exile 2 | `feature/supernatural-progression` | `1.1.0-chronicle.8` | 110 |
+| Standalone | `feature/standalone-witchery` | `1.1.0-standalone.8` | 110S |
 
-The other branch carries the shared mechanics and retains the original two optional FTB chapters. The standalone branch follows it with a local-only character adapter, normal combat, independent packaging and standalone instructions. Future shared fixes should land on the pack branch first. Bring them into standalone while retaining its adapters, channel, journal and packager. Keep client and server on one edition. Back up the complete world before testing. RPG and local profiles stay separate.
+These are private test builds. Keep the client and server on one matching edition. Back up the complete instance and world. Replace the old JAR and start with a fresh survival world. Never load both editions together. To roll back an upgraded save, restore the full backup. The two profiles do not migrate into one another.
 
-Start in a disposable survival world. Combine a book, ink sac, feather and wheat seeds, open the Field Grimoire, break three mature witch crops and seal the first Journey page. The Chronicle starts a local profile on the first use of the grimoire. Night challenges require a second opt-in. Hostile patrols and summons require explicit consent on Nights page 2 after sealing Chalk and flame. All added gameplay runs locally with no external service or account.
+Combine a book, ink sac, feather and wheat seeds. Open **Field Grimoire → Ledger**. Test the first shift in the [field ledger](docs/LEDGER.md#your-first-shift), including a pause with redstone. Open Field notes and search for **Reward** to see chapter progress. For the campaign, break three mature witch crops and seal the first Journey page. Nights and hostile patrols require separate consent. Replace the seeds with an amethyst shard to make **Witchcraft: The Seven Paths**. Its new entries start on page 52, keeping the first 51 pages in place.
 
-Make **Witchcraft: The Seven Paths** with a book, ink sac, feather and amethyst shard. Your journal is in the Field Grimoire. Once you have 15 mature Hedge Witch harvests, make a branch choice in Talents. Local players do not need RPG levels for studies, campaign seals, watch bosses or charts.
+## Chronicle 8 release notes
+
+This build brings the proposed systems together in one milestone. The shared code is in [chronicle](src/main/java/art/arcane/witchery/chronicle). Land shared updates on the pack branch first, then bring them across with the standalone adapters, protocol, guide and packaging intact.
+
+| Area | Where to look and what to preserve |
+| --- | --- |
+| Journal | Ledger, LedgerScreen and WitcheryNetwork. The server rebuilds available actions for the current book, profile and conditions. The list, search and wheel all use those same actions. Profile state remains under `PlayerPersisted.WitcheryChronicleV1`. |
+| Homestead | EstateStation, Homestead and ClanWork. Twelve linked stations, six coven ranks, four doctrines and eight jobs use the base mod’s recruited witches. The roster belongs to the player. Duty, skill, provisions and loyalty live on the current character. Work requires nearby loaded stations and a present keeper. |
+| Rituals and combat | RitualStudy estimates offerings and power. RiteHeartBlockEntity still decides whether a rite succeeds. Witchcraft and Threadcraft add lunar and sky seals, greenhouse infusions, monster hexes and personal charms. Ward and WardField change the head on an existing Gravewatch while keeping its investment. Lineages attaches a rechargeable lining to chest armour. |
+| Companions | Retinue, CompanionCare, GraveHost and SoulReliquary. Seven familiar species have paired specialties. Ten undead promotions share a local command budget. Service and plating travel with the troop. Recovering a lost seal rotates the valid key and preserves timed expiry. |
+| Equipment and labour | Skycraft, WitchBroom, MysticBranchItem and ClanWork add passengers or cargo, charm modes, eight glyph slots, paired signs and nine additional jobs. Flight harvesting uses block-breaking permissions. The foreman charges supplies and keeps its cooldown. |
+| Supernatural paths | Lineages and Sanctum cover blood reserves, wolf dens and patron terms. Adventures and Crossroads use standing, opt-in events and temporary sites. The Observatory forecasts the rotation. Hostile champions also need patrol consent. |
+| Expeditions | Beyond, DreamBounties, Adventures and NightAdversary cover spirit memories, temporary sanctuary benefits, repeat Mirror circuits, Torment endurance and three legendary fights. Circuits use changing objectives and affixes in a cleared Mirror room. The champions reuse the adversary entity and renderer. Event sites do not generate permanent settlements. |
+
+### Quest maintenance
+
+Both editions ship 199 field notes across 13 new chapters with a once-per-character prize in the Ledger. The optional pack overlay includes those chapters, the eight Journey seals and the 28 talent decisions. FTB observes advancement history, which can be shared by slots or teammates. It does not grant the Ledger rewards. Standalone ships zero overlay files.
+
+Edit [the catalogue](tools/ledger_quests.py), then run `python3 tools/ledger_quests.py --write` and check the resulting diff. Keep existing chapter and goal order stable. FTB IDs use their positions, and a prize key uses the first goal of its chapter. Changing a stored key requires an explicit migration. The packager checks all generated resources, station recipes, models, links and the edition version.
+
+### Local verification
+
+Run Java 17 with Gradle 8.8. The tested builds used separate local work directories and cached ForgeGradle 6.0.54 and MixinGradle 0.7.38. The installable JARs were reobfuscated from the standard projects on Forge 47.4.10. The selected pack integration server used 47.4.23.
+
+```sh
+python3 tools/ledger_quests.py
+./gradlew --offline -PwitcheryGameTestGroup=chronicle runGameTestServer jar reobfJar compileClientTestJava -x downloadAssets
+./gradlew --offline -PwitcheryClientChecks runClient -x downloadAssets
+python3 tools/pack_chronicle.py --jar build/libs/witchery-1.1.0-standalone.8.jar --bundle
+```
+
+- Both focused GameTest suites passed 59 of 59. Coverage includes stale profiles, seal costs, chapter prizes, overlapping ritual offerings, redstone pauses, paid shifts, lost reliquaries, stored veterans, armour growth and bounded rewards.
+- Both Forge development clients passed the automated journal and workshop checks on a virtual display. The checks exercise the index, filtered notes, wheel selection, server reply, talent reference and both benches. The offline development environment logged icon and account-key warnings.
+- On the pack branch, use `python3 tools/cte_smoke.py /path/to/cte-instance --offline` with an installed 2.1.4 copy. The selected 16-mod fixture passed 70 of 70 tests, including the shared tests. FTB loaded 15 chapters and 235 quests. The fixture checks the advancement targets, RPG character isolation, combat, wards and dimensions. It omits the rest of the pack. Mine and Slash logged a missing client-only `PlayerAnimMixin` target on the dedicated test server, which continued to load and run combat tests.
+- Still to playtest are the full 407-entry pack client, an upgraded copy of an existing world, two real players with different permissions and long campaigns. Check passenger disconnects, inventory transfers, seal recovery across saves, chapter pacing and endgame damage before publishing.
+
+| Verified private build | SHA-256 |
+| --- | --- |
+| `witchery-1.1.0-standalone.8.jar` | `f99d78da973830f7fe660c110b2a8944bc1292a3290e483f3a8598afb534ec32` |
+| `witchery-1.1.0-standalone.8-test.zip` | `6fe1a119f5218b9f8ca440c370be2fa6406299650a0645e30ea0ce3cce89ab76` |
+
+The following sections record earlier milestones. Use the versions, checksums and installation instructions above for Chronicle 8.
 
 ## Chronicle 7 workshop
 

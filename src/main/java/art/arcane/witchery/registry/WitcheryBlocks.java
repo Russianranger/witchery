@@ -105,6 +105,12 @@ import java.util.Map;
 
 public final class WitcheryBlocks {
     public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, Witchery.MODID);
+    public static final Map<String, RegistryObject<Block>> ESTATE = new LinkedHashMap<>();
+    static {
+        for (var kind : art.arcane.witchery.chronicle.EstateStation.Kind.values()) {
+            ESTATE.put(kind.id(), BLOCKS.register(kind.id(), () -> new art.arcane.witchery.chronicle.EstateStation(kind)));
+        }
+    }
     public static final RegistryObject<Block> BROOM_BENCH = BLOCKS.register("broom_bench", () -> new WorkshopBlock(Fitting.Tool.BROOM));
     public static final RegistryObject<Block> WAND_TABLE = BLOCKS.register("wand_table", () -> new WorkshopBlock(Fitting.Tool.WAND));
     public static final RegistryObject<Block> GRAVEWATCH = BLOCKS.register("gravewatch",

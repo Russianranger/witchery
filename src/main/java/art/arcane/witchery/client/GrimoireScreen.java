@@ -52,6 +52,8 @@ public final class GrimoireScreen extends Screen {
             options[i] = button(12 + i * 141, 151, 135, "",
                     () -> request(4, page.index(), page.command(side)));
         }
+        button(106, 4, 54, "Ledger", () -> WitcheryNetwork.requestLedger(
+                new art.arcane.witchery.chronicle.Ledger.Request(0, "", ""))).setHeight(18);
         button(8, 181, 36, "<", () -> turn(-1));
         button(256, 181, 36, ">", () -> turn(1));
         action = button(48, 181, 148, "", () -> request(page.tab(), page.index(), page.command(-1)));

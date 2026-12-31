@@ -57,6 +57,7 @@ public final class BroomItem extends Item {
             ItemStack stack = context.getItemInHand();
             if (stack.hasCustomHoverName()) broom.setCustomName(stack.getHoverName());
             broom.equip(stack);
+            broom.getPersistentData().putUUID("BroomKeeper", player.getUUID());
             if (!level.addFreshEntity(broom)) return InteractionResult.FAIL;
             if (!player.getAbilities().instabuild) stack.shrink(1);
         }

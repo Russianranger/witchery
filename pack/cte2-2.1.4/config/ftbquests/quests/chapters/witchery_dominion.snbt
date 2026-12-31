@@ -1,0 +1,221 @@
+{
+	filename: "witchery_dominion"
+	group: "5F2CCE8075FCC994"
+	icon: "minecraft:skeleton_skull"
+	id: "65AB000800000000"
+	order_index: 49
+	quest_links: [ ]
+	quests: [
+		{
+			description: ["Carry Spectral Dust in your main inventory after opening the Field Grimoire."]
+			icon: "witchery:spectral_dust"
+			id: "65AB000800010001"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/carry_spectral_dust"
+				criterion: ""
+				id: "65AB000800020001"
+				type: "advancement"
+			}]
+			title: "Spectral Dust"
+			x: 0.00d
+			y: 0.00d
+		}
+		{
+			description: ["Carry Graveyard Dust in your main inventory after opening the Field Grimoire."]
+			icon: "witchery:graveyard_dust"
+			id: "65AB000800010002"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/carry_graveyard_dust"
+				criterion: ""
+				id: "65AB000800020002"
+				type: "advancement"
+			}]
+			title: "Graveyard Dust"
+			x: 2.00d
+			y: 0.00d
+		}
+		{
+			description: ["Carry Gravewatch in your main inventory after opening the Field Grimoire."]
+			icon: "witchery:gravewatch"
+			id: "65AB000800010003"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/carry_gravewatch"
+				criterion: ""
+				id: "65AB000800020003"
+				type: "advancement"
+			}]
+			title: "Gravewatch"
+			x: 4.00d
+			y: 0.00d
+		}
+		{
+			description: ["Carry Soul Reliquary in your main inventory after opening the Field Grimoire."]
+			icon: "witchery:soul_reliquary"
+			id: "65AB000800010004"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/carry_soul_reliquary"
+				criterion: ""
+				id: "65AB000800020004"
+				type: "advancement"
+			}]
+			title: "Soul Reliquary"
+			x: 6.00d
+			y: 0.00d
+		}
+		{
+			description: ["Defeat hostile undead 1 times on one character."]
+			icon: "minecraft:skeleton_skull"
+			id: "65AB000800010005"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/undead1"
+				criterion: ""
+				id: "65AB000800020005"
+				type: "advancement"
+			}]
+			title: "Defeat hostile undead × 1"
+			x: 8.00d
+			y: 0.00d
+		}
+		{
+			description: ["Defeat hostile undead 10 times on one character."]
+			icon: "minecraft:skeleton_skull"
+			id: "65AB000800010006"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/undead10"
+				criterion: ""
+				id: "65AB000800020006"
+				type: "advancement"
+			}]
+			title: "Defeat hostile undead × 10"
+			x: 0.00d
+			y: 2.00d
+		}
+		{
+			description: ["Defeat hostile undead 30 times on one character."]
+			icon: "minecraft:skeleton_skull"
+			id: "65AB000800010007"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/undead30"
+				criterion: ""
+				id: "65AB000800020007"
+				type: "advancement"
+			}]
+			title: "Defeat hostile undead × 30"
+			x: 2.00d
+			y: 2.00d
+		}
+		{
+			description: ["Defeat hostile undead 60 times on one character."]
+			icon: "minecraft:skeleton_skull"
+			id: "65AB000800010008"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/undead60"
+				criterion: ""
+				id: "65AB000800020008"
+				type: "advancement"
+			}]
+			title: "Defeat hostile undead × 60"
+			x: 4.00d
+			y: 2.00d
+		}
+		{
+			description: ["Use a Field Grimoire on your Soul Forge at the homestead."]
+			icon: "minecraft:skeleton_skull"
+			id: "65AB000800010009"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/soul_forge"
+				criterion: ""
+				id: "65AB000800020009"
+				type: "advancement"
+			}]
+			title: "Soul Forge"
+			x: 6.00d
+			y: 2.00d
+		}
+		{
+			description: ["Capture an eligible bound undead with an empty Soul Reliquary."]
+			icon: "minecraft:skeleton_skull"
+			id: "65AB00080001000A"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/seal"
+				criterion: ""
+				id: "65AB00080002000A"
+				type: "advancement"
+			}]
+			title: "One soul, one seal"
+			x: 8.00d
+			y: 2.00d
+		}
+		{
+			description: ["Use Pack host with free reliquaries near your bound undead."]
+			icon: "minecraft:skeleton_skull"
+			id: "65AB00080001000B"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/pack"
+				criterion: ""
+				id: "65AB00080002000B"
+				type: "advancement"
+			}]
+			title: "Travelling crypt"
+			x: 0.00d
+			y: 4.00d
+		}
+		{
+			description: ["Select a formation under Undead host."]
+			icon: "minecraft:skeleton_skull"
+			id: "65AB00080001000C"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/formation"
+				criterion: ""
+				id: "65AB00080002000C"
+				type: "advancement"
+			}]
+			title: "Close ranks"
+			x: 2.00d
+			y: 4.00d
+		}
+		{
+			description: ["Promote your nearest bound undead at the Soul Forge."]
+			icon: "minecraft:skeleton_skull"
+			id: "65AB00080001000D"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/promote"
+				criterion: ""
+				id: "65AB00080002000D"
+				type: "advancement"
+			}]
+			title: "A veteran"
+			x: 4.00d
+			y: 4.00d
+		}
+		{
+			description: ["Sneak-use a catalyst such as quartz on your Gravewatch."]
+			icon: "minecraft:skeleton_skull"
+			id: "65AB00080001000E"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/ward"
+				criterion: ""
+				id: "65AB00080002000E"
+				type: "advancement"
+			}]
+			title: "Another face of defence"
+			x: 6.00d
+			y: 4.00d
+		}
+		{
+			description: ["Earn five Witch Hunter standing by killing undead."]
+			icon: "minecraft:skeleton_skull"
+			id: "65AB00080001000F"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/friendhunters"
+				criterion: ""
+				id: "65AB00080002000F"
+				type: "advancement"
+			}]
+			title: "Hunter’s mark"
+			x: 8.00d
+			y: 4.00d
+		}
+	]
+	title: "Witchery • Dominion of the Dead"
+}

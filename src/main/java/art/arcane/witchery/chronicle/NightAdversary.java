@@ -47,7 +47,25 @@ public final class NightAdversary extends Monster {
     private boolean enraged;
     private BlockPos trialRoom;
     private int tier, affixes;
+    int theme = -1;
+    private int legend = -1;
     private Vec3 rupture;
+
+    void legend(int number) {
+        legend = number;
+        affixes = switch (number) {
+            case 0 -> Affix.HASTE.bit();
+            case 1 -> Affix.LEECH.bit() | Affix.FROST.bit();
+            case 2 -> Affix.RUPTURE.bit() | Affix.ARMOR.bit();
+            default -> Affix.HASTE.bit() | Affix.RUPTURE.bit() | Affix.FROST.bit();
+        };
+        describe(faction(), true);
+        getAttribute(Attributes.MAX_HEALTH).setBaseValue(180 + number * 110);
+        getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(7 + 2 * number);
+        if (has(Affix.HASTE)) getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.325);
+        if (has(Affix.ARMOR)) getAttribute(Attributes.ARMOR).setBaseValue(10);
+        setHealth(getMaxHealth());
+    }
 
     public NightAdversary(EntityType<? extends NightAdversary> type, Level level) {
         super(type, level);
@@ -80,6 +98,7 @@ public final class NightAdversary extends Monster {
         entityData.set(BOSS, boss);
         var name = Component.literal(tier == 0 ? boss ? faction.champion : faction.raider
                 : "Mirror " + tier + " • " + faction.champion);
+        if (legend >= 0) name = Component.literal(legend == 0 ? "Eclipse champion" : Adventures.LEGENDS[legend - 1]);
         for (var affix : Affix.values()) if (has(affix)) name.append(" • " + affix.title);
         setCustomName(name);
         bar.setName(name);
@@ -147,12 +166,18 @@ public final class NightAdversary extends Monster {
                     return;
                 }
                 if (getTarget() != player) setTarget(player);
+                if (theme >= 0) Crossroads.sigil(this, server, book, trialRoom, theme);
                 if (boss() && !enraged && getHealth() <= getMaxHealth() / 2) {
                     enraged = true;
                     addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 4800, 0));
                     book.notifyPlayer(faction().champion + " accelerates • Beware stronger strikes");
                 }
             }
+            if (theme >= 0 && tickCount % 20 == 10 && getTarget() instanceof ServerPlayer player) {
+                var book = Chronicle.get(player, false);
+                if (active(book)) Crossroads.sigil(this, server, book, trialRoom, theme);
+            }
+            if (theme >= 0 && getTarget() instanceof ServerPlayer player) Beyond.chamber(this, server, player, trialRoom, theme);
             if (has(Affix.RUPTURE) && getTarget() instanceof ServerPlayer player) fracture(server, player);
             if (boss()) bar.setProgress(getHealth() / getMaxHealth());
         }
@@ -201,8 +226,11 @@ public final class NightAdversary extends Monster {
         if (!(killer instanceof ServerPlayer owner)) return;
         var book = Chronicle.get(owner, false);
         if (!active(book)) return;
+        if (tier > 0 && theme >= 0) Beyond.treasure(book, this);
+        Adventures.cleared(book, tier, theme, legend);
         spawnAtLocation(trophy());
         if (tier > 0) {
+            if (theme >= 0 && getPersistentData().getBoolean("SigilBroken")) spawnAtLocation(WitcheryItems.PRISM_SHARD.get());
             spawnAtLocation(new ItemStack(WitcheryItems.PRISM_SHARD.get(), MirrorChart.shards(tier)));
             spawnAtLocation(new ItemStack(faction().sigil(), tier));
             if (tier == 3) spawnAtLocation(WitcheryItems.GLASS_HEART.get());
@@ -233,6 +261,11 @@ public final class NightAdversary extends Monster {
         tag.putBoolean("Enraged", enraged);
         tag.putLong("Night", day);
         tag.putLong("Expires", expires);
+        if (legend >= 0) {
+            tag.putInt("Legend", legend);
+            tag.putInt("Affixes", affixes);
+        }
+        if (theme >= 0) tag.putInt("Theme", theme);
         if (trialRoom != null) {
             tag.putLong("TrialRoom", trialRoom.asLong());
             tag.putInt("TrialTier", tier);
@@ -246,6 +279,11 @@ public final class NightAdversary extends Monster {
         slot = tag.getString("StudySlot");
         day = tag.getLong("Night");
         expires = tag.getLong("Expires");
+        if (tag.contains("Legend") && tag.getInt("Legend") >= 0 && tag.getInt("Legend") <= Adventures.LEGENDS.length) {
+            legend = tag.getInt("Legend");
+            affixes = tag.getInt("Affixes");
+        }
+        theme = tag.contains("Theme") ? tag.getInt("Theme") : -1;
         enraged = tag.getBoolean("Enraged");
         if (tag.contains("TrialRoom")) {
             trialRoom = BlockPos.of(tag.getLong("TrialRoom"));

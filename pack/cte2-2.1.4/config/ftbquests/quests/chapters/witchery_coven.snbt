@@ -1,0 +1,221 @@
+{
+	filename: "witchery_coven"
+	group: "5F2CCE8075FCC994"
+	icon: "minecraft:campfire"
+	id: "65AB000500000000"
+	order_index: 46
+	quest_links: [ ]
+	quests: [
+		{
+			description: ["Use a Field Grimoire on your Covenant Hearth at the homestead."]
+			icon: "minecraft:campfire"
+			id: "65AB000500010001"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/covenant_hearth"
+				criterion: ""
+				id: "65AB000500020001"
+				type: "advancement"
+			}]
+			title: "Covenant Hearth"
+			x: 0.00d
+			y: 0.00d
+		}
+		{
+			description: ["Use a Field Grimoire on your Enchanted Granary at the homestead."]
+			icon: "minecraft:campfire"
+			id: "65AB000500010002"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/enchanted_granary"
+				criterion: ""
+				id: "65AB000500020002"
+				type: "advancement"
+			}]
+			title: "Enchanted Granary"
+			x: 2.00d
+			y: 0.00d
+		}
+		{
+			description: ["Use a Field Grimoire on your Grand Altar at the homestead."]
+			icon: "minecraft:campfire"
+			id: "65AB000500010003"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/grand_altar"
+				criterion: ""
+				id: "65AB000500020003"
+				type: "advancement"
+			}]
+			title: "Grand Altar"
+			x: 4.00d
+			y: 0.00d
+		}
+		{
+			description: ["Use a Field Grimoire on your Observatory at the homestead."]
+			icon: "minecraft:campfire"
+			id: "65AB000500010004"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/observatory"
+				criterion: ""
+				id: "65AB000500020004"
+				type: "advancement"
+			}]
+			title: "Observatory"
+			x: 6.00d
+			y: 0.00d
+		}
+		{
+			description: ["Use a Field Grimoire on your Spirit Well at the homestead."]
+			icon: "minecraft:campfire"
+			id: "65AB000500010005"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/spirit_well"
+				criterion: ""
+				id: "65AB000500020005"
+				type: "advancement"
+			}]
+			title: "Spirit Well"
+			x: 8.00d
+			y: 0.00d
+		}
+		{
+			description: ["Use a Field Grimoire on your Binding Chamber at the homestead."]
+			icon: "minecraft:campfire"
+			id: "65AB000500010006"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/binding_chamber"
+				criterion: ""
+				id: "65AB000500020006"
+				type: "advancement"
+			}]
+			title: "Binding Chamber"
+			x: 0.00d
+			y: 2.00d
+		}
+		{
+			description: ["Recruit a witch and assign a duty in Coven."]
+			icon: "minecraft:campfire"
+			id: "65AB000500010007"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/employ"
+				criterion: ""
+				id: "65AB000500020007"
+				type: "advancement"
+			}]
+			title: "A trusted hand"
+			x: 2.00d
+			y: 2.00d
+		}
+		{
+			description: ["Provide bread, a linked workplace and altar power for a completed shift."]
+			icon: "minecraft:campfire"
+			id: "65AB000500010008"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/work"
+				criterion: ""
+				id: "65AB000500020008"
+				type: "advancement"
+			}]
+			title: "A fair shift"
+			x: 4.00d
+			y: 2.00d
+		}
+		{
+			description: ["Meet the roster and work requirements shown in Coven, then promote your circle."]
+			icon: "minecraft:campfire"
+			id: "65AB000500010009"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/rank2"
+				criterion: ""
+				id: "65AB000500020009"
+				type: "advancement"
+			}]
+			title: "Coven rank 2"
+			x: 6.00d
+			y: 2.00d
+		}
+		{
+			description: ["Meet the roster and work requirements shown in Coven, then promote your circle."]
+			icon: "minecraft:campfire"
+			id: "65AB00050001000A"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/rank3"
+				criterion: ""
+				id: "65AB00050002000A"
+				type: "advancement"
+			}]
+			title: "Coven rank 3"
+			x: 8.00d
+			y: 2.00d
+		}
+		{
+			description: ["Meet the roster and work requirements shown in Coven, then promote your circle."]
+			icon: "minecraft:campfire"
+			id: "65AB00050001000B"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/rank4"
+				criterion: ""
+				id: "65AB00050002000B"
+				type: "advancement"
+			}]
+			title: "Coven rank 4"
+			x: 0.00d
+			y: 4.00d
+		}
+		{
+			description: ["Meet the roster and work requirements shown in Coven, then promote your circle."]
+			icon: "minecraft:campfire"
+			id: "65AB00050001000C"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/rank5"
+				criterion: ""
+				id: "65AB00050002000C"
+				type: "advancement"
+			}]
+			title: "Coven rank 5"
+			x: 2.00d
+			y: 4.00d
+		}
+		{
+			description: ["Meet the roster and work requirements shown in Coven, then promote your circle."]
+			icon: "minecraft:campfire"
+			id: "65AB00050001000D"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/rank6"
+				criterion: ""
+				id: "65AB00050002000D"
+				type: "advancement"
+			}]
+			title: "Coven rank 6"
+			x: 4.00d
+			y: 4.00d
+		}
+		{
+			description: ["Choose a doctrine after reaching coven rank 3."]
+			icon: "minecraft:campfire"
+			id: "65AB00050001000E"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/doctrine"
+				criterion: ""
+				id: "65AB00050002000E"
+				type: "advancement"
+			}]
+			title: "A shared purpose"
+			x: 6.00d
+			y: 4.00d
+		}
+		{
+			description: ["Send a loyal witch scouting, then claim the expedition spoils."]
+			icon: "minecraft:campfire"
+			id: "65AB00050001000F"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/scout"
+				criterion: ""
+				id: "65AB00050002000F"
+				type: "advancement"
+			}]
+			title: "Safe return"
+			x: 8.00d
+			y: 4.00d
+		}
+	]
+	title: "Witchery • Building a Coven"
+}

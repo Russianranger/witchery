@@ -8,9 +8,9 @@ import re
 from zipfile import ZIP_DEFLATED, ZipFile
 
 if __package__:
-    from . import path_quests
+    from . import path_quests, ledger_quests
 else:
-    import path_quests
+    import path_quests, ledger_quests
 
 ROOT = Path(__file__).resolve().parents[1]
 RESOURCES = ROOT / "src/main/resources"
@@ -25,6 +25,12 @@ def require(condition, reason):
 
 def validate(jar):
     sources = ["assets/witchery/lang/en_us.json"]
+    sources.extend(ledger_quests.validate())
+    for name in ("covenant_hearth", "grand_altar", "spirit_well", "greenhouse", "soul_forge", "binding_chamber",
+                 "observatory", "enchanted_granary", "arcane_library", "witching_post", "broom_landing_pad", "mirror_nexus"):
+        sources.extend([f"assets/witchery/blockstates/{name}.json", f"assets/witchery/models/block/{name}.json",
+                        f"assets/witchery/models/item/{name}.json", f"data/witchery/recipes/{name}.json",
+                        f"data/witchery/loot_tables/blocks/{name}.json"])
     for file, expected in path_quests.resources().items():
         if file == path_quests.CHAPTER:
             continue
@@ -75,7 +81,7 @@ def validate(jar):
         require(materials == set(products), f"Each trade should supply one {socket}")
     sources.extend(f"assets/witchery/models/item/workshop_{shape}.json"
                    for shape in ("shaft", "brush", "charm", "grip", "core", "tip", "bundle"))
-    sources.extend(f"data/witchery/advancements/recipes/workshop/{name}.json" for name in ("supplies", "parts"))
+    sources.extend(f"data/witchery/advancements/recipes/workshop/{name}.json" for name in ("supplies", "parts", "homestead"))
     sources.extend(f"data/witchery/recipes/{name}.json"
                    for name in ("rivet_chain", "resin_torches", "moon_lantern", "silk_leads"))
     for pet in ("raven", "snake", "wolf", "imp"):
@@ -102,7 +108,9 @@ def validate(jar):
             for source in sources:
                 require(json.loads(archive.read(source)) == json.loads((RESOURCES / source).read_text(encoding="utf-8")),
                         f"Stale resource in JAR: {source}")
-            for entry in ("chronicle/FieldGrimoire", "chronicle/Specializations", "chronicle/PathGuide",
+            for entry in ("chronicle/Ledger", "client/LedgerScreen", "chronicle/FieldNotes", "chronicle/RitualStudy",
+                          "chronicle/Homestead", "chronicle/Adventures", "chronicle/Retinue", "chronicle/Skycraft",
+                          "chronicle/FieldGrimoire", "chronicle/Specializations", "chronicle/PathGuide",
                           "chronicle/TalentPages", "chronicle/PathArt", "chronicle/PathPerks", "chronicle/GraveHost", "chronicle/NightAdversary",
                           "chronicle/SoulReliquary", "chronicle/Gravewatch", "chronicle/GravewatchBlock",
                           "chronicle/DreamBounties", "chronicle/MirrorChart", "chronicle/GlassHeart", "item/BarkBeltItem$Graft",
@@ -124,7 +132,7 @@ def test_bundle(jar):
     name = f"witchery-{version}.jar"
     digest = hashlib.sha256(jar.read_bytes()).hexdigest()
     readme = f"""Witchery Standalone {version}
-Minecraft 1.20.1 · Forge 47.4.10 · Java 17 · Protocol 109S
+Minecraft 1.20.1 · Forge 47.4.10 · Java 17 · Protocol 110S
 
 Start with a disposable world or a full backup.
 Install the one Witchery JAR from mods on client and server. Remove older copies first.
@@ -135,6 +143,8 @@ Craft the Field Grimoire with a book, ink sac, feather and wheat seeds.
 Open Journey for the campaign. Choose studies in Paths and specializations in Talents.
 Replace the seeds with an amethyst shard for Witchcraft: The Seven Paths.
 
+Open Field Grimoire → Ledger to begin. Read LEDGER.md for stations, expeditions and costs.
+Read SKYCRAFT.md for flying, glyphs, companions, rites and chapter rewards.
 Read Witchery-Workshop.md for both worktables, all 24 fittings and Hobgoblin orders.
 Read Witchery-Expeditions.md for the new content and Witchery-Chronicle-Guide.md for progression.
 The talent diagrams in the PDF are shared. Ignore its Craft to Exile level and quest instructions.
@@ -148,6 +158,8 @@ SHA-256
     require(trees.read_bytes().startswith(b"%PDF-"), "Missing illustrated guide")
     with ZipFile(target, "w", compression=ZIP_DEFLATED) as bundle:
         bundle.write(trees, trees.name)
+        bundle.write(ROOT / "docs/LEDGER.md", "LEDGER.md")
+        bundle.write(ROOT / "docs/SKYCRAFT.md", "SKYCRAFT.md")
         bundle.write(ROOT / "docs/WORKSHOP.md", "Witchery-Workshop.md")
         for screenshot in ("workshop-broom.png", "workshop-wand.png"):
             bundle.write(ROOT / "docs" / screenshot, screenshot)

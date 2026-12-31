@@ -251,7 +251,8 @@ public final class AltarBlockEntity extends BlockEntity {
         return true;
     }
 
-    void refundPower(float amount) {
+    public void refundPower(float amount) {
+        if (!Float.isFinite(amount) || amount <= 0) return;
         power = Math.min(capacity(), power + amount);
         setChanged();
     }

@@ -273,9 +273,10 @@ public final class FamiliarBinding {
                 familiar.setHealth(1);
                 event.setCanceled(true);
             } else if (familiar.getUUID().equals(familiarId(record(owner)))) {
+                boolean protectedBond = art.arcane.witchery.chronicle.CompanionCare.shelter(owner);
                 dismiss(owner, familiar);
                 event.setCanceled(true);
-                owner.hurt(owner.damageSources().fellOutOfWorld(), owner.getMaxHealth() * 2);
+                if (!protectedBond) owner.hurt(owner.damageSources().fellOutOfWorld(), owner.getMaxHealth() * 2);
             }
         } else if (entity instanceof ServerPlayer player) {
             TamableAnimal familiar = find(player);

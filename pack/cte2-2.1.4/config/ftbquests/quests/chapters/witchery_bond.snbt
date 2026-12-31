@@ -1,0 +1,179 @@
+{
+	filename: "witchery_bond"
+	group: "5F2CCE8075FCC994"
+	icon: "minecraft:cod"
+	id: "65AB000400000000"
+	order_index: 45
+	quest_links: [ ]
+	quests: [
+		{
+			description: ["Carry Raven Charm in your main inventory after opening the Field Grimoire."]
+			icon: "witchery:raven_charm"
+			id: "65AB000400010001"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/carry_raven_charm"
+				criterion: ""
+				id: "65AB000400020001"
+				type: "advancement"
+			}]
+			title: "Raven Charm"
+			x: 0.00d
+			y: 0.00d
+		}
+		{
+			description: ["Carry Snake Charm in your main inventory after opening the Field Grimoire."]
+			icon: "witchery:snake_charm"
+			id: "65AB000400010002"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/carry_snake_charm"
+				criterion: ""
+				id: "65AB000400020002"
+				type: "advancement"
+			}]
+			title: "Snake Charm"
+			x: 2.00d
+			y: 0.00d
+		}
+		{
+			description: ["Carry Imp Charm in your main inventory after opening the Field Grimoire."]
+			icon: "witchery:imp_charm"
+			id: "65AB000400010003"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/carry_imp_charm"
+				criterion: ""
+				id: "65AB000400020003"
+				type: "advancement"
+			}]
+			title: "Imp Charm"
+			x: 4.00d
+			y: 0.00d
+		}
+		{
+			description: ["Carry Wolf Charm in your main inventory after opening the Field Grimoire."]
+			icon: "witchery:wolf_charm"
+			id: "65AB000400010004"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/carry_wolf_charm"
+				criterion: ""
+				id: "65AB000400020004"
+				type: "advancement"
+			}]
+			title: "Wolf Charm"
+			x: 6.00d
+			y: 0.00d
+		}
+		{
+			description: ["Record a familiar bond 1 times on one character."]
+			icon: "minecraft:cod"
+			id: "65AB000400010005"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/bind1"
+				criterion: ""
+				id: "65AB000400020005"
+				type: "advancement"
+			}]
+			title: "Record a familiar bond × 1"
+			x: 8.00d
+			y: 0.00d
+		}
+		{
+			description: ["Reach trust 4 with a summoned familiar through harvesting, hunts or rites."]
+			icon: "minecraft:cod"
+			id: "65AB000400010006"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/trust4"
+				criterion: ""
+				id: "65AB000400020006"
+				type: "advancement"
+			}]
+			title: "Trust 4"
+			x: 0.00d
+			y: 2.00d
+		}
+		{
+			description: ["Reach trust 8 with a summoned familiar through harvesting, hunts or rites."]
+			icon: "minecraft:cod"
+			id: "65AB000400010007"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/trust8"
+				criterion: ""
+				id: "65AB000400020007"
+				type: "advancement"
+			}]
+			title: "Trust 8"
+			x: 2.00d
+			y: 2.00d
+		}
+		{
+			description: ["Reach trust 12 with a summoned familiar through harvesting, hunts or rites."]
+			icon: "minecraft:cod"
+			id: "65AB000400010008"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/trust12"
+				criterion: ""
+				id: "65AB000400020008"
+				type: "advancement"
+			}]
+			title: "Trust 12"
+			x: 4.00d
+			y: 2.00d
+		}
+		{
+			description: ["Reach trust 16 with a summoned familiar through harvesting, hunts or rites."]
+			icon: "minecraft:cod"
+			id: "65AB000400010009"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/trust16"
+				criterion: ""
+				id: "65AB000400020009"
+				type: "advancement"
+			}]
+			title: "Trust 16"
+			x: 6.00d
+			y: 2.00d
+		}
+		{
+			description: ["Give an order to a summoned familiar in the ledger."]
+			icon: "minecraft:cod"
+			id: "65AB00040001000A"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/order"
+				criterion: ""
+				id: "65AB00040002000A"
+				type: "advancement"
+			}]
+			title: "A clear instruction"
+			x: 8.00d
+			y: 2.00d
+		}
+		{
+			description: ["Teach a familiar a specialty at trust 8."]
+			icon: "minecraft:cod"
+			id: "65AB00040001000B"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/skill"
+				criterion: ""
+				id: "65AB00040002000B"
+				type: "advancement"
+			}]
+			title: "A companion’s calling"
+			x: 0.00d
+			y: 4.00d
+		}
+		{
+			description: ["Charge a spirit collar at your Spirit Well."]
+			icon: "minecraft:cod"
+			id: "65AB00040001000C"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/collar"
+				criterion: ""
+				id: "65AB00040002000C"
+				type: "advancement"
+			}]
+			title: "Spirit collar"
+			x: 2.00d
+			y: 4.00d
+		}
+	]
+	title: "Witchery • The Familiar Bond"
+}

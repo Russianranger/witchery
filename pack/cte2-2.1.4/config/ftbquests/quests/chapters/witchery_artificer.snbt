@@ -1,0 +1,263 @@
+{
+	filename: "witchery_artificer"
+	group: "5F2CCE8075FCC994"
+	icon: "minecraft:crafting_table"
+	id: "65AB000600000000"
+	order_index: 47
+	quest_links: [ ]
+	quests: [
+		{
+			description: ["Carry Broom in your main inventory after opening the Field Grimoire."]
+			icon: "witchery:broom"
+			id: "65AB000600010001"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/carry_broom"
+				criterion: ""
+				id: "65AB000600020001"
+				type: "advancement"
+			}]
+			title: "Broom"
+			x: 0.00d
+			y: 0.00d
+		}
+		{
+			description: ["Carry Flying Ointment in your main inventory after opening the Field Grimoire."]
+			icon: "witchery:flying_ointment"
+			id: "65AB000600010002"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/carry_flying_ointment"
+				criterion: ""
+				id: "65AB000600020002"
+				type: "advancement"
+			}]
+			title: "Flying Ointment"
+			x: 2.00d
+			y: 0.00d
+		}
+		{
+			description: ["Carry Enchanted Broom in your main inventory after opening the Field Grimoire."]
+			icon: "witchery:enchanted_broom"
+			id: "65AB000600010003"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/carry_enchanted_broom"
+				criterion: ""
+				id: "65AB000600020003"
+				type: "advancement"
+			}]
+			title: "Enchanted Broom"
+			x: 4.00d
+			y: 0.00d
+		}
+		{
+			description: ["Carry Mysticbranch in your main inventory after opening the Field Grimoire."]
+			icon: "witchery:mysticbranch"
+			id: "65AB000600010004"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/carry_mysticbranch"
+				criterion: ""
+				id: "65AB000600020004"
+				type: "advancement"
+			}]
+			title: "Mysticbranch"
+			x: 6.00d
+			y: 0.00d
+		}
+		{
+			description: ["Carry Broom Bench in your main inventory after opening the Field Grimoire."]
+			icon: "witchery:broom_bench"
+			id: "65AB000600010005"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/carry_broom_bench"
+				criterion: ""
+				id: "65AB000600020005"
+				type: "advancement"
+			}]
+			title: "Broom Bench"
+			x: 8.00d
+			y: 0.00d
+		}
+		{
+			description: ["Carry Wand Table in your main inventory after opening the Field Grimoire."]
+			icon: "witchery:wand_table"
+			id: "65AB000600010006"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/carry_wand_table"
+				criterion: ""
+				id: "65AB000600020006"
+				type: "advancement"
+			}]
+			title: "Wand Table"
+			x: 0.00d
+			y: 2.00d
+		}
+		{
+			description: ["Carry Twine Binding in your main inventory after opening the Field Grimoire."]
+			icon: "witchery:twine_binding"
+			id: "65AB000600010007"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/carry_twine_binding"
+				criterion: ""
+				id: "65AB000600020007"
+				type: "advancement"
+			}]
+			title: "Twine Binding"
+			x: 2.00d
+			y: 2.00d
+		}
+		{
+			description: ["Carry Prism Setting in your main inventory after opening the Field Grimoire."]
+			icon: "witchery:prism_setting"
+			id: "65AB000600010008"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/carry_prism_setting"
+				criterion: ""
+				id: "65AB000600020008"
+				type: "advancement"
+			}]
+			title: "Prism Setting"
+			x: 4.00d
+			y: 2.00d
+		}
+		{
+			description: ["Use a Field Grimoire on your Broom Landing Pad at the homestead."]
+			icon: "minecraft:crafting_table"
+			id: "65AB000600010009"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/broom_landing_pad"
+				criterion: ""
+				id: "65AB000600020009"
+				type: "advancement"
+			}]
+			title: "Broom Landing Pad"
+			x: 6.00d
+			y: 2.00d
+		}
+		{
+			description: ["Carry a tool with an installed shaft in your main inventory."]
+			icon: "minecraft:crafting_table"
+			id: "65AB00060001000A"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/fit_shaft"
+				criterion: ""
+				id: "65AB00060002000A"
+				type: "advancement"
+			}]
+			title: "Fit a shaft"
+			x: 8.00d
+			y: 2.00d
+		}
+		{
+			description: ["Carry a tool with an installed brush in your main inventory."]
+			icon: "minecraft:crafting_table"
+			id: "65AB00060001000B"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/fit_brush"
+				criterion: ""
+				id: "65AB00060002000B"
+				type: "advancement"
+			}]
+			title: "Fit a brush"
+			x: 0.00d
+			y: 4.00d
+		}
+		{
+			description: ["Carry a tool with an installed charm in your main inventory."]
+			icon: "minecraft:crafting_table"
+			id: "65AB00060001000C"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/fit_charm"
+				criterion: ""
+				id: "65AB00060002000C"
+				type: "advancement"
+			}]
+			title: "Fit a charm"
+			x: 2.00d
+			y: 4.00d
+		}
+		{
+			description: ["Carry a tool with an installed grip in your main inventory."]
+			icon: "minecraft:crafting_table"
+			id: "65AB00060001000D"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/fit_grip"
+				criterion: ""
+				id: "65AB00060002000D"
+				type: "advancement"
+			}]
+			title: "Fit a grip"
+			x: 4.00d
+			y: 4.00d
+		}
+		{
+			description: ["Carry a tool with an installed core in your main inventory."]
+			icon: "minecraft:crafting_table"
+			id: "65AB00060001000E"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/fit_core"
+				criterion: ""
+				id: "65AB00060002000E"
+				type: "advancement"
+			}]
+			title: "Fit a core"
+			x: 6.00d
+			y: 4.00d
+		}
+		{
+			description: ["Carry a tool with an installed tip in your main inventory."]
+			icon: "minecraft:crafting_table"
+			id: "65AB00060001000F"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/fit_tip"
+				criterion: ""
+				id: "65AB00060002000F"
+				type: "advancement"
+			}]
+			title: "Fit a tip"
+			x: 8.00d
+			y: 4.00d
+		}
+		{
+			description: ["Recall your unoccupied broom at a landing pad."]
+			icon: "minecraft:crafting_table"
+			id: "65AB000600010010"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/broomrecall"
+				criterion: ""
+				id: "65AB000600020010"
+				type: "advancement"
+			}]
+			title: "Homeward bound"
+			x: 0.00d
+			y: 6.00d
+		}
+		{
+			description: ["Cast a Mystic Branch symbol by hand to record it."]
+			icon: "minecraft:crafting_table"
+			id: "65AB000600010011"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/learnglyph"
+				criterion: ""
+				id: "65AB000600020011"
+				type: "advancement"
+			}]
+			title: "First glyph"
+			x: 2.00d
+			y: 6.00d
+		}
+		{
+			description: ["Invoke a pair of compatible glyphs."]
+			icon: "minecraft:crafting_table"
+			id: "65AB000600010012"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/pairedsign"
+				criterion: ""
+				id: "65AB000600020012"
+				type: "advancement"
+			}]
+			title: "Paired signs"
+			x: 4.00d
+			y: 6.00d
+		}
+	]
+	title: "Witchery • The Artificer’s Workshop"
+}

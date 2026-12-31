@@ -90,6 +90,8 @@ public final class MysticBranchItem extends Item {
         data.remove(DRAWING);
         recordStroke(player, drawing, stack);
         SymbolSpell spell = SymbolSpell.byId(drawing.getInt("Prepared"));
+        if (spell == null && drawing.getString("Strokes").isEmpty()
+                && art.arcane.witchery.chronicle.Skycraft.quick(player, stack, getUseDuration(stack) - remaining)) return;
         if (spell != null) spell.cast(server, player, spell.gestureLevel(drawing.getString("Strokes")), stack);
         else SymbolSpell.reject(player, "unknown_symbol");
     }

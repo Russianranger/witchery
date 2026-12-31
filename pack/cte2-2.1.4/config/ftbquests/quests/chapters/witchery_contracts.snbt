@@ -1,0 +1,221 @@
+{
+	filename: "witchery_contracts"
+	group: "5F2CCE8075FCC994"
+	icon: "minecraft:blaze_powder"
+	id: "65AB000900000000"
+	order_index: 50
+	quest_links: [ ]
+	quests: [
+		{
+			description: ["Carry Demon Heart in your main inventory after opening the Field Grimoire."]
+			icon: "witchery:demon_heart"
+			id: "65AB000900010001"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/carry_demon_heart"
+				criterion: ""
+				id: "65AB000900020001"
+				type: "advancement"
+			}]
+			title: "Demon Heart"
+			x: 0.00d
+			y: 0.00d
+		}
+		{
+			description: ["Carry Infernal Blood in your main inventory after opening the Field Grimoire."]
+			icon: "witchery:infernal_blood"
+			id: "65AB000900010002"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/carry_infernal_blood"
+				criterion: ""
+				id: "65AB000900020002"
+				type: "advancement"
+			}]
+			title: "Infernal Blood"
+			x: 2.00d
+			y: 0.00d
+		}
+		{
+			description: ["Carry Book Conjuration And Fetishes in your main inventory after opening the Field Grimoire."]
+			icon: "witchery:book_conjuration_and_fetishes"
+			id: "65AB000900010003"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/carry_book_conjuration_and_fetishes"
+				criterion: ""
+				id: "65AB000900020003"
+				type: "advancement"
+			}]
+			title: "Book Conjuration And Fetishes"
+			x: 4.00d
+			y: 0.00d
+		}
+		{
+			description: ["Defeat demons or Nether enemies 1 times on one character."]
+			icon: "minecraft:blaze_powder"
+			id: "65AB000900010004"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/infernal1"
+				criterion: ""
+				id: "65AB000900020004"
+				type: "advancement"
+			}]
+			title: "Defeat demons or Nether enemies × 1"
+			x: 6.00d
+			y: 0.00d
+		}
+		{
+			description: ["Defeat demons or Nether enemies 5 times on one character."]
+			icon: "minecraft:blaze_powder"
+			id: "65AB000900010005"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/infernal5"
+				criterion: ""
+				id: "65AB000900020005"
+				type: "advancement"
+			}]
+			title: "Defeat demons or Nether enemies × 5"
+			x: 8.00d
+			y: 0.00d
+		}
+		{
+			description: ["Defeat demons or Nether enemies 15 times on one character."]
+			icon: "minecraft:blaze_powder"
+			id: "65AB000900010006"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/infernal15"
+				criterion: ""
+				id: "65AB000900020006"
+				type: "advancement"
+			}]
+			title: "Defeat demons or Nether enemies × 15"
+			x: 0.00d
+			y: 2.00d
+		}
+		{
+			description: ["Defeat demons or Nether enemies 30 times on one character."]
+			icon: "minecraft:blaze_powder"
+			id: "65AB000900010007"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/infernal30"
+				criterion: ""
+				id: "65AB000900020007"
+				type: "advancement"
+			}]
+			title: "Defeat demons or Nether enemies × 30"
+			x: 2.00d
+			y: 2.00d
+		}
+		{
+			description: ["Defeat demons or Nether enemies 60 times on one character."]
+			icon: "minecraft:blaze_powder"
+			id: "65AB000900010008"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/infernal60"
+				criterion: ""
+				id: "65AB000900020008"
+				type: "advancement"
+			}]
+			title: "Defeat demons or Nether enemies × 60"
+			x: 4.00d
+			y: 2.00d
+		}
+		{
+			description: ["Conclude a demon trade or imp deal as a Demonologist."]
+			icon: "minecraft:blaze_powder"
+			id: "65AB000900010009"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/trade"
+				criterion: ""
+				id: "65AB000900020009"
+				type: "advancement"
+			}]
+			title: "A private agreement"
+			x: 6.00d
+			y: 2.00d
+		}
+		{
+			description: ["Pledge to a patron at the Binding Chamber."]
+			icon: "minecraft:blaze_powder"
+			id: "65AB00090001000A"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/pact"
+				criterion: ""
+				id: "65AB00090002000A"
+				type: "advancement"
+			}]
+			title: "Put it in writing"
+			x: 8.00d
+			y: 2.00d
+		}
+		{
+			description: ["Invoke your patron. Each use creates a debt."]
+			icon: "minecraft:blaze_powder"
+			id: "65AB00090001000B"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/invoke"
+				criterion: ""
+				id: "65AB00090002000B"
+				type: "advancement"
+			}]
+			title: "Call in a favour"
+			x: 0.00d
+			y: 4.00d
+		}
+		{
+			description: ["Pay one debt by offering or trade."]
+			icon: "minecraft:blaze_powder"
+			id: "65AB00090001000C"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/repay"
+				criterion: ""
+				id: "65AB00090002000C"
+				type: "advancement"
+			}]
+			title: "Settle accounts"
+			x: 2.00d
+			y: 4.00d
+		}
+		{
+			description: ["Earn five Infernal standing."]
+			icon: "minecraft:blaze_powder"
+			id: "65AB00090001000D"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/friendinfernal"
+				criterion: ""
+				id: "65AB00090002000D"
+				type: "advancement"
+			}]
+			title: "An audience below"
+			x: 4.00d
+			y: 4.00d
+		}
+		{
+			description: ["Complete the endurance trial inside Torment."]
+			icon: "minecraft:blaze_powder"
+			id: "65AB00090001000E"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/endure"
+				criterion: ""
+				id: "65AB00090002000E"
+				type: "advancement"
+			}]
+			title: "Unbroken"
+			x: 6.00d
+			y: 4.00d
+		}
+		{
+			description: ["Accept and complete the travelling merchant event."]
+			icon: "minecraft:blaze_powder"
+			id: "65AB00090001000F"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/wintraveller"
+				criterion: ""
+				id: "65AB00090002000F"
+				type: "advancement"
+			}]
+			title: "Meet the traveller"
+			x: 8.00d
+			y: 4.00d
+		}
+	]
+	title: "Witchery • Infernal Bargains"
+}

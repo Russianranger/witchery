@@ -64,6 +64,13 @@ public final class Chronicle {
         return book;
     }
 
+    // Death events fire when normal live-character access is unavailable.
+    static void endOrdeal(ServerPlayer player) {
+        var character = ExileCharacter.current(player);
+        if (character.ready()) player.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG)
+                .getCompound(ROOT).getCompound(character.key()).remove("ordealEnd");
+    }
+
     public static void record(ServerPlayer player, Deed deed) {
         Chronicle book = get(player, false);
         if (book != null) book.add(deed);
@@ -87,6 +94,7 @@ public final class Chronicle {
     }
 
     void add(Deed deed) {
+        if (deed == Deed.HERB) Threadcraft.harvest(this);
         data.putInt(deed.key(), Math.min(10000, count(deed) + 1));
         Path path = active();
         if (path.deed == deed && available(path)) {
@@ -104,6 +112,9 @@ public final class Chronicle {
                 if (before != next && next % 4 == 0) notifyPlayer("New familiar talent unlocked in your grimoire");
             }
         }
+        Lineages.deed(this, deed);
+        Adventures.deed(this, deed);
+        FieldNotes.deed(this, deed);
         if (deed != Deed.NIGHT) progressNight(deed);
     }
 
@@ -250,7 +261,10 @@ public final class Chronicle {
     }
 
     void observe() {
-        if (FamiliarBinding.nearby(player) != null) data.putInt(Deed.BIND.key(), 1);
+        if (FamiliarBinding.nearby(player) != null) {
+            data.putInt(Deed.BIND.key(), 1);
+            FieldNotes.deed(this, Deed.BIND);
+        }
         if (player.level().dimension() == Level.END) data.putInt(Deed.END.key(), 1);
     }
 

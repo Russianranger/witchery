@@ -1124,6 +1124,10 @@ public final class RiteHeartBlockEntity extends BlockEntity {
         ServerPlayer player = initiator == null ? null : level.getServer().getPlayerList().getPlayer(initiator);
         if (player != null && player.level() == level) {
             art.arcane.witchery.chronicle.Chronicle.record(player, art.arcane.witchery.chronicle.ChronicleRules.Deed.RITE);
+            int offered = altarPowerOffered && activeRite != null
+                    && level.getRecipeManager().byKey(activeRite).orElse(null) instanceof ItemRiteRecipe recipe
+                    ? (int) recipe.power() : 0;
+            art.arcane.witchery.chronicle.Witchcraft.completed(player, getBlockPos(), offered);
         }
     }
 

@@ -1,0 +1,221 @@
+{
+	filename: "witchery_dream"
+	group: "5F2CCE8075FCC994"
+	icon: "minecraft:phantom_membrane"
+	id: "65AB000B00000000"
+	order_index: 52
+	quest_links: [ ]
+	quests: [
+		{
+			description: ["Carry Icy Needle in your main inventory after opening the Field Grimoire."]
+			icon: "witchery:icy_needle"
+			id: "65AB000B00010001"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/carry_icy_needle"
+				criterion: ""
+				id: "65AB000B00020001"
+				type: "advancement"
+			}]
+			title: "Icy Needle"
+			x: 0.00d
+			y: 0.00d
+		}
+		{
+			description: ["Carry Lucid Thread in your main inventory after opening the Field Grimoire."]
+			icon: "witchery:lucid_thread"
+			id: "65AB000B00010002"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/carry_lucid_thread"
+				criterion: ""
+				id: "65AB000B00020002"
+				type: "advancement"
+			}]
+			title: "Lucid Thread"
+			x: 2.00d
+			y: 0.00d
+		}
+		{
+			description: ["Carry Charm Of Disrupted Dreams in your main inventory after opening the Field Grimoire."]
+			icon: "witchery:charm_of_disrupted_dreams"
+			id: "65AB000B00010003"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/carry_charm_of_disrupted_dreams"
+				criterion: ""
+				id: "65AB000B00020003"
+				type: "advancement"
+			}]
+			title: "Charm Of Disrupted Dreams"
+			x: 4.00d
+			y: 0.00d
+		}
+		{
+			description: ["Wake safely from the Dream 1 times on one character."]
+			icon: "minecraft:phantom_membrane"
+			id: "65AB000B00010004"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/dream1"
+				criterion: ""
+				id: "65AB000B00020004"
+				type: "advancement"
+			}]
+			title: "Wake safely from the Dream × 1"
+			x: 6.00d
+			y: 0.00d
+		}
+		{
+			description: ["Wake safely from the Dream 3 times on one character."]
+			icon: "minecraft:phantom_membrane"
+			id: "65AB000B00010005"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/dream3"
+				criterion: ""
+				id: "65AB000B00020005"
+				type: "advancement"
+			}]
+			title: "Wake safely from the Dream × 3"
+			x: 8.00d
+			y: 0.00d
+		}
+		{
+			description: ["Wake safely from the Dream 6 times on one character."]
+			icon: "minecraft:phantom_membrane"
+			id: "65AB000B00010006"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/dream6"
+				criterion: ""
+				id: "65AB000B00020006"
+				type: "advancement"
+			}]
+			title: "Wake safely from the Dream × 6"
+			x: 0.00d
+			y: 2.00d
+		}
+		{
+			description: ["Walk 96 blocks from your arrival and wake safely."]
+			icon: "minecraft:phantom_membrane"
+			id: "65AB000B00010007"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/dreampilgrimage"
+				criterion: ""
+				id: "65AB000B00020007"
+				type: "advancement"
+			}]
+			title: "Pilgrimage"
+			x: 2.00d
+			y: 2.00d
+		}
+		{
+			description: ["Select this goal at the Spirit Well before sleep. Walk 96 blocks from your arrival and wake."]
+			icon: "minecraft:phantom_membrane"
+			id: "65AB000B00010008"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/guidedpilgrimage"
+				criterion: ""
+				id: "65AB000B00020008"
+				type: "advancement"
+			}]
+			title: "Guided Pilgrimage"
+			x: 4.00d
+			y: 2.00d
+		}
+		{
+			description: ["Sneak-greet a spirit empty-handed and wake safely."]
+			icon: "minecraft:phantom_membrane"
+			id: "65AB000B00010009"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/dreamwhisper"
+				criterion: ""
+				id: "65AB000B00020009"
+				type: "advancement"
+			}]
+			title: "Whisper"
+			x: 6.00d
+			y: 2.00d
+		}
+		{
+			description: ["Select this goal at the Spirit Well before sleep. Sneak-greet a spirit empty-handed and wake."]
+			icon: "minecraft:phantom_membrane"
+			id: "65AB000B0001000A"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/guidedwhisper"
+				criterion: ""
+				id: "65AB000B0002000A"
+				type: "advancement"
+			}]
+			title: "Guided Whisper"
+			x: 8.00d
+			y: 2.00d
+		}
+		{
+			description: ["Defeat your Nightmare and wake safely."]
+			icon: "minecraft:phantom_membrane"
+			id: "65AB000B0001000B"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/dreamnightmare"
+				criterion: ""
+				id: "65AB000B0002000B"
+				type: "advancement"
+			}]
+			title: "Nightmare"
+			x: 0.00d
+			y: 4.00d
+		}
+		{
+			description: ["Select this goal at the Spirit Well before sleep. Defeat your Nightmare and wake."]
+			icon: "minecraft:phantom_membrane"
+			id: "65AB000B0001000C"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/guidednightmare"
+				criterion: ""
+				id: "65AB000B0002000C"
+				type: "advancement"
+			}]
+			title: "Guided Nightmare"
+			x: 2.00d
+			y: 4.00d
+		}
+		{
+			description: ["Gather Somnian Cotton and wake safely."]
+			icon: "minecraft:phantom_membrane"
+			id: "65AB000B0001000D"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/dreamcotton"
+				criterion: ""
+				id: "65AB000B0002000D"
+				type: "advancement"
+			}]
+			title: "Cotton"
+			x: 4.00d
+			y: 4.00d
+		}
+		{
+			description: ["Select this goal at the Spirit Well before sleep. Gather Somnian Cotton and wake."]
+			icon: "minecraft:phantom_membrane"
+			id: "65AB000B0001000E"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/guidedcotton"
+				criterion: ""
+				id: "65AB000B0002000E"
+				type: "advancement"
+			}]
+			title: "Guided Cotton"
+			x: 6.00d
+			y: 4.00d
+		}
+		{
+			description: ["Earn five standing with the Spirit Courts."]
+			icon: "minecraft:phantom_membrane"
+			id: "65AB000B0001000F"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/friendspirits"
+				criterion: ""
+				id: "65AB000B0002000F"
+				type: "advancement"
+			}]
+			title: "Beyond the veil"
+			x: 8.00d
+			y: 4.00d
+		}
+	]
+	title: "Witchery • The Spirit World"
+}

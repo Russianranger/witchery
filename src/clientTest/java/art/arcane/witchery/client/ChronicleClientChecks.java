@@ -158,7 +158,7 @@ public final class ChronicleClientChecks {
     private static void checkBooks(Minecraft game) {
         require(++bookTicks < 600, "Timed out at book step " + stage);
         if (stage == 4 && game.screen instanceof GuideBookScreen) {
-            require(GuideBookPages.entries(GuideBookItem.Volume.PATHS, game.level, 0).size() == 51, "Guide pages");
+            require(GuideBookPages.entries(GuideBookItem.Volume.PATHS, game.level, 0).size() == 67, "Guide pages");
             require(game.screen.keyPressed(org.lwjgl.glfw.GLFW.GLFW_KEY_RIGHT, 0, 0), "Guide page turn");
             stage++;
             wait = 5;
@@ -176,8 +176,41 @@ public final class ChronicleClientChecks {
             wait = 5;
         } else if (stage == 16 && game.screen instanceof GrimoireScreen && showing(game, "Craft", false)) {
             require(showing(game, "Reset", true), "Craft must not open the retraining page");
-            game.screen.onClose();
+            button(game, "Ledger").onPress();
+            stage = 40;
+            wait = 6;
+        } else if (stage == 40 && game.screen instanceof LedgerScreen) {
+            filterLedger(game, "Field notes");
+            button(game, "Field notes").onPress();
             stage++;
+            wait = 8;
+        } else if (stage == 41 && game.screen instanceof LedgerScreen && !showing(game, "Field notes", true)) {
+            filterLedger(game, "Garden");
+            require(game.screen.children().stream().filter(Button.class::isInstance).map(Button.class::cast)
+                    .anyMatch(btn -> btn.visible && btn.getMessage().getString().startsWith("◇")), "Unsealed field notes missing");
+            button(game, "Index").onPress();
+            stage++;
+            wait = 8;
+        } else if (stage == 42 && game.screen instanceof LedgerScreen && showing(game, "Homestead", true)) {
+            filterLedger(game, "Flight and glyphs");
+            button(game, "Flight and glyphs").onPress();
+            stage++;
+            wait = 8;
+        } else if (stage == 43 && game.screen instanceof LedgerScreen && showing(game, "Wheel", true)) {
+            button(game, "Wheel").onPress();
+            require(showing(game, "List", true), "Wheel did not open");
+            require(game.screen.keyPressed(51, 0, 0), "Cannot choose third slot");
+            stage++;
+            wait = 8;
+        } else if (stage == 44 && game.screen instanceof LedgerScreen
+                && showing(game, "◆ 3  Empty", true)) {
+            button(game, "Book").onPress();
+            Witchery.LOGGER.info("Ledger index, notes search, wheel and server slot response passed");
+            stage++;
+            wait = 4;
+        } else if (stage == 45 && game.screen instanceof GrimoireScreen) {
+            game.screen.onClose();
+            stage = 17;
             openWorkshop(game, Fitting.Tool.BROOM);
         } else if (stage >= 17 && game.screen instanceof WorkshopScreen screen) {
             var menu = screen.getMenu();
@@ -220,6 +253,11 @@ public final class ChronicleClientChecks {
             stage++;
             wait = 5;
         }
+    }
+
+    private static void filterLedger(Minecraft game, String query) {
+        game.screen.children().stream().filter(EditBox.class::isInstance).map(EditBox.class::cast)
+                .findFirst().orElseThrow().setValue(query);
     }
 
     private static void openWorkshop(Minecraft game, Fitting.Tool tool) {
@@ -271,13 +309,14 @@ public final class ChronicleClientChecks {
                 "soul_reliquary", "gravewatch", "lucid_thread", "prism_shard", "bark_graft", "glass_heart",
                 "blood_chart", "ash_chart", "veil_chart"));
         held.addAll(WitcheryItems.WORKSHOP.keySet());
+        held.addAll(WitcheryItems.ESTATE.keySet());
         for (String path : held) {
             var item = ForgeRegistries.ITEMS.getValue(ResourceLocation.fromNamespaceAndPath(Witchery.MODID, path));
             require(item != null, "Missing held item " + path);
             var model = game.getItemRenderer().getModel(new ItemStack(item), game.level, game.player, 0);
             require(model != missing, "Missing held item model " + path);
             var faces = model.getQuads(null, null, net.minecraft.util.RandomSource.create(0));
-            if (WitcheryItems.WORKSHOP.containsKey(path) || List.of("soul_reliquary", "lucid_thread", "prism_shard",
+            if (WitcheryItems.ESTATE.containsKey(path) || WitcheryItems.WORKSHOP.containsKey(path) || List.of("soul_reliquary", "lucid_thread", "prism_shard",
                     "bark_graft", "glass_heart", "blood_chart", "ash_chart", "veil_chart").contains(path))
                 require(!faces.isEmpty(), "Invisible item " + path);
             for (var quad : faces) {

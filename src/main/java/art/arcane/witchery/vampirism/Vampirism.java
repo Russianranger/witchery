@@ -155,6 +155,17 @@ public final class Vampirism {
         }).orElse(false);
     }
 
+    /** Restore banked blood without granting feeding experience or advancing vampire quests. */
+    public static boolean restoreStored(ServerPlayer player, int amount) {
+        if (amount <= 0 || amount > 250 || player.getAbilities().instabuild) return false;
+        return WitcheryPlayerDataProvider.get(player).map(data -> {
+            if (data.getVampireLevel() == 0 || amount > data.getMaxBloodPower() - data.getBloodPower()) return false;
+            data.setBloodPower(data.getBloodPower() + amount);
+            sync(player, data);
+            return true;
+        }).orElse(false);
+    }
+
     public static void drainBloodPower(ServerPlayer player, int amount) {
         if (player.getAbilities().instabuild) return;
         WitcheryPlayerDataProvider.get(player).ifPresent(data -> {
@@ -288,6 +299,7 @@ public final class Vampirism {
         if (change > 0) {
             data.setBloodPower(data.getBloodPower() + change);
             Chronicle.record(player, Deed.FEED);
+            art.arcane.witchery.chronicle.Sanctum.taste(player, change);
             if (WitcheryServerConfig.ALLOW_VAMPIRE_QUESTS.get() && data.getVampireLevel() == 1
                     && data.getBloodPower() == data.getMaxBloodPower()) {
                 advance(player, data);

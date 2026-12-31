@@ -1,0 +1,291 @@
+{
+	filename: "witchery_blood_moon"
+	group: "5F2CCE8075FCC994"
+	icon: "minecraft:redstone_block"
+	id: "65AB000A00000000"
+	order_index: 51
+	quest_links: [ ]
+	quests: [
+		{
+			description: ["Carry Warm Blood in your main inventory after opening the Field Grimoire."]
+			icon: "witchery:warm_blood"
+			id: "65AB000A00010001"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/carry_warm_blood"
+				criterion: ""
+				id: "65AB000A00020001"
+				type: "advancement"
+			}]
+			title: "Warm Blood"
+			x: 0.00d
+			y: 0.00d
+		}
+		{
+			description: ["Carry Silver Dust in your main inventory after opening the Field Grimoire."]
+			icon: "witchery:silver_dust"
+			id: "65AB000A00010002"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/carry_silver_dust"
+				criterion: ""
+				id: "65AB000A00020002"
+				type: "advancement"
+			}]
+			title: "Silver Dust"
+			x: 2.00d
+			y: 0.00d
+		}
+		{
+			description: ["Carry Wolfaltar in your main inventory after opening the Field Grimoire."]
+			icon: "witchery:wolfaltar"
+			id: "65AB000A00010003"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/carry_wolfaltar"
+				criterion: ""
+				id: "65AB000A00020003"
+				type: "advancement"
+			}]
+			title: "Wolfaltar"
+			x: 4.00d
+			y: 0.00d
+		}
+		{
+			description: ["Carry Silver Bolt in your main inventory after opening the Field Grimoire."]
+			icon: "witchery:silver_bolt"
+			id: "65AB000A00010004"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/carry_silver_bolt"
+				criterion: ""
+				id: "65AB000A00020004"
+				type: "advancement"
+			}]
+			title: "Silver Bolt"
+			x: 6.00d
+			y: 0.00d
+		}
+		{
+			description: ["Feed below capacity 1 times on one character."]
+			icon: "minecraft:redstone_block"
+			id: "65AB000A00010005"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/feed1"
+				criterion: ""
+				id: "65AB000A00020005"
+				type: "advancement"
+			}]
+			title: "Feed below capacity × 1"
+			x: 8.00d
+			y: 0.00d
+		}
+		{
+			description: ["Feed below capacity 5 times on one character."]
+			icon: "minecraft:redstone_block"
+			id: "65AB000A00010006"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/feed5"
+				criterion: ""
+				id: "65AB000A00020006"
+				type: "advancement"
+			}]
+			title: "Feed below capacity × 5"
+			x: 0.00d
+			y: 2.00d
+		}
+		{
+			description: ["Feed below capacity 10 times on one character."]
+			icon: "minecraft:redstone_block"
+			id: "65AB000A00010007"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/feed10"
+				criterion: ""
+				id: "65AB000A00020007"
+				type: "advancement"
+			}]
+			title: "Feed below capacity × 10"
+			x: 2.00d
+			y: 2.00d
+		}
+		{
+			description: ["Feed below capacity 25 times on one character."]
+			icon: "minecraft:redstone_block"
+			id: "65AB000A00010008"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/feed25"
+				criterion: ""
+				id: "65AB000A00020008"
+				type: "advancement"
+			}]
+			title: "Feed below capacity × 25"
+			x: 4.00d
+			y: 2.00d
+		}
+		{
+			description: ["Feed below capacity 45 times on one character."]
+			icon: "minecraft:redstone_block"
+			id: "65AB000A00010009"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/feed45"
+				criterion: ""
+				id: "65AB000A00020009"
+				type: "advancement"
+			}]
+			title: "Feed below capacity × 45"
+			x: 6.00d
+			y: 2.00d
+		}
+		{
+			description: ["Reach rank 3 and choose a calling under Blood and moon."]
+			icon: "minecraft:redstone_block"
+			id: "65AB000A0001000A"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/callingvampire"
+				criterion: ""
+				id: "65AB000A0002000A"
+				type: "advancement"
+			}]
+			title: "Choose a Vampire calling"
+			x: 8.00d
+			y: 2.00d
+		}
+		{
+			description: ["Trigger your calling on a monster while able to spend blood or rage."]
+			icon: "minecraft:redstone_block"
+			id: "65AB000A0001000B"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/triggervampire"
+				criterion: ""
+				id: "65AB000A0002000B"
+				type: "advancement"
+			}]
+			title: "Embrace the Vampire"
+			x: 0.00d
+			y: 4.00d
+		}
+		{
+			description: ["Reach five standing with this faction."]
+			icon: "minecraft:redstone_block"
+			id: "65AB000A0001000C"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/friendvampires"
+				criterion: ""
+				id: "65AB000A0002000C"
+				type: "advancement"
+			}]
+			title: "Allies of the Vampires"
+			x: 2.00d
+			y: 4.00d
+		}
+		{
+			description: ["Hunt while transformed 1 times on one character."]
+			icon: "minecraft:redstone_block"
+			id: "65AB000A0001000D"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/wolf1"
+				criterion: ""
+				id: "65AB000A0002000D"
+				type: "advancement"
+			}]
+			title: "Hunt while transformed × 1"
+			x: 4.00d
+			y: 4.00d
+		}
+		{
+			description: ["Hunt while transformed 5 times on one character."]
+			icon: "minecraft:redstone_block"
+			id: "65AB000A0001000E"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/wolf5"
+				criterion: ""
+				id: "65AB000A0002000E"
+				type: "advancement"
+			}]
+			title: "Hunt while transformed × 5"
+			x: 6.00d
+			y: 4.00d
+		}
+		{
+			description: ["Hunt while transformed 10 times on one character."]
+			icon: "minecraft:redstone_block"
+			id: "65AB000A0001000F"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/wolf10"
+				criterion: ""
+				id: "65AB000A0002000F"
+				type: "advancement"
+			}]
+			title: "Hunt while transformed × 10"
+			x: 8.00d
+			y: 4.00d
+		}
+		{
+			description: ["Hunt while transformed 25 times on one character."]
+			icon: "minecraft:redstone_block"
+			id: "65AB000A00010010"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/wolf25"
+				criterion: ""
+				id: "65AB000A00020010"
+				type: "advancement"
+			}]
+			title: "Hunt while transformed × 25"
+			x: 0.00d
+			y: 6.00d
+		}
+		{
+			description: ["Hunt while transformed 45 times on one character."]
+			icon: "minecraft:redstone_block"
+			id: "65AB000A00010011"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/wolf45"
+				criterion: ""
+				id: "65AB000A00020011"
+				type: "advancement"
+			}]
+			title: "Hunt while transformed × 45"
+			x: 2.00d
+			y: 6.00d
+		}
+		{
+			description: ["Reach rank 3 and choose a calling under Blood and moon."]
+			icon: "minecraft:redstone_block"
+			id: "65AB000A00010012"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/callingwolf"
+				criterion: ""
+				id: "65AB000A00020012"
+				type: "advancement"
+			}]
+			title: "Choose a Wolf calling"
+			x: 4.00d
+			y: 6.00d
+		}
+		{
+			description: ["Trigger your calling on a monster while able to spend blood or rage."]
+			icon: "minecraft:redstone_block"
+			id: "65AB000A00010013"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/triggerwolf"
+				criterion: ""
+				id: "65AB000A00020013"
+				type: "advancement"
+			}]
+			title: "Embrace the Wolf"
+			x: 6.00d
+			y: 6.00d
+		}
+		{
+			description: ["Reach five standing with this faction."]
+			icon: "minecraft:redstone_block"
+			id: "65AB000A00010014"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/friendpacks"
+				criterion: ""
+				id: "65AB000A00020014"
+				type: "advancement"
+			}]
+			title: "Allies of the Packs"
+			x: 8.00d
+			y: 6.00d
+		}
+	]
+	title: "Witchery • Blood and Moon"
+}

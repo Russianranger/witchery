@@ -284,6 +284,10 @@ public final class CovenWitch extends PathfinderMob implements RangedAttackMob {
         return covenOwner != null && summonTicks >= 0;
     }
 
+    public static String memberName(ServerPlayer player, int index) {
+        return index >= 0 && index < covenSize(player) ? members(player).getCompound(index).getString("WitchName") : "";
+    }
+
     private static ListTag members(ServerPlayer player) {
         return player.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG).getList(COVEN, Tag.TAG_COMPOUND);
     }
