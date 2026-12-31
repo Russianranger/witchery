@@ -127,7 +127,7 @@ public enum BrazierRecipe {
         for (LivingEntity entity : level.getEntitiesOfClass(LivingEntity.class, area,
                 candidate -> candidate.isAlive() && candidate.getHealth() < candidate.getMaxHealth()
                         && CreatureAlignment.undead(candidate))) {
-            entity.heal(entity.getMaxHealth() * 0.1F);
+            art.arcane.witchery.chronicle.OracleBrew.restore(entity, entity.getMaxHealth() * 0.1F);
             WitcheryNetwork.sendParticlesAround(level, LEGACY_HEART_PARTICLE_ID, LEGACY_NO_SOUND_ID,
                     entity.position(), 0.5, 1, 8);
         }

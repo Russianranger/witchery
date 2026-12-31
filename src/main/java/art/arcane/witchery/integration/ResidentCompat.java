@@ -9,6 +9,13 @@ import net.minecraft.world.entity.EntityType;
 public final class ResidentCompat {
     private ResidentCompat() {}
 
+    public static boolean zombieResident(EntityType<?> type) {
+        if (type == EntityType.ZOMBIE_VILLAGER) return true;
+        var id = BuiltInRegistries.ENTITY_TYPE.getKey(type);
+        return id.getNamespace().equals("mca") && WitcheryCommonConfig.ALLOW_MOD_INTEGRATION.get()
+                && (id.getPath().equals("male_zombie_villager") || id.getPath().equals("female_zombie_villager"));
+    }
+
     public static boolean matchesResident(ResourceLocation id) {
         return id.getNamespace().equals("mca") &&
                 (id.getPath().equals("male_villager") || id.getPath().equals("female_villager"));

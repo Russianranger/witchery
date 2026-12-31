@@ -132,7 +132,17 @@ public final class BrewErosion {
 
     private static void corrode(ServerLevel level, ThrownBrew brew, LivingEntity target) {
         var owner = brew.getOwner();
-        target.hurt(level.damageSources().thrown(target, owner), BrewImpacts.enhanced(brew) ? 10 : 8);
+        int amount = BrewImpacts.enhanced(brew) ? 10 : 8;
+        var character = owner instanceof ServerPlayer actor
+                ? art.arcane.witchery.integration.ExileCharacter.current(actor) : null;
+        if (owner instanceof ServerPlayer actor && character != null && character.inPack()) {
+            // Mine and Slash can discard ordinary player-thrown damage. Select one pipeline before attacking.
+            if (character.ready() && actor.canAttack(target) && !actor.isAlliedTo(target)
+                    && (!(target instanceof Player other) || actor.canHarmPlayer(other)))
+                art.arcane.witchery.integration.ExileCombat.strike(
+                        art.arcane.witchery.integration.ExileCombat.Channel.CHARM,
+                        actor, target, "Nature", amount, character.level());
+        } else target.hurt(level.damageSources().thrown(brew, owner), amount);
         var random = owner instanceof LivingEntity caster ? caster.getRandom() : level.getRandom();
         ServerPlayer player = owner instanceof ServerPlayer serverPlayer ? serverPlayer : null;
         boolean creative = owner instanceof Player caster && caster.isCreative();

@@ -113,7 +113,7 @@ public final class LocalAffairs {
     }
     @SubscribeEvent
     public static void cure(LivingConversionEvent.Post event) {
-        if (event.getEntity().getType() != EntityType.ZOMBIE_VILLAGER || !(event.getOutcome() instanceof Villager v)
+        if (!art.arcane.witchery.integration.ResidentCompat.zombieResident(event.getEntity().getType()) || !(event.getOutcome() instanceof Villager v)
                 || !(v.level() instanceof net.minecraft.server.level.ServerLevel level)) return;
         for (var p : level.players()) {
             if (p.distanceToSqr(v) > 32 * 32) continue;

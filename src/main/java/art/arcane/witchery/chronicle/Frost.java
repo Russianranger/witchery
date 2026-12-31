@@ -39,7 +39,7 @@ public final class Frost {
             return;
         }
         if (!target.isAlive() || !target.hasEffect(WitcheryEffects.RIMEGLASS.get())) return;
-        if (target.getType() == EntityType.ZOMBIE_VILLAGER && target instanceof ZombieVillager patient) {
+        if (art.arcane.witchery.integration.ResidentCompat.zombieResident(target.getType()) && target instanceof ZombieVillager patient) {
             var state = target.getPersistentData();
             if (state.getLong("WitcheryShelterUntil") > b.clock() || b.remaining("rescueUntil") > 0) {
                 b.notifyPlayer("A rescue is already in progress");

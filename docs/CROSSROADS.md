@@ -4,7 +4,7 @@ This guide covers the two complete Forge 1.20.1 source editions. The Java 21 bra
 
 ## Rescue a villager before sunrise
 
-Open your Field Grimoire in survival. In a Witches’ Cauldron use nether wart, packed ice and 400 altar power for Rimeglass. Do not invert the ingredient. Prepare splash delivery for a rescue. Aim directly at a vanilla zombie villager. A direct hit grants twelve seconds of protection from fire and orders your own bound troops and Gravewatch to hold fire. Lead the patient into shade, apply Weakness and use a golden apple. The cure still takes time. Allies of other players and ordinary monsters remain dangerous.
+Open your Field Grimoire in survival. In a Witches’ Cauldron use nether wart, packed ice and 400 altar power for Rimeglass. Do not invert the ingredient. Prepare splash delivery for a rescue. Aim directly at a vanilla zombie villager or an MCA zombie villager with mod integration enabled. A direct hit grants twelve seconds of protection from fire and orders your own bound troops and Gravewatch to hold fire. Lead the patient into shade, apply Weakness and use a golden apple. The cure still takes time. Allies of other players and ordinary monsters remain dangerous.
 
 After Baba Yaga teaches Frost, prepare Still Hour at the crystal ball with one packed ice and 500 altar power. Within ten minutes, crouch as the splash lands to protect the patient for 45 seconds. It shares the preparation slot with Leonard’s tithe vision. A second keeper cannot take over an active rescue. During a village assignment, a successful nearby conversion of the marked patient earns all three points.
 
@@ -50,4 +50,4 @@ python3 tools/pack_chronicle.py --check
 ./gradlew -PwitcheryGameTestGroup=chronicle runGameTestServer
 ```
 
-On the pack branch use tools/cte_smoke.py with a copy of the 2.1.4 instance for the additional pack tests. On the port branch use the native Gradle tasks described in its README. Matching reference sources alone does not certify port coverage.
+On the pack branch use tools/cte_smoke.py with a copy of the 2.1.4 instance for the additional pack tests. On the port branch use the native Gradle tasks described in its README. On 1.21.1 also run python3 tools/port_talents.py --check. Matching reference sources alone does not certify port coverage.
