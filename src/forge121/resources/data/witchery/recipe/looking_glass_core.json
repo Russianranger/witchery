@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:copper_ingot"
+    },
+    {
+      "item": "minecraft:glass"
+    },
+    {
+      "item": "witchery:lucid_thread"
+    }
+  ],
+  "result": {
+    "id": "witchery:looking_glass_core"
+  }
+}

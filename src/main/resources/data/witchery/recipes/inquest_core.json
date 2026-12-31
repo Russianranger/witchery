@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "witchery:goblin_rivet"
+    },
+    {
+      "item": "witchery:moon_glass"
+    },
+    {
+      "item": "witchery:garlic"
+    }
+  ],
+  "result": {
+    "item": "witchery:inquest_core"
+  }
+}

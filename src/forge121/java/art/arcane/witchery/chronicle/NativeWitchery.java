@@ -60,6 +60,7 @@ public final class NativeWitchery {
         ITEMS.register(bus);
         MinecraftForge.EVENT_BUS.register(this);
         MinecraftForge.EVENT_BUS.register(new NativeJournal());
+        MinecraftForge.EVENT_BUS.register(OathHooks.class);
     }
 
     @SubscribeEvent

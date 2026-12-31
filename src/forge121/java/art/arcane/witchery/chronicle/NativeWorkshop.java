@@ -1,5 +1,6 @@
 package art.arcane.witchery.chronicle;
 
+import net.minecraft.world.item.Items;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
@@ -33,11 +34,32 @@ final class NativeWorkshop extends Item {
         OWLSIGHT_CHARM, SENTINEL_CHARM, GLEANER_CHARM, DOWN_CHARM,
         SWIFT_GRIP, STEADY_GRIP, COMPASS_GRIP, MIRROR_GRIP,
         COMET_CORE, STILLWATER_CORE, BALM_CORE, ALEMBIC_CORE,
-        TRACKER_TIP, RIME_TIP, LODESTONE_TIP, WARDEN_TIP;
+        TRACKER_TIP, RIME_TIP, LODESTONE_TIP, WARDEN_TIP,
+        GRAVEBELL_CORE,
+        PALLBEARER_TIP,
+        FUNERAL_WICK_TIP,
+        HEARTWOOD_CORE,
+        GRAFTING_KNIFE_TIP,
+        THORN_NEEDLE_TIP,
+        INQUEST_CORE,
+        SILVER_TINE_TIP,
+        BELL_TONGUE_TIP,
+        CHALICE_CORE,
+        IVORY_FANG_TIP,
+        BATS_EAR_TIP,
+        MOONFANG_CORE,
+        PACK_WHISTLE_TIP,
+        WHITE_CLAW_TIP,
+        COVENANT_CORE,
+        NOTARYS_QUILL_TIP,
+        BRIMSTONE_NAIL_TIP,
+        LOOKING_GLASS_CORE,
+        SEERS_LENS_TIP,
+        DREAM_NEEDLE_TIP;
 
-        String key() { return name().substring(name().indexOf('_') + 1); }
+        String key() { return name().substring(name().lastIndexOf('_') + 1); }
         boolean flight() { return ordinal() < 12; }
-        int socket() { return (ordinal() / 4) % 3; }
+        int socket() { return ordinal() < 24 ? (ordinal() / 4) % 3 : key().equals("TIP") ? 2 : 1; }
         boolean in(CompoundTag tag) { return name().equals(tag.getString(key())); }
     }
     static final RegistryObject<Block> BENCH = station("broom_bench"), TABLE = station("wand_table");
@@ -86,10 +108,14 @@ final class NativeWorkshop extends Item {
         for (var part : Part.values()) {
             if (part.flight() != broom || !other.is(PARTS.get(part).get())) continue;
             if (part.in(tag)) { tell(p, "Already fitted."); return; }
-            if (part.socket() >= open) break;
+            boolean shared = !broom && open == 2 && part.socket() > 0;
+            if (part.socket() >= open && !shared) break;
             Part old = null;
             for (var prior : Part.values())
-                if (prior.key().equals(part.key()) && prior.in(tag)) old = prior;
+                if ((prior.key().equals(part.key()) || shared && !prior.flight() && prior.socket() > 0) && prior.in(tag)) {
+                    old = prior;
+                    tag.remove(prior.key());
+                }
             tag.putString(part.key(), part.name());
             store(tool, tag);
             other.shrink(1);
@@ -106,7 +132,15 @@ final class NativeWorkshop extends Item {
         if (player instanceof ServerPlayer p && canWork(p) && !p.getCooldowns().isOnCooldown(this)) {
             var state = read(stack);
             if (broom) fly(p, state);
-            else cast(p, state);
+            else {
+                var tool=p.getItemInHand(hand==InteractionHand.MAIN_HAND?InteractionHand.OFF_HAND:InteractionHand.MAIN_HAND);
+                String socket=tool.is(Items.PAPER)?"CORE":tool.is(Items.FEATHER)?"TIP":"";
+                if (!socket.isEmpty() && Oath.read(state.getString(socket))!=null) {
+                    if (p.getFoodData().getFoodLevel()>6 && new OathPlay(p,NativeJournal.book(p)).fitting(state.getString(socket))) {
+                        p.causeFoodExhaustion(2); p.getCooldowns().addCooldown(this,60);
+                    }
+                } else cast(p, state);
+            }
         }
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
     }
@@ -159,7 +193,13 @@ final class NativeWorkshop extends Item {
             double dot = foe.getBoundingBox().getCenter().subtract(p.getEyePosition()).normalize().dot(look);
             if (dot < (Part.STEADY_GRIP.in(tag) ? .89 : .96)) continue;
             float strength = Part.COMET_CORE.in(tag) ? 7 : Part.STILLWATER_CORE.in(tag) ? 3 : 5;
+            var a=RiteBridge.open(p);
+            if (a!=null && a.has(Oath.LICH) && a.live("conduitLive") && a.saved("conduit") instanceof net.minecraft.world.entity.monster.WitherSkeleton guard
+                    && NativeHost.ours(p,guard) && guard.hasLineOfSight(foe)) {
+                strength+=3; a.d.remove("conduitLive");
+            }
             if (foe.hurt(p.damageSources().indirectMagic(p, p), strength)) {
+                OathHooks.spell(p,null);
                 if (Part.RIME_TIP.in(tag)) buff(foe, MOVEMENT_SLOWDOWN, 60);
                 if (Part.TRACKER_TIP.in(tag)) buff(foe, GLOWING, 160);
                 if (Part.WARDEN_TIP.in(tag)) buff(p, DAMAGE_RESISTANCE, 25);

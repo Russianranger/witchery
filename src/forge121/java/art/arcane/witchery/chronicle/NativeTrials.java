@@ -19,7 +19,7 @@ import static net.minecraft.world.effect.MobEffects.*;
 
 /** Small outdoor trials for the preview. Never teleport a player into an unported dimension. */
 final class NativeTrials {
-    private static final String[] ROOMS = {"Thorns", "Drowned", "Cinders", "Frozen", "Chapel"};
+    static final String[] ROOMS = {"Thorns", "Drowned", "Cinders", "Frozen", "Chapel"};
     static void invest(ServerPlayer p, BlockPos pos, ItemStack offering) {
         var d = book(p);
         if (!d.contains("anchor") || d.getLong("anchor") != pos.asLong()) {
@@ -73,7 +73,9 @@ final class NativeTrials {
         if (!offering.is(THREAD.get()) && !offering.is(Items.DIAMOND)) { tell(p, "Empty the opposite hand to see your choices."); return; }
         if (level.getDifficulty() == Difficulty.PEACEFUL) { tell(p, "Champions require hostile spawning."); return; }
         int theme = (seed + (extra ? 2 : offering.is(Items.DIAMOND) ? 1 : 0)) % 5;
-        int mask = RouteRules.mask(theme, step, d.getInt("first"));
+        int original = RouteRules.mask(theme, step, d.getInt("first"));
+        var oath=new OathPlay(p,d);
+        int mask=oath.mask(original);
         var boss = EntityType.HUSK.create(level);
         if (boss == null) return;
         boss.setPos(pos.above().getBottomCenter());
@@ -91,6 +93,7 @@ final class NativeTrials {
         boss.getPersistentData().putLong("witcheryTrialExpiry", now(p) + 6000);
         boss.setTarget(p);
         if (!level.addFreshEntity(boss)) return;
+        oath.entered(original,mask);
         offering.shrink(1);
         if (extra) d.remove("routeClue");
         d.putInt("theme", theme);

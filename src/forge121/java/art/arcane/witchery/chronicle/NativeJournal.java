@@ -57,13 +57,21 @@ public final class NativeJournal {
     static long now(ServerPlayer p) { return p.level().getGameTime(); }
     static void train(ServerPlayer p, Path which) {
         var d = book(p);
-        if (which != path(d)) return;
+        if (which != path(d) && !OathBook.physical(d,which)) return;
+        if (which==Path.VAMPIRE) new OathPlay(p,d).fed();
+        if (which==Path.DREAMER) new OathPlay(p,d).woke();
         int old = d.getInt(which.name()), xp = Math.min(which.threshold(6), old + 1);
         d.putInt(which.name(), xp);
         NativeTalents.training(p, which, which.rank(xp));
+        if (which.rank(old)<2 && which.rank(xp)==2) new OathPlay(p,d).teach(which);
         if (which.rank(xp) > which.rank(old)) tell(p, which.title + " • rank " + which.rank(xp));
     }
     static void open(ServerPlayer p, boolean change) {
+        if (!change && p.getOffhandItem().is(Items.PAPER)) {
+            book(p);
+            OathHooks.menu(p,"");
+            return;
+        }
         if (!change && p.getOffhandItem().is(HEART.get())) {
             var journal = book(p);
             if (journal.getLong("heartWait") > now(p)) { tell(p, "The Glass Heart is recovering."); return; }
@@ -155,12 +163,13 @@ public final class NativeJournal {
             } else if (pos.asLong() != d.getLong("home")) tell(p, "Your order belongs to " + BlockPos.of(d.getLong("home")).toShortString());
             else if (d.getInt("aid") < 3) tell(p, "Local aid " + d.getInt("aid") + "/3");
             else {
-                if (d.getInt("debt") > 0) {
+                boolean service = new OathPlay(p,d).service();
+                if (!service && d.getInt("debt") > 0) {
                     d.putInt("debt", d.getInt("debt") - 1);
                     tell(p, "Service repaid one patron debt.");
                 }
-                d.remove("day"); d.putLong("won", day(p)); give(p, THREAD.get());
-                tell(p, "Lucid Thread earned. Use it at the Mirror Nexus.");
+                d.remove("day"); d.putLong("won", day(p)); if (!service) give(p, THREAD.get());
+                tell(p, service ? "Notary repaid your debt." : "Lucid Thread earned. Use it at the Mirror Nexus.");
             }
         } else if (block == WELL.get()) {
             if (stack.is(Items.PACKED_ICE) && d.getLong("still") <= now(p)) {

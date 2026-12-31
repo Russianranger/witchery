@@ -139,9 +139,14 @@ public final class MirrorChart extends Item {
         if (boss == null) return false;
         boss.moveTo(room.getX() + 4.5, room.getY() - 1.9, room.getZ() + 0.5, 90, 0);
         if (!level.noCollision(boss) || !level.getEntitiesOfClass(LivingEntity.class, boss.getBoundingBox()).isEmpty()) return false;
+        var oath = new OathPlay(book.player,book.data);
+        int adjusted = oath.mask(mask);
         boss.trial(book, room, tier, mask);
+        if (adjusted != mask) boss.alter(adjusted);
         boss.theme = theme;
         Beyond.prepare(book, boss, theme);
-        return level.addFreshEntity(boss);
+        if (!level.addFreshEntity(boss)) return false;
+        oath.entered(mask,adjusted);
+        return true;
     }
 }

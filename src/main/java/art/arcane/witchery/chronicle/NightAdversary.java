@@ -138,6 +138,13 @@ public final class NightAdversary extends Monster {
         setHealth(getMaxHealth());
     }
 
+    void alter(int mask) {
+        affixes = mask & 31;
+        getPersistentData().putBoolean("oathAdjusted",true);
+        getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(has(Affix.HASTE) ? .325 : .25);
+        getAttribute(Attributes.ARMOR).setBaseValue(has(Affix.ARMOR) ? 8 : 0);
+    }
+
     private boolean has(Affix affix) { return (affixes & affix.bit()) != 0; }
 
     boolean delayCache(Chronicle b, net.minecraft.world.phys.Vec3 hit) {
@@ -297,7 +304,7 @@ public final class NightAdversary extends Monster {
                 expires = 0;
                 return;
             }
-            affixes = MirrorChart.valid(tier, tag.getInt("Affixes"));
+            affixes = getPersistentData().getBoolean("oathAdjusted") ? tag.getInt("Affixes") & 31 : MirrorChart.valid(tier, tag.getInt("Affixes"));
         }
         for (var f : Faction.values()) if (f.name().equals(tag.getString("Faction"))) {
             describe(f, tag.getBoolean("Champion"));

@@ -237,8 +237,11 @@ public final class LocalAffairs {
         d.remove("errandDay"); d.putLong("errandWon", b.day());
         d.putInt("orders", Math.min(1000000, d.getInt("orders") + 1));
         Adventures.earn(b, sponsor, 5);
-        l.give(sponsor.reward, 2);
-        if (Adventures.rep(b, sponsor) >= 75) l.give(WitcheryItems.LUCID_THREAD.get(), 1);
+        boolean redirected = new OathPlay(b.player,d).service();
+        if (!redirected) {
+            l.give(sponsor.reward, 2);
+            if (Adventures.rep(b, sponsor) >= 75) l.give(WitcheryItems.LUCID_THREAD.get(), 1);
+        }
         if (job(b) == Job.VILLAGE) ward(b);
         // A paid commission leaves a genuine return destination. Never search for new structures.
         d.putLong("lastCommission", center(b).asLong());
@@ -253,7 +256,7 @@ public final class LocalAffairs {
             case "TORMENT" -> job(b) == Job.STORM;
             default -> false;
         };
-        if (service) Lineages.repay(b);
+        if (service && !redirected) Lineages.repay(b);
         l.mark("localOrder");
     }
     static void ward(Chronicle b) {

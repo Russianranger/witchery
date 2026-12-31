@@ -15,6 +15,8 @@ sourceSets.main {
         include 'art/arcane/witchery/chronicle/RouteRules.java'
         include 'art/arcane/witchery/chronicle/FieldRules.java'
         include 'art/arcane/witchery/chronicle/Native*.java'
+        include 'art/arcane/witchery/chronicle/Oath*.java'
+        include 'art/arcane/witchery/mixin/Native*.java'
     }
     resources.setSrcDirs([])
 }
@@ -67,3 +69,7 @@ sourceSets.each {
     it.output.resourcesDir = dir
     it.java.destinationDirectory = dir
 }
+tasks.named('jar', Jar).configure {
+    manifest.attributes('MixinConfigs': 'witchery.native.mixins.json')
+}
+minecraft.runs.configureEach { args '--mixin', 'witchery.native.mixins.json' }

@@ -94,6 +94,9 @@ public final class Chronicle {
     }
 
     void add(Deed deed) {
+        if (deed == Deed.FEED) new OathPlay(player,data).fed();
+        if (deed == Deed.DREAM) new OathPlay(player,data).woke();
+        for (var other : Path.values()) if (other != active() && other.deed == deed && OathBook.physical(data,other)) train(other);
         if (deed == Deed.HUNT) Adventures.migrateTrial(this);
         if (deed == Deed.HERB) Threadcraft.harvest(this);
         data.putInt(deed.key(), Math.min(10000, count(deed) + 1));
@@ -121,12 +124,13 @@ public final class Chronicle {
 
     // Trades and minion kills train a study without fabricating campaign kills or nightly victories.
     void train(Path path) {
-        if (path != active() || !available(path)) return;
+        if (path != active() && !OathBook.physical(data,path) || !available(path)) return;
         int before = training(path);
         int next = Math.min(path.threshold(MAX_RANK), before + 1);
         data.putInt("study_" + path.name(), next);
         if (path.rank(next) > path.rank(before)) {
             int rank = path.rank(next);
+            if (rank==2) new OathPlay(player,data).teach(path);
             notifyPlayer(path.title + " reached rank " + rank + (rank == 2 ? " • " + path.practice()
                     : " • Open Talents to choose a " + Specializations.tier(rank)));
         }

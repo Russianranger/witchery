@@ -228,6 +228,7 @@ public enum SymbolSpell {
         if (!creative) {
             boolean paid = InfusionEnergy.spend(player, charge);
             if (paid && launched != null) {
+                art.arcane.witchery.chronicle.OathHooks.spell(player,launched);
                 PathPerks.wand(player, charge);
                 if (charge > 0 && Fitting.Tool.WAND.accepts(branch))
                     launched.getPersistentData().putBoolean("PaidBranch", true);

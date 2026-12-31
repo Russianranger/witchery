@@ -43,6 +43,13 @@ public final class WorkshopMenu extends AbstractContainerMenu {
 
     public enum State { NEED_TOOL, EMPTY, WRONG_TIER, LOCKED, ALREADY_FITTED, UPGRADE, SWAP, FIT }
 
+    // Twine opens one shared mount. A prism separates the two fittings.
+    private Fitting.Socket occupied(Fitting.Socket socket) {
+        if (tool == Fitting.Tool.WAND && Fitting.sockets(equipment()) == 2 && socket.row > 0
+                && socket.on(equipment()) == null) return tool.socket(3 - socket.row);
+        return socket;
+    }
+
     public State state() {
         if (equipment().getCount() != 1 || !tool.accepts(equipment())) return State.NEED_TOOL;
         if (input().isEmpty()) return State.EMPTY;
@@ -50,8 +57,8 @@ public final class WorkshopMenu extends AbstractContainerMenu {
         var item = (WorkshopItem) input().getItem();
         int count = Fitting.sockets(equipment());
         if (item.part == null) return item.capacity == count + 1 ? State.UPGRADE : State.WRONG_TIER;
-        if (item.part.socket.row >= count) return State.LOCKED;
-        Fitting old = item.part.socket.on(equipment());
+        if (item.part.socket.row >= count && !(count == 2 && tool == Fitting.Tool.WAND)) return State.LOCKED;
+        Fitting old = occupied(item.part.socket).on(equipment());
         return old == item.part ? State.ALREADY_FITTED : old == null ? State.FIT : State.SWAP;
     }
 
@@ -74,7 +81,9 @@ public final class WorkshopMenu extends AbstractContainerMenu {
         } else {
             var next = button == 0 ? ((WorkshopItem) input().getItem()).part : null;
             var socket = next != null ? next.socket : tool.socket(button - 1);
-            old = socket.on(result);
+            var prior = occupied(socket);
+            old = prior.on(result);
+            if (prior != socket) prior.set(result, null);
             socket.set(result, next);
         }
         work.setItem(0, result);

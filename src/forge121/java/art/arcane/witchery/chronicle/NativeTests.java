@@ -11,6 +11,69 @@ import static art.arcane.witchery.chronicle.NativeWitchery.*;
 @net.minecraftforge.gametest.GameTestDontPrefix
 @GameTestHolder(namespace = "witchery")
 public final class NativeTests {
+    // Mojang's default server mock always reports creative. Use its connection on a survival character.
+    private static net.minecraft.server.level.ServerPlayer reader(GameTestHelper t) {
+        var level=t.getLevel();
+        var p=new net.minecraft.server.level.ServerPlayer(level.getServer(),level,
+                new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(),"Reader"),
+                net.minecraft.server.level.ClientInformation.createDefault());
+        p.connection=t.makeMockServerPlayerInLevel().connection;
+        p.setPos(t.absolutePos(new net.minecraft.core.BlockPos(4,2,4)).getBottomCenter());
+        return p;
+    }
+
+    @GameTest(template = "qa_coven_arena", batch = "witchery")
+    public static void twineAcceptsTipOrCore(GameTestHelper t) {
+        var p=reader(t);
+        var wand=new ItemStack(NativeWorkshop.WAND.get());
+        var table=(NativeWorkshop)wand.getItem();
+        var tip=NativeWorkshop.Part.FUNERAL_WICK_TIP;
+        var core=NativeWorkshop.Part.LOOKING_GLASS_CORE;
+        var a=NativeWorkshop.PARTS.get(tip).get();
+        var b=NativeWorkshop.PARTS.get(core).get();
+        table.exchange(p,wand,new ItemStack(THREAD.get()));
+        table.exchange(p,wand,new ItemStack(a));
+        table.exchange(p,wand,new ItemStack(b));
+        t.assertTrue(core.in(NativeWorkshop.read(wand)) && !tip.in(NativeWorkshop.read(wand))
+                && p.getInventory().contains(new ItemStack(a)), "Two-word tip returned");
+        table.exchange(p,wand,new ItemStack(a));
+        t.assertTrue(!core.in(NativeWorkshop.read(wand)) && tip.in(NativeWorkshop.read(wand))
+                && p.getInventory().contains(new ItemStack(b)), "Two-word core returned");
+        t.succeed();
+    }
+
+    @GameTest(template = "qa_coven_arena", batch = "witchery")
+    public static void oathProgressAndProof(GameTestHelper t) {
+        var p=reader(t);
+        var d=NativeJournal.book(p);
+        var path=ChronicleRules.Path.HEDGE;
+        d.putInt("path",path.ordinal());
+        d.putInt(path.name(),path.threshold(6));
+        var a=new OathPlay(p,d);
+        t.assertTrue(a.choose(Oath.HAG,"") && !a.choose(Oath.GREENWARDEN,""),"One branch");
+        t.assertTrue(!a.choose(Oath.MALEFICE,"") && a.choose(Oath.SCAPEGOAT,"") && a.choose(Oath.MALEFICE,""),"Sequential");
+        t.assertTrue(!a.choose(Oath.THE_CROOKED_HOUSE,""),"Proof needed");
+        a.prove(Oath.HAG);
+        t.assertTrue(a.choose(Oath.THE_CROOKED_HOUSE,"") && new OathPlay(p,d.copy()).has(Oath.THE_CROOKED_HOUSE),"Retain proof");
+        t.succeed();
+    }
+
+    @GameTest(template = "qa_coven_arena", batch = "witchery")
+    public static void hollowAndWick(GameTestHelper t) {
+        var p=reader(t);
+        var d=NativeJournal.book(p);
+        var path=ChronicleRules.Path.NECROMANCER;
+        d.putInt("path",path.ordinal()); d.putInt(path.name(),path.threshold(6));
+        var a=new OathPlay(p,d);
+        t.assertTrue(!p.isInvertedHealAndHarm(),"No silent change");
+        d.putString(OathBook.key(path,3),"LICH"); d.putString("vowBody",path.name()); d.putString("vessel","Hollow");
+        t.assertTrue(p.isInvertedHealAndHarm(),"Potion inversion");
+        p.setHealth(4);
+        t.assertTrue(a.fitting("funeral_wick_tip") && a.wound(p.damageSources().wither(),4)==0 && p.getHealth()==4,"Wick");
+        t.assertTrue(a.wound(p.damageSources().wither(),4)==0 && p.getHealth()==6,"Wither heals");
+        t.succeed();
+    }
+
     @GameTest(template = "qa_coven_arena", batch = "witchery")
     public static void pathsAndHazards(GameTestHelper test) {
         for (var study : ChronicleRules.Path.values()) {

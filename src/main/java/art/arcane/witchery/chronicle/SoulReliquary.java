@@ -74,6 +74,10 @@ public final class SoulReliquary extends Item {
         }
         var snapshot = new CompoundTag();
         if (!mob.save(snapshot)) return false;
+        return store(player,item,mob,character,snapshot);
+    }
+
+    private static boolean store(ServerPlayer player,ItemStack item,Mob mob,ExileCharacter character,CompoundTag snapshot) {
         var vault = Vault.get(player);
         UUID key = UUID.randomUUID();
         var record = new CompoundTag();
@@ -157,6 +161,33 @@ public final class SoulReliquary extends Item {
         vault.consume(key, item);
         tell(player, "Released " + mob.getName().getString() + ".");
         return true;
+    }
+
+    // Validate both parties first. A failed placement never moves the field soldier.
+    static boolean exchange(ServerPlayer p, Mob wounded) {
+        var book=Chronicle.get(p,false);
+        if (book==null || !allowed(p)) return false;
+        CompoundTag snapshot=new CompoundTag();
+        if (wounded!=null && (!eligible(p,wounded) || wounded.distanceToSqr(p)>64 || !wounded.save(snapshot))) return false;
+        var vault=Vault.get(p);
+        for (var stack:p.getInventory().items) {
+            if (!(stack.getItem() instanceof SoulReliquary) || stack.getCount()!=1) continue;
+            var claim=stack.getTagElement(KEY);
+            if (claim==null || !claim.hasUUID("Key")) continue;
+            var record=vault.records.getCompound(claim.getUUID("Key").toString());
+            if (!own(book,record) || record.contains("CoilEnd") && record.getLong("CoilEnd")<=p.server.overworld().getGameTime()) continue;
+            for (var side:Direction.Plane.HORIZONTAL) {
+                BlockPos pos=(wounded==null?p:wounded).blockPosition().relative(side);
+                if (!p.mayUseItemAt(pos,Direction.UP,stack) || !release(p,stack,pos,book.character)) continue;
+                if (wounded!=null) {
+                    store(p,stack,wounded,book.character,snapshot);
+                    new OathPlay(p,book.data).prove(Oath.DEATHLORD);
+                }
+                return true;
+            }
+            return false;
+        }
+        return false;
     }
 
     private static boolean blocked(ServerPlayer player) {

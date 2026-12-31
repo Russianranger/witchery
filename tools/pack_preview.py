@@ -6,7 +6,7 @@ from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parents[1]
-GUIDE = "Witchery-Chronicle-10-Guide.pdf"
+GUIDE = "Witchery-Chronicle-11-Field-Guide.pdf"
 
 
 def package(jar):
@@ -18,7 +18,7 @@ def package(jar):
         if "art/arcane/witchery/Witchery.class" in names or any(n.startswith("data/witchery/recipes/") for n in names):
             raise ValueError("The preview contains legacy runtime files")
         recipes = sorted(n for n in names if n.startswith("data/witchery/recipe/") and n.endswith(".json"))
-        if len(recipes) < 39:
+        if len(recipes) < 60:
             raise ValueError("Missing native recipes")
         lang = json.loads(src.read("assets/witchery/lang/en_us.json"))
         lines = []
@@ -39,9 +39,11 @@ def package(jar):
     with ZipFile(out, "w", compression=ZIP_DEFLATED) as archive:
         archive.write(jar, "mods/" + jar.name)
         archive.write(ROOT / "docs" / GUIDE, GUIDE)
+        archive.write(ROOT / "docs" / "GREATER-PATHS.md", "GREATER-PATHS.md")
         archive.write(ROOT / "HANDOFF.md", "HANDOFF.md")
         readme = (ROOT / "README.md").read_text()
         readme = readme.replace("the recipe files in [the native data folder](src/forge121/resources/data/witchery/recipe)", "[the included recipe index](Recipes.md)")
+        readme = readme.replace("](docs/" + GUIDE, "](" + GUIDE).replace("](docs/GREATER-PATHS.md)", "](GREATER-PATHS.md)")
         archive.writestr("README.md", readme)
         archive.writestr("Recipes.md", index + "\n".join(sorted(lines)) + "\n")
         archive.writestr("SHA256SUMS.txt", digest + "  mods/" + jar.name + "\n")

@@ -59,7 +59,7 @@ final class NativeHost extends Item {
             tell(p, "New seal issued. The previous key has expired.");
             return true;
         }
-        if (d.hasUUID("fieldGuard")) { tell(p, "Crouch-use a blank reliquary on your deployed sentry first."); return false; }
+        if (d.hasUUID("fieldGuard") && !new OathPlay(p,d).active(ChronicleRules.Path.NECROMANCER)) { tell(p, "Crouch-use a blank reliquary on your deployed sentry first."); return false; }
         if (path(d) != ChronicleRules.Path.NECROMANCER || !ChronicleRules.isNight(p.level().getDayTime())) {
             tell(p, "Study Necromancer. Return at night with a bone block and one Lucid Thread."); return false;
         }
@@ -113,6 +113,7 @@ final class NativeHost extends Item {
                 || !level.getEntities(mob, mob.getBoundingBox(), Entity::isAlive).isEmpty()
                 || level.containsAnyLiquid(mob.getBoundingBox()) || !level.addFreshEntity(mob)) return false;
         d.putUUID("fieldGuard", mob.getUUID());
+        OathHooks.raised(p,mob);
         d.remove(KEY);
         d.remove("keptGuard");
         CustomData.update(DataComponents.CUSTOM_DATA, item, tag -> tag.remove(KEY));
@@ -156,6 +157,11 @@ final class NativeHost extends Item {
                 m -> foe(m) && !m.getPersistentData().contains("witcheryTrialExpiry") && !m.isAlliedTo(p) && mob.hasLineOfSight(m) && m.distanceToSqr(p) < 256)
                 .stream().min(Comparator.comparingDouble(mob::distanceToSqr)).orElse(null);
         mob.setTarget(target);
+        if (target==null && mob.getPersistentData().getLong("postUntil")>p.level().getGameTime()) {
+            var q=BlockPos.of(mob.getPersistentData().getLong("post"));
+            if (q.closerThan(p.blockPosition(),24)) mob.getNavigation().moveTo(q.getX()+.5,q.getY(),q.getZ()+.5,1.2);
+            return;
+        }
         if (target == null && mob.distanceToSqr(p) > 16) mob.getNavigation().moveTo(p, 1.05);
     }
 }

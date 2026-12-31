@@ -111,9 +111,20 @@ public final class Skycraft {
                             "Power " + rank(b, stored) + " • base charge " + stored.baseCost() + " • " + sign.text,
                     "wheel" + i, true, () -> b.data.putInt("quill", index));
         }
+        for (var mount : new Fitting.Socket[]{Fitting.Socket.CORE, Fitting.Socket.TIP}) {
+            String id = "hold" + mount;
+            boolean linked = b.data.getInt(id) == slot + 1;
+            String other = "hold" + (mount == Fitting.Socket.CORE ? "TIP" : "CORE");
+            l.row((linked ? "Unlink " : "Long hold • ") + mount + " • " + (slot + 1),
+                    "Six ticks casts the glyph. Hold for one second to use the fitted working for two infusion.",
+                    id + slot + linked, read(b,slot) != null && b.data.getInt(other) != slot + 1,
+                    () -> b.data.putInt(id,linked ? 0 : slot + 1));
+        }
         l.row("Erase slot " + (slot + 1), "Keep your knowledge and disable quick cast in this slot.",
                 "erase" + slot, read(b, slot) != null, () -> {
                     b.data.remove("folio" + slot);
+                    for (var hold : new String[]{"holdCORE","holdTIP"})
+                        if (b.data.getInt(hold)==slot+1) b.data.remove(hold);
                     b.data.remove("sign" + slot);
                 });
         for (var spell : SymbolSpell.values()) {
@@ -156,6 +167,15 @@ public final class Skycraft {
         var spell = read(b, slot(b));
         if (spell == null) return false;
         if (b.remaining("skyWait") > 0) return true;
+        if (held >= 20) for (var mount : new Fitting.Socket[]{Fitting.Socket.CORE, Fitting.Socket.TIP}) {
+            Fitting part = mount.on(branch);
+            if (b.data.getInt("hold"+mount) != slot(b)+1 || part == null || Oath.read(part.name()) == null) continue;
+            if (art.arcane.witchery.infusion.InfusionEnergy.canSpend(p,2) && new OathPlay(p,b.data).fitting(part.id)) {
+                art.arcane.witchery.infusion.InfusionEnergy.spend(p,2);
+                b.data.putLong("skyWait",b.clock()+30);
+            }
+            return true;
+        }
         b.data.putLong("skyWait", b.clock() + 30);
         if (held >= 20) b.data.putInt("castingSign", spell.id());
         try {

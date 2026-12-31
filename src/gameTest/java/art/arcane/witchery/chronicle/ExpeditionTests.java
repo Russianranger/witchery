@@ -63,6 +63,53 @@ public final class ExpeditionTests {
     }
 
     @GameTest(template = ROOM)
+    public static void pallbearerPreservesBothParties(GameTestHelper t) {
+        var b=PerkTests.reader(t);
+        var p=b.player;
+        PerkTests.specialize(b,ChronicleRules.Path.NECROMANCER,0,6);
+        var held=new ItemStack(WitcheryItems.SOUL_RELIQUARY.get());
+        p.getInventory().setItem(5,held);
+        var reserve=t.spawnWithNoFreeWill(EntityType.SKELETON,new BlockPos(6,2,4));
+        var guard=t.spawnWithNoFreeWill(EntityType.ZOMBIE,new BlockPos(6,2,6));
+        var post=guard.blockPosition();
+        guard.setHealth(5);
+        guard.setItemSlot(EquipmentSlot.MAINHAND,new ItemStack(Items.IRON_AXE));
+        InfernalInfusion.bind(guard,p);
+        InfernalInfusion.bind(reserve,p);
+        t.assertTrue(SoulReliquary.seal(p,held,reserve,b.character),"Seal reserve");
+        var identifier=held.copy();
+        for (var side:net.minecraft.core.Direction.Plane.HORIZONTAL) {
+            var q=post.relative(side);
+            t.getLevel().setBlockAndUpdate(q.below(),Blocks.STONE.defaultBlockState());
+            t.getLevel().setBlockAndUpdate(q,Blocks.STONE.defaultBlockState());
+        }
+        t.assertTrue(!RiteBridge.swap(p,guard) && guard.isAlive() && ItemStack.isSameItemSameTags(held,identifier),"No loss on blocked exchange");
+        var spot=post.east();
+        t.getLevel().removeBlock(spot,false);
+        t.getLevel().removeBlock(spot.above(),false);
+        // Use the same absolute position as the landing check, including in rotated rooms.
+        var bystander=EntityType.PIG.create(t.getLevel());
+        bystander.setPos(net.minecraft.world.phys.Vec3.atBottomCenterOf(spot));
+        bystander.setNoAi(true);
+        t.assertTrue(t.getLevel().addFreshEntity(bystander) && bystander.blockPosition().equals(spot),"Occupied landing tile");
+        t.assertTrue(!RiteBridge.swap(p,guard) && guard.isAlive() && ItemStack.isSameItemSameTags(held,identifier),
+                "A bystander on the only clear tile prevents exchange");
+        bystander.discard();
+        t.assertTrue(RiteBridge.swap(p,guard) && guard.isRemoved() && held.hasFoil(),"Wounded guard sealed");
+        var level=t.getLevel();
+        t.assertTrue(level.getEntity(reserve.getUUID()) instanceof net.minecraft.world.entity.Mob,"Reserve restored once");
+        t.assertTrue(!SoulReliquary.release(p,identifier,post,b.character),"Stale key rejected");
+        var clear=post.west(2);
+        level.setBlockAndUpdate(clear.below(),Blocks.STONE.defaultBlockState());
+        for (int y=0;y<3;y++) level.removeBlock(clear.above(y),false);
+        t.assertTrue(level.getEntity(guard.getUUID())==null,"Field guard left the world");
+        t.assertTrue(SoulReliquary.release(p,held,clear,b.character),"Redeploy original on a clear tile");
+        t.assertTrue(level.getEntity(guard.getUUID()) instanceof net.minecraft.world.entity.Mob restored && restored.getHealth()==5
+                && restored.getMainHandItem().is(Items.IRON_AXE),"Wounds and equipment retained");
+        t.succeed();
+    }
+
+    @GameTest(template = ROOM)
     public static void vaultPreservesOneBoundUndead(GameTestHelper test) {
         var level = test.getLevel();
         var owner = player(level, test.absolutePos(new BlockPos(4, 2, 5)));

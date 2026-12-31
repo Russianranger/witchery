@@ -32,7 +32,7 @@ public final class CreatureAlignment {
     }
 
     public static boolean undead(LivingEntity entity) {
-        if (entity.getMobType() == MobType.UNDEAD || Vampirism.isVampire(entity)) return true;
+        if (entity.getMobType() == MobType.UNDEAD || Vampirism.isVampire(entity) || art.arcane.witchery.chronicle.OathHooks.lich(entity)) return true;
         if (!(entity instanceof ServerPlayer player)) return false;
         var brew = InfusedBrews.status(player);
         return brew.type() == InfusedBrews.GRAVE && brew.remainingTicks() > 0;
