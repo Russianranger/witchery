@@ -1,7 +1,36 @@
 {
   "variants": {
-    "": {
-      "model": "witchery:block/gravewatch"
+    "head=0": {
+      "model": "witchery:block/gravewatch",
+      "y": 0
+    },
+    "head=1": {
+      "model": "witchery:block/gravewatch_1",
+      "y": 0
+    },
+    "head=2": {
+      "model": "witchery:block/gravewatch_2",
+      "y": 0
+    },
+    "head=3": {
+      "model": "witchery:block/gravewatch_3",
+      "y": 0
+    },
+    "head=4": {
+      "model": "witchery:block/gravewatch_4",
+      "y": 0
+    },
+    "head=5": {
+      "model": "witchery:block/gravewatch_5",
+      "y": 0
+    },
+    "head=6": {
+      "model": "witchery:block/gravewatch_6",
+      "y": 0
+    },
+    "head=7": {
+      "model": "witchery:block/gravewatch_7",
+      "y": 0
     }
   }
 }

@@ -1,7 +1,20 @@
 {
   "variants": {
-    "": {
-      "model": "witchery:block/mirror_nexus"
+    "facing=south": {
+      "model": "witchery:block/mirror_nexus",
+      "y": 0
+    },
+    "facing=west": {
+      "model": "witchery:block/mirror_nexus",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "witchery:block/mirror_nexus",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "witchery:block/mirror_nexus",
+      "y": 270
     }
   }
 }

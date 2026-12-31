@@ -43,13 +43,16 @@ public final class LedgerScreen extends Screen {
             if (reset) { screen.wheel = false; screen.first = 0; screen.search.setValue(""); }
             screen.refresh();
         } else if (mc.screen instanceof GrimoireScreen book) mc.setScreen(new LedgerScreen(page, book));
+        else if (mc.screen == null && page.crystal() && mc.player != null
+                && mc.player.isHolding(s -> s.getItem() instanceof FieldGrimoire))
+            mc.setScreen(new LedgerScreen(page, null));
     }
 
     @Override protected void init() {
         x = (width - 308) / 2;
         y = (height - 226) / 2;
         button(7, 6, 48, "Index", () -> request(0, ""));
-        button(251, 6, 50, "Book", this::onClose);
+        button(251, 6, 50, parent == null ? "Close" : "Book", this::onClose);
         search = addRenderableWidget(new EditBox(font, x + 10, y + 31, 288, 16, Component.literal("Search")));
         search.setHint(Component.literal("Search this section…"));
         search.setValue(query);

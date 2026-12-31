@@ -1,6 +1,8 @@
 package art.arcane.witchery.block;
 
 import art.arcane.witchery.block.entity.CrystalBallBlockEntity;
+import art.arcane.witchery.chronicle.Divination;
+import art.arcane.witchery.chronicle.FieldGrimoire;
 import art.arcane.witchery.item.TaglockItem;
 import art.arcane.witchery.item.WaystoneItem;
 import art.arcane.witchery.item.WitcheryIngredient;
@@ -9,6 +11,7 @@ import art.arcane.witchery.power.AltarPower;
 import art.arcane.witchery.prediction.Predictions;
 import art.arcane.witchery.registry.WitcherySounds;
 import art.arcane.witchery.world.ScryingView;
+import java.util.Comparator;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -36,8 +39,6 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-
-import java.util.Comparator;
 
 public final class CrystalBallBlock extends BaseEntityBlock {
     private static final VoxelShape SHAPE = box(4.8, 0, 4.8, 11.2, 9.6, 11.2);
@@ -77,6 +78,10 @@ public final class CrystalBallBlock extends BaseEntityBlock {
     @Override
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         var held = player.getItemInHand(hand);
+        if (held.getItem() instanceof FieldGrimoire) {
+            if (player instanceof ServerPlayer reader) Divination.open(reader, pos);
+            return InteractionResult.sidedSuccess(level.isClientSide);
+        }
         boolean taglock = held.getItem() instanceof TaglockItem;
         if (taglock || held.is(WitcheryIngredient.BOUND_WAYSTONE.item())) {
             boolean hasBinding = !taglock || TaglockItem.isBound(held);

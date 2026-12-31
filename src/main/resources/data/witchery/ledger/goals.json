@@ -1391,5 +1391,110 @@
     "title": "Crown of the Three",
     "text": "Invoke the Crown after overcoming all three champions.",
     "trigger": ""
+  },
+  {
+    "chapter": "Glass and Ash",
+    "key": "findGlass",
+    "title": "Clouded glass",
+    "text": "Use the Field Grimoire on a placed crystal ball.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Glass and Ash",
+    "key": "inviteBaba",
+    "title": "A guest at midnight",
+    "text": "Invite Baba Yaga at the glass on an Overworld night with pumpkin pie and 500 altar power.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Glass and Ash",
+    "key": "lesson_SIGHT",
+    "title": "Lesson of Sight",
+    "text": "Give your friendly Baba Yaga an amethyst shard by hand.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Glass and Ash",
+    "key": "lesson_WAX",
+    "title": "Lesson of Wax",
+    "text": "Give your friendly Baba Yaga honeycomb by hand.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Glass and Ash",
+    "key": "lesson_RIME",
+    "title": "Lesson of Rime",
+    "text": "Give your friendly Baba Yaga packed ice by hand.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Glass and Ash",
+    "key": "drinkGlass",
+    "title": "A second sight",
+    "text": "Drink a cauldron brew made with amethyst, honeycomb, packed ice or an inversion of these.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Glass and Ash",
+    "key": "weaveOmen",
+    "title": "A borrowed future",
+    "text": "With no pending reading, weave a personal fortune at the glass using a Lucid Thread.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Glass and Ash",
+    "key": "pressWax",
+    "title": "An unbroken seal",
+    "text": "Press honeycomb into a protective seal at the crystal ball.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Glass and Ash",
+    "key": "traceTithe",
+    "title": "Cold warning",
+    "text": "Trace Leonard’s tithe at the glass with packed ice.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Glass and Ash",
+    "key": "breakTithe",
+    "title": "The debt refused",
+    "text": "Stand inside Leonard’s tithe with your vision active to shatter his soul shield.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Glass and Ash",
+    "key": "carry_urn",
+    "title": "An infernal prize",
+    "text": "Carry Leonard’s Urn in your inventory.",
+    "trigger": "item:leonardsurn"
+  },
+  {
+    "chapter": "Glass and Ash",
+    "key": "urnArt",
+    "title": "A change of style",
+    "text": "Select a new urn discipline at the crystal ball.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Glass and Ash",
+    "key": "urnShot",
+    "title": "A spell in a bottle",
+    "text": "Cast a splash brew from a filled urn with paid infusion.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Glass and Ash",
+    "key": "urnPact",
+    "title": "Kindred pact",
+    "text": "Learn all three lessons, link a Binding Chamber, carry an upgraded urn and offer a Demon Heart at the glass.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Glass and Ash",
+    "key": "urnChorus",
+    "title": "In harmony",
+    "text": "Equip Kindred. Cast from two different wells within six seconds to trigger the chorus.",
+    "trigger": ""
   }
 ]

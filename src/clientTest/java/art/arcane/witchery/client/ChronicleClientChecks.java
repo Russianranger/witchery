@@ -158,7 +158,7 @@ public final class ChronicleClientChecks {
     private static void checkBooks(Minecraft game) {
         require(++bookTicks < 600, "Timed out at book step " + stage);
         if (stage == 4 && game.screen instanceof GuideBookScreen) {
-            require(GuideBookPages.entries(GuideBookItem.Volume.PATHS, game.level, 0).size() == 67, "Guide pages");
+            require(GuideBookPages.entries(GuideBookItem.Volume.PATHS, game.level, 0).size() == 74, "Guide pages");
             require(game.screen.keyPressed(org.lwjgl.glfw.GLFW.GLFW_KEY_RIGHT, 0, 0), "Guide page turn");
             stage++;
             wait = 5;
@@ -325,11 +325,20 @@ public final class ChronicleClientChecks {
             }
         }
         int states = 0;
-        for (String path : List.of("stockade", "icestockade", "brewgas", "brewliquid", "vine", "pitgrass", "gravewatch", "broom_bench", "wand_table")) {
+        var stationBlocks = new java.util.ArrayList<>(WitcheryItems.ESTATE.keySet());
+        stationBlocks.addAll(List.of("stockade", "icestockade", "brewgas", "brewliquid", "vine", "pitgrass", "gravewatch", "broom_bench", "wand_table"));
+        for (String path : stationBlocks) {
             var block = ForgeRegistries.BLOCKS.getValue(ResourceLocation.fromNamespaceAndPath(Witchery.MODID, path));
             require(block != null, "Missing block " + path);
             for (var state : block.getStateDefinition().getPossibleStates()) {
-                require(game.getBlockRenderer().getBlockModel(state) != missing, "Missing model " + state);
+                var baked = game.getBlockRenderer().getBlockModel(state);
+                require(baked != missing, "Missing model " + state);
+                if (WitcheryItems.ESTATE.containsKey(path) || List.of("gravewatch", "broom_bench", "wand_table").contains(path)) {
+                    var faces = baked.getQuads(state, null, net.minecraft.util.RandomSource.create(0));
+                    require(!faces.isEmpty(), "Empty geometry " + state);
+                    for (var face : faces) require(!face.getSprite().contents().name().equals(
+                            net.minecraft.client.renderer.texture.MissingTextureAtlasSprite.getLocation()), "Missing texture " + state);
+                }
                 states++;
             }
         }

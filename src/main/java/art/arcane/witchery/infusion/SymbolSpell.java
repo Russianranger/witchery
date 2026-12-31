@@ -1,8 +1,7 @@
 package art.arcane.witchery.infusion;
 
 import art.arcane.witchery.chronicle.PathPerks;
-import art.arcane.witchery.workshop.Fitting;
-import net.minecraft.world.item.ItemStack;
+import art.arcane.witchery.chronicle.UrnArts;
 import art.arcane.witchery.entity.SymbolProjectile;
 import art.arcane.witchery.entity.ThrownBrew;
 import art.arcane.witchery.integration.BloodMagicCompat;
@@ -11,6 +10,9 @@ import art.arcane.witchery.item.RitualChalkItem;
 import art.arcane.witchery.registry.WitcheryDamageTypes;
 import art.arcane.witchery.registry.WitcheryEffects;
 import art.arcane.witchery.registry.WitcherySounds;
+import art.arcane.witchery.workshop.Fitting;
+import java.util.List;
+import java.util.Locale;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.DustParticleOptions;
@@ -24,15 +26,13 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.block.LevelEvent;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import org.jetbrains.annotations.Nullable;
-
-import java.util.List;
-import java.util.Locale;
 
 public enum SymbolSpell {
     IGNIANIMA(39, SpellKnowledge.IGNIANIMA, 2, 0xFFE760, 3, 200, false, strokes("←", "↑", "↓")),
@@ -245,27 +245,39 @@ public enum SymbolSpell {
         level.playSound(null, target.blockPosition(), SoundEvents.SLIME_SQUISH_SMALL, target.getSoundSource(), 1, 1);
     }
 
+    public static SymbolSpell urnSpell(int well) {
+        return switch (well) {
+            case 0 -> LEONARD_1;
+            case 1 -> LEONARD_2;
+            case 2 -> LEONARD_3;
+            case 3 -> LEONARD_4;
+            default -> throw new IllegalArgumentException("Invalid urn well");
+        };
+    }
+
+    public String gesture() { return patterns.get(0); }
+
     private void castUrn(ServerLevel level, ServerPlayer player, Fitting core) {
         var brew = LeonardsUrnItem.readSpell(player, id - LEONARD_1.id);
         var mixture = LeonardsUrnItem.splash(brew);
-        int charge = cost;
-        if (mixture != null) {
-            int base = mixture.used();
-            var worship = player.getEffect(WitcheryEffects.WORSHIP.get());
-            charge = Math.max(4, worship == null ? base * 2
-                    : worship.getAmplifier() == 0 ? base + (base + 1) / 2 : base);
-            if (core == Fitting.ALEMBIC_CORE) charge = Math.max(4, charge - charge / 3);
-        }
-        boolean creative = player.getAbilities().instabuild;
-        if (!creative && !InfusionEnergy.canSpend(player, charge)) return;
         if (mixture == null) {
             snare(player);
-        } else {
-            var projectile = ThrownBrew.forUrnSpell(level, player, brew);
-            if (!level.addFreshEntity(projectile)) return;
-            level.playSound(null, player.blockPosition(), SoundEvents.GHAST_SHOOT, SoundSource.PLAYERS, 0.8F, 1);
+            player.displayClientMessage(Component.literal("Put a splash brew in well " + (id - LEONARD_1.id + 1)), true);
+            return;
         }
-        if (!creative) InfusionEnergy.spend(player, charge);
+        int base = mixture.used();
+        var worship = player.getEffect(WitcheryEffects.WORSHIP.get());
+        int charge = Math.max(4, worship == null ? base * 2
+                : worship.getAmplifier() == 0 ? base + (base + 1) / 2 : base);
+        if (core == Fitting.ALEMBIC_CORE) charge = Math.max(4, charge - charge / 3);
+        var cast = UrnArts.prepare(player, id - LEONARD_1.id, charge);
+        boolean creative = player.getAbilities().instabuild;
+        if (!creative && !InfusionEnergy.canSpend(player, cast.cost())) return;
+        var projectile = ThrownBrew.forUrnSpell(level, player, brew);
+        cast.aim(projectile);
+        if (!level.addFreshEntity(projectile)) return;
+        level.playSound(null, player.blockPosition(), SoundEvents.GHAST_SHOOT, SoundSource.PLAYERS, 0.8F, 1);
+        if (!creative && InfusionEnergy.spend(player, cast.cost())) cast.paid(player);
     }
 
     public static void reject(ServerPlayer player, String reason, Object... arguments) {

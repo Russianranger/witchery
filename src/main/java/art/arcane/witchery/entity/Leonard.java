@@ -1,5 +1,7 @@
 package art.arcane.witchery.entity;
 
+import art.arcane.witchery.chronicle.Divination;
+import art.arcane.witchery.chronicle.OracleBrew;
 import art.arcane.witchery.item.WitcheryIngredient;
 import art.arcane.witchery.network.WitcheryNetwork;
 import art.arcane.witchery.registry.WitcheryEffects;
@@ -9,6 +11,7 @@ import art.arcane.witchery.registry.WitcherySounds;
 import art.arcane.witchery.world.WitcheryTeleport;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -23,6 +26,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -58,6 +62,9 @@ public final class Leonard extends Monster implements RangedAttackMob {
     private int attackTicks;
     private boolean playerCreated;
     private boolean shielded;
+    private int titheDelay = 240;
+    private int titheTicks;
+    private int brokenTicks;
 
     public Leonard(EntityType<? extends Leonard> type, Level level) {
         super(type, level);
@@ -95,11 +102,12 @@ public final class Leonard extends Monster implements RangedAttackMob {
         if (!(level() instanceof ServerLevel level) || !isAlive()) return;
         if (hasActiveEntrance()) {
             if (--entranceTicks == 0) level.globalLevelEvent(1023, blockPosition(), 0);
-            if (tickCount % 10 == 0) heal(getMaxHealth() * 0.05F);
+            if (tickCount % 10 == 0) OracleBrew.restore(this, getMaxHealth() * 0.05F);
         } else {
             lifetime++;
+            if (!isNoAi()) updateTithe(level);
             if (tickCount % 20 == 0) {
-                heal(1);
+                OracleBrew.restore(this, 1);
                 if (!isNoAi() && level.random.nextInt(5) == 0 && engaged()) hexPlayers(level);
             }
             if (tickCount % 20 == 2 && !isNoAi()) {
@@ -119,6 +127,10 @@ public final class Leonard extends Monster implements RangedAttackMob {
         boolean applied = false;
         for (ServerPlayer player : players) {
             if (!canHex(player) || player.hasEffect(WitcheryEffects.MORTAL_COIL.get())) continue;
+            if (OracleBrew.intercept(player)) {
+                applied = true;
+                continue;
+            }
             WitcheryNetwork.sendLeonardHex(level, player.position());
             player.addEffect(new MobEffectInstance(WitcheryEffects.MORTAL_COIL.get(), 1800), this);
             applied = true;
@@ -127,7 +139,7 @@ public final class Leonard extends Monster implements RangedAttackMob {
             WitcheryNetwork.sendLeonardHexCast(level, position(), 39168);
         } else if (level.random.nextInt(5) == 1 && !players.isEmpty()) {
             ServerPlayer target = players.get(level.random.nextInt(players.size()));
-            if (!canHex(target)) return;
+            if (!canHex(target) || OracleBrew.intercept(target)) return;
             WitcheryNetwork.sendLeonardHex(level, target.position());
             switch (level.random.nextInt(10)) {
                 case 0, 1, 2 -> target.getActiveEffects().stream().filter(effect -> effect.getEffect().getCategory()
@@ -153,7 +165,61 @@ public final class Leonard extends Monster implements RangedAttackMob {
         return player.isAlive() && !player.isSpectator() && distanceToSqr(player.getX(), getY(), player.getZ()) <= 1600;
     }
 
+    // Rimeglass works only during the warning. It opens a short window without killing or
+    // replacing the summoned souls. Their ordinary half-health shield resumes afterwards.
+    private void updateTithe(ServerLevel level) {
+        if (brokenTicks > 0) {
+            if (--brokenTicks == 0) restoreBar();
+            return;
+        }
+        if (titheTicks == 0) {
+            if (!engaged() || getHealth() > getMaxHealth() * .75F || --titheDelay > 0) return;
+            titheTicks = 60;
+            bossBar.setColor(BossEvent.BossBarColor.RED);
+            bossBar.setName(getDisplayName().copy().append(" • Tithe • leave 8 blocks or splash Rimeglass"));
+            playSound(SoundEvents.EVOKER_PREPARE_ATTACK, 1, .6F);
+        }
+        if (removeEffect(WitcheryEffects.RIMEGLASS.get()) || level.getEntitiesOfClass(ServerPlayer.class,
+                getBoundingBox().inflate(8), p -> canHex(p) && distanceToSqr(p) <= 64).stream()
+                .anyMatch(Divination::spendVision)) {
+            titheTicks = 0;
+            titheDelay = 360;
+            brokenTicks = 120;
+            shielded = false;
+            bossBar.setColor(BossEvent.BossBarColor.BLUE);
+            bossBar.setName(getDisplayName().copy().append(" • Soul shield broken"));
+            level.sendParticles(ParticleTypes.SNOWFLAKE, getX(), getY(0.6), getZ(), 48, 1, 1, 1, .1);
+            playSound(SoundEvents.GLASS_BREAK, 1, .6F);
+            return;
+        }
+        if (titheTicks % 6 == 0) {
+            for (int i = 0; i < 24; i++) {
+                double angle = i * Math.PI / 12;
+                level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, getX() + 8 * Math.cos(angle),
+                        getY() + .25, getZ() + 8 * Math.sin(angle), 1, 0, .12, 0, 0);
+            }
+        }
+        if (--titheTicks != 0) return;
+        titheDelay = 360;
+        restoreBar();
+        int drained = 0;
+        for (var p : level.getEntitiesOfClass(ServerPlayer.class, getBoundingBox().inflate(8),
+                p -> canHex(p) && !p.isCreative() && distanceToSqr(p) <= 64)) {
+            if (OracleBrew.intercept(p)) continue;
+            p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 100), this);
+            WitcheryNetwork.sendLeonardHex(level, p.position());
+            drained++;
+        }
+        if (drained > 0) OracleBrew.restore(this, 6 * Math.min(3, drained));
+    }
+
+    private void restoreBar() {
+        bossBar.setColor(BossEvent.BossBarColor.PURPLE);
+        bossBar.setName(getDisplayName());
+    }
+
     private void updateSoulPhase(ServerLevel level) {
+        if (brokenTicks > 0) return;
         if (getHealth() >= getMaxHealth() * 0.5F) {
             shielded = false;
             return;
@@ -275,6 +341,9 @@ public final class Leonard extends Monster implements RangedAttackMob {
         tag.putLong("Lifetime", lifetime);
         tag.putInt("SoulDelay", soulDelay);
         tag.putBoolean("Shielded", shielded);
+        tag.putInt("TitheDelay", titheDelay);
+        tag.putInt("Tithe", titheTicks);
+        tag.putInt("SoulBreak", brokenTicks);
     }
 
     @Override
@@ -284,7 +353,18 @@ public final class Leonard extends Monster implements RangedAttackMob {
         entranceTicks = Math.max(0, tag.getInt("Invul"));
         lifetime = Math.max(0, tag.getInt("Lifetime"));
         soulDelay = tag.getInt("SoulDelay");
-        shielded = tag.getBoolean("Shielded");
+        if (tag.contains("TitheDelay")) titheDelay = Math.max(0, Math.min(360, tag.getInt("TitheDelay")));
+        titheTicks = Math.min(60, Math.max(0, tag.getInt("Tithe")));
+        brokenTicks = Math.min(120, Math.max(0, tag.getInt("SoulBreak")));
+        shielded = brokenTicks == 0 && tag.getBoolean("Shielded");
+        restoreBar();
+        if (brokenTicks > 0) {
+            bossBar.setColor(BossEvent.BossBarColor.BLUE);
+            bossBar.setName(getDisplayName().copy().append(" • Soul shield broken"));
+        } else if (titheTicks > 0) {
+            bossBar.setColor(BossEvent.BossBarColor.RED);
+            bossBar.setName(getDisplayName().copy().append(" • Tithe • leave 8 blocks or splash Rimeglass"));
+        }
     }
 
     @Override

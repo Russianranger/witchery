@@ -1,6 +1,7 @@
 package art.arcane.witchery.registry;
 
 import art.arcane.witchery.Witchery;
+import art.arcane.witchery.chronicle.OracleBrew;
 import art.arcane.witchery.brewing.ChilledEffect;
 import art.arcane.witchery.brewing.ColorfulEffect;
 import art.arcane.witchery.brewing.DiseasedEffect;
@@ -35,6 +36,18 @@ import java.util.Map;
 public final class WitcheryEffects {
     public static final DeferredRegister<MobEffect> MOB_EFFECTS = DeferredRegister.create(ForgeRegistries.MOB_EFFECTS, Witchery.MODID);
     public static final Map<String, RegistryObject<MobEffect>> LEGACY_EFFECTS = new LinkedHashMap<>();
+    public static final RegistryObject<MobEffect> SEERS_EYE = MOB_EFFECTS.register("seers_eye",
+            () -> new OracleBrew(OracleBrew.Kind.SIGHT, 0xA7BCFF));
+    public static final RegistryObject<MobEffect> GLOAMING = MOB_EFFECTS.register("gloaming",
+            () -> new OracleBrew(OracleBrew.Kind.VEIL, 0x684897));
+    public static final RegistryObject<MobEffect> WAX_SEAL = MOB_EFFECTS.register("wax_seal",
+            () -> new OracleBrew(OracleBrew.Kind.WAX, 0xF5AD40));
+    public static final RegistryObject<MobEffect> SOUL_CHOIR = MOB_EFFECTS.register("soul_choir",
+            () -> new OracleBrew(OracleBrew.Kind.CHOIR, 0x63ECD3));
+    public static final RegistryObject<MobEffect> RIMEGLASS = MOB_EFFECTS.register("rimeglass",
+            () -> new OracleBrew(OracleBrew.Kind.RIME, 0x97D8F4));
+    public static final RegistryObject<MobEffect> ASH_MANTLE = MOB_EFFECTS.register("ash_mantle",
+            () -> new OracleBrew(OracleBrew.Kind.ASH, 0xEB6C39));
     public static final RegistryObject<MobEffect> DEPTHS = MOB_EFFECTS.register("depths",
             () -> new MobEffect(MobEffectCategory.NEUTRAL, 0x172643) {});
     public static final RegistryObject<MobEffect> WAKING_NIGHTMARE =

@@ -2,21 +2,22 @@ package art.arcane.witchery.menu;
 
 import art.arcane.witchery.item.LeonardsUrnItem;
 import art.arcane.witchery.registry.WitcheryMenus;
+import java.util.ArrayList;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ClickType;
+import net.minecraft.world.inventory.DataSlot;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.ArrayList;
-
 public final class LeonardsUrnMenu extends AbstractContainerMenu {
     private final int urnSlots;
     private final int lockedHotbar;
+    private final DataSlot selectedWell = DataSlot.standalone();
     @Nullable
     private final ItemStack urn;
 
@@ -33,6 +34,8 @@ public final class LeonardsUrnMenu extends AbstractContainerMenu {
         this.urn = urn;
         urnSlots = capacity;
         lockedHotbar = selected;
+        if (urn != null) selectedWell.set(LeonardsUrnItem.selected(urn));
+        addDataSlot(selectedWell);
         SimpleContainer bottles = new SimpleContainer(capacity);
         if (urn != null) {
             var saved = LeonardsUrnItem.contents(urn);
@@ -66,6 +69,17 @@ public final class LeonardsUrnMenu extends AbstractContainerMenu {
             @Override public boolean mayPlace(ItemStack item) { return LeonardsUrnItem.splash(item) != null; }
             @Override public int getMaxStackSize() { return 1; }
         });
+    }
+
+    public int selectedWell() { return selectedWell.get(); }
+
+    @Override public boolean clickMenuButton(Player player, int id) {
+        if (urn == null || !stillValid(player) || id < 0 || id >= urnSlots || player.isSpectator()) return false;
+        selectedWell.set(id);
+        urn.getOrCreateTag().putInt("UrnWell", id);
+        player.getInventory().setChanged();
+        broadcastChanges();
+        return true;
     }
 
     public int urnSlots() { return urnSlots; }

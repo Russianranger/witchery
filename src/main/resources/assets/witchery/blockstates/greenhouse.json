@@ -1,7 +1,20 @@
 {
   "variants": {
-    "": {
-      "model": "witchery:block/greenhouse"
+    "facing=south": {
+      "model": "witchery:block/greenhouse",
+      "y": 0
+    },
+    "facing=west": {
+      "model": "witchery:block/greenhouse",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "witchery:block/greenhouse",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "witchery:block/greenhouse",
+      "y": 270
     }
   }
 }

@@ -116,6 +116,20 @@ public final class PathGuide {
                 "Bring a Prism Shard to the Nexus on three different nights. Defeat the Chancellor, Judge and Sister to earn the Crown of the Three."));
         pages.add(page("Flight and glyphs", "Mount your broom. Open Flight and glyphs to choose a passenger seat or cargo. Recall an empty broom at a linked landing pad.",
                 "Learn a bolt by casting it. Inscribe a slot, then hold your wand still for six ticks and release. For paired signs hold twenty ticks."));
+        pages.add(page("Glass and ash", "At night offer a Quartz Sphere, gold ingot and Happenstance Oil in a medium ritual circle. Supply 2,000 power.",
+                "Use your Field Grimoire on the crystal ball. An ordinary reading still costs 500. Scry with a Taglock or Bound Waystone."));
+        pages.add(page("A guest at midnight", "After the rite, invite Baba Yaga on an Overworld night. Bring pumpkin pie and 500 altar power. Stay close.",
+                "In 90 seconds, give her one each of amethyst shard, honeycomb and packed ice. You can also learn from a friendly prediction."));
+        pages.add(page("Baba’s lessons", "With Glass, weave iron, owl rescue or treasure for a Lucid Thread and 500 power. A linked Observatory halves that cost. Finish a pending omen first.",
+                "Wax seals one curse. Frost lets you break Leonard’s next tithe within ten minutes."));
+        pages.add(page("Paired brews", "Add nether wart to a boiling full Witches’ Cauldron. Use fermented spider eye before a reagent to invert. Use gunpowder for splash.",
+                "Amethyst shard reveals enemies and counters Baba’s briars. Invert to lose pursuit while crouching still."));
+        pages.add(page("Wax and ice", "Honeycomb blocks one boss curse. Invert to mend your familiar and up to five bound undead.",
+                "Packed ice slows targets and breaks a tithe. Invert for a mantle that puts you out and hastens you when you burn."));
+        pages.add(page("Leonard’s tithe", "Summon him with nether wart, Tear of the Goddess, Diamond Vapour, diamond, nether star and a Witch’s Hat. Allow 14,840 power without circles.",
+                "Leave his blue ring or he feeds. Splash Rimeglass or enter with a vision to break his shield for six seconds."));
+        pages.add(page("Leonard’s urn", "Load splash brews. Choose a numbered well. Sneak-use the urn with a Mystic Branch in your off hand, or draw the well’s sign. Both spend infusion.",
+                "Merge a basic urn into yours for another well. Learn techniques at the glass and bind Kindred near a Binding Chamber."));
     }
 
     private static Page branch(Branch branch) {

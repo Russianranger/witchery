@@ -8,9 +8,9 @@ import re
 from zipfile import ZIP_DEFLATED, ZipFile
 
 if __package__:
-    from . import path_quests, ledger_quests
+    from . import path_quests, ledger_quests, station_models
 else:
-    import path_quests, ledger_quests
+    import path_quests, ledger_quests, station_models
 
 ROOT = Path(__file__).resolve().parents[1]
 PACK = ROOT / "pack/cte2-2.1.4"
@@ -43,6 +43,7 @@ def validate(jar):
     require(len(extra_ids) == 57 and len(set(ids + extra_ids)) == 74, "Duplicate or missing FTB quest IDs")
     sources = ["assets/witchery/lang/en_us.json"]
     sources.extend(ledger_quests.validate())
+    sources.extend(station_models.validate())
     for name in ("covenant_hearth", "grand_altar", "spirit_well", "greenhouse", "soul_forge", "binding_chamber",
                  "observatory", "enchanted_granary", "arcane_library", "witching_post", "broom_landing_pad", "mirror_nexus"):
         sources.extend([f"assets/witchery/blockstates/{name}.json", f"assets/witchery/models/block/{name}.json",
@@ -130,7 +131,8 @@ def validate(jar):
             for source in sources:
                 require(json.loads(archive.read(source)) == json.loads((RESOURCES / source).read_text(encoding="utf-8")),
                         f"Stale resource in JAR: {source}")
-            for entry in ("chronicle/Ledger", "client/LedgerScreen", "chronicle/FieldNotes", "chronicle/RitualStudy",
+            for entry in ("chronicle/Divination", "chronicle/OracleBrew", "chronicle/UrnArts", "block/StationBlock",
+                          "chronicle/Ledger", "client/LedgerScreen", "chronicle/FieldNotes", "chronicle/RitualStudy",
                           "chronicle/Homestead", "chronicle/Adventures", "chronicle/Retinue", "chronicle/Skycraft",
                           "chronicle/FieldGrimoire", "chronicle/Specializations", "chronicle/PathGuide",
                           "chronicle/TalentPages", "chronicle/PathArt", "chronicle/PathPerks", "chronicle/GraveHost", "chronicle/NightAdversary",
@@ -156,8 +158,8 @@ def test_bundle(jar, payload):
     readme = f"""Witchery Chronicle {version} for Craft to Exile 2 v2.1.4
 Minecraft 1.20.1 · Forge 47.4.23 · Java 17
 
-Chronicle 8 uses protocol 110. Match this edition and version on both sides.
-This private test build includes the mod and 20 optional pack configuration files.
+Chronicle 9 uses protocol 111. Match this edition and version on both sides.
+This private test build includes the mod and 21 optional pack configuration files.
 Start with a copy of the pack and a fresh world. Back up existing worlds before testing.
 
 1. Close the client and server. Move any previous Witchery JAR out of mods.
@@ -168,7 +170,7 @@ Start with a copy of the pack and a fresh world. Back up existing worlds before 
    Check your slot and level, harvest three mature witch crops and seal Journey page 1.
    Nights page 1 enables challenges. Page 2 separately invites hostile patrols after two seals.
 5. Press U (default) and choose Development. Look for Witchery • The Sleeping Bell and
-   Witchery • The Seven Paths, plus 13 chapters tracking 199 field notes.
+   Witchery • The Seven Paths, plus 14 chapters tracking 214 field notes.
 6. Craft a second book, ink sac, feather and amethyst shard together to read Witchcraft:
    The Seven Paths. This is a reference book. Choose in Talents. Select Craft there to review your perks.
 7. To undo this test, return to your original instance and world.
@@ -177,6 +179,7 @@ Use the separate standalone edition for local profiles and Forge combat without 
 The full modpack client and existing-world migration still need testing.
 
 Open Field Grimoire → Ledger to begin. Read LEDGER.md for stations, expeditions and costs.
+Read GLASS.md for Baba Yaga, Leonard, the crystal ball and six new brew effects.
 Read SKYCRAFT.md for flying, glyphs, companions, rites and chapter rewards.
 Read Witchery-Workshop.md for both worktables, all 24 fittings and Hobgoblin orders.
 Read Witchery-Expeditions.md for mirror trials, spirits, bark and undead transport.
@@ -193,6 +196,7 @@ SHA-256
     with ZipFile(target, "w", compression=ZIP_DEFLATED) as bundle:
         bundle.write(trees, trees.name)
         bundle.write(ROOT / "docs/LEDGER.md", "LEDGER.md")
+        bundle.write(ROOT / "docs/GLASS.md", "GLASS.md")
         bundle.write(ROOT / "docs/SKYCRAFT.md", "SKYCRAFT.md")
         bundle.write(ROOT / "docs/WORKSHOP.md", "Witchery-Workshop.md")
         for screenshot in ("workshop-broom.png", "workshop-wand.png"):
@@ -222,7 +226,7 @@ def main():
     if args.bundle and (not args.jar or args.check):
         parser.error("--bundle requires --jar and cannot be combined with --check")
     payload = validate(args.jar)
-    print("Checked 9 expedition items, 4 charms, 3 equipment sets, 3 foci, 2 books, 235 advancement links, 3 dimension ranges and the Arthana moveset.")
+    print("Checked 9 expedition items, 4 charms, 3 equipment sets, 3 foci, 2 books, 250 advancement links, 3 dimension ranges and the Arthana moveset.")
     if not args.check:
         target = ROOT / "build/distributions/witchery-chronicle-cte2-2.1.4.zip"
         target.parent.mkdir(exist_ok=True, parents=True)

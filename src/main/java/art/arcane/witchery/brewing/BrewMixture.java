@@ -1,21 +1,30 @@
 package art.arcane.witchery.brewing;
 
-import art.arcane.witchery.chronicle.PathPerks;
 import art.arcane.witchery.block.BrambleBlock;
 import art.arcane.witchery.block.WitchSaplingBlock;
 import art.arcane.witchery.block.WitchWoodType;
-import art.arcane.witchery.familiar.FamiliarBinding;
+import art.arcane.witchery.chronicle.Divination;
+import art.arcane.witchery.chronicle.OracleBrew;
+import art.arcane.witchery.chronicle.PathPerks;
 import art.arcane.witchery.entity.CreatureAlignment;
 import art.arcane.witchery.entity.InfernoSplatter;
 import art.arcane.witchery.entity.Leonard;
 import art.arcane.witchery.entity.SpectralUndead;
+import art.arcane.witchery.familiar.FamiliarBinding;
 import art.arcane.witchery.infusion.InfusionEnergy;
-import art.arcane.witchery.item.WitcheryIngredient;
-import art.arcane.witchery.item.WaystoneItem;
 import art.arcane.witchery.item.BiomeNoteItem;
+import art.arcane.witchery.item.WaystoneItem;
+import art.arcane.witchery.item.WitcheryIngredient;
 import art.arcane.witchery.registry.WitcheryDamageTypes;
 import art.arcane.witchery.registry.WitcheryEffects;
 import art.arcane.witchery.vampirism.Vampirism;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.function.Supplier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -36,8 +45,8 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MobType;
 import net.minecraft.world.entity.monster.Blaze;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
@@ -45,14 +54,6 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.common.util.FakePlayerFactory;
 import org.jetbrains.annotations.Nullable;
-
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
-import java.util.function.Supplier;
 
 public final class BrewMixture {
     private static final String ITEMS = "Items";
@@ -691,6 +692,13 @@ public final class BrewMixture {
     public void drink(LivingEntity drinker) {
         apply(drinker, drinker, drinker, 1, 1, false, false, -1, false, null, null,
                 PathPerks.bottle(drinker, drinker, false));
+        if (drinker instanceof ServerPlayer player) {
+            for (var effect : effects) if (effect instanceof Application a
+                    && a.effect instanceof OracleBrew && player.hasEffect(a.effect)) {
+                Divination.drank(player);
+                break;
+            }
+        }
     }
 
     void applyTaglock(LivingEntity target, ServerPlayer caster, int coven, @Nullable BrewTransposition.Site destination) {
@@ -1223,6 +1231,13 @@ public final class BrewMixture {
         entries.put(ResourceLocation.fromNamespaceAndPath("witchery", "biomenote"),
                 new Ingredient(5000, null, 8, 0, 0, null, null, Action.CHANGING_SEASONS));
 
+        // Modifiers precede the ingredient. Keep paired brews within the early two-capacity recipe.
+        potion(entries, "amethyst_shard", 300, 2, 2,
+                new Potion(WitcheryEffects.SEERS_EYE, 1800), new Potion(WitcheryEffects.GLOAMING, 600));
+        potion(entries, "honeycomb", 400, 2, 2,
+                new Potion(WitcheryEffects.WAX_SEAL, 2400), new Potion(WitcheryEffects.SOUL_CHOIR, 600));
+        potion(entries, "packed_ice", 400, 2, 2,
+                new Potion(WitcheryEffects.RIMEGLASS, 240), new Potion(WitcheryEffects.ASH_MANTLE, 1200));
         potion(entries, "witchery:wolfsbane_flower", 0, 1, WitcheryEffects.WOLFSBANE, 1200);
         potion(entries, "witchery:ender_dew", 200, 1, WitcheryEffects.ENDER_INHIBITION, 1800);
         potion(entries, "gravel", 100, 2, WitcheryEffects.GAS_MASK, 1800);
