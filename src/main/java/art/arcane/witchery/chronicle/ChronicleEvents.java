@@ -23,6 +23,19 @@ import static art.arcane.witchery.chronicle.ChronicleRules.Deed;
 public final class ChronicleEvents {
     private ChronicleEvents() {}
 
+    // LordOfTorment.hurt clamps the input. Also limit the final debit after RPG conversion.
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void capTorment(net.minecraftforge.event.entity.living.LivingDamageEvent event) {
+        if (event.getSource().getEntity() instanceof art.arcane.witchery.entity.SpectralUndead spirit
+                && spirit.getType() == art.arcane.witchery.registry.WitcheryEntities.BANSHEE.get()) {
+            float pulse = Math.max(1f, event.getEntity().getMaxHealth() * .1f);
+            event.setAmount(Math.min(event.getAmount(), pulse));
+        }
+        if (!(event.getEntity() instanceof art.arcane.witchery.entity.LordOfTorment)) return;
+        int cap = event.getSource().is(art.arcane.witchery.registry.WitcheryDamageTypes.DEMONIC) ? 8 : 5;
+        if (event.getAmount() > cap) event.setAmount(cap);
+    }
+
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void hurt(net.minecraftforge.event.entity.living.LivingHurtEvent event) {
         if (event.getAmount() <= 0) return;

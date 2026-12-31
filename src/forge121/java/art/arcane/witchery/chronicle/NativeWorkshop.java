@@ -113,7 +113,7 @@ final class NativeWorkshop extends Item {
 
     static List<Mob> visible(ServerPlayer p, int range) {
         var mobs = p.serverLevel().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(range),
-                m -> m instanceof Enemy && m.isAlive() && !(m instanceof ZombieVillager)
+                m -> NativeHost.foe(m)
                         && !(m instanceof TamableAnimal) && !p.isAlliedTo(m) && p.hasLineOfSight(m)
                         && p.distanceToSqr(m) <= range * range && p.canAttack(m));
         mobs.sort(Comparator.comparingDouble(p::distanceToSqr));

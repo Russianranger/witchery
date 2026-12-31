@@ -37,5 +37,7 @@
   "item.witchery.tracker_tip": "Tracker Tip",
   "item.witchery.rime_tip": "Rime Tip",
   "item.witchery.lodestone_tip": "Lodestone Tip",
-  "item.witchery.warden_tip": "Warden Tip"
+  "item.witchery.warden_tip": "Warden Tip",
+  "block.witchery.binding_chamber": "Binding Chamber",
+  "item.witchery.soul_reliquary": "Soul Reliquary"
 }

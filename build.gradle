@@ -44,7 +44,7 @@ tasks.named('processResources', ProcessResources).configure {
         include 'assets/witchery/textures/item/ingredient.broom*.png'
         include 'assets/witchery/textures/item/mysticbranch.png'
         include 'assets/witchery/models/item/workshop_*.json'
-        ['broom_bench', 'wand_table', 'enchanted_broom',
+        ['binding_chamber', 'soul_reliquary', 'broom_bench', 'wand_table', 'enchanted_broom',
          'gale_shaft', 'summit_shaft', 'hare_shaft', 'swallow_shaft',
          'anchor_brush', 'crab_brush', 'otter_brush', 'kestrel_brush',
          'owlsight_charm', 'sentinel_charm', 'gleaner_charm', 'down_charm',

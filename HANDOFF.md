@@ -8,7 +8,9 @@ The mod ID stays witchery. This branch uses the native Forge 52 project in src/f
 * NativeJournal owns training, pet bonds, field work, ward recovery and station dispatch.
 * NativeTrials owns the paid Gravewatch and temporary outdoor champions. A player has a single ward anchor and one paid trial at a time.
 * NativeWorkshop uses CustomData.update on the actual tool. IDs are stored as stable names. All twenty-four fittings have recipes.
-* NativeTests runs in the Forge GameTest world. The first three tests passed, including a locked socket and part refund. The separate client and long survival play remain unverified.
+* NativeTalents handles paid choices at ranks three through six. NativeArt and NativeBranch derive from the standalone source. After merging run python3 tools/port_talents.py, review the diff, then run python3 tools/port_talents.py --check. The adapter omits legacy passive perks and filters allied and protected targets.
+* NativeHost implements one bound wither skeleton per keeper. The player stores a single entity snapshot, not the stack. A replacement key invalidates the old UUID. Rejoin reattaches goals. NativePatrons implements five paid boons and the three-debt limit.
+* NativeTests runs in the Forge GameTest world. Six required tests passed. The station drop tables and 39 shapeless recipes are under the 1.21.1 singular data paths. Further verification should cover a live client, a server restart while a sentry is unloaded, death, a second player and multiple dimensions. Preserve the witchery batch name so the test namespace filter includes the tests.
 
 Continue merging the standalone branch into this branch after shared changes. Preserve build.gradle, settings.gradle, gradle.properties, README.md, HANDOFF.md and native assets from this branch. Run tools/verify_editions.py against all three worktrees. Keep the pack API and map event isolated on the pack branch.
 

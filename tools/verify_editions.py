@@ -36,8 +36,13 @@ def check(pack, standalone, native):
     for recipe in recipes:
         if json.loads(recipe.read_text())["result"]["id"] != "witchery:" + recipe.stem:
             raise ValueError(recipe)
-    if len(recipes) < 9:
-        raise ValueError("Missing native recipes")
+    stations = {p.stem for p in (res / "assets/witchery/blockstates").glob("*.json")}
+    drops = {p.stem for p in (res / "data/witchery/loot_table/blocks").glob("*.json")}
+    if len(recipes) < 39 or len(stations) < 8 or stations != drops:
+        raise ValueError("Missing native recipes, stations or block drops")
+    import subprocess
+    import sys
+    subprocess.run([sys.executable, str(native / "tools/port_talents.py"), "--check"], check=True)
     print(f"Shared Chronicle classes, {len(keys)} notes and {len(recipes)} native recipes validated.")
     print("This checks source alignment. Build and run the GameTests on each target separately.")
 

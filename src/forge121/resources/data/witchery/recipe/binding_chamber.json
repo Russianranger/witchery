@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:obsidian"
+    },
+    {
+      "item": "minecraft:chain"
+    },
+    {
+      "item": "minecraft:gold_ingot"
+    },
+    {
+      "item": "witchery:lucid_thread"
+    }
+  ],
+  "result": {
+    "id": "witchery:binding_chamber"
+  }
+}

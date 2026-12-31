@@ -113,7 +113,7 @@ public final class BrewErosionTests {
 
         impact(brew, new EntityHitResult(target));
         var source = target.getLastDamageSource();
-        helper.assertTrue(source != null && source.is(DamageTypes.THROWN) && source.getEntity() == brew.getOwner(),
+        helper.assertTrue(source != null && source.is(DamageTypes.THROWN) && source.getDirectEntity() == brew && source.getEntity() == brew.getOwner(),
                 "Acid damage is thrown damage attributed to the caster");
         helper.assertTrue(Math.abs(target.getHealth() - expected) < 0.01f, "Vanilla armor mitigates the acid hit");
         helper.assertTrue(target.getMainHandItem() == sword && sword.getDamageValue() == sword.getMaxDamage(),

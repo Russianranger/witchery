@@ -37,6 +37,8 @@ public final class NativeWitchery {
             GRAFT = item("bark_graft"), HEART = item("glass_heart");
     static final RegistryObject<Block> HEARTH = station("covenant_hearth"), WELL = station("spirit_well"),
             FORGE = station("soul_forge"), MIRROR = station("mirror_nexus"), WATCH = station("gravewatch");
+    static final RegistryObject<Item> RELIQUARY = ITEMS.register("soul_reliquary", NativeHost::new);
+    static final RegistryObject<Block> BINDING = station("binding_chamber");
     static final String ROOT = "WitcheryField121";
 
     private static RegistryObject<Item> item(String name) {
@@ -52,6 +54,8 @@ public final class NativeWitchery {
     public NativeWitchery(FMLJavaModLoadingContext context) {
         NativeWorkshop.load();
         var bus = context.getModEventBus();
+        bus.addListener((net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent event) ->
+                event.enqueueWork(() -> MinecraftForge.EVENT_BUS.register(RELIQUARY.get())));
         BLOCKS.register(bus);
         ITEMS.register(bus);
         MinecraftForge.EVENT_BUS.register(this);
@@ -87,7 +91,7 @@ public final class NativeWitchery {
             BlockPos pos = hit.getClickedPos();
             var state = hit.getLevel().getBlockState(pos);
             if (!state.is(HEARTH.get()) && !state.is(WELL.get()) && !state.is(FORGE.get())
-                    && !state.is(MIRROR.get()) && !state.is(WATCH.get())) return InteractionResult.PASS;
+                    && !state.is(BINDING.get()) && !state.is(MIRROR.get()) && !state.is(WATCH.get())) return InteractionResult.PASS;
             if (hit.getPlayer() instanceof ServerPlayer p && canWork(p) && p.level().mayInteract(p, pos))
                 NativeJournal.station(p, pos, state.getBlock(), hit.getHand());
             return InteractionResult.sidedSuccess(hit.getLevel().isClientSide);

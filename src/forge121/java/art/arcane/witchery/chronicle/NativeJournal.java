@@ -35,17 +35,16 @@ public final class NativeJournal {
         long expiry = e.getPersistentData().getLong("witcheryTrialExpiry");
         if (expiry > 0 && expiry <= e.level().getGameTime()) e.discard();
     }
-    record Study(String task, String left, String right, Holder<MobEffect> gift,
-                 Holder<MobEffect> first, Holder<MobEffect> second) {}
+    record Study(String task, Holder<MobEffect> gift) {}
     static Study study(Path path) {
         return switch (path) {
-            case HEDGE -> new Study("Harvest mature crops", "Herbalist", "Briar Ward", DIG_SPEED, REGENERATION, DAMAGE_RESISTANCE);
-            case HUNTER -> new Study("Defeat hostiles", "Tracker", "Sentinel", NIGHT_VISION, MOVEMENT_SPEED, ABSORPTION);
-            case VAMPIRE -> new Study("Defeat enemies at night", "Bat Veil", "Red Feast", NIGHT_VISION, JUMP, REGENERATION);
-            case WOLF -> new Study("Hunt with a bound pet wolf nearby", "Pack Leader", "Lone Stalker", MOVEMENT_SPEED, ABSORPTION, NIGHT_VISION);
-            case NECROMANCER -> new Study("Defeat undead", "Marrow Guard", "Wraith", DAMAGE_BOOST, DAMAGE_RESISTANCE, INVISIBILITY);
-            case DEMONOLOGIST -> new Study("Hunt in the Nether", "Hellsmith", "Cinder Pact", FIRE_RESISTANCE, DIG_SPEED, MOVEMENT_SPEED);
-            case DREAMER -> new Study("Sleep overnight and wake safely", "Mist Walker", "Oracle", SLOW_FALLING, WATER_BREATHING, REGENERATION);
+            case HEDGE -> new Study("Harvest mature crops", DIG_SPEED);
+            case HUNTER -> new Study("Defeat hostiles", NIGHT_VISION);
+            case VAMPIRE -> new Study("Defeat enemies at night", NIGHT_VISION);
+            case WOLF -> new Study("Hunt with a bound pet wolf nearby", MOVEMENT_SPEED);
+            case NECROMANCER -> new Study("Defeat undead", DAMAGE_BOOST);
+            case DEMONOLOGIST -> new Study("Hunt in the Nether", FIRE_RESISTANCE);
+            case DREAMER -> new Study("Sleep overnight and wake safely", SLOW_FALLING);
         };
     }
     static CompoundTag book(ServerPlayer p) {
@@ -61,6 +60,7 @@ public final class NativeJournal {
         if (which != path(d)) return;
         int old = d.getInt(which.name()), xp = Math.min(which.threshold(6), old + 1);
         d.putInt(which.name(), xp);
+        NativeTalents.training(p, which, which.rank(xp));
         if (which.rank(xp) > which.rank(old)) tell(p, which.title + " • rank " + which.rank(xp));
     }
     static void open(ServerPlayer p, boolean change) {
@@ -77,26 +77,29 @@ public final class NativeJournal {
         var path = path(d);
         int xp = d.getInt(path.name()), rank = path.rank(xp);
         var s = study(path);
-        String key = "branch_" + path.name();
         tell(p, path.title + " " + rank + "/6 • " + s.task + " • " + (rank == 6 ? "mastered" : xp + "/" + path.threshold(rank + 1)));
         tell(p, "Crouch to change study • " + Moon.on(day(p)).title + " • local aid " + (active(p) ? d.getInt("aid") + "/3" : "start at Hearth"));
-        if (rank >= 3) tell(p, d.contains(key) ? d.getBoolean(key) ? s.right : s.left :
-                "At Hearth, offer feather for " + s.left + " or flint for " + s.right + " in your opposite hand.");
+        if (rank >= 3) NativeTalents.show(p);
         if (change) return;
         long remaining = d.getLong("gift") - now(p);
         if (remaining > 0) { tell(p, "Gift ready in " + ((remaining + 19) / 20) + "s"); return; }
-        d.putLong("gift", now(p) + cooldown(rank, 0));
+        d.putLong("gift", now(p) + cooldown(rank, 0) + NativeTalents.cast(p, rank));
         buff(p, s.gift, 200 + 40 * rank);
-        if (rank >= 3 && d.contains(key)) buff(p, d.getBoolean(key) ? s.second : s.first, 120 + 40 * rank);
         var pet = companion(p);
         if (pet != null) {
             buff(pet, DAMAGE_RESISTANCE, 200);
             buff(p, pet instanceof Wolf ? DAMAGE_BOOST : MOVEMENT_SPEED, 100 + 10 * d.getInt("trust"));
         }
+        if (path == Path.NECROMANCER && d.hasUUID("fieldGuard")
+                && p.serverLevel().getEntity(d.getUUID("fieldGuard")) instanceof Mob guard
+                && NativeHost.ours(p, guard) && guard.distanceToSqr(p) <= 256) {
+            guard.heal(guard.getMaxHealth() * .25f);
+            buff(guard, DAMAGE_RESISTANCE, 200);
+        }
         if (path == Path.HEDGE) p.removeEffect(POISON);
         if (path == Path.HUNTER || path == Path.NECROMANCER) {
             for (var m : p.serverLevel().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(12),
-                    m -> m instanceof Enemy && p.hasLineOfSight(m))) {
+                    m -> NativeHost.foe(m) && p.hasLineOfSight(m))) {
                 if (path == Path.HUNTER) buff(m, GLOWING, 120);
                 else if (m.getType().is(EntityTypeTags.UNDEAD)) buff(m, WEAKNESS, 120);
             }
@@ -139,14 +142,12 @@ public final class NativeJournal {
     static void station(ServerPlayer p, BlockPos pos, Block block, InteractionHand hand) {
         var d = book(p);
         var stack = p.getItemInHand(hand == InteractionHand.MAIN_HAND ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND);
-        var path = path(d);
         if (p.level().dimension() != Level.OVERWORLD) { tell(p, "Place this station in the Overworld."); return; }
-        if (block == HEARTH.get()) {
-            if (stack.is(Items.FEATHER) || stack.is(Items.FLINT)) {
-                if (path.rank(d.getInt(path.name())) < 3) { tell(p, "Reach rank three to choose a branch."); return; }
-                d.putBoolean("branch_" + path.name(), stack.is(Items.FLINT));
-                tell(p, "Chosen • " + (stack.is(Items.FLINT) ? study(path).right : study(path).left));
-                stack.shrink(1);
+        if (block == BINDING.get()) {
+            NativePatrons.use(p, stack);
+        } else if (block == HEARTH.get()) {
+            if (stack.is(Items.FEATHER) || stack.is(Items.FLINT) || stack.is(Items.AMETHYST_SHARD)) {
+                NativeTalents.choose(p, stack);
             } else if (d.contains("won") && d.getLong("won") >= day(p)) tell(p, "Return tomorrow.");
             else if (!active(p)) {
                 d.putLong("day", day(p)); d.putLong("home", pos.asLong()); d.putInt("aid", 0);
@@ -154,6 +155,10 @@ public final class NativeJournal {
             } else if (pos.asLong() != d.getLong("home")) tell(p, "Your order belongs to " + BlockPos.of(d.getLong("home")).toShortString());
             else if (d.getInt("aid") < 3) tell(p, "Local aid " + d.getInt("aid") + "/3");
             else {
+                if (d.getInt("debt") > 0) {
+                    d.putInt("debt", d.getInt("debt") - 1);
+                    tell(p, "Service repaid one patron debt.");
+                }
                 d.remove("day"); d.putLong("won", day(p)); give(p, THREAD.get());
                 tell(p, "Lucid Thread earned. Use it at the Mirror Nexus.");
             }
@@ -166,6 +171,12 @@ public final class NativeJournal {
                 d.putBoolean("routeClue", true); tell(p, "Third door prepared.");
             } else tell(p, "Offer packed ice for Still Hour or a feather with a dream memory for a third door.");
         } else if (block == FORGE.get()) {
+            if (stack.is(RELIQUARY.get())) { NativeHost.bind(p, stack); return; }
+            if (p.isShiftKeyDown() && stack.is(Items.COAL) && d.hasUUID("fieldGuard")) {
+                d.remove("fieldGuard"); stack.shrink(1);
+                tell(p, "Field sentry released. An unloaded sentry will fade when you meet again.");
+                return;
+            }
             int tier = d.getInt("bark");
             if (stack.is(GRAFT.get()) && tier < 5 && d.getInt("shield") == tier * 4) {
                 d.putInt("bark", ++tier); d.putInt("shield", 0); stack.shrink(1);
@@ -184,8 +195,24 @@ public final class NativeJournal {
     }
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public void kill(LivingDeathEvent e) {
-        if (!(e.getSource().getEntity() instanceof ServerPlayer p) || !canWork(p) || !p.getPersistentData().contains(ROOT)
-                || !(e.getEntity() instanceof Enemy)) return;
+        if (e.getEntity().level().isClientSide) return;
+        if (NativeHost.bound(e.getEntity())) {
+            var keeper = e.getEntity().getServer().getPlayerList().getPlayer(e.getEntity().getPersistentData().getUUID(NativeHost.OWNER));
+            if (keeper != null && NativeHost.ours(keeper, e.getEntity())) book(keeper).remove("fieldGuard");
+            return;
+        }
+        if (!(e.getEntity() instanceof Enemy)) return;
+        if (NativeHost.bound(e.getSource().getEntity())) {
+            var guard = e.getSource().getEntity();
+            var keeper = guard.getServer().getPlayerList().getPlayer(guard.getPersistentData().getUUID(NativeHost.OWNER));
+            if (keeper != null && canWork(keeper) && NativeHost.ours(keeper, guard)
+                    && keeper.level() == guard.level() && keeper.distanceToSqr(guard) <= 256) {
+                train(keeper, Path.NECROMANCER);
+                act(keeper);
+            }
+            return;
+        }
+        if (!(e.getSource().getEntity() instanceof ServerPlayer p) || !canWork(p) || !p.getPersistentData().contains(ROOT)) return;
         var target = e.getEntity();
         train(p, Path.HUNTER);
         if (target.getType().is(EntityTypeTags.UNDEAD)) train(p, Path.NECROMANCER);
