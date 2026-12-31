@@ -46,7 +46,9 @@ final class Adventures {
         Omen(String title, Deed deed, int goal, Court sponsor) {
             this.title = title; this.deed = deed; this.goal = goal; this.sponsor = sponsor;
         }
-        static Omen on(long day) { return values()[Math.floorMod(day, values().length)]; }
+        static Omen on(long day) {
+            return values()[FieldRules.omen(day)];
+        }
     }
     static final String[] LEGENDS = {"The Crimson Chancellor", "The Ashen Judge", "The Last Sister"};
     static final String[] ROOMS = {"Thorn gallery", "Drowned cloister", "Hall of cinders", "Frozen reliquary", "Broken chapel"};
@@ -62,6 +64,11 @@ final class Adventures {
     }
     static void deed(Chronicle b, Deed deed) {
         if (b.player.isCreative()) return;
+        if (deed == Deed.HUNT && b.player.level().dimension() == WitcheryDimensions.TORMENT
+                && b.remaining("ordealEnd") > 0 && MirrorChart.enabled(b.player)) {
+            b.data.putInt("ordealKills", Math.min(3, b.data.getInt("ordealKills") + 1));
+        }
+        LocalAffairs.deed(b, deed);
         for (var court : Court.values()) if (deed == court.deed) earn(b, court, 1);
         if (running(b) && Omen.on(b.day()).deed == deed) progress(b);
     }
@@ -90,9 +97,25 @@ final class Adventures {
         var d = b.data;
         switch (l.section) {
             case ENVOYS -> {
+                l.note("Court privileges", "50 • sponsor a local commission. 75 • receive a bonus Lucid Thread. 100 • claim a named banner once.");
                 for (var court : Court.values()) {
                     int rep = rep(b, court);
                     int fee = rep >= 25 ? 1 : 2;
+                    l.row("Standard of the " + court.title, "100 standing • one named banner per court and character",
+                            "standard" + court, rep >= 100 && !d.getBoolean("banner" + court) && !l.p.isCreative(), () -> {
+                                d.putBoolean("banner" + court, true);
+                                var banner = new ItemStack(switch (court) {
+                                    case HUNTERS -> Items.WHITE_BANNER;
+                                    case COVENS -> Items.PURPLE_BANNER;
+                                    case VAMPIRES -> Items.RED_BANNER;
+                                    case PACKS -> Items.GRAY_BANNER;
+                                    case INFERNAL -> Items.BLACK_BANNER;
+                                    case SPIRITS -> Items.CYAN_BANNER;
+                                    case CLANS -> Items.ORANGE_BANNER;
+                                });
+                                banner.setHoverName(net.minecraft.network.chat.Component.literal("Standard of the " + court.title));
+                                ItemHandlerHelper.giveItemToPlayer(l.p, banner);
+                            });
                     l.row(court.title + " • " + rep + "/100", "At 5 standing trade " + fee + " "
                             + court.offer.getDescription().getString() + " for " + court.reward.getDescription().getString()
                             + " • earn with " + (court.deed == null ? "foreman collections" : court.deed),
@@ -105,6 +128,7 @@ final class Adventures {
                 }
             }
             case OMENS -> {
+                l.note("Local affairs • see the index", "Find a second job by a farm, village, bell or hobgoblin. These change with your surroundings.");
                 var omen = Omen.on(b.day());
                 boolean awake = running(b), won = d.contains("omenWon") && d.getLong("omenWon") >= b.day();
                 String task = omen == Omen.ECLIPSE ? "Slay the Eclipse champion at night"
@@ -187,20 +211,25 @@ final class Adventures {
                 });
         if (depth >= 1 && depth <= 3) {
             int seed = d.getInt("seed");
-            for (int i = 0; i < 2; i++) {
+            boolean clue = d.getBoolean("routeClue");
+            int first = d.getInt("firstRoom");
+            if (depth == 3 && first >= 1 && first <= ROOMS.length)
+                l.note("Echo • " + ROOMS[first - 1], "Your first victory removes its matching secondary hazard. The room’s own hazard always remains.");
+            if (clue) l.note("Route clue", "The third door spends your clue only on successful entry.");
+            for (int i = 0; i < (clue ? 3 : 2); i++) {
+                boolean extra = i == 2;
                 int theme = Math.floorMod(seed + 3 * depth + i, ROOMS.length);
-                int mask = 1 << theme;
-                for (int j = 1; j < depth; j++) mask |= 1 << ((theme + 2 * j) % 5);
+                int mask = RouteRules.mask(theme, depth, first);
                 int finalMask = mask;
                 StringBuilder names = new StringBuilder("Cleared Mirror room");
                 for (var affix : MirrorChart.Affix.values()) if ((mask & affix.bit()) != 0) names.append(" • ").append(affix.title);
-                l.row("Stage " + depth + " • " + ROOMS[theme], names.toString(), "door" + seed + "_" + depth + "_" + theme,
+                l.row((extra ? "Clue • " : "") + "Stage " + depth + " • " + ROOMS[theme], names.toString(), "door" + seed + "_" + depth + "_" + theme,
                         p.level().dimension() == WitcheryDimensions.MIRROR && MirrorChart.enabled(p)
                                 && b.character.level() >= 80, () -> {
                             var room = MirrorTravel.clearedRoom(p);
                             if (room == null || !MirrorChart.deploy(b, room, depth, finalMask, theme)) {
                                 l.result = "Clear the Mirror room and finish any active trial.";
-                            }
+                            } else if (extra) d.remove("routeClue");
                         });
             }
         }
@@ -213,9 +242,20 @@ final class Adventures {
                     });
         }
         boolean torment = p.level().dimension() == WitcheryDimensions.TORMENT;
+        boolean bargain = d.getBoolean("ordealBargain");
+        if (b.remaining("ordealEnd") > 0 && !bargain && !d.getString("patron").isBlank() && d.getInt("debt") < 3
+                && d.getInt("ordealKills") < 3 && torment)
+            l.row("Patron • borrow a kill", "One binding debt now, even if you fail. The survival timer stays unchanged.",
+                    "borrow" + d.getLong("ordealEnd"), true, () -> {
+                        d.putInt("debt", d.getInt("debt") + 1);
+                        d.putBoolean("ordealBargain", true);
+                    });
+        if (b.remaining("ordealEnd") > 0) l.note("Endurance • " + d.getInt("ordealKills") + (bargain ? "/2" : "/3"),
+                "Survive until 180s remain • " + b.remaining("ordealEnd") + "s left");
         l.row("Torment • endurance", "Survive two minutes and defeat 3 hostiles before five minutes pass.", "torment",
                 torment && MirrorChart.enabled(p) && b.remaining("ordealEnd") == 0 && b.remaining("ordealWait") == 0, () -> {
-                    d.putInt("ordealStart", b.count(Deed.HUNT));
+                    d.remove("ordealStart");
+                    d.putInt("ordealKills", 0);
                     d.putLong("ordealEnd", b.clock() + 6000);
                 });
     }
@@ -227,10 +267,13 @@ final class Adventures {
             if (theme < 0 || trial != d.getInt("depth")) return;
             FieldNotes.mark(b, "room" + theme);
             FieldNotes.mark(b, "depth" + trial);
+            if (trial == 1) d.putInt("firstRoom", theme + 1);
             d.putInt("seed", d.getInt("seed") * 31 + theme);
             d.putInt("depth", trial == 3 ? 0 : trial + 1);
             if (trial == 3) {
                 d.putBoolean("circuit", true);
+                d.remove("firstRoom");
+                if (!b.character.inPack()) d.putBoolean("routeClue", true);
                 d.putInt("laps", Math.min(1000000, d.getInt("laps") + 1));
                 d.remove("ascent");
                 d.remove("corrupt");
@@ -245,6 +288,19 @@ final class Adventures {
             b.notifyPlayer(LEGENDS[legend - 1] + " defeated");
         }
     }
+    static void migrateTrial(Chronicle b) {
+        var d = b.data;
+        if (d.contains("ordealStart") && d.contains("ordealEnd")) {
+            d.putInt("ordealKills", Math.max(0, Math.min(3, b.count(Deed.HUNT) - d.getInt("ordealStart"))));
+            d.remove("ordealStart");
+        }
+    }
+    static void clearTrial(net.minecraft.nbt.CompoundTag data) {
+        data.remove("ordealEnd");
+        data.remove("ordealStart");
+        data.remove("ordealKills");
+        data.remove("ordealBargain");
+    }
     static void tick(Chronicle b) {
         var d = b.data;
         if (b.watching() && b.player.level().dimension() == Level.OVERWORLD
@@ -254,15 +310,17 @@ final class Adventures {
         }
         Crossroads.visit(b);
         if (!d.contains("ordealEnd")) return;
+        migrateTrial(b);
         int left = b.remaining("ordealEnd");
         if (left == 0 || b.player.level().dimension() != WitcheryDimensions.TORMENT || !MirrorChart.enabled(b.player)) {
-            d.remove("ordealEnd");
-        } else if (left <= 180 && b.count(Deed.HUNT) >= d.getInt("ordealStart") + 3) {
-            d.remove("ordealEnd");
+            clearTrial(d);
+        } else if (left <= 180 && d.getInt("ordealKills") >= (d.getBoolean("ordealBargain") ? 2 : 3)) {
+            clearTrial(d);
             d.putLong("ordealWait", b.clock() + 12000);
             FieldNotes.mark(b, "endure");
             reward(b, DEMON_HEART.item(), 1);
-            b.notifyPlayer("Torment endured • Demon Heart");
+            d.putBoolean("routeClue", true);
+            b.notifyPlayer("Torment endured • Demon Heart and a Mirror clue");
         }
     }
 }

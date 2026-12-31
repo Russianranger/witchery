@@ -28,7 +28,7 @@ enum Ward {
             case TOTEM -> PathPerks.give(mob, WEAKNESS, tier + 1);
             case MONOLITH -> PathPerks.give(owner, DAMAGE_RESISTANCE, 1 + tier);
             case BEACON -> {
-                if (owner.getRandom().nextInt(12) < tier) owner.heal(1);
+                if (owner.getRandom().nextInt(12) < tier) OracleBrew.restore(owner, 1);
             }
             case LANTERN -> mob.knockback(0.15 * tier, owner.getX() - mob.getX(), owner.getZ() - mob.getZ());
             default -> { }

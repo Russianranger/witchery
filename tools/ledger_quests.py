@@ -172,6 +172,26 @@ goal("urnPact", "Kindred pact", "Learn all three lessons, link a Binding Chamber
 goal("urnChorus", "In harmony", "Equip Kindred. Cast from two different wells within six seconds to trigger the chorus.")
 
 
+# Append only. Existing FTB IDs and prize keys depend on chapter and goal order.
+chapter("crossroads", "At the Crossroads", "bell", 24)
+for key, title, text in (
+        ("sewn", "Stitches", "Sew a field charm."),
+        ("pannier", "Cargo manifest", "Stow a plain stack on your broom."),
+        ("flyHarvest", "Low pass", "Harvest a mature crop with a fitted broom."),
+        ("invokePet", "A familiar voice", "Invoke a companion’s species ability."),
+        ("friendCOVENS", "Circle of friends", "Reach five standing with Covens."),
+        ("stillHour", "Still Hour", "Prepare Still Hour at a crystal ball after learning Frost."),
+        ("shelter", "Before sunrise", "Land a direct Rimeglass splash on a zombie villager."),
+        ("frostRim", "A careful measure", "Frost a cauldron rim with a bottle of Rimeglass."),
+        ("localOrder", "Local knowledge", "Finish an assignment under Local affairs.")):
+    goal(key, title, text)
+for key in ("FARM", "FORESTRY", "SORT", "BREW", "TEND", "EXCAVATE", "MASONRY", "REPAIR", "ALLOY"):
+    goal("job" + key, "Foreman • " + key.title(), "Finish the " + key.lower() + " assignment at the Witching Post.")
+for key, title in zip(("CURSE", "DEN", "BLIGHT", "CAMP", "BREACH", "RIVAL"),
+                      ("Village curse", "Vampire den", "Blighted farm", "Hobgoblin camp", "Spirit breach", "Rival circle")):
+    goal("win" + key, title, "Accept and finish the " + title.lower() + " event before dawn.")
+
+
 def resources():
     paths = {}
     index = []
@@ -203,7 +223,7 @@ def resources():
                           f'\t\t\tx: {(i-1)%5*2.0:.2f}d', f'\t\t\ty: {(i-1)//5*2.0:.2f}d', '\t\t}'])
         lines.extend(['\t]', f'\ttitle: "Witchery • {chapter_name}"', '}', ''])
         paths[CHAPTERS / (name + ".snbt")] = "\n".join(lines)
-    if len(index) != 214:
+    if len(index) != 238:
         raise ValueError("Unexpected field note count")
     paths[DATA / "ledger/goals.json"] = json.dumps(index, indent=2, ensure_ascii=False) + "\n"
     return paths
@@ -220,8 +240,8 @@ def validate(write=False):
         if file.is_relative_to(RESOURCES):
             result.append(file.relative_to(RESOURCES).as_posix())
     ids = [key for path in CHAPTERS.glob("witchery*.snbt") for key in re.findall(r'\bid: "([A-F0-9]{16})"', path.read_text(encoding="utf-8"))]
-    if len(ids) != len(set(ids)) or len(ids) != 516:
-        raise ValueError("Expected 16 unique chapters, 250 quests and 250 tasks")
+    if len(ids) != len(set(ids)) or len(ids) != 565:
+        raise ValueError("Expected 17 unique chapters, 274 quests and 274 tasks")
     return result
 
 
@@ -229,4 +249,4 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write", action="store_true")
     validate(parser.parse_args().write)
-    print("Checked 214 field notes and 14 chapters.")
+    print("Checked 238 field notes and 15 chapters.")

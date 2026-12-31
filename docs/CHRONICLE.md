@@ -1,6 +1,6 @@
 # The Field Grimoire
 
-*Witchery Chronicle · Forge 1.20.1 · 1.1.0-standalone.9 · Java 17*
+*Witchery Chronicle · Forge 1.20.1 · 1.1.0-standalone.10 · Java 17*
 
 [Open the 13-page illustrated guide](Witchery-Seven-Paths-Guide.pdf) for the seven talent trees, summoning diagrams, contracts, potion examples and Mystic Branch gesture.
 

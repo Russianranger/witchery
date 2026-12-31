@@ -49,6 +49,12 @@ public final class Threadcraft {
     static void page(Ledger l) {
         var b = l.b;
         var d = b.data;
+        var other = b.player.getMainHandItem().getItem() instanceof FieldGrimoire
+                ? b.player.getOffhandItem() : b.player.getMainHandItem();
+        if (other.getItem() instanceof art.arcane.witchery.item.TaglockItem && art.arcane.witchery.item.TaglockItem.isBound(other))
+            l.note("Held taglock", String.valueOf(art.arcane.witchery.item.TaglockItem.boundName(other)));
+        l.note("Prepared hex • " + (d.getInt("stitches") > 0 ? d.getString("hex") + " × " + d.getInt("stitches") : "none"),
+                "A sewn charm and a prepared hex spend their own charges. Replace a hex under Poppets.");
         String sample = d.getString("kinTrace");
         int charges = d.getInt("threadUses");
         String type = charges == 0 ? "No charm" : d.getString("thread") + " × " + charges;
@@ -57,8 +63,13 @@ public final class Threadcraft {
         boolean armed = d.getBoolean("traceArmed");
         l.row(armed ? "Cancel sample" : "Arm a sample vial", "Spend a plain glass bottle on the next successful hostile hit. Replaces a stored trace.",
                 "trace" + armed, armed || l.count(Items.GLASS_BOTTLE) > 0, () -> d.putBoolean("traceArmed", !armed));
-        l.row("Unravel charm", "Discard remaining uses. No materials returned.", "undo" + d.getString("thread"), charges > 0,
-                () -> clear(b));
+        String signature = d.getString("thread") + charges;
+        boolean cut = b.remaining("cutCharmUntil") > 0 && signature.equals(d.getString("cutCharm"));
+        l.row(cut ? "Confirm unravel" : "Unravel charm", "Lose remaining uses. Confirm within ten seconds.",
+                "undo" + signature + cut, charges > 0, () -> {
+                    if (cut) { clear(b); d.remove("cutCharm"); d.remove("cutCharmUntil"); }
+                    else { d.putString("cutCharm", signature); d.putLong("cutCharmUntil", b.clock() + 200); }
+                });
         Item blank = WitcheryItems.getRequired("poppet").get();
         for (var stitch : Stitch.values()) {
             boolean hasTrace = !stitch.needsSample() || !sample.isEmpty();
@@ -136,7 +147,7 @@ public final class Threadcraft {
                 for (var ally : Retinue.squad(b)) if (ally.getHealth() < ally.getMaxHealth()) {
                     use(b);
                     p.setHealth(p.getHealth() - 1);
-                    ally.heal(4);
+                    OracleBrew.restore(ally, 4);
                     return;
                 }
             }
@@ -169,14 +180,14 @@ public final class Threadcraft {
             case VENGEANCE -> {
                 if (!p.hasLineOfSight(mob) || p.distanceToSqr(mob) > 256) return;
                 use(b);
-                ExileCombat.strike(p, mob, "Shadow", Math.min(3, e.getAmount() / 2),
+                ExileCombat.strike(ExileCombat.Channel.CHARM, p, mob, "Shadow", Math.min(3, e.getAmount() / 2),
                         b.character.inPack() ? b.character.level() : 1);
             }
             case GUARDIAN -> {
                 var pet = FamiliarBinding.nearby(p);
                 if (pet == null || pet.getHealth() >= pet.getMaxHealth()) return;
                 use(b);
-                pet.heal(3);
+                OracleBrew.restore(pet, 3);
                 PathPerks.give(pet, DAMAGE_RESISTANCE, 6);
             }
             case SOUL_LINK -> {

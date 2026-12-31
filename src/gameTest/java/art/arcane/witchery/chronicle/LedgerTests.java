@@ -135,7 +135,7 @@ public final class LedgerTests {
                         "Client round-trip " + page);
             } finally { buf.release(); }
         }
-        t.assertTrue(FieldNotes.GOALS.size() == 214, "All field notes");
+        t.assertTrue(FieldNotes.GOALS.size() == 238, "All field notes");
         for (var goal : FieldNotes.GOALS.values()) {
             var id = ResourceLocation.parse("witchery:chronicle/ledger/" + goal.key().toLowerCase(java.util.Locale.ROOT));
             t.assertTrue(b.player.server.getAdvancements().getAdvancement(id) != null, "Reachable advancement " + id);

@@ -131,7 +131,7 @@ public final class PathPerks {
             if (build.knows(GLIDE)) give(player, SLOW_FALLING, 12);
             if (build.knows(DUSK)) give(player, MOVEMENT_SPEED, 10);
         } else {
-            player.heal(2);
+            OracleBrew.restore(player, 2);
             if (build.knows(CHALICE)) give(player, ABSORPTION, 10);
             if (build.knows(FANG)) give(player, DAMAGE_BOOST, 6);
         }
@@ -144,7 +144,7 @@ public final class PathPerks {
         if (build.branch() == Branch.ALPHA) {
             for (var wolf : player.serverLevel().getEntitiesOfClass(Wolf.class, player.getBoundingBox().inflate(14),
                     wolf -> wolf.isAlive() && wolf.isOwnedBy(player) && wolf.distanceToSqr(player) <= 196)) {
-                wolf.heal(4);
+                OracleBrew.restore(wolf, 4);
                 if (build.knows(HOWL)) give(wolf, MOVEMENT_SPEED, 10);
                 if (build.knows(DEN)) give(wolf, DAMAGE_RESISTANCE, 10);
             }

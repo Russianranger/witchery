@@ -1,5 +1,7 @@
 # Witchery (Forge 1.20.1 Port)
 
+**Chronicle 10** adds [At the Crossroads](docs/CROSSROADS.md). Open Field Grimoire → Ledger → Local affairs to begin. The new chapter covers field uses for Rimeglass, commissions, spirit clues, upgraded companions and the revised defence rules.
+
 This repository is a breadth-first port of the original Witchery mod from Forge 1.7.10 to Forge 1.20.1.
 
 ## Standalone edition · Java 17 and Forge 1.20.1
@@ -14,7 +16,7 @@ Each of the seven paths has six ranks. Your first choice comes at rank 3, follow
 
 **Chronicle 7** adds [modular brooms, Mystic Branch fittings and Hobgoblin work orders](docs/WORKSHOP.md). See pages 42–51 of The Seven Paths for workshop recipes and controls.
 
-**Chronicle 6** adds [undead transport, Gravewatch, lucid threads, mirror trials and living bark](docs/EXPEDITIONS.md). Pages 36–41 of The Seven Paths explain these systems. Install `witchery-1.1.0-standalone.9.jar` in the mods folder on both sides. Use only one edition. This branch runs with Minecraft and Forge alone. For the pack with Mine and Slash and FTB Quests, use the [Craft to Exile 2 branch](https://github.com/Russianranger/witchery/tree/feature/supernatural-progression).
+**Chronicle 6** adds [undead transport, Gravewatch, lucid threads, mirror trials and living bark](docs/EXPEDITIONS.md). Pages 36–41 of The Seven Paths explain these systems. Install `witchery-1.1.0-standalone.10.jar` in the mods folder on both sides. Use only one edition. This branch runs with Minecraft and Forge alone. For the pack with Mine and Slash and FTB Quests, use the [Craft to Exile 2 branch](https://github.com/Russianranger/witchery/tree/feature/supernatural-progression).
 
 Chronicle 5 ties the 14 branches and 28 techniques to Witchery actions. Raise and rally undead, direct a Shadow strike with the Necromantic Stone, negotiate demon trades, sign imp contracts, extend bottled brews or recover Mystic Branch charges. Bolts, feeding and shifted kills have their own perks. Open **Talents → Craft** in game or read the [illustrated guide](docs/Witchery-Seven-Paths-Guide.pdf) and [action reference](docs/CHRONICLE.md#witchery-actions-and-talents).
 

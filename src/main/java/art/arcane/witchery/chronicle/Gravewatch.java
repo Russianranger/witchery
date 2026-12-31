@@ -41,7 +41,7 @@ public final class Gravewatch extends BlockEntity {
 
     public Gravewatch(BlockPos pos, BlockState state) { super(WitcheryBlockEntities.GRAVEWATCH.get(), pos, state); }
     int tier() { return tier; }
-    static int cost(int next) { return 500 << (2 * (next - 1)); }
+    static int cost(int next) { return FieldRules.watchCost(next); }
     int range() { return 5 + 2 * tier; }
     int shotCost() { return 4 + 2 * tier; }
 
@@ -148,13 +148,15 @@ public final class Gravewatch extends BlockEntity {
         if (tier > 0 && time % (tier <= 2 ? 40 : tier <= 4 ? 20 : 10) == 0)
             fire(server, player, character);
         if (time % 20 == 0 && primed) {
-            int amount = installment((int) source.power());
+            var book = Chronicle.get(player, false);
+            int reserve = book != null && book.data.getBoolean("reserve") ? 500 : 0;
+            int amount = installment(Math.max(0, (int) source.power() - reserve));
             if (amount > 0 && source.consumePower(amount)) invest(amount);
         }
     }
 
     boolean target(ServerLevel level, ServerPlayer player, Mob mob) {
-        if (mob instanceof NightAdversary || !PathPerks.hostile(player, mob) || !mob.isAttackable()
+        if (Frost.protectedFrom(player, mob) || mob instanceof NightAdversary || !PathPerks.hostile(player, mob) || !mob.isAttackable()
                 || !player.canAttack(mob) || !worldPosition.closerToCenterThan(mob.position(), range())) return false;
         return level.clip(new ClipContext(muzzle(), mob.getEyePosition(), ClipContext.Block.COLLIDER,
                 ClipContext.Fluid.NONE, player)).getType() == HitResult.Type.MISS;
@@ -199,7 +201,7 @@ public final class Gravewatch extends BlockEntity {
                 if (!worldPosition.closerToCenterThan(ally.position(), range()) || !owner.hasLineOfSight(ally)) continue;
                 boolean undead = GraveHost.bound(owner, ally);
                 if (ward == Ward.BEACON && undead && ally.getHealth() < ally.getMaxHealth()) {
-                    if (source.consumePower(shotCost())) ally.heal(1 + tier);
+                    if (source.consumePower(shotCost())) OracleBrew.restore(ally, 1 + tier);
                     return;
                 }
                 if (ward == Ward.TOTEM && !ally.hasEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED)
@@ -216,7 +218,7 @@ public final class Gravewatch extends BlockEntity {
         for (var mob : enemies) {
             if (shots-- == 0 || !source.consumePower(shotCost())) break;
             Vec3 end = mob.getEyePosition();
-            ExileCombat.strike(owner, mob, "Shadow", (ward == Ward.GRAVEWATCH ? 3 : 1) + 2 * tier,
+            ExileCombat.strike(ExileCombat.Channel.WARD, owner, mob, "Shadow", (ward == Ward.GRAVEWATCH ? 3 : 1) + 2 * tier,
                     character.inPack() ? character.level() : 1);
             ward.trigger(owner, mob, tier);
             if (ward == Ward.BRAZIER) enemies.stream().filter(other -> other != mob && mob.distanceToSqr(other) < 9)

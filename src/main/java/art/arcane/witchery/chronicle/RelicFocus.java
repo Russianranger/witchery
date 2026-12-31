@@ -110,7 +110,7 @@ public final class RelicFocus extends Item {
                 book.character.inPack() ? book.character.level() : 1);
         if (result != ExileCombat.Result.HIT) return result;
         switch (faction) {
-            case BLOOD -> player.heal(2);
+            case BLOOD -> OracleBrew.restore(player, 2);
             case ASH -> target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 100, 0));
             case VEIL -> target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 2));
         }

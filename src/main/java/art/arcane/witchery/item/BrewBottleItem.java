@@ -76,6 +76,11 @@ public final class BrewBottleItem extends Item {
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flags) {
         var description = BrewMixture.describe(stack.getTag());
         if (description == null) return;
+        if (art.arcane.witchery.chronicle.Frost.rime(BrewMixture.from(stack.getTag()))) {
+            tooltip.add(Component.literal(description.delivery() == BrewMixture.Delivery.DRINK
+                    ? "Sneak-use on an empty boiling cauldron to frost the rim"
+                    : "Direct splash • interrupt a bow draw or shelter a zombie villager"));
+        }
         boolean splash = description.delivery() != BrewMixture.Delivery.DRINK;
         if (splash) {
             var dispersal = Component.translatable(TRANSLATION_PREFIX + "dispersal."
@@ -113,6 +118,16 @@ public final class BrewBottleItem extends Item {
     private static int drinkTicks(@Nullable CompoundTag tag, int fallback) {
         int saved = tag == null ? 0 : tag.getInt("BrewDrinkSpeed");
         return saved > 0 ? saved : fallback;
+    }
+
+    @Override
+    public net.minecraft.world.InteractionResult useOn(net.minecraft.world.item.context.UseOnContext ctx) {
+        if (ctx.getPlayer() == null || !ctx.getPlayer().isShiftKeyDown() || isSplash(ctx.getItemInHand())
+                || !art.arcane.witchery.chronicle.Frost.rime(BrewMixture.from(ctx.getItemInHand().getTag()))
+                || !(ctx.getLevel().getBlockEntity(ctx.getClickedPos()) instanceof art.arcane.witchery.block.entity.WitchesCauldronBlockEntity cauldron))
+            return net.minecraft.world.InteractionResult.PASS;
+        if (ctx.getPlayer() instanceof ServerPlayer p) cauldron.frost(p, ctx.getHand());
+        return net.minecraft.world.InteractionResult.sidedSuccess(ctx.getLevel().isClientSide);
     }
 
     @Override
@@ -199,6 +214,8 @@ public final class BrewBottleItem extends Item {
             double scale = target == direct ? 1 : 1 - Math.sqrt(distanceSquared) / radius;
             mixture.applySplash(target, caster, caster, scale, target != direct, center);
         }
+        if (caster instanceof ServerPlayer p && art.arcane.witchery.chronicle.Frost.rime(mixture))
+            art.arcane.witchery.chronicle.Frost.splash(p, direct, hit.getLocation());
         if (hit instanceof BlockHitResult block) {
             mixture.applySplashToBlock(level, block.getBlockPos(), block.getDirection(), center, caster);
         }

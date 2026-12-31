@@ -44,7 +44,7 @@ public final class ChronicleEvents {
             if (event.getTo() == Level.END) Chronicle.record(player, Deed.END);
             if (event.getFrom() == art.arcane.witchery.world.WitcheryDimensions.TORMENT) {
                 var b = Chronicle.get(player, false);
-                if (b != null) b.data.remove("ordealEnd");
+                if (b != null) Adventures.clearTrial(b.data);
             }
         }
     }
@@ -54,6 +54,7 @@ public final class ChronicleEvents {
         Chronicle book = Chronicle.get(player, false);
         if (book == null) return;
         book.add(Deed.HUNT);
+        LocalAffairs.slain(book, target);
         if (target.getMobType() == MobType.UNDEAD) book.add(Deed.UNDEAD);
         if (target instanceof Demon || target.level().dimension() == Level.NETHER) book.add(Deed.INFERNAL);
         if (Lycanthropy.isShifted(player)) book.add(Deed.WOLF);

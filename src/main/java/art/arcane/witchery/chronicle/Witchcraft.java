@@ -59,7 +59,21 @@ public final class Witchcraft {
         if (l.section == Ledger.Section.HEXES) {
             Threadcraft.page(l);
             l.note("Prepared • " + d.getString("hex"), d.getInt("stitches") + " hits left • hostile creatures only");
-            for (var hex : Hex.values()) l.row(hex + " • " + hex.title, "Consume one blank poppet for 12 hits. Replaces current hex.",
+            if (d.getInt("stitches") > 0) {
+                String signature = d.getString("hex") + d.getInt("stitches");
+                boolean armed = signature.equals(d.getString("cutHex")) && b.remaining("cutUntil") > 0;
+                l.row(armed ? "Confirm • cut remaining stitches" : "Discard this hex",
+                        "Lose " + d.getInt("stitches") + " hits. Click twice within ten seconds. Your sewn charm stays.",
+                        (armed ? "confirmCut" : "armCut") + signature, true, () -> {
+                            if (!armed) {
+                                d.putString("cutHex", signature);
+                                d.putLong("cutUntil", b.clock() + 200);
+                            } else {
+                                d.remove("hex"); d.remove("stitches"); d.remove("cutHex"); d.remove("cutUntil");
+                            }
+                        });
+            }
+            for (var hex : Hex.values()) l.row(hex + " • " + hex.title, "Use the remaining stitches first. One blank poppet prepares 12 hits.",
                     "hex" + hex, b.count(RITE) >= 1 && d.getInt("stitches") == 0, () -> {
                         if (!l.pay(WitcheryItems.getRequired("poppet").get(), 1)) return;
                         d.putString("hex", hex.name());
@@ -142,7 +156,7 @@ public final class Witchcraft {
                 case AMPLIFICATION -> PathPerks.give(p, DAMAGE_BOOST, seconds);
                 case EXPANSION, BINDING -> {
                     for (var mob : p.level().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(16))) {
-                        if (seal == Seal.BINDING && GraveHost.bound(p, mob)) mob.heal(aligned ? 12 : 8);
+                        if (seal == Seal.BINDING && GraveHost.bound(p, mob)) OracleBrew.restore(mob, aligned ? 12 : 8);
                         if (seal == Seal.EXPANSION && PathPerks.hostile(p, mob)) PathPerks.give(mob, GLOWING, seconds);
                     }
                 }
@@ -182,7 +196,7 @@ public final class Witchcraft {
                 case BEACON -> PathPerks.give(mob, GLOWING, 20);
                 case CINDERS -> mob.setSecondsOnFire(4);
                 case RIME -> mob.setTicksFrozen(mob.getTicksRequiredToFreeze() + 60);
-                case SAPPING -> p.heal(2);
+                case SAPPING -> OracleBrew.restore(p, 2);
                 case DISPEL -> mob.removeEffect(DAMAGE_BOOST);
                 case SILENCE -> mob.setTarget(null);
                 case BANISH -> mob.knockback(1.3, p.getX() - mob.getX(), p.getZ() - mob.getZ());

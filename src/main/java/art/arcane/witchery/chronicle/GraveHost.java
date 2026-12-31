@@ -43,7 +43,7 @@ public final class GraveHost {
         var build = training(book, NECROMANCER);
         var members = squad(book, build);
         for (Mob member : members) {
-            member.heal(member.getMaxHealth() * (build.knows(PURIFY) ? 0.50F : 0.25F));
+            OracleBrew.restore(member, member.getMaxHealth() * (build.knows(PURIFY) ? 0.50F : 0.25F));
             if (build.knows(PURIFY)) member.clearFire();
             if (build.branch() == Branch.MARROW) PathPerks.give(member, DAMAGE_RESISTANCE, 20);
             if (build.knows(OSSUARY)) PathPerks.give(member, ABSORPTION, 20);
@@ -76,14 +76,15 @@ public final class GraveHost {
         for (var member : members) {
             var target = member.getTarget();
             if (target == null || ordered != null && target != ordered || target.level() != player.level()
-                    || !PathPerks.hostile(player, target) || !target.isAttackable() || member.isAlliedTo(target)
+                    || Frost.protectedFrom(player, target) || !PathPerks.hostile(player, target) || !target.isAttackable() || member.isAlliedTo(target)
                     || target.distanceToSqr(player) > 24 * 24 || member.distanceToSqr(target) > reach * reach
                     || !member.hasLineOfSight(target) || !player.hasLineOfSight(target)) continue;
             book.data.putLong("hostAfter", book.clock() + (build.branch() == Branch.WRAITH ? 60 : 80));
             float base = 4 + build.rank() + Math.min(3, members.size() - 1);
-            var result = ExileCombat.strike(player, target, "Shadow", base,
+            var result = ExileCombat.strike(ExileCombat.Channel.HOST, player, target, "Shadow", base,
                     book.character.inPack() ? book.character.level() : 1);
             if (result == ExileCombat.Result.HIT) {
+                if (ordered != null) Frost.shatter(book, target);
                 if (build.knows(HAUNT) && target.isAlive()) PathPerks.give(target, WEAKNESS, 6);
                 player.serverLevel().sendParticles(ParticleTypes.SOUL, target.getX(), target.getY(0.6),
                         target.getZ(), 8, 0.35, 0.4, 0.35, 0.04);

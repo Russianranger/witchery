@@ -56,7 +56,7 @@ final class Gifts {
                 for (Wolf wolf : player.serverLevel().getEntitiesOfClass(Wolf.class,
                         player.getBoundingBox().inflate(14), wolf -> wolf.isOwnedBy(player))) {
                     give(wolf, MobEffects.MOVEMENT_SPEED, seconds);
-                    if (rank >= 2 && wolf.isAlive()) wolf.heal(4);
+                    if (rank >= 2 && wolf.isAlive()) OracleBrew.restore(wolf, 4);
                 }
             }
             case NECROMANCER -> mark(player, rank, mob -> mob.getMobType() == MobType.UNDEAD,
