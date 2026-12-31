@@ -127,7 +127,10 @@ final class OathPlay extends OathField {
             case GREENWARDEN: case WALKING_GARDEN: case OLD_ORCHARD:
                 if (live("tree") || q==null || !(world.getBlockState(q).getBlock() instanceof CropBlock)) return false;
                 if (root==null || !q.equals(root)) {
-                    if (d.contains("rootPos") && (!has(WALKING_GARDEN) || !pay(Items.FLOWER_POT))) return false;
+                    // A destroyed crop can be replaced without abandoning an entire branch.
+                    boolean lost=root!=null && !(world.getBlockState(root).getBlock() instanceof CropBlock);
+                    if (!lost && d.contains("rootPos") && (!has(WALKING_GARDEN) || !pay(Items.FLOWER_POT))) return false;
+                    d.remove("rootFed"); d.remove("shelter"); d.remove("oathSanctuary");
                     pin("root",q);
                 }
                 if (num("sap")>0) { d.putBoolean("rootFed",true); add("sap",-1,8); set("shelter",has(OLD_ORCHARD)?2400:900); }
@@ -140,7 +143,7 @@ final class OathPlay extends OathField {
                 if (root==null || num("sap")<4 || !summon(EntityType.IRON_GOLEM,"Walking Wood",1000,x)) return false;
                 add("sap",-4,8); set("tree",1000); saved("lastShade").getPersistentData().putBoolean("greater",true); return true;
             case SANCTUARY:
-                if (root==null) return false;
+                if (root==null || !(world.getBlockState(root).getBlock() instanceof CropBlock)) return false;
                 var bed=new java.util.ArrayList<BlockPos>();
                 for (var pos:BlockPos.betweenClosed(root.offset(-2,0,-2),root.offset(2,0,2))) {
                     if (legal(pos) && world.getBlockState(pos).getBlock() instanceof CropBlock crop && crop.isMaxAge(world.getBlockState(pos))
@@ -148,17 +151,17 @@ final class OathPlay extends OathField {
                 }
                 if (bed.size()<4 || !confirm("yield_"+bed.size()+"_plants")) return false;
                 for (var pos:bed) world.setBlockAndUpdate(pos,((CropBlock)world.getBlockState(pos).getBlock()).getStateForAge(0));
-                set("shelter",6000); set("sanctuary",6000); return true;
+                set("shelter",6000); set("oathSanctuary",6000); return true;
             case HAG:
                 LivingEntity victim=ally==null?p:ally;
                 if (num("knots")>=3 || !extract(victim)) return false;
                 d.putInt("knot"+num("knots"),num("curseType"));
                 add("knots",1,3); d.putLong("leakDay",day()+1); return say("Knot held until dawn.");
             case SCAPEGOAT:
-                if (num("knots")==0 || !pay(Items.STRING)) return false;
+                if (num("knots")==0 || num("poppetType")!=0 || !pay(Items.STRING)) return false;
                 d.putInt("poppetType",num("curseType")); break;
             case BITTER_HARVEST:
-                if (num("knots")==0 || !draw(q,false,true)) return false;
+                if (num("knots")==0 || num("blighted")>=3 || !draw(q,false,true)) return false;
                 add("blighted",1,3); break;
             case MALEFICE:
                 if (x==null || num("knots")==0 || !RiteBridge.sample(p,x,d)) return false;
@@ -203,18 +206,17 @@ final class OathPlay extends OathField {
         switch(a) {
             case READ_THE_SCENE: return readTrace(target(m->foe(m)||friend(m)));
             case PREPARE_THE_HUNT:
-                if (trail==null || !RiteBridge.post(p) || !pay(RiteBridge.silver())) return false;
+                if (trail==null || num("silver")>=3 || !RiteBridge.post(p) || !pay(RiteBridge.silver())) return false;
                 d.putString("caseType",trail.getType().toString()); add("silver",1,3); return true;
             case WITCHFINDER:
                 if (x==null) return false;
                 if (x!=trail) d.remove("tells");
                 return mark(x);
             case SILVER_SNARE:
-                if (!lesser(trail) || num("silver")==0 || !trail.getType().toString().equals(d.getString("caseType"))
-                        || !trap("snare",q)) return false;
+                if (num("silver")==0 || !trap("snare",q)) return false;
                 add("silver",-1,3); return true;
             case HEXBREAKER:
-                if (x==null || x!=trail || find(Items.GLASS_BOTTLE).isEmpty() || !counter(x)) return false;
+                if (x==null || x!=trail || num("silver")>=3 || find(Items.GLASS_BOTTLE).isEmpty() || !counter(x)) return false;
                 pay(Items.GLASS_BOTTLE); add("silver",1,3); prove(WITCHFINDER); return true;
             case BLOODHOUND:
                 if (trail==null || !RiteBridge.track(p,trail)) return false;
@@ -239,8 +241,14 @@ final class OathPlay extends OathField {
                 if (home==null || resident==null) return false;
                 d.putUUID("escort",resident.getUUID()); return true;
             case WATCHTOWER:
-                if (home==null || !station("gravewatch")) return false;
-                pin("tower",nearby("gravewatch")); set("watchOath",2400); return true;
+                if (home==null) return false;
+                for (var pos:BlockPos.withinManhattan(p.blockPosition(),4,3,4)) {
+                    if (legal(pos) && RiteBridge.watch(p,pos,null)) {
+                        pin("tower",pos); set("watchOath",2400);
+                        return say("Watchtower linked for 120s. Each shot spends ward power.");
+                    }
+                }
+                return fail("Stand beside your own upgraded Gravewatch. Turn off its redstone signal.");
             case SILVER_THRESHOLD:
                 if (home==null || find(RiteBridge.silver()).isEmpty() || !trap("silver",q)) return false;
                 return pay(RiteBridge.silver());
@@ -274,14 +282,14 @@ final class OathPlay extends OathField {
                 if (num("oathVintage")==0) return false;
                 RiteBridge.restoreHealth(p,5); p.getFoodData().eat(4,.4f); break;
             case BLOOD_REGENT:
-                if (resident==null || !night() || !pay(Items.EMERALD)) return false;
+                if (d.contains("promised") || resident==null || !night() || !pay(Items.EMERALD)) return false;
                 pledge(resident); return say("Protect this resident through dawn. Stay within 24 blocks.");
             case STEWARD:
                 if (retainer==null || num("oathVintage")==0) return false;
                 set("ration",12000); return true;
             case ENVOY:
-                if (resident==null || retainer==null || resident==retainer || !d.getBoolean("served")) return false;
-                pledge(resident); add("houses",1,3); return true;
+                if (!night() || resident==null || retainer==null || resident==retainer || !d.getBoolean("served")) return false;
+                pledge(resident); return say("New household pledged. Protect this resident within 24 blocks until dawn.");
             case BLOOD_TITHE:
                 if (retainer==null || !d.getBoolean("served") || num("oathVintage")>=6) return false;
                 d.remove("served"); add("oathVintage",1,6); return true;
@@ -329,16 +337,16 @@ final class OathPlay extends OathField {
     }
     boolean moon(Oath a,Mob x,BlockPos q) {
         var wolves=mobs(24,this::pack);
-        var den=at("den",32);
+        var den=at("oathDen",32);
         var scent=at("scent",28);
         if (a==DEN_RITES) {
             if (!RiteBridge.den(p)) return false;
-            pin("den",p.blockPosition()); return true;
+            pin("oathDen",p.blockPosition()); return true;
         }
         if (!RiteBridge.shifted(p)) return fail("Shift before invoking this howl.");
         switch(a) {
             case SCENT:
-                if (x==null || x.getHealth()>=x.getMaxHealth() || world.isRaining() && wolves.isEmpty() && !live("trailWhite")) return false;
+                if (x==null || x.getHealth()>=x.getMaxHealth() || world.isRaining() && wolves.isEmpty() && (!live("trailWhite") || x!=saved("quarry"))) return false;
                 pin("scent",x.blockPosition()); set("scent",900); return mark(x);
             case PACK_ALPHA:
                 if (wolves.isEmpty() || scent==null || !live("scent")) return false;
@@ -433,10 +441,10 @@ final class OathPlay extends OathField {
                 d.putBoolean("witnessFee",true); d.putString("witnessName",d.getString("patron")); return true;
             case PACTBROKER: return sign(ally());
             case SURETY:
-                if (live("surety") || live("contract") || num("debt")>=3 || !tribute()) return false;
+                if (pendingService() || live("notary") || live("contract") || num("debt")>=3 || !tribute()) return false;
                 set("surety",24000); return sign(null);
             case ON_CREDIT:
-                if (num("debt")>1 || live("credit") || live("contract")) return false;
+                if (num("debt")>1 || pendingService() || live("notary") || live("contract")) return false;
                 d.putString("signedPatron",d.getString("patron")); deliver(p); set("credit",12000); return true;
             case ADVOCATE:
                 if (!RiteBridge.imp(p) || !live("credit") && !live("surety") || live("argued") || !tribute()) return false;
@@ -445,7 +453,7 @@ final class OathPlay extends OathField {
                 if (!(ally() instanceof ServerPlayer beneficiary) || !sign(beneficiary)) return false;
                 deliver(beneficiary); return true;
             case GRAND_COVENANT:
-                if (num("debt")>1 || live("grand") || live("contract") || !secondPatron()) return false;
+                if (num("debt")>1 || pendingService() || live("notary") || live("contract") || !secondPatron()) return false;
                 add("debt",2,3); d.putString("signedPatron",d.getString("patron")); set("grand",24000);
                 return say("Two debts. Finish a commission before the next day passes.");
             case TURN_THE_TABLES:
@@ -513,7 +521,7 @@ final class OathPlay extends OathField {
                 if (partner==null) return false;
                 partner.pin("rescue",other.blockPosition()); partner.set("rescue",1200); break;
             case NIGHTMARE_WEAVER:
-                if (!station("spirit_well") || num("mem")==0 || num("haunt")>0) return false;
+                if (!station("spirit_well") || num("mem")==0 || num("haunt")>0 || d.getBoolean("captive")) return false;
                 d.putBoolean("captive",true); break;
             default:
                 if (!d.getBoolean("captive") || num("haunt")>=3) return false;
@@ -551,11 +559,16 @@ final class OathPlay extends OathField {
     }
     void entered(int old,int mask) {
         if (live("alter")) {
-            if (has(THE_HUNGRY_MIRROR) && old!=mask) {
+            var reserved=Oath.read(d.getString("change"));
+            if (reserved==null || !has(reserved) || old==0 || reserved!=FORETOLD_FINALE && old==mask) {
+                omen(false);
+                return;
+            }
+            if (reserved==THE_HUNGRY_MIRROR && old!=mask) {
                 d.putInt("eaten",old^mask); add("haunt",2,3);
             }
-            if (has(FORETOLD_FINALE)) { d.putBoolean("finalePaid",true); p.addEffect(new MobEffectInstance(ABSORPTION,600,1)); }
-            d.remove("alter");
+            if (reserved==FORETOLD_FINALE) { p.addEffect(new MobEffectInstance(ABSORPTION,600,1)); }
+            d.remove("alter"); d.remove("change");
         }
         omen(false);
     }
@@ -596,7 +609,7 @@ final class OathPlay extends OathField {
             else d.remove("pace");
         }
         if (live("denGuard") && has(DEN_KEEPERS)) {
-            var den=at("den",32);
+            var den=at("oathDen",32);
             if (den!=null) for (var m:mobs(32,t->t.blockPosition().closerThan(den,8))) {
                 if (foe(m)) m.addEffect(new MobEffectInstance(GLOWING,40));
                 else if (m instanceof Wolf w && w.isOwnedBy(p)) RiteBridge.restoreHealth(w,1);
@@ -615,12 +628,12 @@ final class OathPlay extends OathField {
         if (d.contains("promised")) {
             var v=saved("retainer");
             if (v==null || v.distanceToSqr(p)>576 || v.getLastHurtByMob()!=null) {
-                d.remove("promised"); add("oathVintage",-1,6); say("Household lost • one vintage forfeited.");
+                d.remove("retainer"); d.remove("ration"); d.remove("promised"); add("oathVintage",-1,6); say("Household lost • one vintage forfeited.");
             } else if (!night()) {
                 d.remove("promised"); d.putBoolean("served",true); add("oathVintage",1,6); prove(BLOOD_REGENT);
             }
         }
-        if (live("ration") && !night() && p.getHealth()<p.getMaxHealth()/2 && num("oathVintage")>0 && saved("retainer")!=null) {
+        if (has(STEWARD) && live("ration") && !night() && p.getHealth()<p.getMaxHealth()/2 && num("oathVintage")>0 && saved("retainer")!=null) {
             RiteBridge.restoreHealth(p,6); add("oathVintage",-1,6); d.remove("ration");
         }
         if (live("eclipse") && at("eclipse",14)!=null && has(ECLIPSE)) {
@@ -638,10 +651,10 @@ final class OathPlay extends OathField {
         if (root!=null && d.getBoolean("rootFed") && world.getBlockState(root).getBlock() instanceof net.minecraft.world.level.block.CropBlock plant
                 && plant.isMaxAge(world.getBlockState(root))) prove(GREENWARDEN);
         if (root!=null && has(GREENWARDEN) && !live("tree") && world.getBlockState(root).getBlock() instanceof net.minecraft.world.level.block.CropBlock) {
-            int radius=has(OLD_ORCHARD)||live("sanctuary")?14:6;
+            int radius=has(OLD_ORCHARD)||live("oathSanctuary")?14:6;
             for (var m:world.getEntitiesOfClass(LivingEntity.class,new net.minecraft.world.phys.AABB(root).inflate(radius),
                     x->x==p||friend(x))) {
-                if (live("shelter")) m.addEffect(new MobEffectInstance(DAMAGE_RESISTANCE,50,live("sanctuary")?1:0));
+                if (live("shelter")) m.addEffect(new MobEffectInstance(DAMAGE_RESISTANCE,50,live("oathSanctuary")?1:0));
                 if (m.getHealth()<m.getMaxHealth() && d.contains("nurseBrew")) RiteBridge.pour(d,m,false);
             }
         }
@@ -655,17 +668,21 @@ final class OathPlay extends OathField {
                     if (m.getTarget() instanceof Villager resident) {
                         resident.addEffect(new MobEffectInstance(DAMAGE_RESISTANCE,120,2)); omen(true); prove(BELLWARDEN);
                         add("bellCharge",-1,6);
-                        if (live("watchOath") && at("tower",32)!=null && block(at("tower",32)).equals("witchery:gravewatch"))
-                            m.hurt(p.damageSources().magic(),6);
+                        var tower=at("tower",32);
+                        if (has(WATCHTOWER) && live("watchOath") && legal(tower))
+                            RiteBridge.watch(p,tower,m);
                         break;
                     }
                 }
             }
         }
-        if (live("prediction") && d.getBoolean("predictGate") && !mobs(18,t->foe(t)&&t.getTarget() instanceof Villager).isEmpty()) omen(true);
-        if (has(WITCHFINDER)) {
+        if ((live("prediction") || live("oathPrepared")) && d.getBoolean("predictGate") && !mobs(18,t->foe(t)&&t.getTarget() instanceof Villager).isEmpty()) omen(true);
+        if (has(WITCHFINDER) || live("trailWhite")) {
             Mob quarry=saved("quarry");
-            if (quarry!=null && quarry.isAggressive()) quarry.addEffect(new MobEffectInstance(GLOWING,35));
+            if (quarry!=null && foe(quarry)) {
+                if (live("trailWhite") && live("scent")) pin("scent",quarry.blockPosition());
+                if (has(WITCHFINDER) && quarry.isAggressive()) quarry.addEffect(new MobEffectInstance(GLOWING,35));
+            }
         }
     }
     void checkTrap() {
@@ -685,7 +702,7 @@ final class OathPlay extends OathField {
                 case "brew" -> RiteBridge.pour(d,m,true);
                 case "fire" -> { RiteBridge.fire(m,6); m.hurt(p.damageSources().playerAttack(p),7); }
                 case "snare" -> {
-                    if (m!=saved("quarry") || !lesser(m)) continue;
+                    if (m!=saved("snareTarget") || !lesser(m)) continue;
                     m.addEffect(new MobEffectInstance(MOVEMENT_SLOWDOWN,400,8)); m.setTarget(null); prove(WITCHFINDER);
                 }
                 case "silver" -> { m.setDeltaMovement(0,0,0); m.addEffect(new MobEffectInstance(MOVEMENT_SLOWDOWN,80,6)); }
@@ -718,7 +735,8 @@ final class OathPlay extends OathField {
     }
     void killed(LivingEntity victim, Mob helper) {
         if (!(victim instanceof net.minecraft.world.entity.monster.Enemy) || victim.getPersistentData().hasUUID("oathMaster")
-                || p.isAlliedTo(victim) || victim.distanceToSqr(p)>32*32 || victim instanceof Mob m && RiteBridge.owned(p,m)) return;
+                || victim.level()!=world || p.isAlliedTo(victim) || victim.isAlliedTo(p) || victim.distanceToSqr(p)>32*32
+                || RiteBridge.protectedKill(p,victim) || helper!=null && !RiteBridge.owned(p,helper)) return;
         if (active(ChronicleRules.Path.NECROMANCER) && rank(ChronicleRules.Path.NECROMANCER)>=2 && !live("collectSoul")) {
             add("soul",1,12); set("collectSoul",80);
         }
@@ -731,19 +749,20 @@ final class OathPlay extends OathField {
             d.putString("archived",victim.getType().toString());
             if (mobs(12,this::pack).isEmpty()) prove(GREAT_WOLF);
             if (night()) prove(NOSFERATU);
-            d.remove("quarry");
+            d.remove("quarry"); d.remove("trailWhite"); d.remove("tells");
         }
-        if (RiteBridge.shifted(p) && d.contains("denPos")) {
+        if (RiteBridge.shifted(p) && d.contains("oathDenPos")) {
             add("oathRage",1,8);
             var pack=mobs(24,this::pack);
             for (var w:pack) { var t=w.getPersistentData(); t.putInt("packHunts",Math.min(16,1+t.getInt("packHunts"))); if (t.getInt("packHunts")>=3) RiteBridge.restoreHealth(w,2); }
-            if (!pack.isEmpty() && at("den",32)!=null) prove(PACK_ALPHA);
+            if (!pack.isEmpty() && at("oathDen",32)!=null) prove(PACK_ALPHA);
         }
         if (has(HELLSMITH) && (live("released") || live("tempered") || relic())) prove(HELLSMITH);
         if (num("haunt")>0 && !victim.getPersistentData().getBoolean("oathNightmare")) d.putBoolean("dreamBattle",true);
-        if (victim.getPersistentData().getBoolean("oathNightmare")) {
+        if (victim.getPersistentData().getBoolean("oathNightmare") && d.hasUUID("returningNightmare")
+                && d.getUUID("returningNightmare").equals(victim.getUUID())) {
             if (d.getBoolean("dreamBattle")) prove(NIGHTMARE_WEAVER);
-            d.remove("haunt"); d.remove("eaten");
+            d.remove("haunt"); d.remove("eaten"); d.remove("dreamBattle"); d.remove("returningNightmare");
         }
     }
     void fed() {

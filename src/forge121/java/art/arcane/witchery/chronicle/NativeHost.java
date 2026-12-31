@@ -36,7 +36,7 @@ final class NativeHost extends Item {
         return entity instanceof WitherSkeleton && entity.getPersistentData().hasUUID(OWNER);
     }
     static boolean foe(LivingEntity enemy) {
-        return enemy instanceof Enemy && enemy.isAlive() && !(enemy instanceof ZombieVillager) && !bound(enemy);
+        return enemy instanceof Enemy && enemy.isAlive() && !(enemy instanceof ZombieVillager) && !bound(enemy) && !enemy.getPersistentData().hasUUID("oathMaster");
     }
     static boolean ours(ServerPlayer p, Entity e) {
         return bound(e) && p.getUUID().equals(e.getPersistentData().getUUID(OWNER))

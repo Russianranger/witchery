@@ -221,12 +221,20 @@ public final class PathTests {
         test.assertTrue(stack.is(WitcheryItems.SEVEN_PATHS.get()) && GuideBookItem.volume(stack) == GuideBookItem.Volume.PATHS,
                 "Guide registration and recipe");
         var pages = GuideBookPages.entries(GuideBookItem.Volume.PATHS, level, 0);
-        test.assertTrue(pages.size() == 74 && GuideBookItem.Volume.fromPath("book_seven_paths") == GuideBookItem.Volume.PATHS,
+        test.assertTrue(pages.size() == 86 && GuideBookItem.Volume.fromPath("book_seven_paths") == GuideBookItem.Volume.PATHS,
                 "Guide page count");
         for (var branch : Branch.values()) {
             var entry = pages.stream().filter(p -> p.title().getString().equals(branch.title)).findFirst().orElseThrow();
             test.assertTrue(entry.text().stream().anyMatch(line -> line.getString().contains(branch.left.title))
                     && entry.text().stream().anyMatch(line -> line.getString().contains(branch.right.title)), "Guide covers " + branch);
+        }
+        for (var path : Path.values()) {
+            var spread = pages.subList(74,pages.size()).stream()
+                    .filter(p -> p.title().getString().equals(path.title+" workings")).findFirst().orElseThrow();
+            test.assertTrue(spread.text().size()==5, "Two trials and three fittings for "+path);
+            for (var part : Oath.values()) if (part.path==path && (part.rank==3 || part.rank<=0))
+                test.assertTrue(spread.text().stream().anyMatch(line -> line.getString().startsWith(part.label)),
+                        "Guide covers "+part.label);
         }
         GuideBookItem.setBookmark(stack, 17);
         test.assertTrue(GuideBookItem.bookmark(stack.copy()) == 17, "Bookmark survives copying");

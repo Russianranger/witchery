@@ -39,7 +39,8 @@ public final class PathPerks {
         return target instanceof Mob mob && mob instanceof Enemy && mob.isAlive() && !mob.isInvulnerable()
                 && !mob.isAlliedTo(owner) && !owner.isAlliedTo(mob) && !CreatureAlignment.boss(mob)
                 && !(mob instanceof TamableAnimal animal && animal.isTame())
-                && !mob.hasEffect(WitcheryEffects.ENSLAVED.get());
+                && !mob.hasEffect(WitcheryEffects.ENSLAVED.get()) && !mob.getPersistentData().hasUUID("oathMaster")
+                && !Frost.protectedFrom(owner,mob);
     }
 
     static void give(LivingEntity target, MobEffect effect, int seconds) {

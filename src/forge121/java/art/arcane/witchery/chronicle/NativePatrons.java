@@ -25,7 +25,7 @@ enum NativePatrons {
         int debt = d.getInt("debt");
         for (var patron : values()) {
             if (patron.name().equals(signed)) {
-                if (offer.isEmpty() && debt < 3 && d.getLong("boonAfter") <= now(p)) {
+                if (offer.isEmpty() && debt < OathBook.debtLimit(d) && d.getLong("boonAfter") <= now(p)) {
                     buff(p, patron.boon, 1200);
                     d.putInt("debt", debt + 1);
                     d.putLong("boonAfter", now(p) + 1200);
@@ -37,8 +37,8 @@ enum NativePatrons {
                     tell(p, signed + " • repaid one. Debt " + (debt - 1) + "/3.");
                     return;
                 }
-            } else if (offer.is(patron.cost) && offer.getCount() >= 2 && debt == 0 && d.getLong("boonAfter") <= now(p)) {
-                d.putString("patron", patron.name()); offer.shrink(2);
+            } else if (offer.is(patron.cost) && offer.getCount() >= 2 && OathBook.canChangePatron(d,now(p)) && d.getLong("boonAfter") <= now(p)) {
+                d.putString("patron", patron.name()); d.remove("witnessFee"); d.remove("witnessName"); offer.shrink(2);
                 train(p, ChronicleRules.Path.DEMONOLOGIST);
                 tell(p, "Pledged to " + patron + ". Offer an empty hand to invoke.");
                 return;

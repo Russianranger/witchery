@@ -1,6 +1,10 @@
 # Witchery Standalone • Minecraft 1.21.1 preview
 
-[Illustrated Chronicle 11 field guide](docs/Witchery-Chronicle-11-Field-Guide.pdf) · Pages 24–25 and 40 cover Forge 52. Use a fresh world.
+**1.1.0-standalone.12-preview.1** · [Chronicle 12 changes and save notes](docs/CHRONICLE-12.md)
+
+Use the Field Grimoire with paper or carry it and run `/witcherypaths`. Each school has five objectives and an automatic reward. Keep this preview on a fresh 1.21.1 world.
+
+[Illustrated Chronicle 12 field guide](docs/Witchery-Chronicle-12-Field-Guide.pdf) · Pages 24–25 and 40 cover Forge 52. Use a fresh world.
 
 **1.1.0-standalone.11-preview.1** adds [Greater paths and wandcraft](docs/GREATER-PATHS.md). Use the Field Grimoire with paper in your other hand or carry the book and type `/witcherypaths`. Your training opens fourteen branches, each with its own trial. The 21 new fittings work alongside the original 24 broom and wand parts.
 

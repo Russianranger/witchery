@@ -40,7 +40,7 @@ Pin one promoted troop for command priority. The Glass Heart prioritizes burning
 
 ## Compatibility and maintenance
 
-Pack installations use Forge 47.4.23 and protocol 112. Standalone uses Forge 47.4.10 and 112S. Replace both client and server together. The optional FTB overlay contains 17 chapters, eight seals, 28 talent decisions and 238 field notes. Existing IDs are preserved. Older missed action-only notes may require repeating the action. Search for At the Crossroads under Development. JEI adds help for the three paired brew ingredients. Jade supplies station hints. Extend the field_beds, road_posts, quarry and provisions tags with a data pack.
+Pack installations use Forge 47.4.23 and protocol 114. Standalone uses Forge 47.4.10 and 114S. Replace both client and server together. The optional FTB overlay contains 24 chapters, eight seals, 28 talent decisions and 273 field notes. Existing IDs are preserved. Older missed action-only notes may require repeating the action. Search for At the Crossroads under Development. JEI adds help for the three paired brew ingredients. Jade supplies station hints. Extend the field_beds, road_posts, quarry and provisions tags with a data pack.
 
 Apply common changes to both 1.20.1 trees, then merge standalone into the 1.21.1 port. Keep the latter’s build, native sources and resources. Keep ExileAtlas and its compile-only dependencies on the pack branch. From a checkout run the following, replacing directory names with the three sibling worktrees.
 

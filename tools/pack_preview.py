@@ -1,15 +1,17 @@
 """Validate the native port and build a fresh-world test ZIP with its recipe index."""
 import argparse
+import check_content
 import hashlib
 import json
 from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parents[1]
-GUIDE = "Witchery-Chronicle-11-Field-Guide.pdf"
+GUIDE = "Witchery-Chronicle-12-Field-Guide.pdf"
 
 
 def package(jar):
+    check_content.jar(jar)
     digest = hashlib.sha256(jar.read_bytes()).hexdigest()
     with ZipFile(jar) as src:
         names = set(src.namelist())
@@ -40,10 +42,16 @@ def package(jar):
         archive.write(jar, "mods/" + jar.name)
         archive.write(ROOT / "docs" / GUIDE, GUIDE)
         archive.write(ROOT / "docs" / "GREATER-PATHS.md", "GREATER-PATHS.md")
-        archive.write(ROOT / "HANDOFF.md", "HANDOFF.md")
+        archive.write(ROOT / "docs/CHRONICLE-12.md", "CHRONICLE-12.md")
+        handoff = (ROOT / "HANDOFF.md").read_text(encoding="utf-8")
+        for name in (GUIDE, "CHRONICLE-12.md", "GREATER-PATHS.md"):
+            handoff = handoff.replace("](docs/" + name + ")", "](" + name + ")")
+        handoff = handoff.replace("](docs/", "](https://github.com/Russianranger/witchery/blob/feature/standalone-1.21.1/docs/")
+        archive.writestr("HANDOFF.md", handoff)
         readme = (ROOT / "README.md").read_text()
         readme = readme.replace("the recipe files in [the native data folder](src/forge121/resources/data/witchery/recipe)", "[the included recipe index](Recipes.md)")
         readme = readme.replace("](docs/" + GUIDE, "](" + GUIDE).replace("](docs/GREATER-PATHS.md)", "](GREATER-PATHS.md)")
+        readme = readme.replace("](docs/CHRONICLE-12.md)", "](CHRONICLE-12.md)")
         archive.writestr("README.md", readme)
         archive.writestr("Recipes.md", index + "\n".join(sorted(lines)) + "\n")
         archive.writestr("SHA256SUMS.txt", digest + "  mods/" + jar.name + "\n")

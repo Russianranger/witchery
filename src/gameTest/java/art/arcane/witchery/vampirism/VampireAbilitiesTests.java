@@ -218,6 +218,10 @@ public final class VampireAbilitiesTests {
                 for (BlockPos point : BlockPos.betweenClosed(center.offset(-4, -1, -4), center.offset(4, -1, 4))) {
                     world.setBlockAndUpdate(point, Blocks.STONE.defaultBlockState());
                 }
+                // All 49 potential columns must be open before checking the free cast.
+                for (BlockPos point : BlockPos.betweenClosed(center.offset(-4, 0, -4), center.offset(4, 13, 4))) {
+                    if (!world.isEmptyBlock(point)) world.setBlockAndUpdate(point, Blocks.AIR.defaultBlockState());
+                }
                 var first = castSwarm(world, center);
                 var bats = world.getEntitiesOfClass(AttackBat.class, bounds);
                 helper.assertTrue(bats.size() == 15 && first == 2,

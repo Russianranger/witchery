@@ -1,0 +1,81 @@
+{
+	filename: "witchery_mastery_vampire"
+	group: "5F2CCE8075FCC994"
+	icon: "minecraft:redstone"
+	id: "65AB001200000000"
+	order_index: 59
+	quest_links: [ ]
+	quests: [
+		{
+			description: ["Reach rank two. Fit the Chalice Core, assign a long cast under Flight and glyphs, then use it successfully."]
+			icon: "minecraft:redstone"
+			id: "65AB001200010001"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/mastery_vampire_core"
+				criterion: ""
+				id: "65AB001200020001"
+				type: "advancement"
+			}]
+			title: "Chalice Core"
+			x: 0.00d
+			y: 0.00d
+		}
+		{
+			description: ["At rank three choose Blood Regent or Nosferatu in Greater paths. Either counts."]
+			icon: "minecraft:redstone"
+			id: "65AB001200010002"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/mastery_vampire_oath"
+				criterion: ""
+				id: "65AB001200020002"
+				type: "advancement"
+			}]
+			title: "Choose a calling"
+			x: 2.00d
+			y: 0.00d
+		}
+		{
+			description: ["Complete a wand working with the Ivory Fang Tip or Bat’s Ear Tip. A tip can be used across schools."]
+			icon: "minecraft:redstone"
+			id: "65AB001200010003"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/mastery_vampire_tip"
+				criterion: ""
+				id: "65AB001200020003"
+				type: "advancement"
+			}]
+			title: "A second working"
+			x: 4.00d
+			y: 0.00d
+		}
+		{
+			description: ["Read the trial in Greater paths and complete it for your current branch."]
+			icon: "minecraft:redstone"
+			id: "65AB001200010004"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/mastery_vampire_trial"
+				criterion: ""
+				id: "65AB001200020004"
+				type: "advancement"
+			}]
+			title: "Prove your oath"
+			x: 6.00d
+			y: 0.00d
+		}
+		{
+			description: ["Choose a rank six talent for the branch you proved. Claim your reward in the Mastery journal."]
+			icon: "minecraft:redstone"
+			id: "65AB001200010005"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/mastery_vampire_master"
+				criterion: ""
+				id: "65AB001200020005"
+				type: "advancement"
+			}]
+			title: "Vampire master"
+			x: 8.00d
+			y: 0.00d
+		}
+	]
+	title: "Witchery • Vampire mastery"
+}

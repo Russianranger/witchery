@@ -49,7 +49,8 @@ public final class InfusedBrews {
         long now = timeInTicks();
         if (persisted.getInt(TYPE) != GRAVE || remaining(persisted, now) == 0
                 || now - persisted.getLong(LAST_GRAVE_USE) <= GRAVE_COOLDOWN || !target.isAlive()
-                || target.getMobType() != MobType.UNDEAD || InfernalInfusion.owns(target, player)) return false;
+                || target.getMobType() != MobType.UNDEAD || !InfernalInfusion.canBind(target)
+                || !InfernalInfusion.unclaimed(target)) return false;
         InfernalInfusion.bind(target, player);
         persisted.putLong(LAST_GRAVE_USE, now);
         return true;

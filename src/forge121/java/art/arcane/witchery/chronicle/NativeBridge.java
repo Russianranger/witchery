@@ -152,4 +152,43 @@ class RiteBridge extends OathTools {
         return 2.5f*net.minecraft.world.item.enchantment.EnchantmentHelper.getItemEnchantmentLevel(smite,m.getMainHandItem());
     }
     static void fire(LivingEntity m,int seconds) { m.igniteForSeconds(seconds); }
+
+    static void tagProfile(ServerPlayer p,CompoundTag state) { /* Native has a single local profile. */ }
+    static boolean inProfile(ServerPlayer p,CompoundTag state) { return true; }
+    static boolean protectedKill(ServerPlayer p,LivingEntity victim) {
+        return NativeHost.bound(victim) || victim instanceof net.minecraft.world.entity.monster.ZombieVillager;
+    }
+
+    static void repay(ServerPlayer p,CompoundTag d) {
+        if (d.getInt("debt")<=0) return;
+        d.putInt("debt",d.getInt("debt")-1);
+        NativeWitchery.tell(p,"Service repaid one patron debt.");
+    }
+
+    static boolean watch(ServerPlayer p,BlockPos pos,Mob raider) {
+        var level=p.serverLevel();
+        if (level.dimension()!=net.minecraft.world.level.Level.OVERWORLD || !level.getBlockState(pos).is(WATCH.get())
+                || level.hasNeighborSignal(pos)) return false;
+        var d=book(p);
+        int tier=d.getInt("watch");
+        if (tier<1 || !d.contains("anchor") || d.getLong("anchor")!=pos.asLong()) return false;
+        if (raider==null) return true;
+        if (d.getInt("bank")<5 || !NativeHost.foe(raider) || !pos.closerToCenterThan(raider.position(),4+tier)
+                || level.clip(new net.minecraft.world.level.ClipContext(pos.above().getCenter(),raider.getEyePosition(),
+                net.minecraft.world.level.ClipContext.Block.COLLIDER,net.minecraft.world.level.ClipContext.Fluid.NONE,p))
+                .getType()!=net.minecraft.world.phys.HitResult.Type.MISS || !raider.hurt(p.damageSources().magic(),tier+1)) return false;
+        d.putInt("bank",d.getInt("bank")-5);
+        return true;
+    }
+    static String masteryHint() { return "Cast core and tip, swear an oath, pass a trial and choose rank six. Automatic reward."; }
+    static void milestone(ServerPlayer p,CompoundTag d,Path path,String key) {
+        d.putBoolean("goal_"+key,true);
+        String seal="prize_"+OathBook.goal(path,"core");
+        if (OathBook.completed(d,path)==5 && !d.getBoolean(seal)) {
+            d.putBoolean(seal,true);
+            NativeWitchery.give(p,THREAD.get());
+            for (int i=0;i<3;i++) NativeWitchery.give(p,Items.EXPERIENCE_BOTTLE);
+            NativeWitchery.tell(p,path.title+" mastery complete. You earned a Lucid Thread and three bottles of enchanting.");
+        }
+    }
 }

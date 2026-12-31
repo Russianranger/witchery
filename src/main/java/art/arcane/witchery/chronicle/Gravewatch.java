@@ -162,6 +162,22 @@ public final class Gravewatch extends BlockEntity {
                 ClipContext.Fluid.NONE, player)).getType() == HitResult.Type.MISS;
     }
 
+    // A bell can call on the keeper's ward. All ordinary targeting and funding
+    // checks still apply, including loaded range, walls and a redstone shutdown.
+    boolean bell(ServerPlayer p,Mob raider) {
+        if (tier<1 || isRemoved() || level!=p.level() || !p.isAlive() || p.isSpectator()
+                || !worldPosition.closerToCenterThan(p.position(),32) || level.hasNeighborSignal(worldPosition)) return false;
+        var profile=ExileCharacter.current(p);
+        if (!matches(p,profile)) return false;
+        if (raider==null) return true;
+        if (!target(p.serverLevel(),p,raider)) return false;
+        source=AltarPower.upkeepSource(p.serverLevel(),worldPosition,source);
+        if (source==null || !source.consumePower(shotCost())) return false;
+        ExileCombat.strike(ExileCombat.Channel.WARD,p,raider,"Shadow",3+2*tier,profile.inPack()?profile.level():1);
+        ward.trigger(p,raider,tier);
+        return true;
+    }
+
     boolean awake(ServerLevel level) {
         return tier > 0 && ward == Ward.MONOLITH && !isRemoved() && keeper != null
                 && !level.hasNeighborSignal(worldPosition)

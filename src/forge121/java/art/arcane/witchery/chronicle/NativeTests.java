@@ -55,6 +55,12 @@ public final class NativeTests {
         t.assertTrue(!a.choose(Oath.THE_CROOKED_HOUSE,""),"Proof needed");
         a.prove(Oath.HAG);
         t.assertTrue(a.choose(Oath.THE_CROOKED_HOUSE,"") && new OathPlay(p,d.copy()).has(Oath.THE_CROOKED_HOUSE),"Retain proof");
+        t.assertTrue(OathBook.completed(d,path)==3,"Proof and choices recorded");
+        int before=p.getInventory().countItem(Items.EXPERIENCE_BOTTLE);
+        a.record(path,"core");
+        a.record(path,"tip");
+        a.record(path,"tip");
+        t.assertTrue(p.getInventory().countItem(Items.EXPERIENCE_BOTTLE)==before+3,"One mastery reward");
         t.succeed();
     }
 
@@ -231,5 +237,22 @@ public final class NativeTests {
             level.setDayTime(time);
         }
         test.succeed();
+    }
+
+    @GameTest(template = "qa_coven_arena", batch = "witchery")
+    public static void higherChoicesKeepBodyAndDebtScoped(GameTestHelper t) {
+        var p=reader(t);
+        var d=NativeJournal.book(p);
+        var path=ChronicleRules.Path.WOLF;
+        d.putInt("path",path.ordinal()); d.putInt(path.name(),path.threshold(6));
+        var a=new OathPlay(p,d);
+        t.assertTrue(a.choose(Oath.PACK_ALPHA,"") && a.choose(Oath.VANGUARD,""),"Pack oath");
+        p.addItem(new ItemStack(Items.AMETHYST_SHARD));
+        t.assertTrue(a.reverse(Oath.VANGUARD) && a.has(Oath.PACK_ALPHA),"Reversal retains the oath");
+        d.putInt("debt",2); a.set("surety",300);
+        t.assertTrue(!a.service(true) && a.num("debt")==1,"One repayment per Hearth order");
+        d.putLong("anchor",p.blockPosition().asLong()); d.putInt("watch",1);
+        t.assertTrue(!RiteBridge.watch(p,p.blockPosition(),null),"Missing watch grants no free shot");
+        t.succeed();
     }
 }

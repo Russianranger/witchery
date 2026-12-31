@@ -59,6 +59,7 @@ public final class Chronicle {
             persistent.put(ROOT, profiles);
             root.put(Player.PERSISTED_NBT_TAG, persistent);
         }
+        OathBook.migrate(data);
         var book = new Chronicle(player, character, data);
         if (!data.getBoolean("sixRanks")) Specializations.upgrade(book);
         return book;
@@ -124,7 +125,7 @@ public final class Chronicle {
 
     // Trades and minion kills train a study without fabricating campaign kills or nightly victories.
     void train(Path path) {
-        if (path != active() && !OathBook.physical(data,path) || !available(path)) return;
+        if ((path != active() && !OathBook.physical(data,path)) || !available(path)) return;
         int before = training(path);
         int next = Math.min(path.threshold(MAX_RANK), before + 1);
         data.putInt("study_" + path.name(), next);
@@ -132,9 +133,9 @@ public final class Chronicle {
             int rank = path.rank(next);
             if (rank==2) new OathPlay(player,data).teach(path);
             notifyPlayer(path.title + " reached rank " + rank + (rank == 2 ? " • " + path.practice()
-                    : " • Open Talents to choose a " + Specializations.tier(rank)));
+                    : " • Talents and Ledger → Greater paths"));
         }
-        if (path.rank(next) == MAX_RANK) Specializations.onTraining(this);
+        if (path == active() && path.rank(next) == MAX_RANK) Specializations.onTraining(this);
     }
 
     String species() {

@@ -1,0 +1,81 @@
+{
+	filename: "witchery_mastery_dreamer"
+	group: "5F2CCE8075FCC994"
+	icon: "minecraft:amethyst_shard"
+	id: "65AB001600000000"
+	order_index: 63
+	quest_links: [ ]
+	quests: [
+		{
+			description: ["Reach rank two. Fit the Looking Glass Core, assign a long cast under Flight and glyphs, then use it successfully."]
+			icon: "minecraft:amethyst_shard"
+			id: "65AB001600010001"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/mastery_dreamer_core"
+				criterion: ""
+				id: "65AB001600020001"
+				type: "advancement"
+			}]
+			title: "Looking Glass Core"
+			x: 0.00d
+			y: 0.00d
+		}
+		{
+			description: ["At rank three choose Oracle or Nightmare Weaver in Greater paths. Either counts."]
+			icon: "minecraft:amethyst_shard"
+			id: "65AB001600010002"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/mastery_dreamer_oath"
+				criterion: ""
+				id: "65AB001600020002"
+				type: "advancement"
+			}]
+			title: "Choose a calling"
+			x: 2.00d
+			y: 0.00d
+		}
+		{
+			description: ["Complete a wand working with the Seer’s Lens Tip or Dream Needle Tip. A tip can be used across schools."]
+			icon: "minecraft:amethyst_shard"
+			id: "65AB001600010003"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/mastery_dreamer_tip"
+				criterion: ""
+				id: "65AB001600020003"
+				type: "advancement"
+			}]
+			title: "A second working"
+			x: 4.00d
+			y: 0.00d
+		}
+		{
+			description: ["Read the trial in Greater paths and complete it for your current branch."]
+			icon: "minecraft:amethyst_shard"
+			id: "65AB001600010004"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/mastery_dreamer_trial"
+				criterion: ""
+				id: "65AB001600020004"
+				type: "advancement"
+			}]
+			title: "Prove your oath"
+			x: 6.00d
+			y: 0.00d
+		}
+		{
+			description: ["Choose a rank six talent for the branch you proved. Claim your reward in the Mastery journal."]
+			icon: "minecraft:amethyst_shard"
+			id: "65AB001600010005"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/mastery_dreamer_master"
+				criterion: ""
+				id: "65AB001600020005"
+				type: "advancement"
+			}]
+			title: "Dream Walker master"
+			x: 8.00d
+			y: 0.00d
+		}
+	]
+	title: "Witchery • Dream Walker mastery"
+}

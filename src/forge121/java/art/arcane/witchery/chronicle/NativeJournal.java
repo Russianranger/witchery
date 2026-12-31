@@ -50,7 +50,9 @@ public final class NativeJournal {
     static CompoundTag book(ServerPlayer p) {
         var root = p.getPersistentData();
         if (!root.contains(ROOT)) root.put(ROOT, new CompoundTag());
-        return root.getCompound(ROOT);
+        var data=root.getCompound(ROOT);
+        OathBook.migrate(data);
+        return data;
     }
     static Path path(CompoundTag d) { return Path.values()[Math.floorMod(d.getInt("path"), Path.values().length)]; }
     static long day(ServerPlayer p) { return Math.floorDiv(p.getServer().overworld().getDayTime(), 24000); }
@@ -62,7 +64,7 @@ public final class NativeJournal {
         if (which==Path.DREAMER) new OathPlay(p,d).woke();
         int old = d.getInt(which.name()), xp = Math.min(which.threshold(6), old + 1);
         d.putInt(which.name(), xp);
-        NativeTalents.training(p, which, which.rank(xp));
+        if (which == path(d)) NativeTalents.training(p, which, which.rank(xp));
         if (which.rank(old)<2 && which.rank(xp)==2) new OathPlay(p,d).teach(which);
         if (which.rank(xp) > which.rank(old)) tell(p, which.title + " • rank " + which.rank(xp));
     }
@@ -163,11 +165,7 @@ public final class NativeJournal {
             } else if (pos.asLong() != d.getLong("home")) tell(p, "Your order belongs to " + BlockPos.of(d.getLong("home")).toShortString());
             else if (d.getInt("aid") < 3) tell(p, "Local aid " + d.getInt("aid") + "/3");
             else {
-                boolean service = new OathPlay(p,d).service();
-                if (!service && d.getInt("debt") > 0) {
-                    d.putInt("debt", d.getInt("debt") - 1);
-                    tell(p, "Service repaid one patron debt.");
-                }
+                boolean service = new OathPlay(p,d).service(true);
                 d.remove("day"); d.putLong("won", day(p)); if (!service) give(p, THREAD.get());
                 tell(p, service ? "Notary repaid your debt." : "Lucid Thread earned. Use it at the Mirror Nexus.");
             }
@@ -210,7 +208,7 @@ public final class NativeJournal {
             if (keeper != null && NativeHost.ours(keeper, e.getEntity())) book(keeper).remove("fieldGuard");
             return;
         }
-        if (!(e.getEntity() instanceof Enemy)) return;
+        if (!(e.getEntity() instanceof Enemy) || e.getEntity().getPersistentData().hasUUID("oathMaster")) return;
         if (NativeHost.bound(e.getSource().getEntity())) {
             var guard = e.getSource().getEntity();
             var keeper = guard.getServer().getPlayerList().getPlayer(guard.getPersistentData().getUUID(NativeHost.OWNER));

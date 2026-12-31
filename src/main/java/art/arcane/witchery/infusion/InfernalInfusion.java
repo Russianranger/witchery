@@ -52,6 +52,8 @@ public final class InfernalInfusion {
                 fail(player);
             } else if (owns(mob, player)) {
                 if (InfusionEnergy.spendHandCharge(player, 1)) sacrifice(player, mob);
+            } else if (!unclaimed(mob)) {
+                fail(player);
             } else if (InfusionEnergy.spendHandCharge(player, 5)) {
                 bind(mob, player);
                 WitcheryNetwork.sendInfernalBinding(player.serverLevel(), mob.position(), 16);
@@ -169,8 +171,18 @@ public final class InfernalInfusion {
                 && mob.getType() != WitcheryEntities.ENT.get();
     }
 
+    // Only fresh captures pass through here. Restoring a seal and commanding an
+    // existing servant still need the original owner metadata.
+    static boolean unclaimed(Mob mob) {
+        var data = mob.getPersistentData();
+        return mob.isAlive() && !data.hasUUID(OWNER_UUID) && data.getString(OWNER_NAME).isEmpty()
+                && !data.hasUUID("oathMaster") && !mob.hasEffect(WitcheryEffects.ENSLAVED.get())
+                && !(mob instanceof art.arcane.witchery.chronicle.NightAdversary)
+                && (!(mob instanceof net.minecraft.world.entity.OwnableEntity pet) || pet.getOwnerUUID() == null);
+    }
+
     public static void castImperio(ServerPlayer player, Mob mob) {
-        if (!canBind(mob) || owns(mob, player)) return;
+        if (!canBind(mob) || !unclaimed(mob)) return;
         bind(mob, player);
         WitcheryNetwork.sendInfernalBinding(player.serverLevel(), mob.position(), 8);
     }

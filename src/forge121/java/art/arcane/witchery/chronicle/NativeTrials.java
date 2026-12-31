@@ -48,7 +48,7 @@ final class NativeTrials {
         int tier = d.getInt("watch");
         var center = pos.above().getCenter();
         var targets = level.getEntitiesOfClass(Mob.class, new AABB(pos).inflate(4 + tier),
-                m -> m instanceof Enemy && !(m instanceof ZombieVillager) && m.isAlive()
+                m -> NativeHost.foe(m) && !m.isAlliedTo(p)
                     && m.getTarget() == p && p.hasLineOfSight(m) && level.clip(new net.minecraft.world.level.ClipContext(
                     center, m.getEyePosition(), net.minecraft.world.level.ClipContext.Block.COLLIDER,
                     net.minecraft.world.level.ClipContext.Fluid.NONE, p)).getType() == net.minecraft.world.phys.HitResult.Type.MISS);

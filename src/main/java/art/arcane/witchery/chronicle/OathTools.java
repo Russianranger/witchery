@@ -51,6 +51,8 @@ class OathTools {
     }
     static void nightmare(ServerPlayer p,CompoundTag d) {
         var level=p.serverLevel();
+        if (d.hasUUID("returningNightmare") && level.getEntity(d.getUUID("returningNightmare")) instanceof Mob old
+                && old.isAlive() && old.getPersistentData().getBoolean("oathNightmare")) return;
         for (var facing:net.minecraft.core.Direction.Plane.HORIZONTAL) {
             var q=p.blockPosition().relative(facing,3);
             if (!level.hasChunkAt(q) || !level.mayInteract(p,q) || !level.getWorldBorder().isWithinBounds(q)
@@ -71,7 +73,10 @@ class OathTools {
                 case 8 -> net.minecraft.world.effect.MobEffects.ABSORPTION;
                 default -> net.minecraft.world.effect.MobEffects.DAMAGE_BOOST;
             },600,Math.max(0,d.getInt("haunt")-1)));
-            if (level.addFreshEntity(enemy)) return;
+            if (level.addFreshEntity(enemy)) {
+                d.putUUID("returningNightmare",enemy.getUUID());
+                return;
+            }
         }
     }
     static ItemStack slot(ServerPlayer p,boolean armour) {

@@ -1,4 +1,6 @@
-# Witchery Chronicle 10 • The field ledger
+# Witchery Chronicle 12 • The field ledger
+
+Open **Mastery journal** for 35 goals and seven rewards. The original 238 goals remain under **Field notes**. [See the changes](CHRONICLE-12.md).
 
 [Glass and Ash](GLASS.md) covers the new crystal menu, lessons, urn controls and paired brews.
 
@@ -117,4 +119,4 @@ Study Necromancy, select a formation and open **Undead host** near your summons.
 - Win ordinary chart fights for Prism Shards and build the Nexus. Spend a diamond and one Lucid Thread to start a circuit. In a cleared Mirror room, choose between two champions at each of three stages. The themes change affixes and hazards inside the existing room. Stand in the moving gold ring to break the seal for another shard. Harder repeat circuits add a cache challenge.
 - At coven rank six, after a circuit and all eight Journey seals, take a Prism Shard to your Nexus. Invite patrols and call the Crimson Chancellor, Ashen Judge and Last Sister on separate nights. Win all three to invoke the Crown for 90 seconds of resistance and luck every ten minutes.
 
-The Craft to Exile 2 edition requires RPG level 40 for the Eclipse champion and 80 for circuits and legends. In **U → Development** the optional FTB chapters track eight seals, 28 talent choices and 238 field notes. Standalone uses the same in-game field notes without RPG gates. A team’s FTB history can span multiple characters. The ledger shows your own profile.
+The Craft to Exile 2 edition requires RPG level 40 for the Eclipse champion and 80 for circuits and legends. In **U → Development** the optional FTB chapters track eight seals, 28 talent choices and 273 field notes. Standalone uses the same in-game field notes without RPG gates. A team’s FTB history can span multiple characters. The ledger shows your own profile.
