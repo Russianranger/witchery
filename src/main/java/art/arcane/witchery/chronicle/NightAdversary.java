@@ -140,6 +140,11 @@ public final class NightAdversary extends Monster {
 
     private boolean has(Affix affix) { return (affixes & affix.bit()) != 0; }
 
+    boolean delayCache(Chronicle b, net.minecraft.world.phys.Vec3 hit) {
+        if (theme != 3 || trialRoom == null || !active(b) || b.player != getTarget()) return false;
+        return Beyond.delay(this, trialRoom, hit);
+    }
+
     private boolean active(Chronicle book) {
         return belongsTo(book) && (tier == 0 ? Encounters.active(book) : MirrorChart.enabled(book.player));
     }
@@ -206,11 +211,11 @@ public final class NightAdversary extends Monster {
 
     @Override public boolean doHurtTarget(Entity victim) {
         if (!(victim instanceof Player player) || !canAttack(player) || !super.doHurtTarget(victim)) return false;
-        if (has(Affix.LEECH)) heal(5);
+        if (has(Affix.LEECH)) OracleBrew.restore(this, 5);
         if (has(Affix.FROST)) player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 1));
         int duration = enraged ? 90 : 50;
         switch (faction()) {
-            case BLOOD -> heal(enraged ? 4 : 2);
+            case BLOOD -> OracleBrew.restore(this, enraged ? 4 : 2);
             case ASH -> player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, duration, 0));
             case VEIL -> player.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, duration, enraged ? 1 : 0));
         }

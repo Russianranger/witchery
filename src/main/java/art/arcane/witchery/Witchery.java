@@ -41,6 +41,14 @@ public class Witchery {
             EndlessWaterBrewItem.registerDispenser();
             BrewDispenser.register();
             BloodMagicCompat.register();
+            var mods = net.minecraftforge.fml.ModList.get();
+            if (mods.isLoaded("dungeon_realm") && mods.isLoaded("library_of_exile") && mods.isLoaded("mmorpg")) {
+                try {
+                    art.arcane.witchery.chronicle.ExileAtlas.register();
+                } catch (LinkageError | RuntimeException error) {
+                    LOGGER.warn("Optional Atlas route clues unavailable", error);
+                }
+            }
         });
     }
 }

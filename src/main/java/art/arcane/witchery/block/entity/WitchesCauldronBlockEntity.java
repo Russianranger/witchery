@@ -526,6 +526,69 @@ public final class WitchesCauldronBlockEntity extends BlockEntity {
         }
     }
 
+    private java.util.UUID frostOwner;
+    private String frostSlot = "";
+    private ItemStack preview = ItemStack.EMPTY;
+    private long confirmBy;
+
+    public void frost(ServerPlayer player, InteractionHand hand) {
+        var slot = art.arcane.witchery.integration.ExileCharacter.current(player);
+        if (!slot.ready() || !player.mayBuild() || !player.serverLevel().mayInteract(player, worldPosition)
+                || art.arcane.witchery.world.DreamTravel.isSpiritWalking(player)) return;
+        if (frostOwner != null || !isBoiling() || casting() || !ingredients.isEmpty() || tank.getFluidAmount() != CAPACITY) {
+            player.displayClientMessage(net.minecraft.network.chat.Component.literal("Use a full, boiling cauldron with no ingredients or frost"), true);
+            return;
+        }
+        frostOwner = player.getUUID();
+        frostSlot = slot.key();
+        if (!player.isCreative()) {
+            player.getItemInHand(hand).shrink(1);
+            net.minecraftforge.items.ItemHandlerHelper.giveItemToPlayer(player, new ItemStack(net.minecraft.world.item.Items.GLASS_BOTTLE));
+            art.arcane.witchery.chronicle.Frost.rim(player);
+        }
+        player.displayClientMessage(net.minecraft.network.chat.Component.literal("Rim frosted • use a reagent twice to measure one • lasts one batch"), true);
+        setChanged();
+    }
+
+    public boolean measure(ServerPlayer player, InteractionHand hand) {
+        if (frostOwner == null || !frostOwner.equals(player.getUUID()) || !(level instanceof ServerLevel server)
+                || !player.mayBuild() || !server.mayInteract(player, worldPosition)
+                || !frostSlot.equals(art.arcane.witchery.integration.ExileCharacter.current(player).key())
+                || art.arcane.witchery.world.DreamTravel.isSpiritWalking(player)) return false;
+        ItemStack held = player.getItemInHand(hand);
+        if (held.isEmpty() || !isBoiling() || casting() || WitcheryIngredient.GYPSUM.matches(held)
+                || WitcheryIngredient.QUICKLIME.matches(held) || !BrewMixture.hasAction(held)) return false;
+        var unit = held.copyWithCount(1);
+        var current = offeringStacks(ingredients);
+        if (!BrewMixture.canAdd(current, unit) || canCastWith(unit)
+                || matchingRitual(server.getRecipeManager().getAllRecipesFor(WitcheryRecipes.CAULDRON_RITUAL.get()), current, unit) != null) {
+            player.displayClientMessage(net.minecraft.network.chat.Component.literal("Cannot measure this reagent or ritual trigger"), true);
+            preview = ItemStack.EMPTY;
+            return true;
+        }
+        if (!ItemStack.isSameItemSameTags(unit, preview) || confirmBy < server.getGameTime()) {
+            var proposed = new java.util.ArrayList<>(current);
+            proposed.removeIf(old -> BrewMixture.replaces(unit, old));
+            proposed.add(unit);
+            var next = BrewMixture.from(proposed);
+            if (next == null) return true;
+            var result = net.minecraft.network.chat.Component.literal("Use again • 1 × ").append(unit.getHoverName())
+                    .append(" • " + next.used() + "/" + next.capacity() + " • " + next.power() + " power");
+            next.effects().forEach(e -> result.append(" • ").append(e.effect().getDisplayName()));
+            player.displayClientMessage(result, true);
+            preview = unit;
+            confirmBy = server.getGameTime() + 100;
+            return true;
+        }
+        preview = ItemStack.EMPTY;
+        var rem = unit.getCraftingRemainingItem();
+        if (addIngredient(server, unit) == 1 && !player.isCreative()) {
+            held.shrink(1);
+            if (!rem.isEmpty()) net.minecraftforge.items.ItemHandlerHelper.giveItemToPlayer(player, rem);
+        }
+        return true;
+    }
+
     public void acceptDroppedItem(ItemEntity item) {
         ItemStack offered = item.getItem();
         if (!(level instanceof ServerLevel server) || offered.isEmpty() || tank.isEmpty()) return;
@@ -643,6 +706,7 @@ public final class WitchesCauldronBlockEntity extends BlockEntity {
     }
 
     private void onIngredientAdded(ServerLevel server, ItemStack offered) {
+        preview = ItemStack.EMPTY;
         brewColor = BrewColor.append(brewColor == null ? 0 : brewColor, offered);
         refreshMixture(server);
     }
@@ -932,6 +996,7 @@ public final class WitchesCauldronBlockEntity extends BlockEntity {
     }
 
     private void emptyTank() {
+        frostOwner = null; frostSlot = ""; preview = ItemStack.EMPTY;
         // A withdrawal leaves the tile's heat and completed pulses to the normal tick checks.
         if (ritual != null && ritualTicks > 0) {
             ritualTicks = legacyFixedRecipe() != null ? ritualTicks / RITUAL_PULSE_INTERVAL : 0;
@@ -988,6 +1053,9 @@ public final class WitchesCauldronBlockEntity extends BlockEntity {
                 : originalBrew.getList("Items", Tag.TAG_COMPOUND);
         ingredients.addAll(loadOfferings(stored));
         List<ItemStack> stacks = offeringStacks(ingredients);
+        frostOwner = tag.hasUUID("FrostOwner") ? tag.getUUID("FrostOwner") : null;
+        frostSlot = tag.getString("FrostSlot");
+        preview = ItemStack.EMPTY;
         heatTicks = Mth.clamp(tag.contains("HeatTicks", Tag.TAG_ANY_NUMERIC)
                 ? tag.getInt("HeatTicks") : tag.getInt("TicksHeated"), 0, BOIL_TICKS);
         powered = tag.getBoolean("Powered");
@@ -1023,6 +1091,10 @@ public final class WitchesCauldronBlockEntity extends BlockEntity {
     @Override
     protected void saveAdditional(CompoundTag tag) {
         super.saveAdditional(tag);
+        if (frostOwner != null) {
+            tag.putUUID("FrostOwner", frostOwner);
+            tag.putString("FrostSlot", frostSlot);
+        }
         tag.put("Tank", tank.writeToNBT(new CompoundTag()));
         tag.put("Ingredients", saveOfferings(ingredients));
         if (brewColor != null) tag.putInt("Color", brewColor);

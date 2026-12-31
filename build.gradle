@@ -154,6 +154,10 @@ dependencies {
     compileOnly fg.deobf("curse.maven:projecte-226410:4901949")
     compileOnly fg.deobf("curse.maven:blood-magic-224791:7253333")
     compileOnly fg.deobf("curse.maven:curios-309927:6418456")
+    // Event API pinned to the Craft to Exile 2 2.1.4 export. Never bundle pack mods.
+    compileOnly "curse.maven:dungeon-realm-1200770:8851453"
+    compileOnly "curse.maven:library-of-exile-398780:8852787"
+    compileOnly "curse.maven:mine-and-slash-reloaded-306575:8852784"
     compileOnly fg.deobf("curse.maven:jade-324717:6855440")
     compileOnly fg.deobf("curse.maven:forestry-community-edition-1056828:9519445")
     

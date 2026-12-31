@@ -33,7 +33,7 @@ public final class Divination {
     enum Lesson {
         SIGHT("Glass", Items.AMETHYST_SHARD, "Weave an omen • Needle throws faster"),
         WAX("Wax", Items.HONEYCOMB, "Seal a curse • Shelter protects you"),
-        RIME("Frost", Items.PACKED_ICE, "Trace the tithe • Cadence saves infusion");
+        RIME("Frost", Items.PACKED_ICE, "Still Hour or tithe vision • Cadence saves infusion");
         final String title, boon;
         final Item fee;
         Lesson(String title, Item fee, String boon) { this.title = title; this.fee = fee; this.boon = boon; }
@@ -141,14 +141,39 @@ public final class Divination {
                     l.mark("pressWax");
                     return true;
                 }));
+        boolean vacant = b.remaining("stillHour") == 0 && b.remaining("titheVision") == 0;
+        l.row("Still Hour • " + b.remaining("stillHour") + "s",
+                "Frost • packed ice and 500 power. Sneak at direct Rimeglass impact to shelter a zombie villager for 45s. Normal splash gives 12s.",
+                "stillHour", active && Lesson.RIME.learned(b) && vacant,
+                () -> invoke(l, ball, Items.PACKED_ICE, 500, () -> {
+                    b.data.putLong("stillHour", b.clock() + 12000);
+                    l.mark("stillHour");
+                    return true;
+                }));
+        if (!vacant) {
+            long expiry = Math.max(b.data.getLong("stillHour"), b.data.getLong("titheVision"));
+            boolean armed = b.remaining("thaw") > 0 && b.data.getLong("thawKey") == expiry;
+            l.row(armed ? "Confirm • give up vision" : "Thaw current vision",
+                    "Clear your Frost preparation without refund. Confirm within 10s before preparing another.",
+                    (armed ? "thawYes" : "thaw") + expiry, active, () -> {
+                        if (armed) {
+                            b.data.remove("stillHour"); b.data.remove("titheVision"); b.data.remove("thaw");
+                        } else {
+                            b.data.putLong("thaw", b.clock() + 200);
+                            b.data.putLong("thawKey", expiry);
+                        }
+                    });
+        }
         l.row("Trace Leonard’s tithe", "Frost lesson • packed ice + 500 power • interrupt one tithe within 10 min from inside the ring",
-                "traceTithe", active && Lesson.RIME.learned(b) && b.remaining("titheVision") == 0,
+                "traceTithe", active && Lesson.RIME.learned(b) && vacant,
                 () -> invoke(l, ball, Items.PACKED_ICE, 500, () -> {
                     b.data.putLong("titheVision", b.clock() + 12000);
                     l.mark("traceTithe");
                     return true;
                 }));
         l.note("Tithe vision • " + b.remaining("titheVision") + "s", "At 75% health or lower, Leonard draws a blue ring. Leave it, use Rimeglass or stand inside it with a vision.");
+        l.note("Rimeglass in the field", "Direct splash interrupts a skeleton drawing a bow. Hit early, then strike with a control spell or commanded host during the draw. Splash a Frozen Reliquary cache to buy 3s.");
+        l.note("Frosted rim", "Sneak-use a drinkable Rimeglass brew on an empty boiling cauldron. Use a reagent twice to preview and add one. Tossing still takes stacks.");
         UrnArts.page(l, active, lessons);
 
         l.note("Rite of the Crystal Ball", "Medium ritual circle at night • 2,000 power • Quartz Sphere, gold ingot and Happenstance Oil.");

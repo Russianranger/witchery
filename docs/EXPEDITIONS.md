@@ -14,7 +14,7 @@ The **Spectral Stone** binds groups of like spirits. The **Soul Reliquary** carr
 2. Study **Necromancer**. In Craft to Exile 2 this opens at RPG level 30. Raise an undead with a cauldron or brew, or release one you bound from a Spectral Stone. Sneak and use the empty reliquary directly on your bound undead. Check for its name and your name on the seal.
 3. Use the filled reliquary on top of a solid block with clear, dry space above it. Try another spot if blocked. The original character can release it after changing studies. Give a fresh order with the Necromantic Stone.
 
-Keep the filled item safe. It is the key to a single creature stored in this world's save. Another player, a different RPG slot or a copy of a spent seal cannot retrieve it. Losing the only key strands that creature. Back up the whole world, including its data folder. Moving just the item to another world does not transfer the undead.
+Keep the filled item safe. It is the key to a single creature stored in this world's save. Another player, a different RPG slot or a copy of a spent seal cannot retrieve it. Replace a lost key at a linked Binding Chamber through the Soul ledger with a blank reliquary and a diamond. This invalidates the old seal. Back up the whole world, including its data folder. Moving just the item to another world does not transfer the undead.
 
 **Time still counts.** A temporary cauldron undead's Mortal Coil runs down in server ticks. Opening an expired seal empties it. Leave bosses, short-lived sentinels, leashed creatures, mounted creatures and passengers out of the ritual. Sealing and deployment are unavailable while spirit walking.
 

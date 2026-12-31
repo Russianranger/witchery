@@ -20,6 +20,13 @@ import static art.arcane.witchery.item.WitcheryIngredient.*;
 
 /** Paid, on-demand work. Uses the keeper's own stock and facilities, never inventories or terrain in other claims. */
 final class ClanWork {
+    record Timber(Item sapling, Item log) {}
+    static final Timber[] WOODS = {
+        new Timber(Items.OAK_SAPLING, Items.OAK_LOG), new Timber(Items.SPRUCE_SAPLING, Items.SPRUCE_LOG),
+        new Timber(Items.BIRCH_SAPLING, Items.BIRCH_LOG), new Timber(Items.JUNGLE_SAPLING, Items.JUNGLE_LOG),
+        new Timber(Items.DARK_OAK_SAPLING, Items.DARK_OAK_LOG), new Timber(Items.ACACIA_SAPLING, Items.ACACIA_LOG),
+        new Timber(Items.CHERRY_SAPLING, Items.CHERRY_LOG), new Timber(Items.MANGROVE_PROPAGULE, Items.MANGROVE_LOG)
+    };
     enum Task {
         FARM(GREENHOUSE, Items.WHEAT_SEEDS, 6, "Cultivate two mandrake roots"),
         FORESTRY(ENCHANTED_GRANARY, Items.OAK_SAPLING, 4, "Grow six oak logs"),
@@ -93,14 +100,24 @@ final class ClanWork {
                 worker == null ? "Leash an idle adult near the Post. Collect all orders first." :
                         "Nearest ready worker • " + (wait + 19) / 20 + "s rest • mastery after 24 jobs or 12 smith orders.");
         for (var task : Task.values()) {
+            if (task == Task.FORESTRY) {
+                for (var wood : WOODS) {
+                    if (wood != WOODS[0] && l.count(wood.sapling) < 4) continue;
+                    l.row("Forestry • 4 " + wood.sapling.getDescription().getString(),
+                            task.station.title() + " • grow 6 " + wood.log.getDescription().getString(),
+                            "clan_FORESTRY" + (worker == null ? "" : worker.getUUID()) + wood.sapling.getDescriptionId(),
+                            wait == 0 && task.enabled(b, worker), () -> work(l, worker, task, post, wood));
+                }
+                continue;
+            }
             String cost = task.count + " " + task.material.getDescription().getString();
             l.row(task + " • " + cost, task.station.title() + " • " + task.action,
                     "clan_" + task + (worker == null ? "" : worker.getUUID()),
                     wait == 0 && task.enabled(b, worker),
-                    () -> work(l, worker, task, post));
+                    () -> work(l, worker, task, post, WOODS[0]));
         }
     }
-    private static void work(Ledger l, Hobgoblin worker, Task task, BlockPos post) {
+    private static void work(Ledger l, Hobgoblin worker, Task task, BlockPos post, Timber wood) {
         var b = l.b;
         var p = l.p;
         var held = p.getMainHandItem().getItem() instanceof FieldGrimoire ? p.getOffhandItem() : p.getMainHandItem();
@@ -113,7 +130,7 @@ final class ClanWork {
             l.result = "Need a nearby altar below capacity"; return;
         }
         if (task == Task.ALLOY && l.count(KOBOLDITE_DUST.item()) < 2) { l.result = "Need two koboldite dust"; return; }
-        if (!l.pay(task.material, task.count)) return;
+        if (!l.pay(task == Task.FORESTRY ? wood.sapling : task.material, task.count)) return;
         CompoundTag state = worker.getPersistentData();
         int next = Math.min(24, state.getInt("WitcheryClanWork") + 1);
         state.putInt("WitcheryClanWork", next);
@@ -122,7 +139,7 @@ final class ClanWork {
         worker.swing(InteractionHand.MAIN_HAND);
         switch (task) {
             case FARM -> l.give(MANDRAKE_ROOT.item(), 2);
-            case FORESTRY -> l.give(Items.OAK_LOG, 6);
+            case FORESTRY -> l.give(wood.log, 6);
             case SORT -> l.result = "Moved " + sort(p.getInventory(), true) + " items";
             case BREW -> l.give(MUTANDIS.item(), 1);
             case TEND -> altar.refundPower(120);
@@ -133,6 +150,10 @@ final class ClanWork {
         }
         p.serverLevel().sendParticles(ParticleTypes.HAPPY_VILLAGER, worker.getX(), worker.getEyeY(), worker.getZ(), 8, .25, .25, .25, .05);
         Adventures.earn(b, Adventures.Court.CLANS, 1);
+        if (LocalAffairs.active(b) && (task == Task.FORESTRY || task == Task.MASONRY)) {
+            b.data.putBoolean("clanBox", true);
+            l.result = "Clan crate prepared for Local affairs";
+        }
         l.mark("job" + task);
     }
 }

@@ -100,6 +100,10 @@ final class Beyond {
         int amount = (session.getBoolean("WHISPER") ? 1 : 0) + (session.getBoolean("NIGHTMARE") ? 2 : 0)
                 + (session.getBoolean("Gift") ? 1 : 0);
         if (amount == 0) return;
+        if (session.getBoolean("WHISPER") && !b.data.getBoolean("routeClue")) {
+            b.data.putBoolean("routeClue", true);
+            b.notifyPlayer("A whispered route • one extra Mirror door");
+        }
         b.data.putInt("memories", Math.min(32, b.data.getInt("memories") + amount));
         b.notifyPlayer("Recovered memories • " + b.data.getInt("memories") + " / 32");
     }
@@ -114,15 +118,33 @@ final class Beyond {
         }
     }
 
+    static boolean delay(NightAdversary boss, BlockPos room, Vec3 hit) {
+        var tag = boss.getPersistentData();
+        int pressure = Math.min(9, tag.getInt("Pressure"));
+        if (pressure <= 0 || !tag.getBoolean("SigilBroken") || tag.getBoolean("FrostSpent")) return false;
+        int cycle = 180 - 5 * pressure;
+        int phase = boss.tickCount % cycle;
+        if (phase < 25 || phase >= 85) return false;
+        int side = Math.floorMod((boss.tickCount / cycle) + 3, 4);
+        Vec3 center = Vec3.atBottomCenterOf(room.offset(side < 2 ? 2 : 6, -2, side % 2 == 0 ? 2 : -2));
+        if (hit.distanceToSqr(center) > 3.25) return false;
+        tag.putBoolean("FrostSpent", true);
+        tag.putInt("FrostDelay", 60);
+        return true;
+    }
+
     static void chamber(NightAdversary boss, ServerLevel level, ServerPlayer p, BlockPos room, int theme) {
         if (room == null || theme < 0 || theme >= Adventures.ROOMS.length || boss.tickCount % 5 != 0) return;
         var tag = boss.getPersistentData();
         int intensity = Math.min(9, tag.getInt("Pressure"));
         if (intensity <= 0 || !tag.getBoolean("SigilBroken")) return;
         int cycle = 180 - 5 * intensity;
-        int phase = boss.tickCount % cycle;
+        int remaining = tag.getInt("FrostDelay");
+        if (remaining > 0) tag.putInt("FrostDelay", remaining - 5);
+        int age = boss.tickCount - (tag.getBoolean("FrostSpent") ? 60 - tag.getInt("FrostDelay") : 0);
+        int phase = age % cycle;
         if (phase < 25 || phase > 85) return;
-        int side = Math.floorMod((boss.tickCount / cycle) + theme, 4);
+        int side = Math.floorMod((age / cycle) + theme, 4);
         var center = Vec3.atBottomCenterOf(room.offset(side < 2 ? 2 : 6, -2, side % 2 == 0 ? 2 : -2));
         boolean within = p.distanceToSqr(center) < 2.25;
         if (phase == 85) {

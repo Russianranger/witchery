@@ -1,5 +1,7 @@
 # Witchery (Forge 1.20.1 Port)
 
+**Chronicle 10** adds [At the Crossroads](docs/CROSSROADS.md). Open Field Grimoire → Ledger → Local affairs to begin. The new chapter covers field uses for Rimeglass, commissions, spirit clues, upgraded companions and the revised defence rules.
+
 This repository is a breadth-first port of the original Witchery mod from Forge 1.7.10 to Forge 1.20.1.
 
 ## Chronicle development branch
@@ -18,7 +20,7 @@ Each of the seven paths has six ranks. Your first choice comes at rank 3, follow
 
 Chronicle 5 ties the 14 branches and 28 techniques to Witchery actions. Raise and rally undead, direct a Shadow strike with the Necromantic Stone, negotiate demon trades, sign imp contracts, extend bottled brews or recover Mystic Branch charges. Bolts, feeding and shifted kills have their own perks. Open **Talents → Craft** in game or read the [illustrated guide](docs/Witchery-Seven-Paths-Guide.pdf) and [action reference](docs/CHRONICLE.md#witchery-actions-and-talents).
 
-The pack target is **Craft to Exile 2, version 2.1.4** on Forge 47.4.23 with Mine and Slash 6.4.13. Install the optional configuration to see all 16 Witchery chapters in FTB Quests under **Development** (default key **U**). The Sleeping Bell tracks eight campaign seals. The Seven Paths tracks 28 talent decisions. Fourteen more chapters track 214 field notes. The grimoire always shows your current character’s progress.
+The pack target is **Craft to Exile 2, version 2.1.4** on Forge 47.4.23 with Mine and Slash 6.4.13. Install the optional configuration to see all 17 Witchery chapters in FTB Quests under **Development** (default key **U**). The Sleeping Bell tracks eight campaign seals. The Seven Paths tracks 28 talent decisions. Fifteen more chapters track 238 field notes. The grimoire always shows your current character’s progress.
 
 [Player guide](docs/CHRONICLE.md) · [Development handoff and verification](HANDOFF.md) · [Craft to Exile 2 configuration](pack/cte2-2.1.4/config)
 

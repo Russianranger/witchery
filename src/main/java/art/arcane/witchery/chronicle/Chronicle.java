@@ -67,8 +67,8 @@ public final class Chronicle {
     // Death events fire when normal live-character access is unavailable.
     static void endOrdeal(ServerPlayer player) {
         var character = ExileCharacter.current(player);
-        if (character.ready()) player.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG)
-                .getCompound(ROOT).getCompound(character.key()).remove("ordealEnd");
+        if (character.ready()) Adventures.clearTrial(player.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG)
+                .getCompound(ROOT).getCompound(character.key()));
     }
 
     public static void record(ServerPlayer player, Deed deed) {
@@ -94,6 +94,7 @@ public final class Chronicle {
     }
 
     void add(Deed deed) {
+        if (deed == Deed.HUNT) Adventures.migrateTrial(this);
         if (deed == Deed.HERB) Threadcraft.harvest(this);
         data.putInt(deed.key(), Math.min(10000, count(deed) + 1));
         Path path = active();

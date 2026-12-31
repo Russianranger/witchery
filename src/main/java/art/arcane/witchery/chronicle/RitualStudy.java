@@ -116,6 +116,7 @@ final class RitualStudy {
     static void complete(Chronicle b, BlockPos pos) {
         for (var sky : Sky.values()) if (sky.name().equals(b.data.getString("skySeal")) && sky.visible(b, pos)) {
             b.data.remove("skySeal");
+            if (LocalAffairs.onsite(b) && LocalAffairs.center(b).distSqr(pos) <= 1024) LocalAffairs.help(b, 1);
             switch (sky) {
                 case DAWN -> PathPerks.give(b.player, REGENERATION, 12);
                 case RAIN -> PathPerks.give(b.player, WATER_BREATHING, 120);

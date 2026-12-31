@@ -40,6 +40,7 @@ public final class EstateStation extends StationBlock {
         String title() { return block().getName().getString(); }
     }
     private final Kind kind;
+    public String useHint() { return kind.use; }
     public EstateStation(Kind kind) {
         super(Properties.of().strength(3, 8).noOcclusion().lightLevel(state -> 7), switch (kind) {
             case BROOM_LANDING_PAD -> box(0, 0, 0, 16, 3, 16);

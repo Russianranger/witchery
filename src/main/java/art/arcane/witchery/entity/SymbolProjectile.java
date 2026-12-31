@@ -224,6 +224,9 @@ public final class SymbolProjectile extends Projectile {
         int effectLevel = effectLevel();
         LivingEntity direct = hit instanceof EntityHitResult entityHit && entityHit.getEntity() instanceof LivingEntity living
                 ? living : null;
+        if (direct != null && getOwner() instanceof ServerPlayer p && getPersistentData().getBoolean("PaidBranch")
+                && (spell == SymbolSpell.STUPEFY || spell == SymbolSpell.IMPEDIMENTA || spell == SymbolSpell.CONFUNDUS))
+            art.arcane.witchery.chronicle.Frost.bolt(p, direct);
         WitcheryNetwork.sendSymbolProjectileImpact(level, center, spell.isCurse());
         switch (spell) {
             case AVADA_KEDAVRA, CRUCIO -> damageCurse(spell, direct);

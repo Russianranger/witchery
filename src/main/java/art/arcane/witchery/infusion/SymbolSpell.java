@@ -181,7 +181,7 @@ public enum SymbolSpell {
         if (tunable && core == Fitting.STILLWATER_CORE) charge -= charge / 4;
         if (!creative && !InfusionEnergy.canSpend(player, charge)) return;
 
-        boolean launched = false;
+        SymbolProjectile launched = null;
         switch (this) {
             case CARNOSA_DIEM -> {
                 float health = player.getMaxHealth() * 0.1F;
@@ -220,15 +220,19 @@ public enum SymbolSpell {
                 var bolt = new SymbolProjectile(level, player, this, effectLevel);
                 if (tunable) bolt.tune(core, tip);
                 if (!level.addFreshEntity(bolt)) return;
-                launched = true;
+                launched = bolt;
                 level.levelEvent(LevelEvent.SOUND_GHAST_FIREBALL,
                         new BlockPos((int) player.getX(), (int) player.getY(), (int) player.getZ()), 0);
             }
         }
         if (!creative) {
             boolean paid = InfusionEnergy.spend(player, charge);
-            if (paid && launched) PathPerks.wand(player, charge);
-            if (paid && tunable && launched && Fitting.Tool.WAND.accepts(branch))
+            if (paid && launched != null) {
+                PathPerks.wand(player, charge);
+                if (charge > 0 && Fitting.Tool.WAND.accepts(branch))
+                    launched.getPersistentData().putBoolean("PaidBranch", true);
+            }
+            if (paid && tunable && launched != null && Fitting.Tool.WAND.accepts(branch))
                 art.arcane.witchery.chronicle.Skycraft.learn(player, this, effectLevel, branch);
         }
     }
@@ -238,7 +242,7 @@ public enum SymbolSpell {
         int food = player == null ? 5 : player.getFoodData().getFoodLevel();
         if (food <= 1 || target.getHealth() >= target.getMaxHealth()) return;
         int amount = Math.min(5, food);
-        target.heal(amount);
+        art.arcane.witchery.chronicle.OracleBrew.restore(target, amount);
         if (player != null) player.getFoodData().eat(balm ? -(amount + 1) / 2 : -amount, 0);
         if (!balm && !target.hasEffect(MobEffects.CONFUSION)) target.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 80));
         level.sendParticles(ParticleTypes.SPLASH, target.getX(), target.getY(0.5), target.getZ(), 16, 0.45, 0.5, 0.45, 0);
@@ -265,11 +269,7 @@ public enum SymbolSpell {
             player.displayClientMessage(Component.literal("Put a splash brew in well " + (id - LEONARD_1.id + 1)), true);
             return;
         }
-        int base = mixture.used();
-        var worship = player.getEffect(WitcheryEffects.WORSHIP.get());
-        int charge = Math.max(4, worship == null ? base * 2
-                : worship.getAmplifier() == 0 ? base + (base + 1) / 2 : base);
-        if (core == Fitting.ALEMBIC_CORE) charge = Math.max(4, charge - charge / 3);
+        int charge = UrnArts.charge(player, mixture.used(), core);
         var cast = UrnArts.prepare(player, id - LEONARD_1.id, charge);
         boolean creative = player.getAbilities().instabuild;
         if (!creative && !InfusionEnergy.canSpend(player, cast.cost())) return;

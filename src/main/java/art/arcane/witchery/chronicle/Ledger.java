@@ -18,7 +18,7 @@ public final class Ledger {
         HEXES("Poppets"), BOND("Familiar"), HOST("Undead host"), VAULT("Soul ledger"),
         ENVOYS("Factions"), OMENS("World events"), WEAVE("Living armour"), GARDEN("Apothecary"),
         BLOOD("Blood and moon"), PACT("Patrons"), REALMS("Expeditions"), FINALS("Legends"),
-        GUIDE("Field notes"), SKY("Flight and glyphs"), GLASS("Glass and ash");
+        GUIDE("Field notes"), SKY("Flight and glyphs"), GLASS("Glass and ash"), LOCAL("Local affairs");
 
         final String title;
         Section(String title) { this.title = title; }
@@ -101,6 +101,7 @@ public final class Ledger {
             case GUIDE -> FieldNotes.page(this);
             case SKY -> Skycraft.page(this);
             case GLASS -> Divination.page(this);
+            case LOCAL -> LocalAffairs.page(this);
         }
     }
 
@@ -121,6 +122,7 @@ public final class Ledger {
             case PACT -> "Contracts, debts and boons";
             case REALMS -> "Dream, Mirror and Torment challenges";
             case FINALS -> "Trials of mastery and legendary rewards";
+            case LOCAL -> "Settlement, field and road commissions";
             case GLASS -> "Baba Yaga, crystal readings and Leonard’s urn";
             case SKY -> "Passengers, cargo, glyph memory and counterspells";
             default -> "Search goals and check earned seals";

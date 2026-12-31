@@ -158,8 +158,8 @@ def test_bundle(jar, payload):
     readme = f"""Witchery Chronicle {version} for Craft to Exile 2 v2.1.4
 Minecraft 1.20.1 · Forge 47.4.23 · Java 17
 
-Chronicle 9 uses protocol 111. Match this edition and version on both sides.
-This private test build includes the mod and 21 optional pack configuration files.
+Chronicle 10 uses protocol 112. Match this edition and version on both sides.
+This private test build includes the mod and 22 optional pack configuration files.
 Start with a copy of the pack and a fresh world. Back up existing worlds before testing.
 
 1. Close the client and server. Move any previous Witchery JAR out of mods.
@@ -170,7 +170,7 @@ Start with a copy of the pack and a fresh world. Back up existing worlds before 
    Check your slot and level, harvest three mature witch crops and seal Journey page 1.
    Nights page 1 enables challenges. Page 2 separately invites hostile patrols after two seals.
 5. Press U (default) and choose Development. Look for Witchery • The Sleeping Bell and
-   Witchery • The Seven Paths, plus 14 chapters tracking 214 field notes.
+   Witchery • The Seven Paths, plus 15 chapters tracking 238 field notes.
 6. Craft a second book, ink sac, feather and amethyst shard together to read Witchcraft:
    The Seven Paths. This is a reference book. Choose in Talents. Select Craft there to review your perks.
 7. To undo this test, return to your original instance and world.
@@ -179,6 +179,7 @@ Use the separate standalone edition for local profiles and Forge combat without 
 The full modpack client and existing-world migration still need testing.
 
 Open Field Grimoire → Ledger to begin. Read LEDGER.md for stations, expeditions and costs.
+Read CROSSROADS.md for the Chronicle 10 changes.
 Read GLASS.md for Baba Yaga, Leonard, the crystal ball and six new brew effects.
 Read SKYCRAFT.md for flying, glyphs, companions, rites and chapter rewards.
 Read Witchery-Workshop.md for both worktables, all 24 fittings and Hobgoblin orders.
@@ -195,6 +196,7 @@ SHA-256
     require(trees.read_bytes().startswith(b"%PDF-"), "Missing illustrated guide")
     with ZipFile(target, "w", compression=ZIP_DEFLATED) as bundle:
         bundle.write(trees, trees.name)
+        bundle.write(ROOT / "docs/CROSSROADS.md", "CROSSROADS.md")
         bundle.write(ROOT / "docs/LEDGER.md", "LEDGER.md")
         bundle.write(ROOT / "docs/GLASS.md", "GLASS.md")
         bundle.write(ROOT / "docs/SKYCRAFT.md", "SKYCRAFT.md")
@@ -226,7 +228,7 @@ def main():
     if args.bundle and (not args.jar or args.check):
         parser.error("--bundle requires --jar and cannot be combined with --check")
     payload = validate(args.jar)
-    print("Checked 9 expedition items, 4 charms, 3 equipment sets, 3 foci, 2 books, 250 advancement links, 3 dimension ranges and the Arthana moveset.")
+    print("Checked 9 expedition items, 4 charms, 3 equipment sets, 3 foci, 2 books, 274 advancement links, 3 dimension ranges and the Arthana moveset.")
     if not args.check:
         target = ROOT / "build/distributions/witchery-chronicle-cte2-2.1.4.zip"
         target.parent.mkdir(exist_ok=True, parents=True)

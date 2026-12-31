@@ -35,12 +35,32 @@ public final class UrnArts {
         }
     }
 
+    public static int charge(ServerPlayer player, int base, art.arcane.witchery.workshop.Fitting core) {
+        var worship = player.getEffect(art.arcane.witchery.registry.WitcheryEffects.WORSHIP.get());
+        int cost = Math.max(4, worship == null ? base * 2
+                : worship.getAmplifier() == 0 ? base + (base + 1) / 2 : base);
+        return core == art.arcane.witchery.workshop.Fitting.ALEMBIC_CORE ? Math.max(4, cost - cost / 3) : cost;
+    }
+
     static void page(Ledger l, boolean focus, int lessons) {
         var b = l.b;
         ItemStack urn = LeonardsUrnItem.active(l.p);
         var selected = chosen(b);
         l.note("Urn • " + selected.title, urn.isEmpty() ? "Defeat Leonard to obtain an urn. Carry it to select a discipline."
                 : "Open the urn to select a well. Sneak-use in your main hand with a Mystic Branch in your off hand.");
+        if (!urn.isEmpty()) {
+            var core = art.arcane.witchery.workshop.Fitting.Socket.CORE.on(l.p.getOffhandItem());
+            for (int i = 0; i <= LeonardsUrnItem.tier(urn); i++) {
+                var mixture = LeonardsUrnItem.splash(LeonardsUrnItem.readSpell(l.p, i));
+                if (mixture == null) continue;
+                int normal = charge(l.p, mixture.used(), core);
+                var cast = prepare(l.p, i, normal);
+                l.note("Well " + (i + 1) + " • " + cast.cost() + " infusion now",
+                        "Offhand core and Worship included • " + (selected == Art.CADENCE
+                        ? normal == 4 ? "Already at the minimum of four" : "Alternating within 6s saves " + (normal - Math.max(4, normal - normal / 4))
+                        : selected.title));
+            }
+        }
         boolean pact = b.data.getBoolean("urnPact");
         if (!pact) l.row("Bind the Kindred pact", "All 3 lessons • two-well urn • linked Binding Chamber • spend 1 Demon Heart",
                 "urnPact", focus && lessons == 3 && LeonardsUrnItem.tier(urn) >= 1 && Homestead.linked(b, BINDING_CHAMBER),

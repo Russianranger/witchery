@@ -87,6 +87,15 @@ public final class WitcheryJeiPlugin implements IModPlugin {
     @Override
     public void registerRecipes(IRecipeRegistration registration) {
         if (!enabled()) return;
+        registration.addIngredientInfo(new ItemStack(net.minecraft.world.item.Items.PACKED_ICE),
+                mezz.jei.api.constants.VanillaTypes.ITEM_STACK, net.minecraft.network.chat.Component.literal(
+                "Witches’ Cauldron • Packed ice costs 400 altar power. Rimeglass shelters zombie villagers and breaks bow draws on direct splashes. Crouch with a drinkable dose to frost a boiling full water cauldron."));
+        registration.addIngredientInfo(new ItemStack(net.minecraft.world.item.Items.HONEYCOMB),
+                mezz.jei.api.constants.VanillaTypes.ITEM_STACK, net.minecraft.network.chat.Component.literal(
+                "Witches’ Cauldron • Honeycomb gives Wax Seal or Soul Choir at 400 power. Choose modifiers before the ingredient."));
+        registration.addIngredientInfo(new ItemStack(net.minecraft.world.item.Items.AMETHYST_SHARD),
+                mezz.jei.api.constants.VanillaTypes.ITEM_STACK, net.minecraft.network.chat.Component.literal(
+                "Witches’ Cauldron • Seer’s Eye or Gloaming costs 300 power. At the Soul Forge, amethyst also cultivates a full chest lining."));
         ClientLevel level = Minecraft.getInstance().level;
         if (level == null) return;
         var manager = level.getRecipeManager();

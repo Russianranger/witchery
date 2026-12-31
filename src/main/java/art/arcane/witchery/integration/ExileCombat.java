@@ -13,7 +13,12 @@ public final class ExileCombat {
     public enum Result { HIT, MISSED, UNAVAILABLE }
     private static boolean warned;
 
+    public enum Channel { FOCUS, FLIGHT, HOST, WARD, CHARM }
     public static Result strike(ServerPlayer source, LivingEntity target, String element, float base, int level) {
+        return strike(Channel.FOCUS, source, target, element, base, level);
+    }
+
+    public static Result strike(Channel channel, ServerPlayer source, LivingEntity target, String element, float base, int level) {
         if (!ModList.get().isLoaded("mmorpg")) {
             return target.hurt(source.damageSources().playerAttack(source), base) ? Result.HIT : Result.MISSED;
         }
@@ -22,7 +27,17 @@ public final class ExileCombat {
             Api api = Api.INSTANCE;
             float amount = api.scaled(base, level);
             Object builder = api.damage.invoke(null, source, target, amount);
-            api.setup.invoke(builder, api.hit, api.staff, api.magic);
+            Object weapon = switch (channel) {
+                case FOCUS -> api.staff;
+                case FLIGHT -> api.bow;
+                default -> api.unarmed;
+            };
+            Object style = switch (channel) {
+                case HOST -> api.strength;
+                case FLIGHT -> api.dexterity;
+                default -> api.magic;
+            };
+            api.setup.invoke(builder, api.hit, weapon, style);
             Object attack = api.build.invoke(builder);
             api.element.invoke(attack, api.elements.getField(element).get(null));
             float before = target.getHealth() + target.getAbsorptionAmount();
@@ -41,7 +56,7 @@ public final class ExileCombat {
     }
 
     private record Api(Method scale, Object normal, Method damage, Method setup, Object hit, Object staff,
-                       Object magic, Method build, Method element, Class<?> elements, Method activate) {
+                       Object magic, Object bow, Object unarmed, Object strength, Object dexterity, Method build, Method element, Class<?> elements, Method activate) {
         private static final Api INSTANCE = discover();
 
         private float scaled(float amount, int level) throws ReflectiveOperationException {
@@ -66,6 +81,8 @@ public final class ExileCombat {
                 return new Api(scaling.getMethod("scale", float.class, float.class), scaling.getField("NORMAL").get(null),
                         damage, damage.getReturnType().getMethod("setupDamage", attack, weapon, style),
                         attack.getField("hit").get(null), weapon.getField("staff").get(null), style.getField("INT").get(null),
+                        weapon.getField("bow").get(null), weapon.getField("none").get(null),
+                        style.getField("STR").get(null), style.getField("DEX").get(null),
                         factory.getMethod("build"), event.getMethod("setElement", elements), elements, event.getMethod("Activate"));
             } catch (ReflectiveOperationException | LinkageError | RuntimeException error) {
                 warn(error);

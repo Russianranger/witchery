@@ -1,0 +1,347 @@
+{
+	filename: "witchery_crossroads"
+	group: "5F2CCE8075FCC994"
+	icon: "minecraft:bell"
+	id: "65AB000F00000000"
+	order_index: 56
+	quest_links: [ ]
+	quests: [
+		{
+			description: ["Sew a field charm."]
+			icon: "minecraft:bell"
+			id: "65AB000F00010001"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/sewn"
+				criterion: ""
+				id: "65AB000F00020001"
+				type: "advancement"
+			}]
+			title: "Stitches"
+			x: 0.00d
+			y: 0.00d
+		}
+		{
+			description: ["Stow a plain stack on your broom."]
+			icon: "minecraft:bell"
+			id: "65AB000F00010002"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/pannier"
+				criterion: ""
+				id: "65AB000F00020002"
+				type: "advancement"
+			}]
+			title: "Cargo manifest"
+			x: 2.00d
+			y: 0.00d
+		}
+		{
+			description: ["Harvest a mature crop with a fitted broom."]
+			icon: "minecraft:bell"
+			id: "65AB000F00010003"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/flyharvest"
+				criterion: ""
+				id: "65AB000F00020003"
+				type: "advancement"
+			}]
+			title: "Low pass"
+			x: 4.00d
+			y: 0.00d
+		}
+		{
+			description: ["Invoke a companion’s species ability."]
+			icon: "minecraft:bell"
+			id: "65AB000F00010004"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/invokepet"
+				criterion: ""
+				id: "65AB000F00020004"
+				type: "advancement"
+			}]
+			title: "A familiar voice"
+			x: 6.00d
+			y: 0.00d
+		}
+		{
+			description: ["Reach five standing with Covens."]
+			icon: "minecraft:bell"
+			id: "65AB000F00010005"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/friendcovens"
+				criterion: ""
+				id: "65AB000F00020005"
+				type: "advancement"
+			}]
+			title: "Circle of friends"
+			x: 8.00d
+			y: 0.00d
+		}
+		{
+			description: ["Prepare Still Hour at a crystal ball after learning Frost."]
+			icon: "minecraft:bell"
+			id: "65AB000F00010006"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/stillhour"
+				criterion: ""
+				id: "65AB000F00020006"
+				type: "advancement"
+			}]
+			title: "Still Hour"
+			x: 0.00d
+			y: 2.00d
+		}
+		{
+			description: ["Land a direct Rimeglass splash on a zombie villager."]
+			icon: "minecraft:bell"
+			id: "65AB000F00010007"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/shelter"
+				criterion: ""
+				id: "65AB000F00020007"
+				type: "advancement"
+			}]
+			title: "Before sunrise"
+			x: 2.00d
+			y: 2.00d
+		}
+		{
+			description: ["Frost a cauldron rim with a bottle of Rimeglass."]
+			icon: "minecraft:bell"
+			id: "65AB000F00010008"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/frostrim"
+				criterion: ""
+				id: "65AB000F00020008"
+				type: "advancement"
+			}]
+			title: "A careful measure"
+			x: 4.00d
+			y: 2.00d
+		}
+		{
+			description: ["Finish an assignment under Local affairs."]
+			icon: "minecraft:bell"
+			id: "65AB000F00010009"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/localorder"
+				criterion: ""
+				id: "65AB000F00020009"
+				type: "advancement"
+			}]
+			title: "Local knowledge"
+			x: 6.00d
+			y: 2.00d
+		}
+		{
+			description: ["Finish the farm assignment at the Witching Post."]
+			icon: "minecraft:bell"
+			id: "65AB000F0001000A"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/jobfarm"
+				criterion: ""
+				id: "65AB000F0002000A"
+				type: "advancement"
+			}]
+			title: "Foreman • Farm"
+			x: 8.00d
+			y: 2.00d
+		}
+		{
+			description: ["Finish the forestry assignment at the Witching Post."]
+			icon: "minecraft:bell"
+			id: "65AB000F0001000B"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/jobforestry"
+				criterion: ""
+				id: "65AB000F0002000B"
+				type: "advancement"
+			}]
+			title: "Foreman • Forestry"
+			x: 0.00d
+			y: 4.00d
+		}
+		{
+			description: ["Finish the sort assignment at the Witching Post."]
+			icon: "minecraft:bell"
+			id: "65AB000F0001000C"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/jobsort"
+				criterion: ""
+				id: "65AB000F0002000C"
+				type: "advancement"
+			}]
+			title: "Foreman • Sort"
+			x: 2.00d
+			y: 4.00d
+		}
+		{
+			description: ["Finish the brew assignment at the Witching Post."]
+			icon: "minecraft:bell"
+			id: "65AB000F0001000D"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/jobbrew"
+				criterion: ""
+				id: "65AB000F0002000D"
+				type: "advancement"
+			}]
+			title: "Foreman • Brew"
+			x: 4.00d
+			y: 4.00d
+		}
+		{
+			description: ["Finish the tend assignment at the Witching Post."]
+			icon: "minecraft:bell"
+			id: "65AB000F0001000E"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/jobtend"
+				criterion: ""
+				id: "65AB000F0002000E"
+				type: "advancement"
+			}]
+			title: "Foreman • Tend"
+			x: 6.00d
+			y: 4.00d
+		}
+		{
+			description: ["Finish the excavate assignment at the Witching Post."]
+			icon: "minecraft:bell"
+			id: "65AB000F0001000F"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/jobexcavate"
+				criterion: ""
+				id: "65AB000F0002000F"
+				type: "advancement"
+			}]
+			title: "Foreman • Excavate"
+			x: 8.00d
+			y: 4.00d
+		}
+		{
+			description: ["Finish the masonry assignment at the Witching Post."]
+			icon: "minecraft:bell"
+			id: "65AB000F00010010"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/jobmasonry"
+				criterion: ""
+				id: "65AB000F00020010"
+				type: "advancement"
+			}]
+			title: "Foreman • Masonry"
+			x: 0.00d
+			y: 6.00d
+		}
+		{
+			description: ["Finish the repair assignment at the Witching Post."]
+			icon: "minecraft:bell"
+			id: "65AB000F00010011"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/jobrepair"
+				criterion: ""
+				id: "65AB000F00020011"
+				type: "advancement"
+			}]
+			title: "Foreman • Repair"
+			x: 2.00d
+			y: 6.00d
+		}
+		{
+			description: ["Finish the alloy assignment at the Witching Post."]
+			icon: "minecraft:bell"
+			id: "65AB000F00010012"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/joballoy"
+				criterion: ""
+				id: "65AB000F00020012"
+				type: "advancement"
+			}]
+			title: "Foreman • Alloy"
+			x: 4.00d
+			y: 6.00d
+		}
+		{
+			description: ["Accept and finish the village curse event before dawn."]
+			icon: "minecraft:bell"
+			id: "65AB000F00010013"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/wincurse"
+				criterion: ""
+				id: "65AB000F00020013"
+				type: "advancement"
+			}]
+			title: "Village curse"
+			x: 6.00d
+			y: 6.00d
+		}
+		{
+			description: ["Accept and finish the vampire den event before dawn."]
+			icon: "minecraft:bell"
+			id: "65AB000F00010014"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/winden"
+				criterion: ""
+				id: "65AB000F00020014"
+				type: "advancement"
+			}]
+			title: "Vampire den"
+			x: 8.00d
+			y: 6.00d
+		}
+		{
+			description: ["Accept and finish the blighted farm event before dawn."]
+			icon: "minecraft:bell"
+			id: "65AB000F00010015"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/winblight"
+				criterion: ""
+				id: "65AB000F00020015"
+				type: "advancement"
+			}]
+			title: "Blighted farm"
+			x: 0.00d
+			y: 8.00d
+		}
+		{
+			description: ["Accept and finish the hobgoblin camp event before dawn."]
+			icon: "minecraft:bell"
+			id: "65AB000F00010016"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/wincamp"
+				criterion: ""
+				id: "65AB000F00020016"
+				type: "advancement"
+			}]
+			title: "Hobgoblin camp"
+			x: 2.00d
+			y: 8.00d
+		}
+		{
+			description: ["Accept and finish the spirit breach event before dawn."]
+			icon: "minecraft:bell"
+			id: "65AB000F00010017"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/winbreach"
+				criterion: ""
+				id: "65AB000F00020017"
+				type: "advancement"
+			}]
+			title: "Spirit breach"
+			x: 4.00d
+			y: 8.00d
+		}
+		{
+			description: ["Accept and finish the rival circle event before dawn."]
+			icon: "minecraft:bell"
+			id: "65AB000F00010018"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/winrival"
+				criterion: ""
+				id: "65AB000F00020018"
+				type: "advancement"
+			}]
+			title: "Rival circle"
+			x: 6.00d
+			y: 8.00d
+		}
+	]
+	title: "Witchery • At the Crossroads"
+}
