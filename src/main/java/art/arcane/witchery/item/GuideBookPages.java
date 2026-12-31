@@ -175,6 +175,10 @@ public final class GuideBookPages {
             if (protection.acceptsWaystone()) steps.add(text("barrier_waystone"));
         }
         if (recipe.consumeNecromanticStone()) steps.add(text("necromantic_stone"));
+        if (recipe.result().getItem() instanceof art.arcane.witchery.chronicle.SoulReliquary) {
+            steps.add(text("seal_servant"));
+            steps.add(text("release_servant"));
+        }
         if (!recipe.result().isEmpty()) steps.add(text("output", recipe.result().getCount(), recipe.result().getHoverName()));
         return new Page(recipeTitle(chapter.id()), steps, List.of(), recipe.rings(), null, chapter.id());
     }

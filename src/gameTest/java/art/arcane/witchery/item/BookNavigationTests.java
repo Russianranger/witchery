@@ -52,13 +52,19 @@ public final class BookNavigationTests {
         var recipes = level.getRecipeManager().getAllRecipesFor(WitcheryRecipes.ITEM_RITE.get()).stream()
                 .sorted(Comparator.comparing(ItemRiteRecipe::id)).toList();
         var pages = GuideBookPages.entries(GuideBookItem.Volume.CIRCLES, level, 0);
-        helper.assertTrue(pages.size() == 89, "The Circle Magic guide has its introduction and 88 original rite pages");
+        helper.assertTrue(pages.size() == 90, "Introduction, 88 original rite pages and the Soul Reliquary");
+        var seal = pages.get(89);
+        helper.assertTrue(ResourceLocation.parse("witchery:rite_of_the_soul_reliquary").equals(seal.entryId())
+                        && seal.text().stream().anyMatch(line -> line.getContents() instanceof
+                            net.minecraft.network.chat.contents.TranslatableContents tip
+                            && tip.getKey().equals("guide.witchery.release_servant")),
+                "Reliquary instructions follow all original bookmarks");
         var first = ResourceLocation.parse("witchery:rite_of_binding_a_circle");
         var binding = ResourceLocation.parse("witchery:rite_of_binding_scarecrow");
         var forestation = ResourceLocation.parse("witchery:forestation/oak");
         helper.assertTrue(first.equals(pages.get(1).entryId()) && binding.equals(pages.get(7).entryId())
-                        && forestation.equals(pages.get(45).entryId()) && recipes.size() == 96,
-                "The book follows the original index and keeps all 96 castable rites");
+                        && forestation.equals(pages.get(45).entryId()) && recipes.size() == 97,
+                "The book follows the original index and includes all 97 castable rites");
         var sapling = WitcheryBlocks.getRequired("witchsapling").get();
         var trees = List.of(new ItemStack(Blocks.OAK_SAPLING), new ItemStack(Blocks.SPRUCE_SAPLING),
                 new ItemStack(Blocks.BIRCH_SAPLING), new ItemStack(Blocks.JUNGLE_SAPLING),

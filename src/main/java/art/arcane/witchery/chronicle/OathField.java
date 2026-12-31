@@ -25,7 +25,8 @@ class OathField extends OathBook {
     boolean member(Mob x) { return RiteBridge.owned(p,x) || shade(x); }
     boolean shade(Mob x) {
         var t=x.getPersistentData();
-        return t.hasUUID("oathMaster") && p.getUUID().equals(t.getUUID("oathMaster"));
+        return t.hasUUID("oathMaster") && p.getUUID().equals(t.getUUID("oathMaster"))
+                && RiteBridge.inProfile(p,t);
     }
     boolean lesser(Mob x) { return x!=null && foe(x) && !RiteBridge.boss(x); }
     boolean pack(Mob x) { return x instanceof Wolf w && w.isOwnedBy(p) && w.getHealth()>=w.getMaxHealth()*.4; }
@@ -42,7 +43,7 @@ class OathField extends OathBook {
             if (!world.noCollision(mob) || !world.getEntities(mob,mob.getBoundingBox(),Entity::isAlive).isEmpty()) continue;
             mob.setCustomName(Component.literal(name));
             var t=mob.getPersistentData();
-            t.putUUID("oathMaster",p.getUUID());
+            t.putUUID("oathMaster",p.getUUID()); RiteBridge.tagProfile(p,t);
             t.putLong("oathEnd",now+ticks);
             mob.setCanPickUpLoot(false);
             mob.setNoAi(true);
@@ -67,7 +68,7 @@ class OathField extends OathBook {
                 || mob.distanceToSqr(owner)>48*48) { mob.discard(); return; }
         if (mob.tickCount%5!=0) return;
         var a=RiteBridge.open(owner);
-        if (a==null) { mob.discard(); return; }
+        if (a==null || !a.shade(mob)) { mob.discard(); return; }
         boolean lure=t.getBoolean("decoy");
         if (lure) {
             for (var x:a.mobs(15,a::lesser)) if (x.hasLineOfSight(mob)) x.setTarget(mob);
@@ -110,14 +111,21 @@ class OathField extends OathBook {
     }
     boolean trap(String type,BlockPos q) {
         if (q==null || !legal(q) || live("trapTime")) return false;
+        if (type.equals("snare")) {
+            var prey=saved("quarry");
+            if (prey==null || !lesser(prey) || !prey.getType().toString().equals(d.getString("caseType"))) return false;
+            d.putUUID("snareTarget",prey.getUUID());
+        } else d.remove("snareTarget");
         pin("trap",q); d.putString("trapKind",type); set("trapTime",1200);
         return true;
     }
     boolean mark(Mob x) {
         if (x==null) return false;
-        if (!d.hasUUID("quarry") || !x.getUUID().equals(d.getUUID("quarry"))) d.remove("tells");
+        if (!d.hasUUID("quarry") || !x.getUUID().equals(d.getUUID("quarry"))) {
+            d.remove("tells");
+            d.remove("trailWhite");
+        }
         d.putUUID("quarry",x.getUUID());
-        d.putString("quarryType",x.getType().toString());
         x.addEffect(new MobEffectInstance(GLOWING,200));
         return say(x.getName().getString()+" • "+x.blockPosition().toShortString());
     }
@@ -138,15 +146,15 @@ class OathField extends OathBook {
         if (!live("fedOath") || num("oathVintage")>=6 || !pay(Items.GLASS_BOTTLE)) return false;
         d.remove("fedOath"); add("oathVintage",1,6);
         var v=target(x->x instanceof Villager);
-        if (has(BLOOD_REGENT) && v!=null && !v.isBaby() && v.getLastHurtByMob()==null && night()) pledge(v);
+        if (!d.contains("promised") && has(BLOOD_REGENT) && v!=null && !v.isBaby() && v.getLastHurtByMob()==null && night()) pledge(v);
         if (has(NOSFERATU)) for (var x:mobs(16,this::lesser)) x.getNavigation().moveTo(p,1.25);
         return true;
     }
     void pledge(Mob v) {
-        d.putUUID("retainer",v.getUUID()); set("promised",12000); d.remove("served");
+        d.putUUID("retainer",v.getUUID()); set("promised",12000); d.remove("served"); d.remove("ration");
     }
     boolean sign(LivingEntity recipient) {
-        if (live("grand") || live("contract") || d.getString("patron").isEmpty() || num("debt")>=3) return false;
+        if (live("grand") || live("contract") || d.getString("patron").isEmpty() || num("debt")>=debtLimit(d)) return false;
         if (recipient!=null && has(PACTBROKER)) d.putUUID("recipient",recipient.getUUID());
         else d.remove("recipient");
         d.putString("signedPatron",d.getString("patron"));
@@ -169,24 +177,31 @@ class OathField extends OathBook {
     }
     void prove(Oath branch) {
         if (has(branch) && !d.getBoolean("proof."+branch)) {
-            d.putBoolean("proof."+branch,true); say("Mastery recorded • "+branch.label);
+            d.putBoolean("proof."+branch,true); record(branch.path,"trial"); say("Mastery recorded • "+branch.label);
         }
     }
-    boolean service() {
-        boolean notary=live("notary") && num("debt")>0;
-        if (notary) { add("debt",-1,3); d.remove("notary"); }
+    boolean pendingService() { return d.contains("credit") || live("surety") || live("grand"); }
+    boolean service() { return service(false); }
+
+    /** Settle at most one obligation per order. Only the Quill redirects the goods. */
+    boolean service(boolean earnedRepayment) {
         if (live("credit") || live("surety")) {
-            if (live("surety")) add("debt",-1,3);
+            if (live("surety")) RiteBridge.repay(p,d);
             d.remove("credit"); d.remove("surety");
             add("deals",1,3);
             if (num("debt")==0) prove(PACTBROKER);
-        }
-        if (live("grand")) {
+        } else if (live("grand")) {
             deliver(p);
             d.putString("signedPatron",d.getString("otherPatron"));
             deliver(p); d.remove("grand"); d.remove("otherPatron");
+        } else if (live("notary") && num("debt")>0) {
+            d.remove("notary");
+            RiteBridge.repay(p,d);
+            return true;
+        } else if (earnedRepayment && num("debt")>0) {
+            RiteBridge.repay(p,d);
         }
-        return notary;
+        return false;
     }
     boolean fitting(String id) {
         Oath a=Oath.read(id.toUpperCase(java.util.Locale.ROOT));
@@ -194,6 +209,7 @@ class OathField extends OathBook {
         if (a.rank==0 && (rank(a.path)<2 || !RiteBridge.eligible(p,d,a.path))) return fail("Requires this study at rank two and its entry conditions.");
         BlockPos q=aim();
         Mob x=target(this::foe);
+        boolean earnsCredit=true;
         boolean ok=switch(a) {
             case GRAVEBELL_CORE -> {
                 if (q==null) yield false;
@@ -209,14 +225,7 @@ class OathField extends OathBook {
                 if (m==null || m.getHealth()>=m.getMaxHealth()) yield false;
                 RiteBridge.restoreHealth(m,6); d.remove("wick"); yield true;
             }
-            case HEARTWOOD_CORE -> {
-                if (q!=null && world.getBlockState(q).getBlock() instanceof CropBlock) yield draw(q,true,true);
-                if (num("sap")==0) yield false;
-                if (has(HAG) && num("knots")>0) d.putLong("leakDay",day()+2);
-                else if (has(GREENWARDEN) && q!=null && q.equals(at("root",16))) set("shelter",1200);
-                else if (!RiteBridge.bark(p)) yield false;
-                add("sap",-1,8); yield true;
-            }
+            case HEARTWOOD_CORE -> heartwood(q);
             case GRAFTING_KNIFE_TIP -> graft(q);
             case THORN_NEEDLE_TIP -> {
                 if (!RiteBridge.bottle(p,d,true,false) || !trap("brew",q)) yield false;
@@ -225,7 +234,8 @@ class OathField extends OathBook {
             case INQUEST_CORE -> readTrace(target(m->foe(m)||friend(m)));
             case SILVER_TINE_TIP -> {
                 if (x==null || x!=saved("quarry") || !pay(RiteBridge.silver())) yield false;
-                if (!counter(x)) say("Too early. The silver is spent.");
+                earnsCredit=counter(x);
+                if (!earnsCredit) say("Too early. The silver is spent.");
                 yield true;
             }
             case BELL_TONGUE_TIP -> trap("escape",q);
@@ -247,7 +257,8 @@ class OathField extends OathBook {
             case MOONFANG_CORE -> {
                 if (q==null && x==null) yield false;
                 pin("scent",x!=null?x.blockPosition():q.above()); set("scent",1200);
-                if (x!=null) mark(x); yield true;
+                if (x!=null) mark(x); else d.remove("trailWhite");
+                yield true;
             }
             case PACK_WHISTLE_TIP -> {
                 if (q==null || !clear(q.above())) yield false;
@@ -259,12 +270,14 @@ class OathField extends OathBook {
             }
             case WHITE_CLAW_TIP -> {
                 var m=saved("quarry");
-                if (m==null) yield false;
+                if (m==null || !foe(m)) yield false;
+                pin("scent",m.blockPosition());
+                if (!live("scent") || d.getLong("scent")<now+600) set("scent",600);
                 m.addEffect(new MobEffectInstance(GLOWING,600)); set("trailWhite",600); yield true;
             }
             case COVENANT_CORE -> sign(ally());
             case NOTARYS_QUILL_TIP -> {
-                if (num("debt")==0 || live("notary") || !RiteBridge.job(p,d)) yield false;
+                if (num("debt")==0 || pendingService() || live("notary") || !RiteBridge.job(p,d)) yield false;
                 set("notary",24000); yield true;
             }
             case BRIMSTONE_NAIL_TIP -> {
@@ -293,7 +306,13 @@ class OathField extends OathBook {
             }
             default -> false;
         };
-        if (ok) { set("wandWait",60); say(a.label+" • cast"); }
+        if (ok) {
+            set("wandWait",60);
+            if (earnsCredit) {
+                record(a.path,a.rank==0?"core":"tip");
+                say(a.label+" • cast");
+            }
+        }
         else fail("Check aim, payment and readiness • "+a.hint);
         return ok;
     }
@@ -305,5 +324,17 @@ class OathField extends OathBook {
         if (lesser(x)) { x.setTarget(null); x.getNavigation().stop(); x.addEffect(new MobEffectInstance(MOVEMENT_SLOWDOWN,60,5)); }
         x.addEffect(new MobEffectInstance(WEAKNESS,100));
         add("tells",1,3); return true;
+    }
+    boolean heartwood(BlockPos q) {
+        if (q!=null && world.getBlockState(q).getBlock() instanceof CropBlock crop) {
+            // Ripe plants donate. A linked plant can receive sap while regrowing.
+            if (crop.isMaxAge(world.getBlockState(q)) && !p.isShiftKeyDown()) return draw(q,true,true);
+            if (!has(GREENWARDEN) || !q.equals(at("root",32)) || !legal(q) || num("sap")==0) return false;
+            d.putBoolean("rootFed",true);
+            set("shelter",has(OLD_ORCHARD)?2400:1200);
+        } else if (num("sap")==0) return false;
+        else if (has(HAG) && num("knots")>0) d.putLong("leakDay",day()+2);
+        else if (!RiteBridge.bark(p)) return false;
+        add("sap",-1,8); return true;
     }
 }

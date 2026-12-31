@@ -243,7 +243,7 @@ final class Adventures {
         }
         boolean torment = p.level().dimension() == WitcheryDimensions.TORMENT;
         boolean bargain = d.getBoolean("ordealBargain");
-        if (b.remaining("ordealEnd") > 0 && !bargain && !d.getString("patron").isBlank() && d.getInt("debt") < 3
+        if (b.remaining("ordealEnd") > 0 && !bargain && !d.getString("patron").isBlank() && d.getInt("debt") < OathBook.debtLimit(d)
                 && d.getInt("ordealKills") < 3 && torment)
             l.row("Patron • borrow a kill", "One binding debt now, even if you fail. The survival timer stays unchanged.",
                     "borrow" + d.getLong("ordealEnd"), true, () -> {

@@ -146,7 +146,7 @@ final class Lineages {
                 String price = patron.fee.getDescription().getString();
                 if (signed) {
                     l.row("Invoke " + name, patron.boon + " • lasts 60s • " + due + " debt • " + wait / 20 + "s wait", "invoke" + patron + debt,
-                            ready && debt + due <= 3 && b.remaining("pactEnd") == 0, () -> {
+                            ready && debt + due <= OathBook.debtLimit(d) && b.remaining("pactEnd") == 0, () -> {
                                 d.putInt("debt", debt + due);
                                 d.putLong("pactEnd", b.clock() + wait);
                                 boon(b, patron);
@@ -157,9 +157,10 @@ final class Lineages {
                     });
                 } else l.row("Pledge to " + patron, patron.boon + " • 2 " + price + " • clear debt first",
                         "pledge" + patron, ready && Homestead.linked(b, EstateStation.Kind.BINDING_CHAMBER)
-                                && debt == 0 && b.remaining("pactEnd") == 0, () -> {
+                                && OathBook.canChangePatron(d,b.clock()) && b.remaining("pactEnd") == 0, () -> {
                             if (!l.pay(patron.fee, 2)) return;
                             d.putString("patron", patron.name());
+                            d.remove("witnessFee"); d.remove("witnessName");
                             l.mark("pact");
                         });
             }

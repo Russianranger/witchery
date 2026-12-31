@@ -62,6 +62,9 @@ def prepare(project, instance, mods):
                  "config/ftbquests/quests/chapter_groups.snbt", "config/ftbquests/quests/data.snbt",
                  "defaultconfigs/mine_and_slash_compatibility-server.toml"):
         copy(instance / name, project / "fixture" / name)
+    common = Path("config/sophisticatedcore-common.toml")
+    if (instance / common).is_file():
+        copy(instance / common, project / "fixture" / common)
     copy(ROOT / "pack/cte2-2.1.4/config", project / "fixture/config")
     # MCA uses SRG names directly in mixin annotations. A default refmap lets ForgeGradle
     # translate them with its SRG-to-official mapping in the development server only.

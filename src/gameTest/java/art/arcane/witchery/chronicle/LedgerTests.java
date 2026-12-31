@@ -128,6 +128,8 @@ public final class LedgerTests {
         var b = PerkTests.reader(t);
         for (var page : Ledger.Section.values()) {
             var view = new Ledger(b, page).view();
+            if (page == Ledger.Section.GUIDE) t.assertTrue(view.lines().size()==253,"Original entries and seals");
+            if (page == Ledger.Section.MASTERY) t.assertTrue(view.lines().size()==42,"Mastery entries and seals");
             var buf = new FriendlyByteBuf(Unpooled.buffer());
             try {
                 view.write(buf);
@@ -135,7 +137,7 @@ public final class LedgerTests {
                         "Client round-trip " + page);
             } finally { buf.release(); }
         }
-        t.assertTrue(FieldNotes.GOALS.size() == 238, "All field notes");
+        t.assertTrue(FieldNotes.GOALS.size() == 273, "All field notes");
         for (var goal : FieldNotes.GOALS.values()) {
             var id = ResourceLocation.parse("witchery:chronicle/ledger/" + goal.key().toLowerCase(java.util.Locale.ROOT));
             t.assertTrue(b.player.server.getAdvancements().getAdvancement(id) != null, "Reachable advancement " + id);

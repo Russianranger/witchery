@@ -237,16 +237,6 @@ public final class LocalAffairs {
         d.remove("errandDay"); d.putLong("errandWon", b.day());
         d.putInt("orders", Math.min(1000000, d.getInt("orders") + 1));
         Adventures.earn(b, sponsor, 5);
-        boolean redirected = new OathPlay(b.player,d).service();
-        if (!redirected) {
-            l.give(sponsor.reward, 2);
-            if (Adventures.rep(b, sponsor) >= 75) l.give(WitcheryItems.LUCID_THREAD.get(), 1);
-        }
-        if (job(b) == Job.VILLAGE) ward(b);
-        // A paid commission leaves a genuine return destination. Never search for new structures.
-        d.putLong("lastCommission", center(b).asLong());
-        d.putString("lastCommissionType", job(b).name);
-        d.putLong("commissionUntil", b.day() + 1);
         String patron = d.getString("patron");
         boolean service = switch (patron) {
             case "EMBERS" -> d.getBoolean("emergency");
@@ -256,7 +246,16 @@ public final class LocalAffairs {
             case "TORMENT" -> job(b) == Job.STORM;
             default -> false;
         };
-        if (service && !redirected) Lineages.repay(b);
+        boolean redirected = new OathPlay(b.player,d).service(service);
+        if (!redirected) {
+            l.give(sponsor.reward, 2);
+            if (Adventures.rep(b, sponsor) >= 75) l.give(WitcheryItems.LUCID_THREAD.get(), 1);
+        }
+        if (job(b) == Job.VILLAGE) ward(b);
+        // A paid commission leaves a genuine return destination. Never search for new structures.
+        d.putLong("lastCommission", center(b).asLong());
+        d.putString("lastCommissionType", job(b).name);
+        d.putLong("commissionUntil", b.day() + 1);
         l.mark("localOrder");
     }
     static void ward(Chronicle b) {
@@ -315,7 +314,7 @@ public final class LocalAffairs {
                 case ALPHA, STALKER -> art.arcane.witchery.lycanthropy.Lycanthropy.isShifted(p)
                         && (branch == Specializations.Branch.ALPHA ? !wolves.isEmpty() : night);
                 case MARROW, WRAITH -> !troops.isEmpty();
-                case CINDER -> !d.getString("patron").isEmpty() && d.getInt("debt") < 3;
+                case CINDER -> !d.getString("patron").isEmpty() && d.getInt("debt") < OathBook.debtLimit(d);
                 case MIST, ORACLE -> d.getInt("memories") > 0;
                 default -> true;
             }) { l.result = need; return; }

@@ -1,8 +1,10 @@
 # The Field Grimoire
 
-*Witchery Chronicle · Forge 1.20.1 · 1.1.0-chronicle.11 · Craft to Exile 2 v2.1.4*
+[Chronicle 12 guide and save notes](CHRONICLE-12.md) · In the full editions open **Ledger → Mastery journal**. The in-game Seven Paths book covers the new workings on pages 75–86.
 
-[Open the 42-page field guide](Witchery-Chronicle-11-Field-Guide.pdf) or read [Greater paths](GREATER-PATHS.md) for Chronicle 11. Open the Field Grimoire, select Ledger and choose Greater paths.
+*Witchery Chronicle · Forge 1.20.1 · 1.1.0-chronicle.12 · Craft to Exile 2 v2.1.4*
+
+[Open the 44-page field guide](Witchery-Chronicle-12-Field-Guide.pdf) or read [Greater paths](GREATER-PATHS.md) for wand controls. Open the Field Grimoire, select Ledger and choose Greater paths.
 
 [Open the original 13-page talent guide](Witchery-Seven-Paths-Guide.pdf) for the seven talent trees, summoning diagrams, contracts, potion examples and Mystic Branch gesture.
 
@@ -23,7 +25,7 @@ You can craft both books in your inventory. Start with **one book, one ink sac a
 | Fourth ingredient | Result | Use |
 | --- | --- | --- |
 | Wheat seeds | **Field Grimoire** | Start tracking deeds, check progress, cast gifts and choose talents. |
-| Amethyst shard | **Witchcraft: The Seven Paths** | Read the 74-page guide. Use its contents and saved bookmark to find a path or compare techniques. |
+| Amethyst shard | **Witchcraft: The Seven Paths** | Read the 86-page guide. Use its contents and saved bookmark to find a path or compare techniques. |
 | Empty | Book and Quill | Write your own notes. |
 
 Older grimoires still work. The seed separates the grimoire recipe from Book and Quill.
@@ -236,10 +238,10 @@ Use a **copy** of a 2.1.4 instance and back up the world first. Install the same
 
 1. For a local build, follow the [handoff](../HANDOFF.md). The optional pack files are under [pack/cte2-2.1.4/config](../pack/cte2-2.1.4/config).
 2. With the game and server stopped, merge that folder into the instance’s existing `config` directory. Alternatively, extract the configuration ZIP at the instance root. Apply to the server and clients. Preserve existing files. Check any prior files with the same names before replacing them.
-3. Start a disposable world. Press **U** (the pack default for FTB Quests) and open **Development**. Look for **Witchery • The Sleeping Bell**, **Witchery • The Seven Paths** and the 15 field chapters. If you changed keys, search Controls for FTB Quests. Open the grimoire and confirm the RPG slot and level. If the screen shows Standalone, check the server settings and the installed mods before starting a campaign.
+3. Start a disposable world. Press **U** (the pack default for FTB Quests) and open **Development**. Look for **Witchery • The Sleeping Bell**, **Witchery • The Seven Paths** and the 22 journal chapters. If you changed keys, search Controls for FTB Quests. Open the grimoire and confirm the RPG slot and level. If the screen shows Standalone, check the server settings and the installed mods before starting a campaign.
 4. For a basic test, finish the garden chapter. Confirm the first Sleeping Bell quest reflects the seal. Reach 15 harvests under Hedge Witch and make a rank-3 selection in Talents. Check the first Hedge Witch quest in The Seven Paths. Change RPG slots and open the book again. Its counters and active path should be independent. Return to the first slot and confirm the seal is intact.
 
-The 17 optional chapters track eight Journey seals, 28 talent choices and 238 field notes. FTB uses vanilla advancement history. The Ledger tracks notes and rewards separately for each RPG character. Each of the seven studies has an independent row. You can finish The Sleeping Bell without becoming a vampire or werewolf. Installing just the JAR gives you both books and all talents. The quest chapters require the configuration files.
+The 24 optional chapters track eight Journey seals, 28 talent choices and 273 field notes. FTB uses vanilla advancement history. The Ledger tracks notes and rewards separately for each RPG character. Each of the seven studies has an independent row. You can finish The Sleeping Bell without becoming a vampire or werewolf. Installing just the JAR gives you both books and all talents. The quest chapters require the configuration files.
 
 The overlay gives the Arthana Better Combat’s dagger moveset, and supplies the following Mine and Slash scaling suggestions. These are tuning values for testing. They do not gate entry to any dimension or guarantee an item’s RPG damage classification.
 

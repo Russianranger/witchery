@@ -1,6 +1,10 @@
 # Witchery (Forge 1.20.1 Port)
 
-[Illustrated Chronicle 11 field guide](docs/Witchery-Chronicle-11-Field-Guide.pdf) · Start on page 2. For returning players, pages 26–41 explain the new choices.
+**1.1.0-chronicle.12** · [Chronicle 12 changes and save notes](docs/CHRONICLE-12.md)
+
+In the Field Grimoire open **Ledger → Mastery journal** for 35 new objectives and seven chapter rewards. In **The Seven Paths**, pages 75–86 cover the oaths, trials and wand fittings.
+
+[Illustrated Chronicle 12 field guide](docs/Witchery-Chronicle-12-Field-Guide.pdf) · Start on page 2. For returning players, pages 26–41 explain the new choices.
 
 **1.1.0-chronicle.11** adds [Greater paths and wandcraft](docs/GREATER-PATHS.md). Open Field Grimoire → Ledger → Greater paths or carry the book and type `/witcherypaths`. Your training opens fourteen branches, each with its own trial. The 21 new fittings work alongside the original 24 broom and wand parts.
 
@@ -10,7 +14,7 @@ This repository is a breadth-first port of the original Witchery mod from Forge 
 
 ## Chronicle development branch
 
-Combine a book, ink sac, feather and wheat seeds to make a **Field Grimoire**. Open it to begin the optional campaign. Replace the seeds with an amethyst shard to craft **Witchcraft: The Seven Paths**, a 74-page guide in the Witchery book interface.
+Combine a book, ink sac, feather and wheat seeds to make a **Field Grimoire**. Open it to begin the optional campaign. Replace the seeds with an amethyst shard to craft **Witchcraft: The Seven Paths**, a 86-page guide in the Witchery book interface.
 
 Each of the seven paths has six ranks. Your first choice comes at rank 3, followed by a vow, a technique and a mastery. Four summonable companion species, eight lunar challenges, opt-in patrols and three bosses with their own equipment accompany the studies.
 
@@ -24,7 +28,7 @@ Each of the seven paths has six ranks. Your first choice comes at rank 3, follow
 
 Chronicle 5 ties the 14 branches and 28 techniques to Witchery actions. Raise and rally undead, direct a Shadow strike with the Necromantic Stone, negotiate demon trades, sign imp contracts, extend bottled brews or recover Mystic Branch charges. Bolts, feeding and shifted kills have their own perks. Open **Talents → Craft** in game or read the [illustrated guide](docs/Witchery-Seven-Paths-Guide.pdf) and [action reference](docs/CHRONICLE.md#witchery-actions-and-talents).
 
-The pack target is **Craft to Exile 2, version 2.1.4** on Forge 47.4.23 with Mine and Slash 6.4.13. Install the optional configuration to see all 17 Witchery chapters in FTB Quests under **Development** (default key **U**). The Sleeping Bell tracks eight campaign seals. The Seven Paths tracks 28 talent decisions. Fifteen more chapters track 238 field notes. The grimoire always shows your current character’s progress.
+The pack target is **Craft to Exile 2, version 2.1.4** on Forge 47.4.23 with Mine and Slash 6.4.13. Install the optional configuration to see all 24 Witchery chapters in FTB Quests under **Development** (default key **U**). The Sleeping Bell tracks eight campaign seals. The Seven Paths tracks 28 talent decisions. Another 22 chapters track 273 field notes. The grimoire always shows your current character’s progress.
 
 [Player guide](docs/CHRONICLE.md) · [Development handoff and verification](HANDOFF.md) · [Craft to Exile 2 configuration](pack/cte2-2.1.4/config)
 
