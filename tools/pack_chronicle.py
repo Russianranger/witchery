@@ -146,7 +146,7 @@ Open Journey for the campaign. Choose studies in Paths and specializations in Ta
 Replace the seeds with an amethyst shard for Witchcraft: The Seven Paths.
 
 Open Field Grimoire → Ledger to begin. Read LEDGER.md for stations, expeditions and costs.
-Read CROSSROADS.md for the Chronicle 10 changes.
+Start with Witchery-Chronicle-10-Guide.pdf. Read CROSSROADS.md for the Chronicle 10 changes.
 Read GLASS.md for Baba Yaga, Leonard, the crystal ball and six new brew effects.
 Read SKYCRAFT.md for flying, glyphs, companions, rites and chapter rewards.
 Read Witchery-Workshop.md for both worktables, all 24 fittings and Hobgoblin orders.
@@ -162,6 +162,7 @@ SHA-256
     require(trees.read_bytes().startswith(b"%PDF-"), "Missing illustrated guide")
     with ZipFile(target, "w", compression=ZIP_DEFLATED) as bundle:
         bundle.write(trees, trees.name)
+        bundle.write(ROOT / "docs/Witchery-Chronicle-10-Guide.pdf", "Witchery-Chronicle-10-Guide.pdf")
         bundle.write(ROOT / "docs/CROSSROADS.md", "CROSSROADS.md")
         bundle.write(ROOT / "docs/LEDGER.md", "LEDGER.md")
         bundle.write(ROOT / "docs/GLASS.md", "GLASS.md")
