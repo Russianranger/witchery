@@ -38,7 +38,7 @@ public final class PathGuide {
                 case DEMONOLOGIST -> "Trade with a demon or bind an imp using a signed contract. Give your imp shiny gifts to reach 20 affection. A powered imp refuses spells. Completing a trade, signing ownership or casting a contract with your imp counts as one study deed.";
                 case DREAMER -> "Return from the Dream once before training. Draw projectile symbols with a Mystic Branch. You must pay full infusion cost before any refund.";
             };
-            pages.add(page(path.title, "RPG level " + path.level + " in Craft to Exile 2. " + path.task + ".",
+            pages.add(page(path.title, path.task + ".",
                     "Total deeds for ranks 2 to 6\n" + steps,
                     "R1 • " + path.gift, "R2 • " + path.practice(),
                     "R3 • " + left.title + " or " + right.title + ". Read the next two pages before choosing.", advice));

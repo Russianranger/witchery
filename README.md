@@ -2,19 +2,19 @@
 
 This repository is a breadth-first port of the original Witchery mod from Forge 1.7.10 to Forge 1.20.1.
 
-## Chronicle development branch
+## Standalone edition · Java 17 and Forge 1.20.1
 
 Combine a book, ink sac, feather and wheat seeds to make a **Field Grimoire**. Open it to begin the optional campaign. Replace the seeds with an amethyst shard to craft **Witchcraft: The Seven Paths**, a 41-page guide in the Witchery book interface.
 
 Each of the seven paths has six ranks. Your first choice comes at rank 3, followed by a vow, a technique and a mastery. Four summonable companion species, eight lunar challenges, opt-in patrols and three bosses with their own equipment accompany the studies.
 
-**Chronicle 6** adds [undead transport, Gravewatch, lucid threads, mirror trials and living bark](docs/EXPEDITIONS.md). Pages 36–41 of The Seven Paths explain these systems. This branch targets Craft to Exile 2. For a local profile and standard Forge combat, use the [standalone branch](https://github.com/Russianranger/witchery/tree/feature/standalone-witchery). Install just one edition.
+**Chronicle 6** adds [undead transport, Gravewatch, lucid threads, mirror trials and living bark](docs/EXPEDITIONS.md). Pages 36–41 of The Seven Paths explain these systems. Install `witchery-1.0.8-standalone.6.jar` in the mods folder on both sides. Use only one edition. This branch runs with Minecraft and Forge alone. For the pack with Mine and Slash and FTB Quests, use the [Craft to Exile 2 branch](https://github.com/Russianranger/witchery/tree/feature/supernatural-progression).
 
 Chronicle 5 ties the 14 branches and 28 techniques to Witchery actions. Raise and rally undead, direct a Shadow strike with the Necromantic Stone, negotiate demon trades, sign imp contracts, extend bottled brews or recover Mystic Branch charges. Bolts, feeding and shifted kills have their own perks. Open **Talents → Craft** in game or read the [illustrated guide](docs/Witchery-Seven-Paths-Guide.pdf) and [action reference](docs/CHRONICLE.md#witchery-actions-and-talents).
 
-The pack target is **Craft to Exile 2, version 2.1.4** on Forge 47.4.23 with Mine and Slash 6.4.13. Install the optional configuration to see both Witchery chapters in FTB Quests under **Development** (default key **U**). The Sleeping Bell tracks eight campaign seals. The Seven Paths tracks 28 talent decisions. The grimoire always shows your current character’s progress.
+Your local profile has no RPG-level requirements. Transformation, training, crafting and seal requirements remain. Keep a backup before testing. RPG slots and stored creatures do not migrate into a local profile.
 
-[Player guide](docs/CHRONICLE.md) · [Development handoff and verification](HANDOFF.md) · [Craft to Exile 2 configuration](pack/cte2-2.1.4/config)
+[Player guide](docs/CHRONICLE.md) · [Development handoff and verification](HANDOFF.md)
 
 Use the same Chronicle build on the client and server. Release links and historical test counts below describe upstream Witchery. This branch is in development.
 

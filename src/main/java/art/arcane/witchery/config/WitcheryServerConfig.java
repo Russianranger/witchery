@@ -12,7 +12,6 @@ public final class WitcheryServerConfig {
     public static final ForgeConfigSpec.BooleanValue CHRONICLE_ENABLED;
     public static final ForgeConfigSpec.BooleanValue CHRONICLE_NIGHTS;
     public static final ForgeConfigSpec.BooleanValue CHRONICLE_ENCOUNTERS;
-    public static final ForgeConfigSpec.BooleanValue EXILE_CHARACTERS;
     public static final ForgeConfigSpec.BooleanValue TRACE_RITES;
     public static final ForgeConfigSpec.BooleanValue ALLOW_DEATHS_HOOD_TO_FREEZE_VICTIMS;
     public static final ForgeConfigSpec.BooleanValue DOUBLE_FUME_FILTER_CHANCE;
@@ -94,8 +93,6 @@ public final class WitcheryServerConfig {
                 .define("nightEvents", true);
         CHRONICLE_ENCOUNTERS = builder.comment("Allow separate opt-in hostile patrols and boss summons during night events.")
                 .define("worldEncounters", true);
-        EXILE_CHARACTERS = builder.comment("Use Mine and Slash character slots and level gates when installed. Disabling uses a separate local profile.")
-                .define("exileCharacters", true);
         builder.pop();
         TRACE_RITES = builder.comment("Log Circle Magic offerings, completions, and failures to the server log.")
                 .define("traceRites", false);

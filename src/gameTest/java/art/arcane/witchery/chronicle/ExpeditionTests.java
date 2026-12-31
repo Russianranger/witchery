@@ -59,7 +59,6 @@ public final class ExpeditionTests {
             @Override public void send(Packet<?> packet, PacketSendListener listener) {}
         }, owner);
         owner.setPos(Vec3.atBottomCenterOf(pos));
-        PerkTests.reachEndgame(owner);
         return owner;
     }
 

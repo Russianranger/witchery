@@ -1,4 +1,4 @@
-"""Check the CTE overlay and optionally package the local mod for a private test instance."""
+"""Validate standalone resources and package one Forge JAR with its player guides."""
 
 import argparse
 import hashlib
@@ -13,10 +13,6 @@ else:
     import path_quests
 
 ROOT = Path(__file__).resolve().parents[1]
-PACK = ROOT / "pack/cte2-2.1.4"
-CONFIG = PACK / "config"
-DATA = CONFIG / "openloader/data/witchery_chronicle"
-QUEST = CONFIG / "ftbquests/quests/chapters/witchery_chronicle.snbt"
 RESOURCES = ROOT / "src/main/resources"
 KEYS = ("roots", "chalk", "moon", "coven", "fire", "dream", "veil", "elder")
 LEVELS = (1, 10, 20, 30, 40, 50, 65, 80)
@@ -28,20 +24,12 @@ def require(condition, reason):
 
 
 def validate(jar):
-    text = QUEST.read_text(encoding="utf-8")
-    ids = re.findall(r'\bid: "([0-7][A-F0-9]{15})"', text)
-    require(len(ids) == len(set(ids)) == 17, "Expected a unique chapter, eight quests and eight tasks")
-    require(re.findall(r'dependencies: \["(\w+)"\]', text) == ids[1:-2:2], "Broken quest chain")
-    require(tuple(re.findall(r'advancement: "witchery:chronicle/(\w+)"', text)) == KEYS, "Unexpected chapter order")
-    require(tuple(map(int, re.findall(r'subtitle: "RPG level (\d+)"', text))) == LEVELS, "Wrong RPG gates")
-    require(text.count('type: "advancement"') == len(KEYS), "Expected one advancement per quest")
-    require(json.loads((DATA / "pack.mcmeta").read_text(encoding="utf-8"))["pack"]["pack_format"] == 15,
-            "Expected a Minecraft 1.20.1 data pack")
-    payload = [QUEST, path_quests.CHAPTER, DATA / "pack.mcmeta"]
-    extra_ids = re.findall(r'\bid: "([0-7][A-F0-9]{15})"', path_quests.CHAPTER.read_text(encoding="utf-8"))
-    require(len(extra_ids) == 57 and len(set(ids + extra_ids)) == 74, "Duplicate or missing FTB quest IDs")
     sources = ["assets/witchery/lang/en_us.json"]
-    sources.extend(path_quests.check())
+    for file, expected in path_quests.resources().items():
+        if file == path_quests.CHAPTER:
+            continue
+        require(file.read_text(encoding="utf-8") == expected, f"Stale advancement {file.name}")
+        sources.append(file.relative_to(RESOURCES).as_posix())
     names = json.loads((RESOURCES / "assets/witchery/lang/en_us.json").read_text(encoding="utf-8"))
     def check_item(name, craft=False):
         require("item.witchery." + name in names, f"Missing item name for {name}")
@@ -81,17 +69,8 @@ def validate(jar):
         rule = json.loads((RESOURCES / source).read_text(encoding="utf-8"))
         require(rule["criteria"]["sealed"]["trigger"] == "minecraft:impossible", f"Wrong trigger for {key}")
         sources.append(source)
-    for zone, low, high in (("dream", 50, 65), ("mirror", 65, 80), ("torment", 80, 100)):
-        path = DATA / f"data/mmorpg/mmorpg_dimension/witchery_{zone}.json"
-        rule = json.loads(path.read_text(encoding="utf-8"))
-        require(rule["dimension_id"] == "witchery:" + zone, f"Wrong dimension for {zone}")
-        require((rule["min_lvl"], rule["max_lvl"]) == (low, high), f"Wrong range for {zone}")
-        require(rule["exp_multi"] == rule["all_drop_multi"] == 1.0, "Unexpected reward multiplier")
-        payload.append(path)
+    for zone in ("dream", "mirror", "torment"):
         sources.append(f"data/witchery/dimension/{zone}.json")
-    weapon = DATA / "data/witchery/weapon_attributes/arthana.json"
-    require(json.loads(weapon.read_text(encoding="utf-8"))["parent"] == "bettercombat:dagger", "Wrong Arthana moveset")
-    payload.append(weapon)
     for source in sources:
         json.loads((RESOURCES / source).read_text(encoding="utf-8"))
     if jar:
@@ -107,10 +86,10 @@ def validate(jar):
                           "client/renderer/CompanionRenderer", "client/renderer/NightAdversaryRenderer"):
                 require(f"art/arcane/witchery/{entry}.class" in archive.namelist(), f"Missing {entry}")
             require(not any(key.startswith("config/ftbquests/") for key in archive.namelist()), "Overlay bundled into mod")
-    return payload
 
 
-def test_bundle(jar, payload):
+
+def test_bundle(jar):
     version = re.search(r"^mod_version=(.+)$", (ROOT / "gradle.properties").read_text(), re.MULTILINE)[1].strip()
     with ZipFile(jar) as archive:
         metadata = archive.read("META-INF/mods.toml").decode("utf-8")
@@ -118,38 +97,26 @@ def test_bundle(jar, payload):
         require(archive.testzip() is None, "Unreadable JAR")
     name = f"witchery-{version}.jar"
     digest = hashlib.sha256(jar.read_bytes()).hexdigest()
-    readme = f"""Witchery Chronicle {version} for Craft to Exile 2 v2.1.4
-Minecraft 1.20.1 · Forge 47.4.23 · Java 17
+    readme = f"""Witchery Standalone {version}
+Minecraft 1.20.1 · Forge 47.4.10 · Java 17 · Protocol 108S
 
-Chronicle 6 uses protocol 108. Match this edition and version on both sides.
-This private test build includes the mod and seven optional pack configuration files.
-Start with a copy of the pack and a fresh world. Back up existing worlds before testing.
+Start with a disposable world or a full backup.
+Install the one Witchery JAR from mods on client and server. Remove older copies first.
+Do not combine editions. No pack configuration, Mine and Slash or FTB Quests is needed.
+The local profile is separate from any RPG slots. Sealed creatures stay with the original slot.
 
-1. Close the client and server. Move any previous Witchery JAR out of mods.
-2. Merge mods and config from this archive into the copied instance. Keep other files.
-   If you already customized the Chronicle quest or data pack, compare those files first.
-3. Use the same build on the client and server. Select a Mine and Slash character.
-4. Craft a book, ink sac, feather and wheat seeds together. Open the Field Grimoire.
-   Check your slot and level, harvest three mature witch crops and seal Journey page 1.
-   Nights page 1 enables challenges. Page 2 separately invites hostile patrols after two seals.
-5. Press U (default) and choose Development. Look for Witchery • The Sleeping Bell and
-   Witchery • The Seven Paths. The latter tracks your choices at ranks 3 through 6.
-6. Craft a second book, ink sac, feather and amethyst shard together to read Witchcraft:
-   The Seven Paths. This is a reference book. Choose in Talents. Select Craft there to review your perks.
-7. To undo this test, return to your original instance and world.
+Craft the Field Grimoire with a book, ink sac, feather and wheat seeds.
+Open Journey for the campaign. Choose studies in Paths and specializations in Talents.
+Replace the seeds with an amethyst shard for Witchcraft: The Seven Paths.
 
-Use the separate standalone edition for local profiles and Forge combat without the pack.
-The full modpack client and existing-world migration still need testing.
-
-Read Witchery-Expeditions.md for mirror trials, spirits, bark and undead transport.
-Open Witchery-Seven-Paths-Guide.pdf for the existing talent trees and ritual instructions.
-Read Witchery-Chronicle-Guide.md offline or see the latest player guide
-https://github.com/Russianranger/witchery/blob/feature/supernatural-progression/docs/CHRONICLE.md
+Read Witchery-Expeditions.md for the new content and Witchery-Chronicle-Guide.md for progression.
+The talent diagrams in the PDF are shared. Ignore its Craft to Exile level and quest instructions.
 
 SHA-256
 {digest}  mods/{name}
 """
-    target = ROOT / "build/distributions" / f"witchery-{version}-cte2-2.1.4-test.zip"
+    target = ROOT / "build/distributions" / f"witchery-{version}-test.zip"
+    target.parent.mkdir(parents=True, exist_ok=True)
     trees = ROOT / "docs/Witchery-Seven-Paths-Guide.pdf"
     require(trees.read_bytes().startswith(b"%PDF-"), "Missing illustrated guide")
     with ZipFile(target, "w", compression=ZIP_DEFLATED) as bundle:
@@ -158,11 +125,9 @@ SHA-256
         bundle.writestr("Witchery-Chronicle-Setup.txt", readme)
         guide = (ROOT / "docs/CHRONICLE.md").read_text(encoding="utf-8")
         guide = guide.replace("](EXPEDITIONS.md)", "](Witchery-Expeditions.md)")
-        guide = guide.replace("](../", "](https://github.com/Russianranger/witchery/blob/feature/supernatural-progression/")
+        guide = guide.replace("](../", "](https://github.com/Russianranger/witchery/blob/feature/standalone-witchery/")
         bundle.writestr("Witchery-Chronicle-Guide.md", guide)
         bundle.write(jar, "mods/" + name)
-        for path in payload:
-            bundle.write(path, path.relative_to(PACK).as_posix())
     with ZipFile(target) as bundle:
         require(bundle.testzip() is None and hashlib.sha256(bundle.read("mods/" + name)).hexdigest() == digest,
                 "Invalid test bundle")
@@ -173,21 +138,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--jar", type=Path, help="Also check the built mod's resources")
     parser.add_argument("--check", action="store_true", help="Skip ZIP creation")
-    parser.add_argument("--bundle", action="store_true", help="Package the supplied JAR and configuration for testing")
+    parser.add_argument("--bundle", action="store_true", help="Package the standalone JAR and guides")
     args = parser.parse_args()
     if args.bundle and (not args.jar or args.check):
         parser.error("--bundle requires --jar and cannot be combined with --check")
-    payload = validate(args.jar)
-    print("Checked 9 expedition items, 4 charms, 3 equipment sets, 3 foci, 2 books, 36 advancement links, 3 dimension ranges and the Arthana moveset.")
-    if not args.check:
-        target = ROOT / "build/distributions/witchery-chronicle-cte2-2.1.4.zip"
-        target.parent.mkdir(exist_ok=True, parents=True)
-        with ZipFile(target, "w", compression=ZIP_DEFLATED) as archive:
-            for path in payload:
-                archive.write(path, path.relative_to(PACK).as_posix())
-        print(target)
-        if args.bundle:
-            test_bundle(args.jar, payload)
+    validate(args.jar)
+    print("Checked standalone items, recipes, dimensions, books and advancements.")
+    if args.bundle:
+        test_bundle(args.jar)
 
 
 if __name__ == "__main__":

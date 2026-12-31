@@ -191,13 +191,11 @@ public final class ChronicleTests {
     }
 
     @GameTest(template = TEMPLATE)
-    public static void resolveLiveCharacterWhenInstalled(GameTestHelper test) {
+    public static void resolveLocalProfileWithoutPack(GameTestHelper test) {
         var player = player(test);
         var profile = ExileCharacter.current(player);
-        boolean installed = net.minecraftforge.fml.ModList.get().isLoaded("mmorpg");
-        test.assertTrue(profile.ready() && profile.level() >= 1 && profile.inPack() == installed,
-                "Character API should report the active slot or use standalone mode");
-        test.assertTrue(installed ? profile.key().startsWith("slot_") : profile.key().equals("local"), "Profile key");
+        test.assertTrue(profile.ready() && !profile.inPack() && profile.key().equals("local")
+                && profile.level() == Integer.MAX_VALUE, "Standalone always selects ungated local progress");
         test.assertTrue(Chronicle.get(player, true) == null, "Automated players never start a profile");
         test.succeed();
     }

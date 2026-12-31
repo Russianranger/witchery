@@ -4,18 +4,18 @@ Updated 30 December 2026 · [Player guide](docs/CHRONICLE.md) · [Visual talent 
 
 ## Start here
 
-**Chronicle 6** targets Craft to Exile 2 **2.1.4** on Minecraft **1.20.1**, Forge **47.4.23** and Java 17. This is a private test build. See the [expedition guide](docs/EXPEDITIONS.md) for recipes, numbers and controls. The illustrations in the original PDF explain the seven paths. The in-game reference has six more pages at the end, preserving existing bookmarks.
+**Chronicle 6 standalone** runs on Minecraft 1.20.1, Forge 47.4.10 and Java 17. This branch uses the local profile, standard player damage and the Field Grimoire journal. No external RPG, quest mod or pack overlay is needed. Use the [expedition guide](docs/EXPEDITIONS.md) and the [standalone field guide](docs/CHRONICLE.md). The shared PDF covers original talent trees. RPG levels and pack quests in it do not apply to standalone.
 
 | Edition | Branch | Version | Channel |
 | --- | --- | --- | --- |
 | Craft to Exile 2 | `feature/supernatural-progression` | `1.0.8-chronicle.6` | 108 |
 | Standalone | `feature/standalone-witchery` | `1.0.8-standalone.6` | 108S |
 
-The pack branch carries the shared mechanics and retains the original two optional FTB chapters. The standalone branch follows it with a local-only character adapter, normal combat, independent packaging and standalone instructions. Future shared fixes should land on the pack branch first. Bring them into standalone while retaining its adapters, channel, journal and packager. Keep client and server on one edition. Back up the complete world before testing. RPG and local profiles stay separate.
+The other branch carries the shared mechanics and retains the original two optional FTB chapters. The standalone branch follows it with a local-only character adapter, normal combat, independent packaging and standalone instructions. Future shared fixes should land on the pack branch first. Bring them into standalone while retaining its adapters, channel, journal and packager. Keep client and server on one edition. Back up the complete world before testing. RPG and local profiles stay separate.
 
-Start in a disposable survival world. Combine a book, ink sac, feather and wheat seeds, open the Field Grimoire, break three mature witch crops and seal the first Journey page. The Chronicle only starts tracking a character when the book is first used. Night challenges require a second opt-in. Hostile patrols and summons require explicit consent on Nights page 2 after sealing Chalk and flame. All added gameplay runs locally with no external service or account.
+Start in a disposable survival world. Combine a book, ink sac, feather and wheat seeds, open the Field Grimoire, break three mature witch crops and seal the first Journey page. The Chronicle starts a local profile on the first use of the grimoire. Night challenges require a second opt-in. Hostile patrols and summons require explicit consent on Nights page 2 after sealing Chalk and flame. All added gameplay runs locally with no external service or account.
 
-Make **Witchcraft: The Seven Paths** with a book, ink sac, feather and amethyst shard. Open the quest book with **U** by default, then select **Development**. Check both Witchery chapters. At 15 mature Hedge Witch harvests, make a branch choice under Talents in the Field Grimoire. The Seven Paths quest row records that decision even if you later retrain.
+Make **Witchcraft: The Seven Paths** with a book, ink sac, feather and amethyst shard. Your journal is in the Field Grimoire. Once you have 15 mature Hedge Witch harvests, make a branch choice in Talents. Local players do not need RPG levels for studies, campaign seals, watch bosses or charts.
 
 ## Chronicle 6 implementation
 
@@ -25,6 +25,10 @@ Make **Witchcraft: The Seven Paths** with a book, ink sac, feather and amethyst 
 - MirrorChart adds an opt-in challenge to a cleared Reflection room. The boss persists its room, tier, affixes, challenger, character and deadline. It uses the existing NightAdversary renderer and never changes the exit or nightly budgets. The chart is spent only after successful insertion. The top reward is a Glass Heart. Mirror challenges respect worldEncounters and doMobSpawning.
 - BarkBeltItem retains the original five-second surface regeneration and absorption logic. Three graft grades add capacity and a server-only stationary timer per wearer. The timer resets on movement or lost continuity. The equipped stack keeps its existing dye and enchantments.
 - Run `./gradlew -PwitcheryGameTestGroup=chronicle runGameTestServer -x downloadAssets` for the focused suite. ExpeditionTests covers both character and entity ownership, finite lifetime, altar payments, ward targeting and loot, graft consumption and motion, dream payout, and a separate mirror dimension with trial loot. Do not run the three memory-intensive clients and servers together on a small host.
+
+## Prior development record
+
+The implementation notes below also document development of the parent pack branch. Its Mine and Slash adapter, FTB configuration, level gates and character-specific instructions are for that edition only.
 
 ## Milestones 1 through 4
 
@@ -98,7 +102,7 @@ Use JDK 17 and the wrapper (Gradle 8.8). Use the repository’s local workstatio
 ```sh
 ./gradlew --offline runData -x downloadAssets
 ./gradlew --offline jar reobfJar
-python3 tools/pack_chronicle.py --jar build/libs/witchery-1.0.8-chronicle.6.jar --bundle
+python3 tools/pack_chronicle.py --jar build/libs/witchery-1.0.8-standalone.6.jar --bundle
 ./gradlew --offline -PwitcheryGameTestGroup=actors -PwitcheryGameTestHeap=5g runGameTestServer -x downloadAssets
 ./gradlew --offline -PwitcheryGameTestGroup=world -PwitcheryGameTestHeap=5g runGameTestServer -x downloadAssets
 ./gradlew --offline -PwitcheryGameTestGroup=brews -PwitcheryGameTestHeap=5g runGameTestServer -x downloadAssets
@@ -114,25 +118,11 @@ The three runs use fresh worlds so each server saves fewer test arenas on shutdo
 
 Omit `-PwitcheryGameTestGroup` for the full suite in one world. New packages default to `world`. Omit `-PwitcheryGameTestHeap` to use the JVM default. The example allows up to 5 GiB per test server. Leave room for Gradle, native memory and the operating system. These options leave the client, normal server and shipped mod unchanged. HotSpot now exits the test process on heap exhaustion, even if a worker fails after the assertions finish. Check for both the test summary and a clean server exit.
 
-With an empty Gradle cache, first allow dependency resolution and ensure the local Minecraft assets index exists. The headless checks here used the 1.20.1 index and skipped client asset downloads. The optional ZIP is written to `build/distributions/witchery-chronicle-cte2-2.1.4.zip`. It contains only the seven configuration files. The optional `--bundle` flag also writes a private test ZIP with that configuration, one locally built JAR under `mods/`, setup instructions and an offline player guide. It checks the version and verifies the embedded JAR’s SHA-256. No third-party dependencies or saves are bundled. Use `python3 tools/pack_chronicle.py --check` for a source-only check. Review any data generator diffs for unrelated ordering changes.
-
-After changing study names, thresholds or branch choices, keep [path_quests.py](tools/path_quests.py) in sync. Run `python3 tools/path_quests.py --write` to regenerate the 28 advancement definitions and their FTB chapter. Preserve the numeric row keys, the four column positions and existing advancement IDs for saved teams. The pack check compares the generated text and IDs before packaging.
+With an empty Gradle cache, first allow dependency resolution and ensure the Minecraft assets index exists. The standalone bundle in `build/distributions` contains one JAR plus guides. The validator checks vanilla advancements independently of the pack overlay. Never install both editions in the same instance.
 
 ### Client checks
 
 Run `./gradlew -PwitcheryClientChecks runClient` with a display and Minecraft assets. The optional source set uses a new directory under `build/client-checks`. It opens the title-screen settings, starts a temporary flat world, checks the renderer registry and worn models, filters the nested world settings, exercises Cancel and Save, turns a guide page and verifies its bookmark, then chooses all four Hedge Witch talents through the live grimoire and checks each lock. The client exits after logging `Chronicle client checks passed`. The ordinary client and packaged mod exclude this test code.
-
-### Pack smoke test
-
-With Python 3.11 or newer, pass the directory containing the pack’s `mods`, `config` and `defaultconfigs` folders.
-
-```sh
-python3 tools/cte_smoke.py "/path/to/Craft to Exile 2"
-```
-
-The runner builds in a disposable directory, selects 16 local mods by ID, reads the pack’s quest settings, chapter groups, Curios back slot rules and combat preset, then applies this fork’s configuration there. It does not modify the instance or copy any save. Use `--offline` once Forge 47.4.23 and its dependencies are cached. The optional `--gradle` argument accepts an absolute Gradle executable path. The scratch project supplies a default mixin reference map so ForgeGradle translates MCA’s production method names during development. The installed JARs stay intact. The pack tests and their direct references to third-party APIs stay outside the normal mod classpath.
-
-The test uses Mine and Slash, its Compatibility add-on, Library of Exile, Dungeon Realm, The Harvest, Ancient Obelisks, Curios, Sophisticated Core, Sophisticated Backpacks, Player Animator, Architectury, MCA, FTB Library, FTB Teams, FTB Quests and Open Loader. It exercises both Witchery chapters in isolation with the pack’s chapter groups. The complete modpack, Better Combat animation and client GUI require separate testing.
 
 ### Results for Chronicle 6
 

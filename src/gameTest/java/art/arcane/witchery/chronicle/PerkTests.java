@@ -31,7 +31,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.fml.ModList;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
@@ -57,20 +56,7 @@ public final class PerkTests {
             @Override public void send(Packet<?> packet) {}
             @Override public void send(Packet<?> packet, PacketSendListener listener) {}
         }, player);
-        reachEndgame(player);
         return Chronicle.get(player, true);
-    }
-
-    static void reachEndgame(ServerPlayer player) {
-        if (ModList.get().isLoaded("mmorpg")) {
-            try {
-                var load = Class.forName("com.robertx22.mine_and_slash.uncommon.datasaving.Load");
-                var unit = load.getMethod("Unit", Entity.class).invoke(null, player);
-                unit.getClass().getMethod("setLevel", int.class).invoke(unit, 80);
-            } catch (ReflectiveOperationException e) {
-                throw new AssertionError(e);
-            }
-        }
     }
 
     private static void specialize(Chronicle book, Path path, int branch, int rank) {

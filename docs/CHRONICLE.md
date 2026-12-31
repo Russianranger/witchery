@@ -1,6 +1,6 @@
 # The Field Grimoire
 
-*Witchery Chronicle · Forge 1.20.1 · 1.0.8-chronicle.6 · Craft to Exile 2 v2.1.4*
+*Witchery Chronicle · Forge 1.20.1 · 1.0.8-standalone.6 · Java 17*
 
 [Open the 13-page illustrated guide](Witchery-Seven-Paths-Guide.pdf) for the seven talent trees, summoning diagrams, contracts, potion examples and Mystic Branch gesture.
 
@@ -20,7 +20,7 @@ You can craft both books in your inventory. Start with **one book, one ink sac a
 
 Older grimoires still work. The seed separates the grimoire recipe from Book and Quill.
 
-1. In Craft to Exile 2, select your RPG character. Open a Field Grimoire once on each character you want to train.
+1. Open the Field Grimoire to start your local profile.
 2. Start with **Paths → Hedge Witch**. Break three fully grown witch crops by hand. Garlic and belladonna are good starting choices. Planting, immature crops and automated harvesting earn no credit. A pack’s right-click harvest shortcut may skip the block break.
 3. Open **Journey** and select **Seal chapter** on the first page. The progress bar counts your actions. Sealing is a separate step.
 4. In **Nights**, choose **Watch each night**. The book shows tonight’s task, its special effect and the count. Leave the book closed while adventuring. You can opt out at any time.
@@ -30,17 +30,17 @@ The grimoire is replaceable. Its owner’s progress lives in the save. Making an
 
 ## Seven paths
 
-Choose one active study in **Paths**. Only that study trains, and you must still meet its requirements. You keep progress in the others when you switch or lose a transformation. The RPG level is the Mine and Slash requirement for starting the study. The five numbers count **total deeds while studying** to reach ranks 2 through 6.
+Choose one active study in **Paths**. Only that study trains, and you must still meet its requirements. You keep progress in the others when you switch or lose a transformation. The five numbers count **total deeds while studying** to reach ranks 2 through 6.
 
-| Study | RPG level | Training deed | R2 / R3 / R4 / R5 / R6 | R1 gift | R2 adds |
-| --- | ---: | --- | --- | --- | --- |
-| Hedge Witch | 1 | Harvest fully grown witch crops | 5 / 15 / 30 / 50 / 75 | Cleanse poison and reveal the nearest mature witch crop. | Clear hunger. |
-| Witch Hunter | 10 | Defeat hostile creatures | 5 / 15 / 30 / 50 / 75 | Expose nearby hostiles and dispel blindness. | Clear darkness. |
-| Vampire | 20 | Drink blood while below capacity | 3 / 9 / 18 / 30 / 45 | Slip from sight and sense nearby living prey. Requires vampirism. | See in the dark for 20s. |
-| Werewolf | 20 | Hunt hostiles while transformed | 3 / 9 / 18 / 30 / 45 | Rally nearby tamed wolves and sprint together. Requires lycanthropy. | Heal each nearby pet wolf by two hearts. |
-| Necromancer | 30 | Defeat hostile undead or let your nearby bound undead kill hostile mobs | 3 / 9 / 18 / 30 / 45 | Slow enemy undead. Heal nearby bound undead for 25% of maximum health. | Weaken snared undead for 6s. Fighting minions can trigger a shared Shadow strike every 4s. |
-| Demonologist | 40 | Defeat Nether foes or demons, trade with a demon, sign for imp ownership or have your imp cast a contract | 3 / 9 / 18 / 30 / 45 | Smother flames and shelter yourself from fire. | Shield a nearby familiar from fire for 15s. Demon trades cost 10% less. |
-| Dream Walker | 50 | Return safely from the Dream | 1 / 3 / 6 / 10 / 15 | Fall gently, see at night and illuminate hidden foes. | Clear nausea. |
+| Study | Training deed | R2 / R3 / R4 / R5 / R6 | R1 gift | R2 adds |
+| --- | --- | --- | --- | --- |
+| Hedge Witch | Harvest fully grown witch crops | 5 / 15 / 30 / 50 / 75 | Cleanse poison and reveal the nearest mature witch crop. | Clear hunger. |
+| Witch Hunter | Defeat hostile creatures | 5 / 15 / 30 / 50 / 75 | Expose nearby hostiles and dispel blindness. | Clear darkness. |
+| Vampire | Drink blood while below capacity | 3 / 9 / 18 / 30 / 45 | Slip from sight and sense nearby living prey. Requires vampirism. | See in the dark for 20s. |
+| Werewolf | Hunt hostiles while transformed | 3 / 9 / 18 / 30 / 45 | Rally nearby tamed wolves and sprint together. Requires lycanthropy. | Heal each nearby pet wolf by two hearts. |
+| Necromancer | Defeat hostile undead or let your nearby bound undead kill hostile mobs | 3 / 9 / 18 / 30 / 45 | Slow enemy undead. Heal nearby bound undead for 25% of maximum health. | Weaken snared undead for 6s. Fighting minions can trigger a shared Shadow strike every 4s. |
+| Demonologist | Defeat Nether foes or demons, trade with a demon, sign for imp ownership or have your imp cast a contract | 3 / 9 / 18 / 30 / 45 | Smother flames and shelter yourself from fire. | Shield a nearby familiar from fire for 15s. Demon trades cost 10% less. |
+| Dream Walker | Return safely from the Dream | 1 / 3 / 6 / 10 / 15 | Fall gently, see at night and illuminate hidden foes. | Clear nausea. |
 
 Become a vampire or werewolf before selecting that study. For Dream Walker, first return from the Dream to unlock the study. Subsequent returns with that path active count toward training.
 
@@ -115,13 +115,13 @@ Select **Talents → Craft** to preview the two branches. After choosing a branc
 2. For a command stone, perform the [Necromantic Stone rite](../src/main/resources/data/witchery/recipes/rite_of_necromantic_stone.json) at night. Use a small ritual circle and 1,000 altar power with an attuned stone, bone, rotten flesh, wood ash, an iron sword and spectral dust.
 3. For spirits, make another command stone. The [Spectral Stone rite](../src/main/resources/data/witchery/recipes/rite_of_necromancy_spectral_stone.json) consumes one of them. Use a small ritual circle at night, 6,000 power, the stone, congealed spirit, condensed fear, spectral dust and a boline. Bind nearby spirits of one kind with the [binding rite](../src/main/resources/data/witchery/recipes/rite_of_necromancy_bind_spectral_stone.json) in a medium ritual circle using 5,000 power, the empty Spectral Stone, spectral dust and a boline. Hold use until the chime. Aim within 16 blocks and release.
 4. Use the Necromantic Stone on a foe within 15 blocks to order an attack, or target the top of a block to move your undead. Cast your grimoire gift to rally your nearby bound undead. It helps two at rank 1 and one more each rank up to five. It prioritizes fighters, then closer minions. Your slowing shroud spares bound undead.
-5. From rank 2, an order or a fighting minion can trigger a shared **Shadow strike**. Stay within 16 blocks of the minion and 24 of a visible hostile. The minion needs line of sight and a target within 10 blocks, or 14 with Wisp Walk. The entire squad shares one 4s timer, or 3s with Wraith. The base hit is 4 plus rank plus up to 3 for additional squad members. Mine and Slash scales the magic staff hit with your RPG level. Many summons cannot multiply its frequency. A nearby minion’s own killing blow on a hostile within 24 blocks trains your study without adding a player kill to your campaign.
+5. From rank 2, an order or a fighting minion can trigger a shared **Shadow strike**. Stay within 16 blocks of the minion and 24 of a visible hostile. The minion needs line of sight and a target within 10 blocks, or 14 with Wisp Walk. The entire squad shares one 4s timer, or 3s with Wraith. The base hit is 4 plus rank plus up to 3 for additional squad members. Many summons cannot multiply its frequency. A nearby minion’s own killing blow on a hostile within 24 blocks trains your study without adding a player kill to your campaign.
 
 ### Demons and imp contracts
 
 The Imp Charm calls a familiar. For a contract, perform the [Rite of Imp Summoning](../src/main/resources/data/witchery/recipes/rite_of_imp_summoning.json). Use a medium infernal circle, 5,000 power, refined evil, Infernal Blood, an ender pearl and an attuned stone.
 
-1. Sign a Contract of Ownership with a filled Taglock Kit bound to you and use it on the untamed imp. You need 25 **vanilla XP levels**, 20 with Hellsmith or 15 with Molten Plate. Your RPG level is separate.
+1. Sign a Contract of Ownership with a filled Taglock Kit bound to you and use it on the untamed imp. You need 25 **vanilla XP levels**, 20 with Hellsmith or 15 with Molten Plate.
 2. Offer valuables until affection reaches 20. Two diamonds and one ghast tear suffice. A powered imp refuses spell contracts. Wait for the power to expire or use an Icy Needle.
 3. For Fiery Tolerance, craft another Contract of Ownership with blaze powder and sign the spell contract using your taglock. Give it to your imp. A return gift or spell starts the wait. Cinder Pact shortens the spell wait from 180s to 120s. Updraft reduces it to 90s. Ordinary gift exchanges retain their usual wait.
 4. Coal Heart extends your own imp’s timed spells on **you**. Fiery Tolerance lasts 22½ minutes in place of 15. Evaporation, Fiery Touch and Melting Touch last 15 minutes in place of 10. Living Flame and other targets are unchanged.
@@ -176,7 +176,7 @@ A victory closes the event for that character. Sleeping through the night forfei
 
 ## Hostile patrols and boss summons
 
-Seal the first two chapters, reach RPG level 10 and turn on **Watch each night**. On **Nights → page 2** choose **Invite patrols**. This is a separate choice for each character. Stopping either patrols or the watch dismisses attackers, and restarting the watch leaves patrols off.
+Seal the first two chapters and turn on **Watch each night**. On **Nights → page 2** choose **Invite patrols**. This is a separate choice for each character. Stopping either patrols or the watch dismisses attackers, and restarting the watch leaves patrols off.
 
 Fight outdoors in the Overworld, on a non-Peaceful difficulty with mob spawning enabled. Patrols look for open ground 10–18 blocks away from tick 13,000 until 22,000. A group can be smaller on uneven ground. A cleared patrol stays cleared that night, even when you restart the watch. A completed seed challenge leaves the patrol and boss opportunities intact.
 
@@ -193,55 +193,38 @@ Patrols last up to two minutes and bosses up to four. At half health the boss sp
 
 ## Relics and armor
 
-| Nights page | Boss | Seals | RPG level | Unique drop | Effect on hit |
-| --- | --- | ---: | ---: | --- | --- |
-| 3 | The Red Countess | 3 | 30 | Blood Scepter | Shadow damage and up to one heart of healing |
-| 4 | Warden of Ash | 4 | 40 | Ash Brand | Fire damage and weakness for 5 seconds |
-| 5 | Hollow Matron | 5 | 50 | Hollow Bough | Cold damage and slowness for 4 seconds |
+| Nights page | Boss | Seals | Unique drop | Effect on hit |
+| --- | --- | ---: | --- | --- |
+| 3 | The Red Countess | 3 | Blood Scepter | Shadow damage and up to one heart of healing |
+| 4 | Warden of Ash | 4 | Ash Brand | Fire damage and weakness for 5 seconds |
+| 5 | Hollow Matron | 5 | Hollow Bough | Cold damage and slowness for 4 seconds |
 
-Use a focus while aiming at a visible hostile mob within 16 blocks. It checks the same seal and level requirements even after trading. All three share an **8-second cooldown**. Missing a valid combat roll spends the cooldown. A blocked line of sight or invalid target costs nothing.
+Use a focus while aiming at a visible hostile mob within 16 blocks. It checks the same seal requirements even after trading. All three share an **8-second cooldown**. Missing a valid combat roll spends the cooldown. A blocked line of sight or invalid target costs nothing.
 
-Combine one ordinary leather armor piece with a gold ingot and a matching sigil to craft its faction equivalent. Collect a cowl, mantle, leggings and treads for each faction. **Relics** shows the number equipped. Starting at two seals and RPG level 10, each matching pair adds a 20-second benefit on a path cast. Blood grants night vision, Ash grants fire resistance and Veil grants slow falling. Two different pairs can be combined. Wearing four matching pieces also adds **25%** to that faction’s focus damage and cuts its recovery to **5 seconds**.
+Combine one ordinary leather armor piece with a gold ingot and a matching sigil to craft its faction equivalent. Collect a cowl, mantle, leggings and treads for each faction. **Relics** shows the number equipped. Starting at two seals, each matching pair adds a 20-second benefit on a path cast. Blood grants night vision, Ash grants fire resistance and Veil grants slow falling. Two different pairs can be combined. Wearing four matching pieces also adds **25%** to that faction’s focus damage and cuts its recovery to **5 seconds**.
 
-Study ranks 1 through 6 give a focus 8, 10, 12, 14, 16 and 18 base damage respectively. Craft to Exile 2 applies Mine and Slash’s normal level curve up to level 100, then resolves a staff hit with the matching element. Actual damage depends on the target and character. Standalone uses a normal player hit with the same base values and secondary effects. These items have fixed set bonuses and no custom random affix pool.
+Study ranks 1 through 6 give a focus 8, 10, 12, 14, 16 and 18 base damage respectively. Standalone uses a normal player hit with the same base values and secondary effects. These items have fixed set bonuses and no custom random affix pool.
 
 ## The Sleeping Bell campaign
 
-Actions count after the character’s first grimoire use, including deeds performed before reaching their chapter. Seal pages in order. Counts are cumulative, so the first victory contributes to the sixth. The level thresholds use the current **Mine and Slash** level, independent of vanilla enchanting XP.
+Actions count after the character’s first grimoire use, including deeds performed before reaching their chapter. Seal pages in order. Counts are cumulative, so the first victory contributes to the sixth.
 
-| Seal | RPG level | Requirement |
-| --- | ---: | --- |
-| The witch’s garden | 1 | Break 3 mature witch crops. |
-| Chalk and flame | 10 | Complete 1 circle rite as caster. The [Rite of Protection](../src/main/resources/data/witchery/recipes/rite_of_protection.json) uses a small ritual circle, a feather, redstone and 500 power. |
-| Moonlit trials | 20 | Win 1 night event. |
-| A trusted companion | 30 | Open the grimoire near your bound familiar. |
-| Through fire | 40 | Defeat 5 hostiles in the Nether or demons anywhere. |
-| The sleeping bell | 50 | Return from the Dream. Prepare an Icy Needle before using a Brew of Sleeping. |
-| Beyond the veil | 65 | Enter the End, or open the book there. |
-| Elder of the coven | 80 | Win 6 night events in total. |
+| Seal | Requirement |
+| --- | --- |
+| The witch’s garden | Break 3 mature witch crops. |
+| Chalk and flame | Complete 1 circle rite as caster. The [Rite of Protection](../src/main/resources/data/witchery/recipes/rite_of_protection.json) uses a small ritual circle, a feather, redstone and 500 power. |
+| Moonlit trials | Win 1 night event. |
+| A trusted companion | Open the grimoire near your bound familiar. |
+| Through fire | Defeat 5 hostiles in the Nether or demons anywhere. |
+| The sleeping bell | Return from the Dream. Prepare an Icy Needle before using a Brew of Sleeping. |
+| Beyond the veil | Enter the End, or open the book there. |
+| Elder of the coven | Win 6 night events in total. |
 
-If the server disables night events, the third and eighth seals instead require a total of 3 and 12 successful rites. If character information is unavailable, the book pauses. Check that your class and character selection have finished loading.
+If the server disables night events, the third and eighth seals instead require a total of 3 and 12 successful rites.
 
-## Craft to Exile 2 installation
+## Standalone installation
 
-Use a **copy** of a 2.1.4 instance and back up the world first. Install the same Chronicle mod build on both sides. Keep only one mod with the Witchery mod ID. There is no need to modify the pack’s combat configuration.
-
-1. For a local build, follow the [handoff](../HANDOFF.md). The optional pack files are under [pack/cte2-2.1.4/config](../pack/cte2-2.1.4/config).
-2. With the game and server stopped, merge that folder into the instance’s existing `config` directory. Alternatively, extract the configuration ZIP at the instance root. Apply to the server and clients. Preserve existing files. Check any prior files with the same names before replacing them.
-3. Start a disposable world. Press **U** (the pack default for FTB Quests) and open **Development**. Look for both **Witchery • The Sleeping Bell** and **Witchery • The Seven Paths**. If you changed keys, search Controls for FTB Quests. Open the grimoire and confirm the RPG slot and level. If the screen shows Standalone, check the server settings and the installed mods before starting a campaign.
-4. For a basic test, finish the garden chapter. Confirm the first Sleeping Bell quest reflects the seal. Reach 15 harvests under Hedge Witch and make a rank-3 selection in Talents. Check the first Hedge Witch quest in The Seven Paths. Change RPG slots and open the book again. Its counters and active path should be independent. Return to the first slot and confirm the seal is intact.
-
-The two optional chapters track eight Journey seals and 28 talent choices. Each of the seven studies has an independent row. You can finish The Sleeping Bell without becoming a vampire or werewolf. Installing just the JAR gives you both books and all talents. The quest chapters require the configuration files.
-
-The overlay gives the Arthana Better Combat’s dagger moveset, and supplies the following Mine and Slash scaling suggestions. These are tuning values for testing. They do not gate entry to any dimension or guarantee an item’s RPG damage classification.
-
-| Witchery dimension | Primary levels | Secondary range | Mob tier | Strength multiplier |
-| --- | ---: | ---: | ---: | ---: |
-| Dream | 50–65 | 70–90 | 2 | 1.2 |
-| Mirror | 65–80 | 80–100 | 2 | 1.3 |
-| Torment | 80–100 | 90–100 | 3 | 1.4 |
-
-XP and drop multipliers remain at 1.0. Quest tasks read player advancements. An FTB team may share completion, and vanilla advancement completion can survive an RPG character switch. **Check Journey and Talents in the grimoire for the current character.** Resetting choices leaves historical quest completions intact. The optional quests have no extra XP, currency or item payouts. Existing Witchery transformation ranks and bindings still belong to the Minecraft player. Deleting and reusing a Mine and Slash slot can inherit that slot’s Chronicle.
+Use a copy of your world. Install the standalone Witchery JAR in the Forge 1.20.1 mods folder on both sides. Only one Witchery JAR may be present. The grimoire is your journal. Progress uses one local profile per player in the save. There is no quest or pack configuration to install.
 
 ## Spirit World backpacks
 
@@ -263,6 +246,4 @@ Search within a tab by setting name or key. Hover for details. Click a setting�
 
 ## Server settings and removal
 
-The `[chronicle]` group in the world’s `serverconfig/witchery-server.toml` has four switches, all enabled by default. `enabled` governs the progression system, `nightEvents` controls the watch and its alternate objectives, `worldEncounters` allows personal opt-in patrols and boss summons, and `exileCharacters` controls the RPG profile lookup. Disabling the RPG switch selects separate standalone progress. Switching it back restores access to the slot profiles.
-
-For a quick rollback, disable progression and restart the server. The mod and its registered items stay installed. To remove only the optional overlay, stop the instance, remove both `witchery_chronicle.snbt` and `witchery_paths.snbt` from `config/ftbquests/quests/chapters` and the `config/openloader/data/witchery_chronicle` folder, then restart. To roll back the mod itself, restore the backed-up instance and world together.
+The world’s `serverconfig/witchery-server.toml` has three Chronicle switches. `enabled` controls the grimoire, `nightEvents` enables the watch, and `worldEncounters` enables personal hostile encounters including mirror trials. Back up the entire save before removing Witchery.
