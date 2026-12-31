@@ -126,6 +126,7 @@ public final class Lycanthropy {
     }
 
     public static void setRank(ServerPlayer player, int rank) {
+        if (rank>0 && art.arcane.witchery.chronicle.OathHooks.lich(player)) return;
         WitcheryPlayerDataProvider.get(player).ifPresent(data -> {
             if (data.getWerewolfLevel() == rank) return;
             data.setWerewolfLevel(rank);
@@ -153,12 +154,16 @@ public final class Lycanthropy {
             boolean hasCharm = player.getInventory().items.stream().anyMatch(stack -> stack.is(charm))
                     || player.getOffhandItem().is(charm);
             boolean canShift = !wolfsbaneActive(player, data.getWerewolfLevel()) && !hasCharm;
-            if (isShifted(data) && !fullMoon && canShift) shiftNaturally(player, data, HUMAN, false);
+            if (isShifted(data) && !fullMoon && canShift && !art.arcane.witchery.chronicle.OathHooks.moon(player)) shiftNaturally(player, data, HUMAN, false);
             if (data.getCreatureTypeOrdinal() == HUMAN && fullMoon && canShift && !player.isSleeping()) {
                 shiftNaturally(player, data, WOLF, true);
             }
             if (isShifted(data)) enforceShiftedEffects(player, data);
         });
+    }
+
+    public static void unchain(ServerPlayer player) {
+        WitcheryPlayerDataProvider.get(player).ifPresent(data -> shiftNaturally(player,data,HUMAN,false));
     }
 
     public static boolean useMoonCharm(ServerPlayer player) {

@@ -74,7 +74,7 @@ def validate(jar):
     for socket in ("shaft", "brush", "charm", "grip", "core", "tip"):
         suffix = "_" + socket
         fittings = [key.split(".")[-1] for key in names if key.startswith("workshop.witchery.") and key.endswith(suffix)]
-        require(len(fittings) == 4, f"Expected four choices for {socket}")
+        require(len(fittings) == {"core": 11, "tip": 18}.get(socket, 4), f"Unexpected choices for {socket}")
         materials = set()
         for name in fittings:
             ingredients = check_item(name, True)
@@ -134,7 +134,7 @@ def test_bundle(jar):
     name = f"witchery-{version}.jar"
     digest = hashlib.sha256(jar.read_bytes()).hexdigest()
     readme = f"""Witchery Standalone {version}
-Minecraft 1.20.1 · Forge 47.4.10 · Java 17 · Protocol 112S
+Minecraft 1.20.1 · Forge 47.4.10 · Java 17 · Protocol 113S
 
 Start with a disposable world or a full backup.
 Install the one Witchery JAR from mods on client and server. Remove older copies first.
@@ -145,11 +145,12 @@ Craft the Field Grimoire with a book, ink sac, feather and wheat seeds.
 Open Journey for the campaign. Choose studies in Paths and specializations in Talents.
 Replace the seeds with an amethyst shard for Witchcraft: The Seven Paths.
 
+Open Field Grimoire → Ledger → Greater paths to take an oath or use /witcherypaths.
 Open Field Grimoire → Ledger to begin. Read LEDGER.md for stations, expeditions and costs.
-Start with Witchery-Chronicle-10-Guide.pdf. Read CROSSROADS.md for the Chronicle 10 changes.
+Start with Witchery-Chronicle-11-Field-Guide.pdf. Read GREATER-PATHS.md for the Chronicle 11 changes.
 Read GLASS.md for Baba Yaga, Leonard, the crystal ball and six new brew effects.
 Read SKYCRAFT.md for flying, glyphs, companions, rites and chapter rewards.
-Read Witchery-Workshop.md for both worktables, all 24 fittings and Hobgoblin orders.
+Read Witchery-Workshop.md for both worktables, the original 24 fittings and Hobgoblin orders.
 Read Witchery-Expeditions.md for the new content and Witchery-Chronicle-Guide.md for progression.
 The talent diagrams in the PDF are shared. Ignore its Craft to Exile level and quest instructions.
 
@@ -162,7 +163,8 @@ SHA-256
     require(trees.read_bytes().startswith(b"%PDF-"), "Missing illustrated guide")
     with ZipFile(target, "w", compression=ZIP_DEFLATED) as bundle:
         bundle.write(trees, trees.name)
-        bundle.write(ROOT / "docs/Witchery-Chronicle-10-Guide.pdf", "Witchery-Chronicle-10-Guide.pdf")
+        bundle.write(ROOT / "docs/Witchery-Chronicle-11-Field-Guide.pdf", "Witchery-Chronicle-11-Field-Guide.pdf")
+        bundle.write(ROOT / "docs/GREATER-PATHS.md", "GREATER-PATHS.md")
         bundle.write(ROOT / "docs/CROSSROADS.md", "CROSSROADS.md")
         bundle.write(ROOT / "docs/LEDGER.md", "LEDGER.md")
         bundle.write(ROOT / "docs/GLASS.md", "GLASS.md")

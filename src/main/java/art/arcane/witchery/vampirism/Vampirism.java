@@ -77,6 +77,7 @@ public final class Vampirism {
     }
 
     public static boolean isInSunlight(LivingEntity entity) {
+        if (entity instanceof ServerPlayer p && art.arcane.witchery.chronicle.OathHooks.shade(p)) return false;
         if (!(entity.level() instanceof ServerLevel world)) return false;
         BlockPos crown = BlockPos.containing(entity.getX(), Math.ceil(entity.getBoundingBox().maxY), entity.getZ());
         return world.isDay() && world.dimensionType().hasSkyLight() && world.dimensionType().natural()
@@ -86,6 +87,7 @@ public final class Vampirism {
     }
 
     public static void turn(ServerPlayer player) {
+        if (art.arcane.witchery.chronicle.OathHooks.lich(player)) return;
         WitcheryPlayerDataProvider.get(player).ifPresent(data -> {
             if (data.getVampireLevel() != 0) return;
             initializeVampire(data);
@@ -119,6 +121,7 @@ public final class Vampirism {
     }
 
     public static int cycleRank(ServerPlayer player) {
+        if (art.arcane.witchery.chronicle.OathHooks.lich(player)) return 0;
         return WitcheryPlayerDataProvider.get(player).map(data -> {
             int rank = (data.getVampireLevel() + 1) % 11;
             if (rank == 0) {
@@ -294,6 +297,7 @@ public final class Vampirism {
 
     static void feed(ServerPlayer player, WitcheryPlayerData data, int amount, int limit, int remainingVillagerBlood,
                      @Nullable Villager villager) {
+        if (art.arcane.witchery.chronicle.OathHooks.mist(player)) return;
         int change = Math.min(amount, Math.max(0, limit - data.getBloodPower()));
         boolean advanced = false;
         if (change > 0) {
@@ -323,6 +327,7 @@ public final class Vampirism {
     }
 
     private static void advance(ServerPlayer player, WitcheryPlayerData data) {
+        if (art.arcane.witchery.chronicle.OathHooks.lich(player)) return;
         if (data.getVampireLevel() == 0) initializeVampire(data);
         else data.setVampireLevel(data.getVampireLevel() + 1);
         Lycanthropy.updateFormAttributes(player, data);

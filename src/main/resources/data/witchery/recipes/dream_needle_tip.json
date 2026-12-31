@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "witchery:thorn_silk"
+    },
+    {
+      "item": "witchery:amber_resin"
+    },
+    {
+      "item": "minecraft:iron_nugget"
+    },
+    {
+      "item": "witchery:spectral_dust"
+    }
+  ],
+  "result": {
+    "item": "witchery:dream_needle_tip"
+  }
+}

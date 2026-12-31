@@ -22,7 +22,28 @@ public enum Fitting {
     OWLSIGHT_CHARM(CHARM), SENTINEL_CHARM(CHARM), GLEANER_CHARM(CHARM), DOWN_CHARM(CHARM),
     SWIFT_GRIP(GRIP), STEADY_GRIP(GRIP), COMPASS_GRIP(GRIP), MIRROR_GRIP(GRIP),
     COMET_CORE(CORE), STILLWATER_CORE(CORE), BALM_CORE(CORE), ALEMBIC_CORE(CORE),
-    TRACKER_TIP(TIP), RIME_TIP(TIP), LODESTONE_TIP(TIP), WARDEN_TIP(TIP);
+    TRACKER_TIP(TIP), RIME_TIP(TIP), LODESTONE_TIP(TIP), WARDEN_TIP(TIP),
+    GRAVEBELL_CORE(CORE),
+    PALLBEARER_TIP(TIP),
+    FUNERAL_WICK_TIP(TIP),
+    HEARTWOOD_CORE(CORE),
+    GRAFTING_KNIFE_TIP(TIP),
+    THORN_NEEDLE_TIP(TIP),
+    INQUEST_CORE(CORE),
+    SILVER_TINE_TIP(TIP),
+    BELL_TONGUE_TIP(TIP),
+    CHALICE_CORE(CORE),
+    IVORY_FANG_TIP(TIP),
+    BATS_EAR_TIP(TIP),
+    MOONFANG_CORE(CORE),
+    PACK_WHISTLE_TIP(TIP),
+    WHITE_CLAW_TIP(TIP),
+    COVENANT_CORE(CORE),
+    NOTARYS_QUILL_TIP(TIP),
+    BRIMSTONE_NAIL_TIP(TIP),
+    LOOKING_GLASS_CORE(CORE),
+    SEERS_LENS_TIP(TIP),
+    DREAM_NEEDLE_TIP(TIP);
 
     public enum Tool {
         BROOM, WAND;
@@ -57,7 +78,7 @@ public enum Fitting {
 
         public Fitting on(ItemStack stack) {
             var data = stack.getTagElement(TAG);
-            if (data == null || !tool.accepts(stack) || row >= sockets(stack)) return null;
+            if (data == null || !tool.accepts(stack) || row >= sockets(stack) && !(this == TIP && sockets(stack) == 2)) return null;
             var part = BY_ID.get(data.getString(key));
             return part != null && part.socket == this ? part : null;
         }
@@ -89,7 +110,7 @@ public enum Fitting {
     public static void describe(ItemStack stack, List<Component> lines, Tool tool) {
         int count = sockets(stack);
         lines.add(Component.translatable("workshop.witchery.capacity", count, tool.station().getName()).withStyle(ChatFormatting.GOLD));
-        for (int i = 0; i < count; i++) {
+        for (int i = 0; i < (tool == Tool.WAND && count == 2 ? 3 : count); i++) {
             var socket = tool.socket(i);
             var part = socket.on(stack);
             if (part != null) lines.add(Component.literal("  ").append(part.item().getDescription()).withStyle(ChatFormatting.AQUA));

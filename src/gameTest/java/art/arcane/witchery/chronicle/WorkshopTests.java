@@ -73,6 +73,23 @@ public final class WorkshopTests {
     }
 
     @GameTest(template = ROOM)
+    public static void sharedTwineMountRefundsBothWays(GameTestHelper t) {
+        var player=PerkTests.reader(t).player;
+        var menu=bench(player,Tool.WAND);
+        apply(t,menu,player,"twine_binding");
+        apply(t,menu,player,"pallbearer_tip");
+        apply(t,menu,player,"gravebell_core");
+        t.assertTrue(menu.input().is(PALLBEARER_TIP.item()) && PALLBEARER_TIP.socket.on(menu.equipment())==null,"Refund tip");
+        apply(t,menu,player,"pallbearer_tip");
+        t.assertTrue(menu.input().is(GRAVEBELL_CORE.item()) && GRAVEBELL_CORE.socket.on(menu.equipment())==null,"Refund core");
+        apply(t,menu,player,"prism_setting");
+        apply(t,menu,player,"gravebell_core");
+        t.assertTrue(menu.input().isEmpty() && PALLBEARER_TIP.socket.on(menu.equipment())==PALLBEARER_TIP
+                && GRAVEBELL_CORE.socket.on(menu.equipment())==GRAVEBELL_CORE,"Prism preserves both");
+        t.succeed();
+    }
+
+    @GameTest(template = ROOM)
     public static void completeWorkshopCatalog(GameTestHelper t) {
         var level = t.getLevel();
         var player = PerkTests.reader(t).player;
@@ -91,7 +108,7 @@ public final class WorkshopTests {
                             && !menu.clickMenuButton(player, row + 1), "Return " + part + " once");
                     menu.getSlot(1).set(ItemStack.EMPTY);
                 }
-                t.assertTrue(choices == 4, "Four alternatives per socket");
+                t.assertTrue(choices == switch (tool.socket(row)) { case CORE -> 11; case TIP -> 18; default -> 4; }, "All alternatives per socket");
             }
         }
         for (var entry : WitcheryItems.WORKSHOP.entrySet()) {
