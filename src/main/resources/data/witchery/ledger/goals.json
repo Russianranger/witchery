@@ -1664,5 +1664,250 @@
     "title": "Rival circle",
     "text": "Accept and finish the rival circle event before dawn.",
     "trigger": ""
+  },
+  {
+    "chapter": "Hedge Witch mastery",
+    "key": "mastery_HEDGE_core",
+    "title": "Heartwood Core",
+    "text": "Reach rank two. Fit the Heartwood Core, assign a long cast under Flight and glyphs, then use it successfully.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Hedge Witch mastery",
+    "key": "mastery_HEDGE_oath",
+    "title": "Choose a calling",
+    "text": "At rank three choose Greenwarden or Hag in Greater paths. Either counts.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Hedge Witch mastery",
+    "key": "mastery_HEDGE_tip",
+    "title": "A second working",
+    "text": "Complete a wand working with the Grafting Knife Tip or Thorn Needle Tip. A tip can be used across schools.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Hedge Witch mastery",
+    "key": "mastery_HEDGE_trial",
+    "title": "Prove your oath",
+    "text": "Read the trial in Greater paths and complete it for your current branch.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Hedge Witch mastery",
+    "key": "mastery_HEDGE_master",
+    "title": "Hedge Witch master",
+    "text": "Choose a rank six talent for the branch you proved. Claim your reward in the Mastery journal.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Witch Hunter mastery",
+    "key": "mastery_HUNTER_core",
+    "title": "Inquest Core",
+    "text": "Reach rank two. Fit the Inquest Core, assign a long cast under Flight and glyphs, then use it successfully.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Witch Hunter mastery",
+    "key": "mastery_HUNTER_oath",
+    "title": "Choose a calling",
+    "text": "At rank three choose Witchfinder or Bellwarden in Greater paths. Either counts.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Witch Hunter mastery",
+    "key": "mastery_HUNTER_tip",
+    "title": "A second working",
+    "text": "Complete a wand working with the Silver Tine Tip or Bell Tongue Tip. A tip can be used across schools.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Witch Hunter mastery",
+    "key": "mastery_HUNTER_trial",
+    "title": "Prove your oath",
+    "text": "Read the trial in Greater paths and complete it for your current branch.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Witch Hunter mastery",
+    "key": "mastery_HUNTER_master",
+    "title": "Witch Hunter master",
+    "text": "Choose a rank six talent for the branch you proved. Claim your reward in the Mastery journal.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Vampire mastery",
+    "key": "mastery_VAMPIRE_core",
+    "title": "Chalice Core",
+    "text": "Reach rank two. Fit the Chalice Core, assign a long cast under Flight and glyphs, then use it successfully.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Vampire mastery",
+    "key": "mastery_VAMPIRE_oath",
+    "title": "Choose a calling",
+    "text": "At rank three choose Blood Regent or Nosferatu in Greater paths. Either counts.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Vampire mastery",
+    "key": "mastery_VAMPIRE_tip",
+    "title": "A second working",
+    "text": "Complete a wand working with the Ivory Fang Tip or Bat’s Ear Tip. A tip can be used across schools.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Vampire mastery",
+    "key": "mastery_VAMPIRE_trial",
+    "title": "Prove your oath",
+    "text": "Read the trial in Greater paths and complete it for your current branch.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Vampire mastery",
+    "key": "mastery_VAMPIRE_master",
+    "title": "Vampire master",
+    "text": "Choose a rank six talent for the branch you proved. Claim your reward in the Mastery journal.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Werewolf mastery",
+    "key": "mastery_WOLF_core",
+    "title": "Moonfang Core",
+    "text": "Reach rank two. Fit the Moonfang Core, assign a long cast under Flight and glyphs, then use it successfully.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Werewolf mastery",
+    "key": "mastery_WOLF_oath",
+    "title": "Choose a calling",
+    "text": "At rank three choose Pack Alpha or Great Wolf in Greater paths. Either counts.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Werewolf mastery",
+    "key": "mastery_WOLF_tip",
+    "title": "A second working",
+    "text": "Complete a wand working with the Pack Whistle Tip or White Claw Tip. A tip can be used across schools.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Werewolf mastery",
+    "key": "mastery_WOLF_trial",
+    "title": "Prove your oath",
+    "text": "Read the trial in Greater paths and complete it for your current branch.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Werewolf mastery",
+    "key": "mastery_WOLF_master",
+    "title": "Werewolf master",
+    "text": "Choose a rank six talent for the branch you proved. Claim your reward in the Mastery journal.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Necromancer mastery",
+    "key": "mastery_NECROMANCER_core",
+    "title": "Gravebell Core",
+    "text": "Reach rank two. Fit the Gravebell Core, assign a long cast under Flight and glyphs, then use it successfully.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Necromancer mastery",
+    "key": "mastery_NECROMANCER_oath",
+    "title": "Choose a calling",
+    "text": "At rank three choose Deathlord or Lich in Greater paths. Either counts.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Necromancer mastery",
+    "key": "mastery_NECROMANCER_tip",
+    "title": "A second working",
+    "text": "Complete a wand working with the Pallbearer Tip or Funeral Wick Tip. A tip can be used across schools.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Necromancer mastery",
+    "key": "mastery_NECROMANCER_trial",
+    "title": "Prove your oath",
+    "text": "Read the trial in Greater paths and complete it for your current branch.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Necromancer mastery",
+    "key": "mastery_NECROMANCER_master",
+    "title": "Necromancer master",
+    "text": "Choose a rank six talent for the branch you proved. Claim your reward in the Mastery journal.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Demonologist mastery",
+    "key": "mastery_DEMONOLOGIST_core",
+    "title": "Covenant Core",
+    "text": "Reach rank two. Fit the Covenant Core, assign a long cast under Flight and glyphs, then use it successfully.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Demonologist mastery",
+    "key": "mastery_DEMONOLOGIST_oath",
+    "title": "Choose a calling",
+    "text": "At rank three choose Pactbroker or Hellsmith in Greater paths. Either counts.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Demonologist mastery",
+    "key": "mastery_DEMONOLOGIST_tip",
+    "title": "A second working",
+    "text": "Complete a wand working with the Notary’s Quill Tip or Brimstone Nail Tip. A tip can be used across schools.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Demonologist mastery",
+    "key": "mastery_DEMONOLOGIST_trial",
+    "title": "Prove your oath",
+    "text": "Read the trial in Greater paths and complete it for your current branch.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Demonologist mastery",
+    "key": "mastery_DEMONOLOGIST_master",
+    "title": "Demonologist master",
+    "text": "Choose a rank six talent for the branch you proved. Claim your reward in the Mastery journal.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Dream Walker mastery",
+    "key": "mastery_DREAMER_core",
+    "title": "Looking Glass Core",
+    "text": "Reach rank two. Fit the Looking Glass Core, assign a long cast under Flight and glyphs, then use it successfully.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Dream Walker mastery",
+    "key": "mastery_DREAMER_oath",
+    "title": "Choose a calling",
+    "text": "At rank three choose Oracle or Nightmare Weaver in Greater paths. Either counts.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Dream Walker mastery",
+    "key": "mastery_DREAMER_tip",
+    "title": "A second working",
+    "text": "Complete a wand working with the Seer’s Lens Tip or Dream Needle Tip. A tip can be used across schools.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Dream Walker mastery",
+    "key": "mastery_DREAMER_trial",
+    "title": "Prove your oath",
+    "text": "Read the trial in Greater paths and complete it for your current branch.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Dream Walker mastery",
+    "key": "mastery_DREAMER_master",
+    "title": "Dream Walker master",
+    "text": "Choose a rank six talent for the branch you proved. Claim your reward in the Mastery journal.",
+    "trigger": ""
   }
 ]

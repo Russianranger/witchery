@@ -49,7 +49,8 @@ public final class PackInteropTests {
     @GameTest(template = "qa_coven_arena")
     public static void fieldNotesMatchEveryQuest(GameTestHelper test) {
         var file = ServerQuestFile.INSTANCE;
-        int[] sizes = {12, 15, 15, 12, 15, 18, 12, 15, 15, 20, 15, 20, 15, 15, 24};
+        int[] sizes = {12, 15, 15, 12, 15, 18, 12, 15, 15, 20, 15, 20, 15, 15, 24,
+                5, 5, 5, 5, 5, 5, 5};
         var goals = FieldNotes.GOALS.values().iterator();
         for (int i = 0; i < sizes.length; ++i) {
             long id = 0x65AB000000000000L + ((long) (i + 1) << 32);

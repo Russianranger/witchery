@@ -63,7 +63,8 @@ public final class ChronicleEvents {
     }
 
     public static void kill(ServerPlayer player, net.minecraft.world.entity.LivingEntity target) {
-        if (!(target instanceof Enemy || target instanceof Demon) || target.hasEffect(WitcheryEffects.ENSLAVED.get())) return;
+        if (!(target instanceof Enemy || target instanceof Demon) || target.getPersistentData().hasUUID("oathMaster")
+                || RiteBridge.protectedKill(player,target)) return;
         Chronicle book = Chronicle.get(player, false);
         if (book == null) return;
         book.add(Deed.HUNT);

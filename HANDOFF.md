@@ -1,5 +1,35 @@
 # Witchery Chronicle development handoff
 
+## Chronicle 12 • Consistency pass • 31 December 2026
+
+[Returning player guide](docs/CHRONICLE-12.md) · [Greater paths](docs/GREATER-PATHS.md)
+
+### Changes worth preserving
+
+- One character can carry one physical oath while training a profession. Release only clears the body at rank three. Temporary minions, reserved mirror rewards, watches, patron obligations and returning nightmares have explicit ownership or settlement checks.
+- Keep the integer `sanctuary` for Spirit progression. The timed garden effect uses `oathSanctuary`. The wolf’s `oathDenPos` and `oathDenDim` are separate from the legacy den. The first-open migration distinguishes NBT types and preserves a valid body. A previously overwritten permanent tier or dimension can only be recovered from intact data, such as a backup.
+- The journal contains 238 existing goals and 35 new goals. The 1.20.1 page sizes including claims are 253 and 42 rows. Keep the 256-row network limit. New FTB chapters follow the original 17. Their order determines their IDs. The two full editions use protocols 114 and 114S respectively.
+- The two full editions have 86 Seven Paths pages. Pages 75–86 are appended. Circle Magic covers all 97 recipes with the original 88 grouped pages, the introduction and the new reliquary entry. The preview uses the native greater-paths controls and automatic mastery rewards.
+- On 1.20.1, the infernal hand, Imperio and grave infusion check for an existing owner. Trusted restore and deployment still preserve ownership. Keep those routes separate.
+
+### Reproduce the checks
+
+1. Run `python3 tools/verify_editions.py PACK STANDALONE NATIVE` with all three checkouts. Run `python3 tools/pack_chronicle.py --check` in each full edition and `python3 tools/port_talents.py --check` on the preview.
+2. In the full standalone checkout, run `./gradlew compileClientTestJava runGameTestServer -PwitcheryGameTestGroup=world -x downloadAssets`. Repeat with `actors` and `brews` for separate test worlds. Keep memory-intensive servers separate on smaller machines.
+3. In the pack checkout, run `python3 tools/cte_smoke.py /path/to/instance` on a copy of Craft to Exile 2 v2.1.4 with its original configuration. This uses 16 selected mods, including FTB Quests and Mine and Slash. The test project can use the instance’s Sophisticated Core configuration.
+4. Build each full edition with `./gradlew jar reobfJar` on Java 17. Build the native preview with `./gradlew jar runGameTestServer -x downloadAssets` on Java 21. Use `python3 tools/check_content.py PATH_TO_JAR` on the actual JARs to check JSON keys, supported recipe signatures and model dependencies.
+5. Bundle the full editions with `python3 tools/pack_chronicle.py --bundle --jar PATH_TO_JAR` and the preview with `python3 tools/pack_preview.py --jar PATH_TO_JAR`.
+
+### Verification and limits
+
+The full 1.20.1 standalone server passed 834 required checks, split across 342 world, 243 actor and 249 brewing and migration tests. The Craft to Exile 2 fixture passed 108 tests. The native preview passed 10. These counts include overlapping cases across editions. Both full editions compiled client checks and produced reobfuscated JARs. The pack test logs include a Mine and Slash client-only animation mixin warning on the dedicated server.
+
+The server tests now keep the shockwave inside the test arena and use the original truncation rule. They clear the swarm’s spawn columns, wait for the spectral group to become visible to the target selector, and measure ten actual flight ticks for the imported guide spirit. The Circle Magic check still checks the original positions and now verifies the added reliquary instructions. The FTB test visits all 22 journal chapters. The 17 pre-existing quest files were checked against the previous branch heads and remained byte-for-byte identical.
+
+The resource check covers 524 recipes and 1,211 models and blockstates in each full edition, plus 60 recipes and 85 models and blockstates in the preview. It checks exact recipe inputs where the matcher is understood. Dynamic tags and arbitrary mod recipes can change the result in a particular installation.
+
+For a manual acceptance pass, use a backup before upgrading. Verify a real older save with a permanent Spirit upgrade and two dens, turn to page 75 of The Seven Paths, cast each fitting in a live client, then check team quest history after switching characters. The preview requires a fresh world. No graphical client, production save or complete modpack playthrough was used in the server checks.
+
 [Chronicle 11 player guide](docs/Witchery-Chronicle-11-Field-Guide.pdf) · [Quick reference](docs/GREATER-PATHS.md) · 31 December 2026
 
 ## Chronicle 11 development notes

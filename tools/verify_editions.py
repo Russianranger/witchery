@@ -1,5 +1,6 @@
 """Verify shared source, legacy journal coverage and port resources across three sibling checkouts."""
 import argparse
+import check_content
 import json
 import re
 from pathlib import Path
@@ -8,6 +9,8 @@ JAVA = Path("src/main/java/art/arcane/witchery/chronicle")
 DATA = Path("src/main/resources/data/witchery/ledger/goals.json")
 
 def check(pack, standalone, native):
+    for edition in (pack, standalone):
+        check_content.checkout(edition)
     for file in sorted((pack / JAVA).glob("*.java")):
         if file.name in {"ExileAtlas.java", "PathGuide.java"}:
             continue
@@ -22,7 +25,13 @@ def check(pack, standalone, native):
             raise ValueError(f"Journal diverged in {edition}")
     goals = json.loads((pack / DATA).read_text())
     keys = {g["key"] for g in goals}
-    if len(keys) != len(goals) or len(goals) + len({g["chapter"] for g in goals}) > 256:
+    mastery = {f"mastery_{school}_{task}" for school in
+               "HEDGE HUNTER VAMPIRE WOLF NECROMANCER DEMONOLOGIST DREAMER".split()
+               for task in ("core", "tip", "oath", "trial", "master")}
+    if {key for key in keys if key.startswith("mastery_")} != mastery:
+        raise ValueError("Incomplete mastery journal")
+    pages = [[g for g in goals if (g["key"] in mastery) == m] for m in (True, False)]
+    if len(keys) != len(goals) or any(len(page) + len({g["chapter"] for g in page}) > 256 for page in pages):
         raise ValueError("Duplicate journal key or too many entries for a single ledger page")
     expected = {key for f in (pack / JAVA).glob("*.java")
                 for key in re.findall(r'\bmark\((?:[^,\n]+, )?"(\w+)"\)', f.read_text())}
@@ -38,7 +47,7 @@ def check(pack, standalone, native):
             raise ValueError(recipe)
     stations = {p.stem for p in (res / "assets/witchery/blockstates").glob("*.json")}
     drops = {p.stem for p in (res / "data/witchery/loot_table/blocks").glob("*.json")}
-    if len(recipes) < 39 or len(stations) < 8 or stations != drops:
+    if len(recipes) < 60 or len(stations) < 8 or stations != drops:
         raise ValueError("Missing native recipes, stations or block drops")
     import subprocess
     import sys

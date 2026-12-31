@@ -41,7 +41,7 @@ class RiteBridge extends OathTools {
     static boolean mortal(ServerPlayer p) { return Vampirism.level(p)==0 && Lycanthropy.rank(p)==0; }
     static boolean shifted(ServerPlayer p) { return Lycanthropy.isShifted(p); }
     static void revert(ServerPlayer p) { Lycanthropy.unchain(p); }
-    static boolean enemy(ServerPlayer p,Mob x) { return (PathPerks.hostile(p,x) || boss(x) && !x.hasEffect(WitcheryEffects.ENSLAVED.get())) && !Frost.protectedFrom(p,x); }
+    static boolean enemy(ServerPlayer p,Mob x) { return (PathPerks.hostile(p,x) || boss(x) && !x.hasEffect(WitcheryEffects.ENSLAVED.get())) && !protectedKill(p,x); }
     static boolean boss(Mob m) { return CreatureAlignment.boss(m) || m instanceof NightAdversary; }
     static boolean owned(ServerPlayer p,Mob m) { return GraveHost.bound(p,m); }
     static ServerPlayer keeper(Mob m) { return InfernalInfusion.ownerOf(m); }
@@ -142,5 +142,31 @@ class RiteBridge extends OathTools {
         var stack=PotionUtils.setPotion(new ItemStack(harm?Items.SPLASH_POTION:Items.POTION),
                 harm?switch(d.getInt("curseType")) { case 2 -> Potions.POISON; case 4 -> Potions.SLOWNESS; default -> Potions.WEAKNESS; }:Potions.HEALING);
         if (!p.addItem(stack)) p.drop(stack,false); return true;
+    }
+
+    static void tagProfile(ServerPlayer p,CompoundTag state) {
+        state.putString("oathProfile",art.arcane.witchery.integration.ExileCharacter.current(p).key());
+    }
+    static boolean inProfile(ServerPlayer p,CompoundTag state) {
+        return !state.contains("oathProfile") || state.getString("oathProfile").equals(
+                art.arcane.witchery.integration.ExileCharacter.current(p).key());
+    }
+    static boolean protectedKill(ServerPlayer p,LivingEntity victim) {
+        return victim.hasEffect(WitcheryEffects.ENSLAVED.get()) || Frost.protectedFrom(p,victim)
+                || victim instanceof NightAdversary n && !n.belongsTo(Chronicle.get(p,false));
+    }
+
+    static void repay(ServerPlayer p,CompoundTag d) {
+        var b=Chronicle.get(p,false);
+        if (b!=null && b.data==d) Lineages.repay(b);
+    }
+
+    static boolean watch(ServerPlayer p,BlockPos at,Mob target) {
+        return p.serverLevel().getBlockEntity(at) instanceof Gravewatch ward && ward.bell(p,target);
+    }
+    static String masteryHint() { return "See Ledger → Mastery journal for goals and rewards."; }
+    static void milestone(ServerPlayer p,CompoundTag d,Path path,String key) {
+        var b = Chronicle.get(p,false);
+        if (b!=null && b.data==d) FieldNotes.mark(b,key);
     }
 }

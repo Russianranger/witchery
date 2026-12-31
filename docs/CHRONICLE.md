@@ -1,8 +1,10 @@
 # The Field Grimoire
 
-*Witchery Chronicle · Forge 1.20.1 · 1.1.0-standalone.11 · Java 17*
+[Chronicle 12 guide and save notes](CHRONICLE-12.md) · In the full editions open **Ledger → Mastery journal**. The in-game Seven Paths book covers the new workings on pages 75–86.
 
-[Open the 42-page field guide](Witchery-Chronicle-11-Field-Guide.pdf) or read [Greater paths](GREATER-PATHS.md) for Chronicle 11. Open the Field Grimoire, select Ledger and choose Greater paths.
+*Witchery Chronicle · Forge 1.20.1 · 1.1.0-standalone.12 · Java 17*
+
+[Open the 44-page field guide](Witchery-Chronicle-12-Field-Guide.pdf) or read [Greater paths](GREATER-PATHS.md) for wand controls. Open the Field Grimoire, select Ledger and choose Greater paths.
 
 [Open the original 13-page talent guide](Witchery-Seven-Paths-Guide.pdf) for the seven talent trees, summoning diagrams, contracts, potion examples and Mystic Branch gesture.
 
@@ -23,7 +25,7 @@ You can craft both books in your inventory. Start with **one book, one ink sac a
 | Fourth ingredient | Result | Use |
 | --- | --- | --- |
 | Wheat seeds | **Field Grimoire** | Start tracking deeds, check progress, cast gifts and choose talents. |
-| Amethyst shard | **Witchcraft: The Seven Paths** | Read the 74-page guide. Use its contents and saved bookmark to find a path or compare techniques. |
+| Amethyst shard | **Witchcraft: The Seven Paths** | Read the 86-page guide. Use its contents and saved bookmark to find a path or compare techniques. |
 | Empty | Book and Quill | Write your own notes. |
 
 Older grimoires still work. The seed separates the grimoire recipe from Book and Quill.

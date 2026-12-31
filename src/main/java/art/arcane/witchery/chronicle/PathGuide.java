@@ -85,7 +85,7 @@ public final class PathGuide {
         pages.add(page("Finish the wand", "Tracker outlines enemies. Rime slows them. Both need direct hits on ordinary hostile mobs. Lodestone adds four blocks to Accio’s pickup radius. Warden doubles Protego and Flagrate reach.",
                 "Try Compass, Stillwater and Lodestone on salvage trips. Swift, Comet and Rime suit pursuits."));
         pages.add(page("The field ledger", "Open your Field Grimoire and press Ledger. Search a section or scroll to turn pages. Hover over an entry for its requirements.",
-                "Field Notes tracks " + FieldNotes.GOALS.size() + " goals. Use plain ingredients in your main inventory. Press Book to return to the grimoire."));
+                "Field notes and Mastery journal track " + FieldNotes.GOALS.size() + " goals together. Search for Reward in each section to claim a finished chapter."));
         pages.add(page("A place to gather", "Lay three smooth stone across the bottom row. Place a campfire between two amethyst shards and a brick above it.",
                 "Use the grimoire on this Hearth. Link other stations the same way within 16 blocks. A redstone signal pauses work."));
         pages.add(page("A witch’s duties", "Bind a familiar, fulfil a witch’s request and choose a duty in Coven. A Warden needs only a linked Hearth.",
@@ -130,6 +130,34 @@ public final class PathGuide {
                 "Leave his blue ring or he feeds. Splash Rimeglass or enter with a vision to break his shield for six seconds."));
         pages.add(page("Leonard’s urn", "Load splash brews. Choose a numbered well. Sneak-use the urn with a Mystic Branch in your off hand, or draw the well’s sign. Both spend infusion.",
                 "Merge a basic urn into yours for another well. Learn techniques at the glass and bind Kindred near a Binding Chamber."));
+        appendOaths(pages);
+    }
+
+    // Append new pages so existing numeric bookmarks keep their meaning.
+    private static void appendOaths(List<Page> pages) {
+        pages.add(page("Greater paths", "Open the Field Grimoire, then Ledger and Greater paths. You can also carry the book and use /witcherypaths.",
+                "Aim at a target before opening the menu. You can still change your Talents separately.",
+                "Train your study to rank three and take an oath. Choose one reward at each rank after that. Pass your branch trial to unlock the final choice."));
+        pages.add(page("A wand of your own", "Use the Wandmaker’s Table. Start with a grip. Twine Binding makes room for a core or a tip. A Prism Setting lets you carry both.",
+                "In Flight and glyphs give each working its own learned slot. Hold for one second. A short cast keeps the original spell.",
+                "Bring two infusion per working. Allow three seconds between uses. Cores require rank two in their school. You can borrow tips from other schools."));
+        for (var path : Path.values()) {
+            var lines = new java.util.ArrayList<String>();
+            for (var choice : Oath.values()) if (choice.path == path && choice.rank == 3)
+                lines.add(choice.label + " trial • " + OathBook.proof(choice));
+            for (var part : Oath.values()) if (part.path == path && part.rank <= 0)
+                lines.add(part.label + " • " + part.hint);
+            pages.add(page(path.title + " workings", lines.toArray(String[]::new)));
+        }
+        pages.add(page("Seal a school", "Find the Mastery journal in the Ledger. Cast a school’s core and either tip, swear either oath, pass that trial and choose a final talent.",
+                "Opening the journal checks your old oaths and trials. Cast both workings again if they are missing. Equipping them alone earns no credit.",
+                "Search for Reward to claim one Lucid Thread and three bottles of enchanting per school."));
+        pages.add(page("Body and profession", "Your study selects your profession. You can keep one physical oath active alongside it.",
+                "A vampire or werewolf must first acquire the matching condition. A Lich must begin mortal and bring an echo shard to a Soul Forge.",
+                "Releasing the oath leaves an existing curse intact. Changing a higher choice preserves the body."));
+        pages.add(page("Releasing an oath", "Leave combat and settle commitments. Bring an amethyst shard. To leave Lich, bring a golden apple to a Soul Forge.",
+                "Choose Release twice within eight seconds. You lose this choice and its dependants. Training, trials and earned seals remain.",
+                "For a different rank five or six reward, release only that rank. Keep your rank three oath."));
     }
 
     private static Page branch(Branch branch) {

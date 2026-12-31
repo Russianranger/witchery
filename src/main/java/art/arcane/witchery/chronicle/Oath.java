@@ -53,7 +53,7 @@ enum Oath {
     LAST_WARRANT(Path.HUNTER, WITCHFINDER, 6, "Last Warrant", "After three counters on a quarry, weaken it and rally crouching allies for an opening."),
     BELLWARDEN(Path.HUNTER, null, 3, "Bellwarden", "Consecrate a bell with copper. Six charges protect villagers under attack nearby. Ring it again with copper to recharge."),
     ESCORT(Path.HUNTER, BELLWARDEN, 4, "Escort", "Move the bell’s shelter to a resident. Consecrate the bell again to recall the ward."),
-    WATCHTOWER(Path.HUNTER, BELLWARDEN, 4, "Watchtower", "Stand near Gravewatch to link it for 2m. It strikes raiders threatening residents at the bell."),
+    WATCHTOWER(Path.HUNTER, BELLWARDEN, 4, "Watchtower", "Link your upgraded Gravewatch for 2m. A visible raider in range triggers a paid shot. Redstone stops it."),
     SILVER_THRESHOLD(Path.HUNTER, BELLWARDEN, 5, "Silver Threshold", "Pay silver dust to stop one crossing. The intruder loses momentum and slows."),
     EXORCIST(Path.HUNTER, BELLWARDEN, 5, "Exorcist", "Draw weakness or poison from a villager near the bell. A hostile spirit answers."),
     DAWN_PATROL(Path.HUNTER, BELLWARDEN, 6, "Dawn Patrol", "Spend a bell charge. Call a spectral escort and direct residents toward a marked refuge."),

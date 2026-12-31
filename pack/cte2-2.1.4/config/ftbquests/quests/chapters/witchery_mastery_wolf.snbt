@@ -1,0 +1,81 @@
+{
+	filename: "witchery_mastery_wolf"
+	group: "5F2CCE8075FCC994"
+	icon: "minecraft:bone"
+	id: "65AB001300000000"
+	order_index: 60
+	quest_links: [ ]
+	quests: [
+		{
+			description: ["Reach rank two. Fit the Moonfang Core, assign a long cast under Flight and glyphs, then use it successfully."]
+			icon: "minecraft:bone"
+			id: "65AB001300010001"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/mastery_wolf_core"
+				criterion: ""
+				id: "65AB001300020001"
+				type: "advancement"
+			}]
+			title: "Moonfang Core"
+			x: 0.00d
+			y: 0.00d
+		}
+		{
+			description: ["At rank three choose Pack Alpha or Great Wolf in Greater paths. Either counts."]
+			icon: "minecraft:bone"
+			id: "65AB001300010002"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/mastery_wolf_oath"
+				criterion: ""
+				id: "65AB001300020002"
+				type: "advancement"
+			}]
+			title: "Choose a calling"
+			x: 2.00d
+			y: 0.00d
+		}
+		{
+			description: ["Complete a wand working with the Pack Whistle Tip or White Claw Tip. A tip can be used across schools."]
+			icon: "minecraft:bone"
+			id: "65AB001300010003"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/mastery_wolf_tip"
+				criterion: ""
+				id: "65AB001300020003"
+				type: "advancement"
+			}]
+			title: "A second working"
+			x: 4.00d
+			y: 0.00d
+		}
+		{
+			description: ["Read the trial in Greater paths and complete it for your current branch."]
+			icon: "minecraft:bone"
+			id: "65AB001300010004"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/mastery_wolf_trial"
+				criterion: ""
+				id: "65AB001300020004"
+				type: "advancement"
+			}]
+			title: "Prove your oath"
+			x: 6.00d
+			y: 0.00d
+		}
+		{
+			description: ["Choose a rank six talent for the branch you proved. Claim your reward in the Mastery journal."]
+			icon: "minecraft:bone"
+			id: "65AB001300010005"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/mastery_wolf_master"
+				criterion: ""
+				id: "65AB001300020005"
+				type: "advancement"
+			}]
+			title: "Werewolf master"
+			x: 8.00d
+			y: 0.00d
+		}
+	]
+	title: "Witchery • Werewolf mastery"
+}

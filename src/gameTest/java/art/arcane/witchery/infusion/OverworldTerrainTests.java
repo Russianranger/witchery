@@ -37,10 +37,13 @@ public final class OverworldTerrainTests {
     @GameTest(template = "qa_coven_arena", batch = "witchery_overworld_shockwave")
     public static void shockwaveUsesTheOriginalBlockRingAndHeight(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
-        int x = helper.absolutePos(new BlockPos(8, 0, 0)).getX();
-        FakePlayer caster = player(level, new Vec3(x + 0.5, 180, -0.5));
+        // Stay inside this GameTest's ticking chunks even when the arena is far from world spawn.
+        BlockPos origin = helper.absolutePos(new BlockPos(8, 0, 8));
+        int x = origin.getX(), z = origin.getZ();
+        // The legacy wave truncates toward zero. Keep the same fractional offsets on either side of spawn.
+        FakePlayer caster = player(level, new Vec3(x + Math.copySign(0.5,x), 180, z + Math.copySign(0.5,z)));
         caster.setXRot(-35);
-        BlockPos inner = new BlockPos(x, 179, 3);
+        BlockPos inner = new BlockPos(x, 179, z + 3);
         BlockPos outer = inner.south();
         for (BlockPos surface : List.of(inner, outer)) {
             level.setBlockAndUpdate(surface.below(), Blocks.STONE.defaultBlockState());
@@ -48,9 +51,9 @@ public final class OverworldTerrainTests {
             level.setBlockAndUpdate(surface.above(), Blocks.AIR.defaultBlockState());
             level.setBlockAndUpdate(surface.above(2), Blocks.AIR.defaultBlockState());
         }
-        Pig innerTarget = target(level, x - 2.4, 180, 0.4);
-        Pig upperTarget = target(level, x + 2.7, 181.7, 1.1);
-        Pig outside = target(level, x + 3.8, 180.15, 0.2);
+        Pig innerTarget = target(level, x - 2.4, 180, z + 0.4);
+        Pig upperTarget = target(level, x + 2.7, 181.7, z + 1.1);
+        Pig outside = target(level, x + 3.8, 180.15, z + 0.2);
         var targets = List.of(innerTarget, upperTarget, outside);
         helper.startSequence().thenWaitUntil(() -> helper.assertTrue(
                 targets.stream().allMatch(pig -> level.isPositionEntityTicking(pig.blockPosition())),

@@ -95,13 +95,15 @@ public final class GraveHost {
     }
 
     static void killed(ServerPlayer owner, Mob minion, LivingEntity victim) {
-        if (!(victim instanceof Enemy) || victim.hasEffect(WitcheryEffects.ENSLAVED.get())
+        if (!(victim instanceof Enemy) || victim.getPersistentData().hasUUID("oathMaster") || RiteBridge.protectedKill(owner,victim)
                 || owner.isAlliedTo(victim) || victim.isAlliedTo(owner) || !bound(owner, minion)
                 || victim.level() != owner.level() || victim.distanceToSqr(owner) > 24 * 24) return;
-        var book = PathPerks.active(owner, NECROMANCER);
-        if (book != null) {
+        var book = Chronicle.get(owner,false);
+        if (book != null && (book.active()==NECROMANCER || OathBook.physical(book.data,NECROMANCER)) && book.available(NECROMANCER)) {
             book.train(NECROMANCER);
-            if (Retinue.role(minion, book) != null && !CreatureAlignment.boss(victim)) {
+            var oath=new OathPlay(owner,book.data);
+            if ((Retinue.role(minion, book) != null || oath.has(Oath.DEATHLORD) && oath.capacity()==3)
+                    && !CreatureAlignment.boss(victim)) {
                 var tag = minion.getPersistentData();
                 tag.putInt("HostKills", Math.min(24, tag.getInt("HostKills") + 1));
             }

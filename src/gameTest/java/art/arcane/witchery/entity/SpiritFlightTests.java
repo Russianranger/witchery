@@ -59,10 +59,11 @@ public final class SpiritFlightTests {
         });
     }
 
-    @GameTest(template = TEMPLATE)
+    @GameTest(template = TEMPLATE, batch = "witchery_waypoint_flight")
     public static void importedGuideClimbsTowardItsSavedWaypoint(GameTestHelper helper) {
         var level = helper.getLevel();
-        BlockPos origin = helper.absolutePos(new BlockPos(8, 1, 8)).atY(193);
+        var chunk = new net.minecraft.world.level.ChunkPos(helper.absolutePos(new BlockPos(8,1,8)));
+        BlockPos origin = new BlockPos(chunk.getMiddleBlockX(),193,chunk.getMiddleBlockZ());
         var spirit = WitcheryEntities.SPIRIT.get().create(level);
         spirit.setPos(Vec3.atLowerCornerOf(origin));
         CompoundTag tag = spirit.saveWithoutId(new CompoundTag());
@@ -73,15 +74,24 @@ public final class SpiritFlightTests {
         tag.putDouble("HomeY", origin.getY());
         tag.putDouble("HomeZ", origin.getZ());
         spirit.load(tag);
-        level.addFreshEntity(spirit);
-        helper.runAfterDelay(10, () -> {
-            CompoundTag saved = spirit.saveWithoutId(new CompoundTag());
-            helper.assertTrue(BlockPos.of(saved.getLong("GuideDestination")).equals(origin.offset(40, 0, 0))
-                            && spirit.getX() > origin.getX() + 0.8 && spirit.getY() > origin.getY() + 0.4,
-                    "An in-flight guide follows the imported waypoint and climbs with the original impulse");
-            spirit.discard();
-            helper.succeed();
-        });
+        // Chunk preparation and test batching can consume server ticks before the first AI step.
+        // Measure the original ten movement ticks in the middle of a ticking chunk.
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(level.isPositionEntityTicking(origin),
+                "Wait for the guide's chunk")).thenExecute(() -> {
+            helper.assertTrue(level.addFreshEntity(spirit), "Guide accepted");
+        }).thenWaitUntil(() -> helper.assertTrue(spirit.tickCount == 10,
+                "Guide should receive ten entity ticks, got " + spirit.tickCount + " removed=" + spirit.isRemoved()))
+                .thenExecute(() -> {
+            try {
+                CompoundTag saved = spirit.saveWithoutId(new CompoundTag());
+                helper.assertTrue(BlockPos.of(saved.getLong("GuideDestination")).equals(origin.offset(40, 0, 0)),
+                        "Keep the imported waypoint");
+                helper.assertTrue(spirit.getX() > origin.getX() + 0.8 && spirit.getY() > origin.getY() + 0.4,
+                        "Guide flight after " + spirit.tickCount + " ticks moved " + spirit.position().subtract(Vec3.atLowerCornerOf(origin)));
+            } finally {
+                spirit.discard();
+            }
+        }).thenSucceed();
     }
 
     @GameTest(template = TEMPLATE)

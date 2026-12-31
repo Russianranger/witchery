@@ -1,6 +1,8 @@
 # Greater paths and wandcraft
 
-[The illustrated Field Guide](Witchery-Chronicle-11-Field-Guide.pdf) has a clickable contents page, recipe tables and worked examples. Start on page 2 for a new 1.20.1 character, 24 for the 1.21.1 preview or 37 if you already know the Grimoire.
+[Chronicle 12 quest, equipment and migration changes](CHRONICLE-12.md)
+
+[The illustrated Field Guide](Witchery-Chronicle-12-Field-Guide.pdf) has a clickable contents page, recipe tables and worked examples. Start on page 2 for a new 1.20.1 character, 24 for the 1.21.1 preview or 37 if you already know the Grimoire.
 
 ## Getting started
 

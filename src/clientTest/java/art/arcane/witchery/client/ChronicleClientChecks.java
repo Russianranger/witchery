@@ -158,7 +158,7 @@ public final class ChronicleClientChecks {
     private static void checkBooks(Minecraft game) {
         require(++bookTicks < 600, "Timed out at book step " + stage);
         if (stage == 4 && game.screen instanceof GuideBookScreen) {
-            require(GuideBookPages.entries(GuideBookItem.Volume.PATHS, game.level, 0).size() == 74, "Guide pages");
+            require(GuideBookPages.entries(GuideBookItem.Volume.PATHS, game.level, 0).size() == 86, "Guide pages");
             require(game.screen.keyPressed(org.lwjgl.glfw.GLFW.GLFW_KEY_RIGHT, 0, 0), "Guide page turn");
             stage++;
             wait = 5;

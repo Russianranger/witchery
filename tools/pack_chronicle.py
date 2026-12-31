@@ -8,9 +8,9 @@ import re
 from zipfile import ZIP_DEFLATED, ZipFile
 
 if __package__:
-    from . import path_quests, ledger_quests, station_models
+    from . import path_quests, ledger_quests, station_models, check_content
 else:
-    import path_quests, ledger_quests, station_models
+    import path_quests, ledger_quests, station_models, check_content
 
 ROOT = Path(__file__).resolve().parents[1]
 RESOURCES = ROOT / "src/main/resources"
@@ -105,6 +105,7 @@ def validate(jar):
     for source in sources:
         json.loads((RESOURCES / source).read_text(encoding="utf-8"))
     if jar:
+        check_content.jar(jar)
         with ZipFile(jar) as archive:
             for source in sources:
                 require(json.loads(archive.read(source)) == json.loads((RESOURCES / source).read_text(encoding="utf-8")),
@@ -134,7 +135,7 @@ def test_bundle(jar):
     name = f"witchery-{version}.jar"
     digest = hashlib.sha256(jar.read_bytes()).hexdigest()
     readme = f"""Witchery Standalone {version}
-Minecraft 1.20.1 · Forge 47.4.10 · Java 17 · Protocol 113S
+Minecraft 1.20.1 · Forge 47.4.10 · Java 17 · Protocol 114S
 
 Start with a disposable world or a full backup.
 Install the one Witchery JAR from mods on client and server. Remove older copies first.
@@ -147,7 +148,8 @@ Replace the seeds with an amethyst shard for Witchcraft: The Seven Paths.
 
 Open Field Grimoire → Ledger → Greater paths to take an oath or use /witcherypaths.
 Open Field Grimoire → Ledger to begin. Read LEDGER.md for stations, expeditions and costs.
-Start with Witchery-Chronicle-11-Field-Guide.pdf. Read GREATER-PATHS.md for the Chronicle 11 changes.
+Start with CHRONICLE-12.md for save notes and rewards. Pages 75–86 of The Seven Paths cover trials and parts.
+See pages 43–44 of the illustrated Chronicle 12 PDF for mastery and save changes. GREATER-PATHS.md covers wand controls.
 Read GLASS.md for Baba Yaga, Leonard, the crystal ball and six new brew effects.
 Read SKYCRAFT.md for flying, glyphs, companions, rites and chapter rewards.
 Read Witchery-Workshop.md for both worktables, the original 24 fittings and Hobgoblin orders.
@@ -163,7 +165,8 @@ SHA-256
     require(trees.read_bytes().startswith(b"%PDF-"), "Missing illustrated guide")
     with ZipFile(target, "w", compression=ZIP_DEFLATED) as bundle:
         bundle.write(trees, trees.name)
-        bundle.write(ROOT / "docs/Witchery-Chronicle-11-Field-Guide.pdf", "Witchery-Chronicle-11-Field-Guide.pdf")
+        bundle.write(ROOT / "docs/Witchery-Chronicle-12-Field-Guide.pdf", "Witchery-Chronicle-12-Field-Guide.pdf")
+        bundle.write(ROOT / "docs/CHRONICLE-12.md", "CHRONICLE-12.md")
         bundle.write(ROOT / "docs/GREATER-PATHS.md", "GREATER-PATHS.md")
         bundle.write(ROOT / "docs/CROSSROADS.md", "CROSSROADS.md")
         bundle.write(ROOT / "docs/LEDGER.md", "LEDGER.md")

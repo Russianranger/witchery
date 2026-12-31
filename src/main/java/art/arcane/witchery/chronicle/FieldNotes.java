@@ -50,6 +50,7 @@ final class FieldNotes {
 
     static void scan(Chronicle b) {
         if (DreamTravel.isSpiritWalking(b.player)) return;
+        if (!b.data.getBoolean("masterySynced")) new OathPlay(b.player,b.data).syncMastery();
         for (var item : b.player.getInventory().items) {
             if (item.isEmpty()) continue;
             var name = BuiltInRegistries.ITEM.getKey(item.getItem());
@@ -65,7 +66,10 @@ final class FieldNotes {
 
     static void page(Ledger l) {
         scan(l.b);
+        var chapters = new LinkedHashMap<String, java.util.List<Goal>>();
         for (var goal : GOALS.values()) {
+            if (goal.key.startsWith("mastery_") != (l.section == Ledger.Section.MASTERY)) continue;
+            chapters.computeIfAbsent(goal.chapter, ignored -> new java.util.ArrayList<>()).add(goal);
             if (goal.trigger.startsWith("deed:")) {
                 var fields = goal.trigger.split(":");
                 if (l.b.data.getInt(fields[1]) >= Integer.parseInt(fields[2])) mark(l.b, goal.key);
@@ -73,8 +77,6 @@ final class FieldNotes {
             boolean complete = l.b.data.getBoolean("goal_" + goal.key);
             l.note((complete ? "✓ " : "◇ ") + goal.title, goal.chapter + " • " + goal.text);
         }
-        var chapters = new LinkedHashMap<String, java.util.List<Goal>>();
-        for (var goal : GOALS.values()) chapters.computeIfAbsent(goal.chapter, ignored -> new java.util.ArrayList<>()).add(goal);
         for (var entry : chapters.entrySet()) {
             var goals = entry.getValue();
             long completed = goals.stream().filter(g -> l.b.data.getBoolean("goal_" + g.key)).count();

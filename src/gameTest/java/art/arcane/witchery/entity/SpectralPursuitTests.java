@@ -85,21 +85,30 @@ public final class SpectralPursuitTests {
         for (int index = 0; index < actors.size(); index++) {
             var actor = actors.get(index);
             actor.setPos(origin.add(index, 0, 0));
-            actor.setNoAi(actor != provoked);
+            actor.setNoAi(true);
             helper.assertTrue(level.addFreshEntity(actor), "Each retaliation subject can join the arena");
         }
-        provoked.tickCount = 20;
-        provoked.setLastHurtByMob(pig);
-        var retaliation = provoked.targetSelector.getAvailableGoals().stream()
-                .map(wrapped -> wrapped.getGoal())
-                .filter(HurtByTargetGoal.class::isInstance).findFirst().orElseThrow();
-        helper.assertTrue(retaliation.canUse(), "The Banshee can retaliate against the creature that hit it");
-        retaliation.start();
-        helper.assertTrue(provoked.getTarget() == pig && otherBanshee.getTarget() == pig
-                        && poltergeist.getTarget() == null && spectre.getTarget() == null,
-                "Only other Banshees respond to the revenge alert");
-        actors.forEach(Mob::discard);
-        helper.succeed();
+        // HurtByTargetGoal searches the world's spatial index. A successful add does not
+        // guarantee that all five subjects are already visible across a chunk boundary.
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(
+                level.getEntitiesOfClass(Mob.class, provoked.getBoundingBox().inflate(8)).containsAll(actors),
+                "The retaliation group must be visible to the target selector")).thenExecute(() -> {
+            try {
+                provoked.setNoAi(false);
+                provoked.tickCount = 20;
+                provoked.setLastHurtByMob(pig);
+                var retaliation = provoked.targetSelector.getAvailableGoals().stream()
+                        .map(wrapped -> wrapped.getGoal())
+                        .filter(HurtByTargetGoal.class::isInstance).findFirst().orElseThrow();
+                helper.assertTrue(retaliation.canUse(), "The Banshee can retaliate against the creature that hit it");
+                retaliation.start();
+                helper.assertTrue(provoked.getTarget() == pig && otherBanshee.getTarget() == pig
+                                && poltergeist.getTarget() == null && spectre.getTarget() == null,
+                        "Only other Banshees respond to the revenge alert");
+            } finally {
+                actors.forEach(Mob::discard);
+            }
+        }).thenSucceed();
     }
 
     @GameTest(template = TEMPLATE, batch = "witchery_banshee_contact")

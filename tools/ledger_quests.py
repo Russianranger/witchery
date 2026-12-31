@@ -192,6 +192,28 @@ for key, title in zip(("CURSE", "DEN", "BLIGHT", "CAMP", "BREACH", "RIVAL"),
     goal("win" + key, title, "Accept and finish the " + title.lower() + " event before dawn.")
 
 
+# Append only. The position of each chapter and task forms its published FTB ID.
+rules = (ROOT / "src/main/java/art/arcane/witchery/chronicle/ChronicleRules.java").read_text()
+catalogue = (ROOT / "src/main/java/art/arcane/witchery/chronicle/Oath.java").read_text()
+for school, icon in (
+    ("HEDGE", "golden_hoe"), ("HUNTER", "crossbow"), ("VAMPIRE", "redstone"),
+    ("WOLF", "bone"), ("NECROMANCER", "ender_pearl"), ("DEMONOLOGIST", "blaze_powder"),
+    ("DREAMER", "amethyst_shard"),
+):
+    title = re.search(r'\b' + school + r'\("([^"]+)"', rules)[1]
+    parts = re.findall(r'\(Path\.' + school + r', null, (-?\d+), "([^"]+)"', catalogue)
+    (core,) = [name for tier, name in parts if tier == "0"]
+    first, second = [name for tier, name in parts if tier == "3"]
+    left, right = [name for tier, name in parts if tier == "-1"]
+    chapter("mastery_" + school.lower(), title + " mastery", icon, 5)
+    prefix = "mastery_" + school + "_"
+    goal(prefix + "core", core, f"Reach rank two. Fit the {core}, assign a long cast under Flight and glyphs, then use it successfully.")
+    goal(prefix + "oath", "Choose a calling", f"At rank three choose {first} or {second} in Greater paths. Either counts.")
+    goal(prefix + "tip", "A second working", f"Complete a wand working with the {left} or {right}. A tip can be used across schools.")
+    goal(prefix + "trial", "Prove your oath", "Read the trial in Greater paths and complete it for your current branch.")
+    goal(prefix + "master", title + " master", "Choose a rank six talent for the branch you proved. Claim your reward in the Mastery journal.")
+
+
 def resources():
     paths = {}
     index = []
@@ -223,7 +245,7 @@ def resources():
                           f'\t\t\tx: {(i-1)%5*2.0:.2f}d', f'\t\t\ty: {(i-1)//5*2.0:.2f}d', '\t\t}'])
         lines.extend(['\t]', f'\ttitle: "Witchery • {chapter_name}"', '}', ''])
         paths[CHAPTERS / (name + ".snbt")] = "\n".join(lines)
-    if len(index) != 238:
+    if len(index) != 273:
         raise ValueError("Unexpected field note count")
     paths[DATA / "ledger/goals.json"] = json.dumps(index, indent=2, ensure_ascii=False) + "\n"
     return paths
@@ -240,8 +262,8 @@ def validate(write=False):
         if file.is_relative_to(RESOURCES):
             result.append(file.relative_to(RESOURCES).as_posix())
     ids = [key for path in CHAPTERS.glob("witchery*.snbt") for key in re.findall(r'\bid: "([A-F0-9]{16})"', path.read_text(encoding="utf-8"))]
-    if len(ids) != len(set(ids)) or len(ids) != 565:
-        raise ValueError("Expected 17 unique chapters, 274 quests and 274 tasks")
+    if len(ids) != len(set(ids)) or len(ids) != 642:
+        raise ValueError("Expected 24 unique chapters, 309 quests and 309 tasks")
     return result
 
 
@@ -249,4 +271,4 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write", action="store_true")
     validate(parser.parse_args().write)
-    print("Checked 238 field notes and 15 chapters.")
+    print("Checked 273 field notes and 22 chapters.")

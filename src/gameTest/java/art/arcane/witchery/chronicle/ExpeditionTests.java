@@ -238,6 +238,7 @@ public final class ExpeditionTests {
         level.setBlockAndUpdate(pos, state);
         var watch = (Gravewatch) level.getBlockEntity(pos);
         watch.assign(owner);
+        test.assertTrue(!watch.bell(owner,null),"A founding spirit and power are required");
         var stone = new ItemStack(WitcheryItems.getRequired("spectralstone").get(), 2);
         SpectralStoneItem.applyLegacyContents(stone, 3 << 4 | SpectralUndead.Kind.SPECTRE.legacyId());
         watch.inspect(player(level, pos.west()), stone);
@@ -260,11 +261,19 @@ public final class ExpeditionTests {
         level.setBlockAndUpdate(pos.east(2).above(), Blocks.STONE.defaultBlockState());
         test.assertTrue(!watch.target(level, owner, ally) && !watch.target(level, owner, foe), "Spare allies and respect walls");
         level.removeBlock(pos.east(2).above(), false);
+        test.assertTrue(watch.target(level, owner, foe), "Hostile becomes visible when the wall is removed");
+        test.assertTrue(watch.bell(owner,null) && !watch.bell(player(level,pos.west()),foe) && !watch.bell(owner,ally)
+                && power.power()==4500, "Only the keeper can call a strike on a hostile");
+        level.setBlockAndUpdate(pos.above(), Blocks.REDSTONE_BLOCK.defaultBlockState());
+        test.assertTrue(!watch.bell(owner,foe) && power.power()==4500, "Redstone also silences the bell");
+        level.removeBlock(pos.above(),false);
         float hp = foe.getHealth();
         watch.pulse(level, owner, 360);
-        test.assertTrue(power.power() == 4494 && watch.target(level, owner, foe), "One funded shot at the visible hostile");
+        test.assertTrue(power.power() == 4494, "One funded shot at the visible hostile");
         // Newly spawned RPG mobs have protection. PackInteropTests waits for it and verifies a real hit.
         if (!ExileCharacter.current(owner).inPack()) test.assertTrue(foe.getHealth() < hp, "Vanilla ward damage");
+        var raider=test.spawnWithNoFreeWill(EntityType.ZOMBIE,new BlockPos(8,2,6));
+        test.assertTrue(watch.bell(owner,raider) && power.power()==4488,"Bell spends one shot of altar power");
         for (int next = 2; next <= 5; next++) {
             test.assertTrue(Gravewatch.cost(next) == Gravewatch.cost(next - 1) * 4, "Fourfold cost");
             SpectralStoneItem.applyLegacyContents(stone, 17);

@@ -54,7 +54,7 @@ class OathBook {
         Oath a = Oath.read(d.getString(key(path, tier)));
         return a != null && a.path == path && a.rank == tier && (tier == 3 || a.parent == chosen(path, 3)) ? a : null;
     }
-    static boolean body(Oath a) { return a != null && (a == LICH || a.path == Path.VAMPIRE || a.path == Path.WOLF); }
+    static boolean body(Oath a) { return a != null && a.rank == 3 && (a == LICH || a.path == Path.VAMPIRE || a.path == Path.WOLF); }
     static boolean physical(CompoundTag d, Path path) { return path.name().equals(d.getString("vowBody")); }
     boolean active(Path path) {
         var a = chosen(path,3);
@@ -64,6 +64,40 @@ class OathBook {
         return chosen(a.path,a.rank) == a && rank(a.path) >= a.rank && active(a.path);
     }
     boolean hollow() { return has(LICH) && d.getString("vessel").equals("Hollow"); }
+    /** Repair the two colliding keys and the body selection left by Chronicle 11.
+     *  Old sanctuary upgrades are ints. A long is exclusively a timed garden ward.
+     *  Never turn a tick counter into a free permanent upgrade. */
+    static void migrate(CompoundTag data) {
+        if (data.getBoolean("separateOathState")) return;
+        if (data.contains("sanctuary",net.minecraft.nbt.Tag.TAG_LONG)) {
+            data.putLong("oathSanctuary",data.getLong("sanctuary"));
+            data.remove("sanctuary");
+        }
+        if (data.contains("denPos")) {
+            data.putLong("oathDenPos",data.getLong("denPos"));
+            data.putString("oathDenDim",data.getString("denDim"));
+            data.remove("denPos");
+            if (!data.contains("den")) data.remove("denDim");
+        }
+        Path fallback=null;
+        for (var path : new Path[]{Path.NECROMANCER,Path.VAMPIRE,Path.WOLF}) {
+            var choice=Oath.read(data.getString(key(path,3)));
+            if (body(choice) && choice.path==path && (fallback==null || physical(data,path))) fallback=path;
+        }
+        if (fallback!=null) data.putString("vowBody",fallback.name());
+        else data.remove("vowBody");
+        data.putBoolean("separateOathState",true);
+    }
+
+    // On Credit uses two of the three debt slots until service or default.
+    static int debtLimit(CompoundTag data) { return data.contains("credit") ? 1 : 3; }
+    static boolean canChangePatron(CompoundTag data,long now) {
+        return data.getInt("debt")==0 && !data.contains("credit") && data.getLong("grand")<=now
+                && data.getLong("contract")<=now && data.getLong("surety")<=now
+                && data.getLong("tempered")<=now && data.getLong("released")<=now
+                && !data.getBoolean("boundRelic");
+    }
+
     static String proof(Oath branch) {
         return switch (branch) {
             case DEATHLORD -> "Win a kill with an injured servant or exchange a wounded guard.";
@@ -96,8 +130,10 @@ class OathBook {
         if (a.rank==6 && !d.getBoolean("proof."+a.parent)) return false;
         return form.isEmpty() && chosen(study,3) == a.parent && chosen(study,a.rank-1) != null;
     }
-    void teach(Path path) {
-        for (var part:Oath.values()) if (part.path==path && part.rank==0)
+    void teach(Path path) { teachParts(path,0); }
+    void teachTips(Path path) { teachParts(path,-1); }
+    private void teachParts(Path path, int kind) {
+        for (var part:Oath.values()) if (part.path==path && part.rank==kind)
             p.getServer().getRecipeManager().byKey(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
                     "witchery",part.name().toLowerCase(java.util.Locale.ROOT))).ifPresent(r -> p.awardRecipes(java.util.List.of(r)));
     }
@@ -107,10 +143,9 @@ class OathBook {
         d.putString(key(study,a.rank), a.name());
         if (body(a)) d.putString("vowBody", study.name());
         if (a.rank==3) {
-            for (var part:Oath.values()) if (part.path==study && part.rank==-1)
-                p.getServer().getRecipeManager().byKey(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
-                        "witchery",part.name().toLowerCase(java.util.Locale.ROOT))).ifPresent(r -> p.awardRecipes(java.util.List.of(r)));
-        }
+            teachTips(study);
+            record(study,"oath");
+        } else if (a.rank==6) record(study,"master");
         if (!form.isEmpty()) d.putString("vessel",form);
         return say("Sworn to " + a.label + " " + form);
     }
@@ -122,15 +157,27 @@ class OathBook {
         if (a == LICH && (!station("soul_forge") || !pay(Items.GOLDEN_APPLE))) return false;
         if (a != LICH && !pay(Items.AMETHYST_SHARD)) return false;
         if (a.rank==3) {
-            if (a==GREENWARDEN) d.remove("rootPos");
+            if (a==GREENWARDEN) {
+                d.remove("rootPos"); d.remove("rootDim"); d.remove("rootFed");
+                d.remove("oathSanctuary"); d.remove("shelter");
+            }
             if (a==HELLSMITH) { d.remove("boundRelic"); d.remove("pactId"); }
-            if (a==BLOOD_REGENT) d.remove("promised");
+            if (a==BLOOD_REGENT) {
+                d.remove("promised"); d.remove("retainer"); d.remove("served"); d.remove("ration");
+            }
             if (a==HAG) { d.remove("knots"); d.remove("poppetType"); }
             if (a==NIGHTMARE_WEAVER) d.remove("captive");
-            if (a==ORACLE) d.remove("prediction");
+            if (a==ORACLE) { d.remove("prediction"); d.remove("oathPrepared"); }
+            if (a==DEATHLORD) d.remove("sworn");
+            if (a==LICH) { d.remove("conduit"); d.remove("conduitLive"); }
+            if (a.path==Path.WOLF) { d.remove("oathDenPos"); d.remove("oathDenDim"); d.remove("pace"); }
+        }
+        if (a==STEWARD) d.remove("ration");
+        if ((a==WITCHFINDER || a==SILVER_SNARE) && d.getString("trapKind").equals("snare")) {
+            d.remove("trapTime"); d.remove("snareTarget");
         }
         for (int t=a.rank;t<=6;t++) d.remove(key(a.path,t));
-        if (body(a)) d.remove("vowBody");
+        if (body(a) && physical(d,a.path)) d.remove("vowBody");
         if (a.rank == 3 && a.path == Path.NECROMANCER) {
             d.remove("vessel");
             d.remove("soul");
@@ -139,14 +186,51 @@ class OathBook {
         }
         return say("Oath released. Training retained.");
     }
+    private static final java.util.List<String> TASKS = java.util.List.of("core","oath","tip","trial","master");
+    static String goal(Path path, String task) { return "mastery_" + path.name() + "_" + task; }
+    static int completed(CompoundTag data, Path path) {
+        int count = 0;
+        for (String task : TASKS) if (data.getBoolean("goal_" + goal(path,task))) count++;
+        return count;
+    }
+    void record(Path path, String task) {
+        String key = goal(path,task);
+        if (!d.getBoolean("goal_" + key)) RiteBridge.milestone(p,d,path,key);
+    }
+    void syncMastery() {
+        if (d.getBoolean("masterySynced")) return;
+        for (var path : Path.values()) {
+            if (rank(path) >= 2) teach(path);
+            if (chosen(path,3) != null) {
+                record(path,"oath");
+                teachTips(path);
+            }
+            if (chosen(path,6) != null) record(path,"master");
+        }
+        for (var a : Oath.values()) if (a.rank == 3 && d.getBoolean("proof."+a)) record(a.path,"trial");
+        d.putBoolean("masterySynced",true);
+    }
+
     void page(Row r) {
+        syncMastery();
         r.add(study.title + " • rank " + rank(study) + " • " + d.getString("vessel"),
                 "Body " + d.getString("vowBody") + " • Souls " + num("soul") + "/12 • Sap " + num("sap") +
                 " • Knots " + num("knots") + " • Rage " + num("oathRage") + " • Vintage " + num("oathVintage") +
                 " • Memory " + num("mem") + " • Debt " + d.getInt("debt") + "/3. Choose one per tier. Study selects your profession.", "", false, null);
+        if (d.contains("credit") || live("grand") || live("surety") || live("notary")) {
+            String job=d.contains("credit")?"credit":live("grand")?"grand":live("surety")?"surety":"notary";
+            long left=Math.max(0,(d.getLong(job)-now+19)/20);
+            r.add("Service • "+job+" • "+left+"s", "Complete a local order. "+(job.equals("credit")
+                    ?"Two debt slots reserved until settlement.":job.equals("notary")
+                    ?"Your reward pays one debt.":"Your agreed terms apply first."),"",false,null);
+        }
         for (var path : Path.values()) {
             if (path != study && !physical(d,path)) continue;
             var root = chosen(path,3);
+            String missing = TASKS.stream().filter(k -> !d.getBoolean("goal_"+goal(path,k)))
+                    .collect(java.util.stream.Collectors.joining(", "));
+            r.add(path.title+" • "+completed(d,path)+"/5", (missing.isEmpty() ? "Complete. " : "Remaining • "+missing+". ")
+                    + RiteBridge.masteryHint(), "", false, null);
             if (root!=null) r.add((d.getBoolean("proof."+root)?"✓ ":"")+root.label+" • rank six trial",proof(root),"",false,null);
             for (Oath a : Oath.values()) {
                 if (a.path != path || a.rank < 1 || a.parent != null && a.parent != root) continue;
@@ -229,12 +313,12 @@ class OathBook {
     }
     boolean friend(LivingEntity x) {
         if (x instanceof ServerPlayer ally) return ally != p && ally.isAlive() && !ally.isSpectator()
-                && ally.isShiftKeyDown() && (p.getTeam()==null || ally.isAlliedTo(p));
+                && ally.isShiftKeyDown() && (p.getTeam()==null && ally.getTeam()==null || ally.isAlliedTo(p));
         return x instanceof Villager || x instanceof TamableAnimal pet && pet.isOwnedBy(p);
     }
     boolean foe(Mob x) {
         return x instanceof Enemy && x.isAlive() && !x.isInvulnerable() && !(x instanceof TamableAnimal)
-                && !x.getPersistentData().hasUUID("oathMaster") && !p.isAlliedTo(x) && p.canAttack(x) && RiteBridge.enemy(p,x);
+                && !x.getPersistentData().hasUUID("oathMaster") && !p.isAlliedTo(x) && !x.isAlliedTo(p) && p.canAttack(x) && RiteBridge.enemy(p,x);
     }
     List<Mob> mobs(int range, Predicate<Mob> test) {
         var list = world.getEntitiesOfClass(Mob.class,p.getBoundingBox().inflate(range),m ->
