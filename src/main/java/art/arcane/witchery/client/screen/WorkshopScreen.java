@@ -77,7 +77,7 @@ public final class WorkshopScreen extends AbstractContainerScreen<WorkshopMenu> 
             var part = socket.on(tool);
             int row = 25 + i * 23;
             g.drawString(font, socket.label(), 126, row + 2, accent);
-            var description = part == null ? label(i >= count ? "sealed" : "free") : part.item().getDescription();
+            var description = part == null ? label(i >= count && !(menu.tool == Fitting.Tool.WAND && count == 2) ? "sealed" : "free") : part.item().getDescription();
             g.drawString(font, font.plainSubstrByWidth(description.getString(), 90), 126, row + 12, part == null ? 0xffb0a6ac : 0xfff6edd7);
             if (part != null) {
                 g.renderItem(new ItemStack(part.item()), 105, row + 3);

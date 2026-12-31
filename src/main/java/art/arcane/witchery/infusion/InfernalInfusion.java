@@ -132,7 +132,7 @@ public final class InfernalInfusion {
         }
     }
 
-    private static void orderTo(List<Mob> minions, BlockPos destination) {
+    public static void orderTo(List<Mob> minions, BlockPos destination) {
         for (Mob minion : minions) {
             clearAggro(minion);
             MoveOrder move = order(minion);
@@ -199,6 +199,7 @@ public final class InfernalInfusion {
         restore(mob);
         clearMove(mob);
         clearAggro(mob);
+        art.arcane.witchery.chronicle.OathHooks.raised(player,mob);
     }
 
     public static void restore(Mob mob) {

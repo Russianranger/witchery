@@ -25,6 +25,7 @@ public class Witchery {
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public Witchery(FMLJavaModLoadingContext context) {
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(art.arcane.witchery.chronicle.OathHooks.class);
         context.registerConfig(ModConfig.Type.COMMON, WitcheryCommonConfig.SPEC);
         context.registerConfig(ModConfig.Type.SERVER, WitcheryServerConfig.SPEC);
         context.registerConfig(ModConfig.Type.CLIENT, WitcheryClientConfig.SPEC);

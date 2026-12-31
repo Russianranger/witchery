@@ -1,8 +1,10 @@
 # The Field Grimoire
 
-*Witchery Chronicle · Forge 1.20.1 · 1.1.0-chronicle.10 · Craft to Exile 2 v2.1.4*
+*Witchery Chronicle · Forge 1.20.1 · 1.1.0-chronicle.11 · Craft to Exile 2 v2.1.4*
 
-[Open the 13-page illustrated guide](Witchery-Seven-Paths-Guide.pdf) for the seven talent trees, summoning diagrams, contracts, potion examples and Mystic Branch gesture.
+[Open the 42-page field guide](Witchery-Chronicle-11-Field-Guide.pdf) or read [Greater paths](GREATER-PATHS.md) for Chronicle 11. Open the Field Grimoire, select Ledger and choose Greater paths.
+
+[Open the original 13-page talent guide](Witchery-Seven-Paths-Guide.pdf) for the seven talent trees, summoning diagrams, contracts, potion examples and Mystic Branch gesture.
 
 A witch can spend the day gathering mandrake with a toad, follow the dead after sunset, then prepare a protective circle before dawn. The Field Grimoire records that work. The campaign can be finished as a mortal. Vampire and werewolf studies use Witchery’s existing transformations.
 

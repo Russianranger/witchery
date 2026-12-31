@@ -1,6 +1,8 @@
 # Witchery (Forge 1.20.1 Port)
 
-[Illustrated Chronicle 10 guide](docs/Witchery-Chronicle-10-Guide.pdf) · Read pages 2–23 for the full 1.20.1 editions.
+[Illustrated Chronicle 11 field guide](docs/Witchery-Chronicle-11-Field-Guide.pdf) · Start on page 2. For returning players, pages 26–41 explain the new choices.
+
+**1.1.0-chronicle.11** adds [Greater paths and wandcraft](docs/GREATER-PATHS.md). Open Field Grimoire → Ledger → Greater paths or carry the book and type `/witcherypaths`. Your training opens fourteen branches, each with its own trial. The 21 new fittings work alongside the original 24 broom and wand parts.
 
 **Chronicle 10** adds [At the Crossroads](docs/CROSSROADS.md). Open Field Grimoire → Ledger → Local affairs to begin. The new chapter covers field uses for Rimeglass, commissions, spirit clues, upgraded companions and the revised defence rules.
 

@@ -1,6 +1,23 @@
 # Witchery Chronicle development handoff
 
-[Illustrated Chronicle 10 guide](docs/Witchery-Chronicle-10-Guide.pdf) · Read pages 2–23 for the full 1.20.1 editions.
+[Chronicle 11 player guide](docs/Witchery-Chronicle-11-Field-Guide.pdf) · [Quick reference](docs/GREATER-PATHS.md) · 31 December 2026
+
+## Chronicle 11 development notes
+
+Keep the earlier training and Talents data. Greater paths reads the same six ranks and stores choices separately on the character. Only one physical oath can accompany the active study. Field trials gate the last pair. Releasing a tier removes subsequent choices while retaining progress. All editions support `/witcherypaths` with the book.
+
+* Oath holds names, tiers, ancestry and help for 14 opening techniques, 14 branches, 84 higher choices and 21 fittings. OathBook owns choice validity, proof and confirmed reversal. OathField handles fittings, companions and targets. OathPlay resolves the branch actions, timed effects, damage and kill responses. OathHooks connects them to Forge. Keep the server as the authority for costs, inventory, aim, ownership and character slot.
+* Keep platform differences in the bridge and the native adapters. The native project compiles the shared Oath sources. The old 1.20.1 tree remains source material on that branch. Protocol 113 is for the pack and 113S is for standalone 1.20.1. Equip identical builds on both sides.
+* Keep the death and healing hooks narrow. Food, instant potions, Wither and ordinary friendly heals have different rules. Check Mine and Slash against the live health delta. Test storage with a blocked floor, an occupied tile, a clear tile, stale claims, original wounds and equipment. Use a fresh fixture so old test mobs cannot occupy landing spaces.
+* The design uses local effects. Archlich casts from a servant and can hide briefly at its position. Eclipse shelters an area from sunlight. Court roles use timed services. Oracle can reserve a change to a future trial. There is no direct servant camera, permanent settlement simulation or server-wide change of time.
+
+### Validation for this build
+
+The focused CTE2 v2.1.4 fixture on Forge 47.4.23 and Java 17 passed 100 of 100 required server tests. It loaded 16 selected integrations including Mine and Slash, MCA and FTB Quests. The log reported 17 chapters and 274 quests. Verify the overlay and bundle with `python3 tools/pack_chronicle.py --bundle --jar <pack-jar>` on the pack branch. Keep the additional test mods and fixture mapping file out of the release jar.
+
+For standalone use Java 17, Forge 47.4.10 and `./gradlew -PwitcheryGameTestGroup=chronicle runGameTestServer jar reobfJar`. Use `tools/verify_editions.py` with pack, standalone and preview roots in that order. The source checks cover the shared progression, 238 field notes and 60 native recipes.
+
+Client interaction, a complete pack playthrough, every combination of talents, upgrades of real saves and multiplayer balance remain open. Check grimoire pagination and fitting removal, an interrupted cast on a second wand, rejoining with a stored veteran, a character switch during a contract, a second player entering a ward and the fatal safeguard cooldown after a dimension change. Use a backed-up copy for 1.20.1. Always give the preview a fresh world.
 
 **Chronicle 10** adds [At the Crossroads](docs/CROSSROADS.md). Open Field Grimoire → Ledger → Local affairs to begin. The new chapter covers field uses for Rimeglass, commissions, spirit clues, upgraded companions and the revised defence rules.
 
@@ -8,18 +25,18 @@ Updated 31 December 2026 · [Player guide](docs/CHRONICLE.md) · [Glass and Ash]
 
 ## Start here
 
-**Chronicle 10** targets Craft to Exile 2 v2.1.4 on Minecraft 1.20.1, Forge 47.4.23 and Java 17. Use the [optional configuration](pack/cte2-2.1.4/config) on both sides for the 17 Witchery chapters and OpenLoader integration. Preserve your existing config. Select a Mine and Slash character and confirm the slot and level in the grimoire. In the pack, **U → Development** opens the quest chapters with default bindings.
+**Chronicle 11** targets Craft to Exile 2 v2.1.4 on Minecraft 1.20.1, Forge 47.4.23 and Java 17. Use the [optional configuration](pack/cte2-2.1.4/config) on both sides for the 17 Witchery chapters and OpenLoader integration. Preserve your existing config. Select a Mine and Slash character and confirm the slot and level in the grimoire. In the pack, **U → Development** opens the quest chapters with default bindings.
 
 | Edition | Branch | Version | Network channel |
 | --- | --- | --- | --- |
-| Craft to Exile 2 | `feature/supernatural-progression` | `1.1.0-chronicle.10` | 112 |
-| Standalone | `feature/standalone-witchery` | `1.1.0-standalone.10` | 112S |
+| Craft to Exile 2 | `feature/supernatural-progression` | `1.1.0-chronicle.11` | 113 |
+| Standalone | `feature/standalone-witchery` | `1.1.0-standalone.11` | 113S |
 
 These are private test builds. Keep the client and server on one matching edition. Back up the complete instance and world. Replace the old JAR and start with a fresh survival world. Never load both editions together. To roll back an upgraded save, restore the full backup. The two profiles do not migrate into one another.
 
 Combine a book, ink sac, feather and wheat seeds. Open **Field Grimoire → Ledger**. Test the first shift in the [field ledger](docs/LEDGER.md#your-first-shift), including a pause with redstone. Open Field notes and search for **Reward** to see chapter progress. For the campaign, break three mature witch crops and seal the first Journey page. Nights and hostile patrols require separate consent. Replace the seeds with an amethyst shard to make **Witchcraft: The Seven Paths**. The original bookmarks remain valid. The new material starts on page 68 and ends on page 74.
 
-## Chronicle 10 verification and continuation
+## Historical checks for Chronicle 10
 
 Start with [the field guide](docs/CROSSROADS.md). The native [1.21.1 preview](https://github.com/Russianranger/witchery/tree/feature/standalone-1.21.1) has separate controls and no save conversion. Keep the three branches moving in order. Review shared gameplay on the pack branch, merge those changes into standalone while retaining the local profile and its build, then merge standalone into the preview while retaining Forge 52 and its adapters. Run tools/verify_editions.py across the worktrees and tools/port_talents.py --check on the preview. These checks run locally.
 
