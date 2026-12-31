@@ -1,5 +1,8 @@
 package art.arcane.witchery.registry;
 
+import art.arcane.witchery.workshop.Fitting;
+import art.arcane.witchery.workshop.WorkshopItem;
+
 import art.arcane.witchery.chronicle.GlassHeart;
 import art.arcane.witchery.chronicle.MirrorChart;
 import art.arcane.witchery.chronicle.SoulReliquary;
@@ -181,6 +184,22 @@ public final class WitcheryItems {
     public static final RegistryObject<Item> IMP_CHARM = ITEMS.register("imp_charm",
             () -> new CompanionCharm(WitcheryEntities.IMP_COMPANION));
     public static final RegistryObject<Item> SOUL_RELIQUARY = ITEMS.register("soul_reliquary", SoulReliquary::new);
+    public static final Map<String, RegistryObject<Item>> WORKSHOP = registerWorkshop();
+
+    private static Map<String, RegistryObject<Item>> registerWorkshop() {
+        Map<String, RegistryObject<Item>> parts = new LinkedHashMap<>();
+        parts.put("broom_bench", ITEMS.register("broom_bench", () -> new BlockItem(WitcheryBlocks.BROOM_BENCH.get(), new Item.Properties())));
+        parts.put("wand_table", ITEMS.register("wand_table", () -> new BlockItem(WitcheryBlocks.WAND_TABLE.get(), new Item.Properties())));
+        parts.put("twine_binding", ITEMS.register("twine_binding", () -> new WorkshopItem(null, 2)));
+        parts.put("prism_setting", ITEMS.register("prism_setting", () -> new WorkshopItem(null, 3)));
+        for (Fitting part : Fitting.values()) parts.put(part.id, ITEMS.register(part.id, () -> new WorkshopItem(part, 0)));
+        for (var job : art.arcane.witchery.workshop.Commission.Trade.values()) {
+            parts.put(job.bundle, ITEMS.register(job.bundle, () -> new WorkshopItem(null, 0)));
+            parts.put(job.product, ITEMS.register(job.product, () -> new WorkshopItem(null, 0)));
+        }
+        return Collections.unmodifiableMap(parts);
+    }
+
     public static final RegistryObject<Item> GRAVEWATCH = ITEMS.register("gravewatch",
             () -> new BlockItem(WitcheryBlocks.GRAVEWATCH.get(), new Item.Properties()));
     public static final RegistryObject<Item> BARK_GRAFT = ITEMS.register("bark_graft", BarkBeltItem.Graft::new);
@@ -316,6 +335,7 @@ public final class WitcheryItems {
         combined.add(SEVEN_PATHS);
         combined.addAll(List.of(SOUL_RELIQUARY, GRAVEWATCH, LUCID_THREAD, BARK_GRAFT, PRISM_SHARD,
                 BLOOD_CHART, ASH_CHART, VEIL_CHART, GLASS_HEART));
+        combined.addAll(WORKSHOP.values());
         combined.addAll(SIGILS.values());
         combined.addAll(REGALIA.values());
         combined.addAll(FOCI.values());

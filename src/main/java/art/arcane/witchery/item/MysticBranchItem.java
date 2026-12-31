@@ -1,5 +1,6 @@
 package art.arcane.witchery.item;
 
+import art.arcane.witchery.workshop.Fitting;
 import art.arcane.witchery.block.PlacedItemBlock;
 import art.arcane.witchery.client.renderer.LegacyHeldItemRenderer;
 import art.arcane.witchery.infusion.SymbolSpell;
@@ -39,6 +40,12 @@ public final class MysticBranchItem extends Item {
     }
 
     @Override
+    public void appendHoverText(ItemStack stack, Level level, java.util.List<net.minecraft.network.chat.Component> lines,
+                                net.minecraft.world.item.TooltipFlag flags) {
+        Fitting.describe(stack, lines, Fitting.Tool.WAND);
+    }
+
+    @Override
     public boolean isFoil(ItemStack stack) {
         return true;
     }
@@ -70,7 +77,7 @@ public final class MysticBranchItem extends Item {
     @Override
     public void onUseTick(Level level, LivingEntity living, ItemStack stack, int remaining) {
         if (living instanceof Player player && player.getPersistentData().contains(DRAWING, Tag.TAG_COMPOUND)) {
-            recordStroke(player, player.getPersistentData().getCompound(DRAWING));
+            recordStroke(player, player.getPersistentData().getCompound(DRAWING), stack);
         }
     }
 
@@ -81,9 +88,9 @@ public final class MysticBranchItem extends Item {
         if (!data.contains(DRAWING)) return;
         CompoundTag drawing = data.getCompound(DRAWING);
         data.remove(DRAWING);
-        recordStroke(player, drawing);
+        recordStroke(player, drawing, stack);
         SymbolSpell spell = SymbolSpell.byId(drawing.getInt("Prepared"));
-        if (spell != null) spell.cast(server, player, spell.gestureLevel(drawing.getString("Strokes")));
+        if (spell != null) spell.cast(server, player, spell.gestureLevel(drawing.getString("Strokes")), stack);
         else SymbolSpell.reject(player, "unknown_symbol");
     }
 
@@ -96,16 +103,20 @@ public final class MysticBranchItem extends Item {
         return player.getPersistentData().getCompound(DRAWING).getString("Strokes");
     }
 
-    private static void recordStroke(Player player, CompoundTag drawing) {
+    private static void recordStroke(Player player, CompoundTag drawing, ItemStack branch) {
         String strokes = drawing.getString("Strokes");
         if (drawing.contains("Prepared") || strokes.length() >= MAX_STROKES) return;
         float pitch = drawing.getFloat("Pitch") - player.getXRot();
         float yaw = Mth.wrapDegrees(drawing.getFloat("Yaw") - player.getYRot());
+        var grip = Fitting.Socket.GRIP.on(branch);
+        float angle = grip == Fitting.SWIFT_GRIP ? 4 : grip == Fitting.STEADY_GRIP ? 11 : STROKE_ANGLE;
+        if (grip == Fitting.COMPASS_GRIP && Math.abs(yaw) > Math.abs(pitch)) pitch = 0;
+        if (grip == Fitting.MIRROR_GRIP) yaw = -yaw;
         char stroke;
-        if (pitch >= STROKE_ANGLE) stroke = '↑';
-        else if (pitch <= -STROKE_ANGLE) stroke = '↓';
-        else if (yaw <= -STROKE_ANGLE) stroke = '→';
-        else if (yaw >= STROKE_ANGLE) stroke = '←';
+        if (pitch >= angle) stroke = '↑';
+        else if (pitch <= -angle) stroke = '↓';
+        else if (yaw <= -angle) stroke = '→';
+        else if (yaw >= angle) stroke = '←';
         else return;
 
         strokes += stroke;

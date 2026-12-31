@@ -1,0 +1,27 @@
+{
+  "criteria": {
+    "stock": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minecraft:crafting_table",
+              "minecraft:bread"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "witchery:broom_bench",
+      "witchery:wand_table",
+      "witchery:smith_bundle",
+      "witchery:forester_bundle",
+      "witchery:glass_bundle",
+      "witchery:weaver_bundle"
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "witchery:item/workshop_shaft",
+  "textures": {
+    "tint": "minecraft:block/emerald_block"
+  }
+}

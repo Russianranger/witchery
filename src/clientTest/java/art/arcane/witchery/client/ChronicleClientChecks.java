@@ -8,6 +8,9 @@ import art.arcane.witchery.item.GuideBookPages;
 import art.arcane.witchery.registry.WitcheryItems;
 import net.minecraft.world.InteractionHand;
 import art.arcane.witchery.client.screen.WitcheryConfigScreen;
+import art.arcane.witchery.client.screen.WorkshopScreen;
+import art.arcane.witchery.workshop.Fitting;
+import art.arcane.witchery.workshop.WorkshopMenu;
 import art.arcane.witchery.config.WitcheryClientConfig;
 import art.arcane.witchery.item.DeathClothingItem;
 import art.arcane.witchery.item.EarmuffsItem;
@@ -155,7 +158,7 @@ public final class ChronicleClientChecks {
     private static void checkBooks(Minecraft game) {
         require(++bookTicks < 600, "Timed out at book step " + stage);
         if (stage == 4 && game.screen instanceof GuideBookScreen) {
-            require(GuideBookPages.entries(GuideBookItem.Volume.PATHS, game.level, 0).size() == 41, "Guide pages");
+            require(GuideBookPages.entries(GuideBookItem.Volume.PATHS, game.level, 0).size() == 51, "Guide pages");
             require(game.screen.keyPressed(org.lwjgl.glfw.GLFW.GLFW_KEY_RIGHT, 0, 0), "Guide page turn");
             stage++;
             wait = 5;
@@ -174,9 +177,29 @@ public final class ChronicleClientChecks {
         } else if (stage == 16 && game.screen instanceof GrimoireScreen && showing(game, "Craft", false)) {
             require(showing(game, "Reset", true), "Craft must not open the retraining page");
             game.screen.onClose();
-            Witchery.LOGGER.info("Chronicle client checks passed with the Craft reference page");
             stage++;
-            game.stop();
+            openWorkshop(game, Fitting.Tool.BROOM);
+        } else if (stage >= 17 && game.screen instanceof WorkshopScreen screen) {
+            var menu = screen.getMenu();
+            boolean broom = stage <= 18;
+            var tool = broom ? Fitting.Tool.BROOM : Fitting.Tool.WAND;
+            var part = broom ? Fitting.GALE_SHAFT : Fitting.STEADY_GRIP;
+            if (stage % 2 == 1) {
+                if (!showing(game, "Fit", true)) return;
+                require(menu.tool == tool, "Wrong worktable opened");
+                button(game, "Fit").onPress();
+                stage++;
+                wait = 8;
+            } else if (menu.input().isEmpty() && tool.socket(0).on(menu.equipment()) == part) {
+                Witchery.LOGGER.info("Client fitted {} at {}", part.id, tool);
+                game.screen.onClose();
+                stage++;
+                if (broom) openWorkshop(game, Fitting.Tool.WAND);
+                else {
+                    Witchery.LOGGER.info("Chronicle client checks passed with the Craft reference page and both workshop screens");
+                    game.stop();
+                }
+            }
         } else if (stage >= 8 && stage <= 15 && game.screen instanceof GrimoireScreen) {
             int step = (stage - 8) / 2;
             String pick = PICKS.get(step), other = OTHERS.get(step);
@@ -197,6 +220,24 @@ public final class ChronicleClientChecks {
             stage++;
             wait = 5;
         }
+    }
+
+    private static void openWorkshop(Minecraft game, Fitting.Tool tool) {
+        var server = game.getSingleplayerServer();
+        var uuid = game.player.getUUID();
+        server.execute(() -> {
+            var player = server.getPlayerList().getPlayer(uuid);
+            var pos = player.blockPosition().east(2);
+            var state = tool.station().defaultBlockState();
+            player.level().setBlockAndUpdate(pos, state);
+            state.use(player.level(), player, InteractionHand.MAIN_HAND, new net.minecraft.world.phys.BlockHitResult(
+                    net.minecraft.world.phys.Vec3.atCenterOf(pos), net.minecraft.core.Direction.UP, pos, false));
+            var menu = (WorkshopMenu) player.containerMenu;
+            boolean broom = tool == Fitting.Tool.BROOM;
+            menu.getSlot(0).set(new ItemStack(WitcheryItems.getRequired(broom ? "enchanted_broom" : "mysticbranch").get()));
+            menu.getSlot(1).set(new ItemStack((broom ? Fitting.GALE_SHAFT : Fitting.STEADY_GRIP).item()));
+            menu.broadcastChanges();
+        });
     }
 
     private static void filter(Minecraft game, String text) {
@@ -225,21 +266,27 @@ public final class ChronicleClientChecks {
                 .filter(key -> blocks.containsKey(ForgeRegistries.BLOCK_ENTITY_TYPES.getValue(key))).count();
         require(entityCount >= 51 && blockCount >= 30, "Incomplete renderer registration");
         var missing = game.getModelManager().getMissingModel();
-        for (String path : List.of("witchhand", "deathshand", "brewbag", "huntsmanspear",
+        var held = new java.util.ArrayList<>(List.of("witchhand", "deathshand", "brewbag", "huntsmanspear",
                 "mysticbranch", "handbow", "canesword", "book_seven_paths", "field_grimoire",
                 "soul_reliquary", "gravewatch", "lucid_thread", "prism_shard", "bark_graft", "glass_heart",
-                "blood_chart", "ash_chart", "veil_chart")) {
+                "blood_chart", "ash_chart", "veil_chart"));
+        held.addAll(WitcheryItems.WORKSHOP.keySet());
+        for (String path : held) {
             var item = ForgeRegistries.ITEMS.getValue(ResourceLocation.fromNamespaceAndPath(Witchery.MODID, path));
             require(item != null, "Missing held item " + path);
             var model = game.getItemRenderer().getModel(new ItemStack(item), game.level, game.player, 0);
             require(model != missing, "Missing held item model " + path);
-            for (var quad : model.getQuads(null, null, net.minecraft.util.RandomSource.create(0))) {
+            var faces = model.getQuads(null, null, net.minecraft.util.RandomSource.create(0));
+            if (WitcheryItems.WORKSHOP.containsKey(path) || List.of("soul_reliquary", "lucid_thread", "prism_shard",
+                    "bark_graft", "glass_heart", "blood_chart", "ash_chart", "veil_chart").contains(path))
+                require(!faces.isEmpty(), "Invisible item " + path);
+            for (var quad : faces) {
                 require(!quad.getSprite().contents().name().equals(net.minecraft.client.renderer.texture.MissingTextureAtlasSprite.getLocation()),
                         "Missing held item texture " + path);
             }
         }
         int states = 0;
-        for (String path : List.of("stockade", "icestockade", "brewgas", "brewliquid", "vine", "pitgrass", "gravewatch")) {
+        for (String path : List.of("stockade", "icestockade", "brewgas", "brewliquid", "vine", "pitgrass", "gravewatch", "broom_bench", "wand_table")) {
             var block = ForgeRegistries.BLOCKS.getValue(ResourceLocation.fromNamespaceAndPath(Witchery.MODID, path));
             require(block != null, "Missing block " + path);
             for (var state : block.getStateDefinition().getPossibleStates()) {
@@ -247,8 +294,8 @@ public final class ChronicleClientChecks {
                 states++;
             }
         }
-        Witchery.LOGGER.info("Checked {} entity renderers, {} block entity renderers, 18 held items and {} states",
-                entityCount, blockCount, states);
+        Witchery.LOGGER.info("Checked {} entity renderers, {} block entity renderers, {} held items and {} states",
+                entityCount, blockCount, held.size(), states);
     }
 
     private static void checkArmor(Minecraft game) {

@@ -1,6 +1,7 @@
 package art.arcane.witchery.entity;
 
 import art.arcane.witchery.config.WitcheryServerConfig;
+import art.arcane.witchery.workshop.Commission;
 import art.arcane.witchery.item.WitcheryIngredient;
 import art.arcane.witchery.world.migration.StoredMerchantOffers;
 import art.arcane.witchery.registry.WitcheryEntities;
@@ -68,6 +69,7 @@ public final class Hobgoblin extends AbstractVillager {
     private static final EntityDataAccessor<Boolean> WORSHIPPING =
             SynchedEntityData.defineId(Hobgoblin.class, EntityDataSerializers.BOOLEAN);
 
+    public final Commission orders = new Commission();
     private int riches;
     private int restockTicks;
     private boolean preventDespawn;
@@ -182,6 +184,7 @@ public final class Hobgoblin extends AbstractVillager {
     @Override
     protected void customServerAiStep() {
         super.customServerAiStep();
+        orders.tick(this);
         if (!preventDespawn && (isLeashed() || (tickCount % 40 == 0 && nearVillage()))) preventDespawn = true;
         if (!isTrading() && restockTicks > 0 && --restockTicks == 0) {
             MerchantOffers stock = getOffers();
@@ -215,6 +218,7 @@ public final class Hobgoblin extends AbstractVillager {
             return InteractionResult.PASS;
         }
         ItemStack offered = player.getItemInHand(hand);
+        if (orders.busy() && offered.getItem() instanceof PickaxeItem) return InteractionResult.CONSUME;
         if (offered.getItem() instanceof SpawnEggItem) return InteractionResult.PASS;
         ItemStack held = getMainHandItem();
         if (held.isEmpty() && !(offered.getItem() instanceof PickaxeItem)) return InteractionResult.PASS;
@@ -332,6 +336,7 @@ public final class Hobgoblin extends AbstractVillager {
     @Override
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
+        orders.save(tag);
         if (offers instanceof StoredMerchantOffers saved && saved.isEmpty() && saved.hasPending()) {
             tag.put("Offers", saved.createTag());
         }
@@ -345,6 +350,7 @@ public final class Hobgoblin extends AbstractVillager {
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
+        orders.load(tag);
         entityData.set(PROFESSION, Mth.clamp(tag.getInt("Profession"), 0, PROFESSIONS - 1));
         riches = Math.max(0, tag.getInt("Riches"));
         restockTicks = Mth.clamp(tag.getInt("RestockTicks"), 0, RESTOCK_DELAY);
@@ -354,6 +360,12 @@ public final class Hobgoblin extends AbstractVillager {
             var loaded = StoredMerchantOffers.read(tag.getCompound("Offers"), Hobgoblin::loadTradeStack);
             offers = loaded.isEmpty() && !loaded.hasPending() ? null : loaded;
         }
+    }
+
+    @Override
+    protected void dropCustomDeathLoot(DamageSource source, int looting, boolean playerKill) {
+        super.dropCustomDeathLoot(source, looting, playerKill);
+        orders.release(this::spawnAtLocation);
     }
 
     private static ItemStack loadTradeStack(CompoundTag stack) {

@@ -1,5 +1,8 @@
 package art.arcane.witchery.registry;
 
+import art.arcane.witchery.workshop.Fitting;
+import art.arcane.witchery.workshop.WorkshopBlock;
+
 import art.arcane.witchery.block.PlantMineBlock;
 import art.arcane.witchery.block.PitDirtBlock;
 import art.arcane.witchery.block.PerpetualIceBlock;
@@ -102,6 +105,8 @@ import java.util.Map;
 
 public final class WitcheryBlocks {
     public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, Witchery.MODID);
+    public static final RegistryObject<Block> BROOM_BENCH = BLOCKS.register("broom_bench", () -> new WorkshopBlock(Fitting.Tool.BROOM));
+    public static final RegistryObject<Block> WAND_TABLE = BLOCKS.register("wand_table", () -> new WorkshopBlock(Fitting.Tool.WAND));
     public static final RegistryObject<Block> GRAVEWATCH = BLOCKS.register("gravewatch",
             art.arcane.witchery.chronicle.GravewatchBlock::new);
     public static final RegistryObject<SlabBlock> APOTHECARY_SHELF = BLOCKS.register("apothecary_shelf",

@@ -1,0 +1,53 @@
+{
+  "criteria": {
+    "stock": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "witchery:goblin_rivet",
+              "witchery:amber_resin",
+              "witchery:moon_glass",
+              "witchery:thorn_silk"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "witchery:twine_binding",
+      "witchery:prism_setting",
+      "witchery:gale_shaft",
+      "witchery:summit_shaft",
+      "witchery:hare_shaft",
+      "witchery:swallow_shaft",
+      "witchery:anchor_brush",
+      "witchery:crab_brush",
+      "witchery:otter_brush",
+      "witchery:kestrel_brush",
+      "witchery:owlsight_charm",
+      "witchery:sentinel_charm",
+      "witchery:gleaner_charm",
+      "witchery:down_charm",
+      "witchery:swift_grip",
+      "witchery:steady_grip",
+      "witchery:compass_grip",
+      "witchery:mirror_grip",
+      "witchery:comet_core",
+      "witchery:stillwater_core",
+      "witchery:balm_core",
+      "witchery:alembic_core",
+      "witchery:tracker_tip",
+      "witchery:rime_tip",
+      "witchery:lodestone_tip",
+      "witchery:warden_tip",
+      "witchery:rivet_chain",
+      "witchery:resin_torches",
+      "witchery:moon_lantern",
+      "witchery:silk_leads"
+    ]
+  }
+}

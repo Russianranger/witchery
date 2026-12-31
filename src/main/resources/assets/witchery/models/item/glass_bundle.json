@@ -1,0 +1,6 @@
+{
+  "parent": "witchery:item/workshop_bundle",
+  "textures": {
+    "tint": "minecraft:block/light_blue_wool"
+  }
+}

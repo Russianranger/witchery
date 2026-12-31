@@ -54,6 +54,30 @@ def validate(jar):
     rite = json.loads((RESOURCES / sources[-1]).read_text())
     require(rite["night_only"] and rite["power"] == 2000 and rite["result"]["item"] == "witchery:soul_reliquary",
             "Reliquary ritual mismatch")
+    stations = ("broom_bench", "wand_table")
+    products = ("goblin_rivet", "amber_resin", "moon_glass", "thorn_silk")
+    orders = ("smith_bundle", "forester_bundle", "glass_bundle", "weaver_bundle")
+    for name in stations:
+        sources.extend([f"assets/witchery/blockstates/{name}.json", f"assets/witchery/models/block/{name}.json",
+                        f"data/witchery/loot_tables/blocks/{name}.json"])
+    for name in products:
+        check_item(name)
+    for name in (*stations, *orders, "twine_binding", "prism_setting"):
+        check_item(name, True)
+    for socket in ("shaft", "brush", "charm", "grip", "core", "tip"):
+        suffix = "_" + socket
+        fittings = [key.split(".")[-1] for key in names if key.startswith("workshop.witchery.") and key.endswith(suffix)]
+        require(len(fittings) == 4, f"Expected four choices for {socket}")
+        materials = set()
+        for name in fittings:
+            ingredients = check_item(name, True)
+            materials.update(part for part in products if "witchery:" + part in ingredients)
+        require(materials == set(products), f"Each trade should supply one {socket}")
+    sources.extend(f"assets/witchery/models/item/workshop_{shape}.json"
+                   for shape in ("shaft", "brush", "charm", "grip", "core", "tip", "bundle"))
+    sources.extend(f"data/witchery/advancements/recipes/workshop/{name}.json" for name in ("supplies", "parts"))
+    sources.extend(f"data/witchery/recipes/{name}.json"
+                   for name in ("rivet_chain", "resin_torches", "moon_lantern", "silk_leads"))
     for pet in ("raven", "snake", "wolf", "imp"):
         check_item(pet + "_charm", craft=True)
         require("entity.witchery.coven_" + pet in names, f"Missing companion name for {pet}")
@@ -82,6 +106,8 @@ def validate(jar):
                           "chronicle/TalentPages", "chronicle/PathArt", "chronicle/PathPerks", "chronicle/GraveHost", "chronicle/NightAdversary",
                           "chronicle/SoulReliquary", "chronicle/Gravewatch", "chronicle/GravewatchBlock",
                           "chronicle/DreamBounties", "chronicle/MirrorChart", "chronicle/GlassHeart", "item/BarkBeltItem$Graft",
+                          "workshop/Fitting", "workshop/Commission", "workshop/WorkshopMenu", "workshop/WorkshopBlock",
+                          "client/screen/WorkshopScreen", "workshop/WorkshopItem",
                           "chronicle/RelicFocus", "chronicle/Regalia", "integration/ExileCombat", "entity/CovenCompanion",
                           "client/renderer/CompanionRenderer", "client/renderer/NightAdversaryRenderer"):
                 require(f"art/arcane/witchery/{entry}.class" in archive.namelist(), f"Missing {entry}")
@@ -98,7 +124,7 @@ def test_bundle(jar):
     name = f"witchery-{version}.jar"
     digest = hashlib.sha256(jar.read_bytes()).hexdigest()
     readme = f"""Witchery Standalone {version}
-Minecraft 1.20.1 · Forge 47.4.10 · Java 17 · Protocol 108S
+Minecraft 1.20.1 · Forge 47.4.10 · Java 17 · Protocol 109S
 
 Start with a disposable world or a full backup.
 Install the one Witchery JAR from mods on client and server. Remove older copies first.
@@ -109,6 +135,7 @@ Craft the Field Grimoire with a book, ink sac, feather and wheat seeds.
 Open Journey for the campaign. Choose studies in Paths and specializations in Talents.
 Replace the seeds with an amethyst shard for Witchcraft: The Seven Paths.
 
+Read Witchery-Workshop.md for both worktables, all 24 fittings and Hobgoblin orders.
 Read Witchery-Expeditions.md for the new content and Witchery-Chronicle-Guide.md for progression.
 The talent diagrams in the PDF are shared. Ignore its Craft to Exile level and quest instructions.
 
@@ -121,9 +148,13 @@ SHA-256
     require(trees.read_bytes().startswith(b"%PDF-"), "Missing illustrated guide")
     with ZipFile(target, "w", compression=ZIP_DEFLATED) as bundle:
         bundle.write(trees, trees.name)
+        bundle.write(ROOT / "docs/WORKSHOP.md", "Witchery-Workshop.md")
+        for screenshot in ("workshop-broom.png", "workshop-wand.png"):
+            bundle.write(ROOT / "docs" / screenshot, screenshot)
         bundle.write(ROOT / "docs/EXPEDITIONS.md", "Witchery-Expeditions.md")
         bundle.writestr("Witchery-Chronicle-Setup.txt", readme)
         guide = (ROOT / "docs/CHRONICLE.md").read_text(encoding="utf-8")
+        guide = guide.replace("](WORKSHOP.md)", "](Witchery-Workshop.md)")
         guide = guide.replace("](EXPEDITIONS.md)", "](Witchery-Expeditions.md)")
         guide = guide.replace("](../", "](https://github.com/Russianranger/witchery/blob/feature/standalone-witchery/")
         bundle.writestr("Witchery-Chronicle-Guide.md", guide)

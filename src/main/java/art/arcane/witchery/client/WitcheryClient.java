@@ -468,6 +468,8 @@ public final class WitcheryClient {
                 () -> new ConfigScreenHandler.ConfigScreenFactory(WitcheryConfigScreen::new));
         event.enqueueWork(() -> {
             MenuScreens.register(WitcheryMenus.WITCHES_OVEN.get(), WitchesOvenScreen::new);
+            MenuScreens.register(WitcheryMenus.BROOM_BENCH.get(), art.arcane.witchery.client.screen.WorkshopScreen::new);
+            MenuScreens.register(WitcheryMenus.WAND_TABLE.get(), art.arcane.witchery.client.screen.WorkshopScreen::new);
             MenuScreens.register(WitcheryMenus.ALTAR.get(), AltarScreen::new);
             MenuScreens.register(WitcheryMenus.BREW_BAG.get(), BrewBagScreen::new);
             MenuScreens.register(WitcheryMenus.DISTILLERY.get(), DistilleryScreen::new);

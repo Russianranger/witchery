@@ -3,6 +3,8 @@ package art.arcane.witchery.entity;
 import art.arcane.witchery.infusion.InfernalInfusion;
 import art.arcane.witchery.infusion.SpellKnowledge;
 import art.arcane.witchery.infusion.SymbolSpell;
+import art.arcane.witchery.chronicle.PathPerks;
+import art.arcane.witchery.workshop.Fitting;
 import art.arcane.witchery.infusion.SymbolTerrain;
 import art.arcane.witchery.item.MysticBranchItem;
 import art.arcane.witchery.network.WitcheryNetwork;
@@ -55,6 +57,7 @@ public final class SymbolProjectile extends Projectile {
     private static final EntityDataAccessor<Integer> SPELL = SynchedEntityData.defineId(SymbolProjectile.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Vector3f> ACCELERATION = SynchedEntityData.defineId(SymbolProjectile.class, EntityDataSerializers.VECTOR3);
     private static final EntityDataAccessor<Integer> EFFECT_LEVEL = SynchedEntityData.defineId(SymbolProjectile.class, EntityDataSerializers.INT);
+    private Fitting tip;
     private int age;
     private int ticksUntilImpact = -1;
     @Nullable
@@ -86,6 +89,13 @@ public final class SymbolProjectile extends Projectile {
         moveTo(origin.x, origin.y, origin.z, owner.getYRot(), owner.getXRot());
         entityData.set(SPELL, spell.id());
         if (spell == SymbolSpell.MORSMORDRE) ticksUntilImpact = spell.lifetime();
+    }
+
+    /** Snapshot the fitting at launch. The synced acceleration already survives save and reload. */
+    public void tune(@Nullable Fitting core, @Nullable Fitting tip) {
+        this.tip = tip;
+        double scale = core == Fitting.COMET_CORE ? 1.4 : core == Fitting.STILLWATER_CORE ? 0.75 : 1;
+        if (scale != 1) entityData.set(ACCELERATION, new Vec3(entityData.get(ACCELERATION)).scale(scale).toVector3f());
     }
 
     static SymbolProjectile mobShot(ServerLevel level, LivingEntity caster, LivingEntity target, SymbolSpell spell,
@@ -263,6 +273,10 @@ public final class SymbolProjectile extends Projectile {
             case CARNOSA_DIEM, LEONARD_1, LEONARD_2, LEONARD_3, LEONARD_4, METEOLOJINX_RECANTO, NOX,
                     EPISKEY, FLAGRATE, PROTEGO -> { }
         }
+        if (tip != null && direct != null && getOwner() instanceof ServerPlayer player && PathPerks.hostile(player, direct)) {
+            if (tip == Fitting.TRACKER_TIP) direct.addEffect(new MobEffectInstance(MobEffects.GLOWING, 160, 0));
+            if (tip == Fitting.RIME_TIP) direct.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 0));
+        }
     }
 
     private void damageCurse(SymbolSpell spell, @Nullable LivingEntity target) {
@@ -295,7 +309,7 @@ public final class SymbolProjectile extends Projectile {
         var owner = getOwner();
         if (owner == null) return;
         int effectLevel = effectLevel();
-        double radius = effectLevel == 1 ? 0.8 : effectLevel == 2 ? 3 : 9;
+        double radius = (effectLevel == 1 ? 0.8 : effectLevel == 2 ? 3 : 9) + (tip == Fitting.LODESTONE_TIP ? 4 : 0);
         for (ItemEntity item : level.getEntitiesOfClass(ItemEntity.class, new AABB(impact, impact).inflate(radius),
                 target -> target.distanceToSqr(impact) <= radius * radius)) {
             item.setPos(owner.getX(), owner.getY() + 1, owner.getZ());
@@ -381,6 +395,7 @@ public final class SymbolProjectile extends Projectile {
                 || !(player.getMainHandItem().getItem() instanceof MysticBranchItem)) return false;
         Vec3 look = player.getLookAngle();
         setOwner(player);
+        tip = null;
         setDeltaMovement(look);
         entityData.set(ACCELERATION, look.scale(0.1).toVector3f());
         markHurt();
@@ -394,6 +409,7 @@ public final class SymbolProjectile extends Projectile {
     @Override
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
+        if (tip != null) tag.putString("WorkshopTip", tip.id);
         tag.putInt("EffectID", entityData.get(SPELL));
         tag.putInt("Age", age);
         if (initialMobShooter != null) tag.putUUID("InitialMobShooter", initialMobShooter);
@@ -410,6 +426,12 @@ public final class SymbolProjectile extends Projectile {
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
         entityData.set(SPELL, tag.getInt("EffectID"));
+        tip = null;
+        if (spell() != null && !spell().isCurse() && tag.contains("WorkshopTip")) {
+            for (var part : Fitting.values()) {
+                if (part.socket == Fitting.Socket.TIP && part.id.equals(tag.getString("WorkshopTip"))) tip = part;
+            }
+        }
         age = Math.max(0, tag.getInt("Age"));
         // Earlier port saves have only the current owner, which still identifies an undeflected mob spell.
         initialMobShooter = tag.hasUUID("InitialMobShooter") ? tag.getUUID("InitialMobShooter")

@@ -1,10 +1,12 @@
 # The Field Grimoire
 
-*Witchery Chronicle · Forge 1.20.1 · 1.0.8-standalone.6 · Java 17*
+*Witchery Chronicle · Forge 1.20.1 · 1.0.9-standalone.7 · Java 17*
 
 [Open the 13-page illustrated guide](Witchery-Seven-Paths-Guide.pdf) for the seven talent trees, summoning diagrams, contracts, potion examples and Mystic Branch gesture.
 
 A witch can spend the day gathering mandrake with a toad, follow the dead after sunset, then prepare a protective circle before dawn. The Field Grimoire records that work. The campaign can be finished as a mortal. Vampire and werewolf studies use Witchery’s existing transformations.
+
+**Chronicle 7** adds [modular brooms, Mystic Branch fittings and Hobgoblin work orders](WORKSHOP.md). See pages 42–51 of The Seven Paths for workshop recipes and controls.
 
 [Expeditions and the undead](EXPEDITIONS.md) covers the Soul Reliquary ritual, Gravewatch costs, Spirit World rewards, Mirror Charts and Bark Belt upgrades. See pages 36–41 in the in-game reference.
 
@@ -15,7 +17,7 @@ You can craft both books in your inventory. Start with **one book, one ink sac a
 | Fourth ingredient | Result | Use |
 | --- | --- | --- |
 | Wheat seeds | **Field Grimoire** | Start tracking deeds, check progress, cast gifts and choose talents. |
-| Amethyst shard | **Witchcraft: The Seven Paths** | Read the 41-page guide. Use its contents and saved bookmark to find a path or compare techniques. |
+| Amethyst shard | **Witchcraft: The Seven Paths** | Read the 51-page guide. Use its contents and saved bookmark to find a path or compare techniques. |
 | Empty | Book and Quill | Write your own notes. |
 
 Older grimoires still work. The seed separates the grimoire recipe from Book and Quill.

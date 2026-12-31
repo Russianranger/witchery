@@ -47,7 +47,7 @@ public final class PerkTests {
     private static final String ROOM = "qa_coven_arena";
 
     // Item callbacks deliberately reject FakePlayer. Use an isolated player with a local packet sink.
-    private static Chronicle reader(GameTestHelper test) {
+    static Chronicle reader(GameTestHelper test) {
         var level = test.getLevel();
         var player = new ServerPlayer(level.getServer(), level, new GameProfile(UUID.randomUUID(), "PerkTester"));
         player.setPos(Vec3.atBottomCenterOf(test.absolutePos(new BlockPos(5, 2, 5))));
@@ -59,7 +59,7 @@ public final class PerkTests {
         return Chronicle.get(player, true);
     }
 
-    private static void specialize(Chronicle book, Path path, int branch, int rank) {
+    static void specialize(Chronicle book, Path path, int branch, int rank) {
         book.data.putString("path", path.name());
         book.data.putInt("study_" + path.name(), path.threshold(rank));
         for (int i = 3; i <= rank; i++) select(book, i, i == 3 ? branch : 0);

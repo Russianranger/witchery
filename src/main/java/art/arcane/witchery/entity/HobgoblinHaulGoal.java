@@ -70,7 +70,7 @@ final class HobgoblinHaulGoal extends Goal {
     }
 
     private boolean canHaul() {
-        return goblin.isLeashed() && !goblin.isBaby() && !goblin.isTrading();
+        return !goblin.orders.busy() && goblin.isLeashed() && !goblin.isBaby() && !goblin.isTrading();
     }
 
     private boolean inDropRange(BlockEntity storage) {
