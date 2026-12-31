@@ -1,5 +1,7 @@
 # Witchery Standalone • Minecraft 1.21.1 preview
 
+[Illustrated Chronicle 10 guide](docs/Witchery-Chronicle-10-Guide.pdf) · Read pages 24–25 for the Forge 52 controls. Use a fresh world.
+
 Use **Forge 52.1.2 and Java 21 with a new instance and a fresh world**. This branch is a playable first migration of selected systems. It cannot open a Witchery 1.20.1 save safely. It has its own character data and no pack dependencies.
 
 The full editions remain on [standalone 1.20.1](https://github.com/Russianranger/witchery/tree/feature/standalone-witchery) and [Craft to Exile 2](https://github.com/Russianranger/witchery/tree/feature/supernatural-progression). The historical guides under docs describe the 1.20.1 game.

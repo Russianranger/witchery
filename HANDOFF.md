@@ -1,5 +1,7 @@
 # Witchery 1.21.1 migration handoff
 
+[Illustrated Chronicle 10 guide](docs/Witchery-Chronicle-10-Guide.pdf) · Read pages 24–25 for the Forge 52 controls. Use a fresh world.
+
 31 December 2026 • Forge 52.1.2 • Java 21 • 1.1.0-standalone.10-preview.1
 
 The mod ID stays witchery. This branch uses the native Forge 52 project in src/forge121. The sibling 1.20.1 standalone reference sources are kept for migration. Gradle explicitly selects ChronicleRules, FieldRules and RouteRules alongside the native adapters. It also selects the reviewed workshop, station and item models. Forge uses official mappings at runtime here.
@@ -16,4 +18,4 @@ Continue merging the standalone branch into this branch after shared changes. Pr
 
 The initial unadapted 1.20.1 source set produced 3,050 compiler errors with the Forge 52 development mappings. That number includes cascading errors. For the next slices, migrate typed item and entity persistence and registry references, then recipes and data generation, world registries, rites and brewing, entity AI and renderer registration, network payloads, screens and integrations. Port each corresponding test with the feature. Never register an inert substitute under a legacy block or item ID to make an old world load.
 
-For the retained 1.20.1 architecture and expectations consult the standalone branch. Its packaging tool and integration tests apply to the 1.20.1 source tree only. The native artifact is the jar from the Java 21 build.
+For the retained 1.20.1 architecture and expectations consult the standalone branch. Its packaging tool and integration tests apply to the 1.20.1 source tree only. After Java 21 testing run python3 tools/pack_preview.py --jar build/libs/witchery-1.1.0-standalone.10-preview.1.jar to build the test archive and its recipe list.
