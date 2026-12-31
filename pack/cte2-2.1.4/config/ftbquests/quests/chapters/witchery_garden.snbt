@@ -1,0 +1,179 @@
+{
+	filename: "witchery_garden"
+	group: "5F2CCE8075FCC994"
+	icon: "minecraft:wheat"
+	id: "65AB000100000000"
+	order_index: 42
+	quest_links: [ ]
+	quests: [
+		{
+			description: ["Carry Book Herbology in your main inventory after opening the Field Grimoire."]
+			icon: "witchery:book_herbology"
+			id: "65AB000100010001"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/carry_book_herbology"
+				criterion: ""
+				id: "65AB000100020001"
+				type: "advancement"
+			}]
+			title: "Book Herbology"
+			x: 0.00d
+			y: 0.00d
+		}
+		{
+			description: ["Carry Belladonna Flower in your main inventory after opening the Field Grimoire."]
+			icon: "witchery:belladonna_flower"
+			id: "65AB000100010002"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/carry_belladonna_flower"
+				criterion: ""
+				id: "65AB000100020002"
+				type: "advancement"
+			}]
+			title: "Belladonna Flower"
+			x: 2.00d
+			y: 0.00d
+		}
+		{
+			description: ["Carry Mandrake Root in your main inventory after opening the Field Grimoire."]
+			icon: "witchery:mandrake_root"
+			id: "65AB000100010003"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/carry_mandrake_root"
+				criterion: ""
+				id: "65AB000100020003"
+				type: "advancement"
+			}]
+			title: "Mandrake Root"
+			x: 4.00d
+			y: 0.00d
+		}
+		{
+			description: ["Carry Wolfsbane Flower in your main inventory after opening the Field Grimoire."]
+			icon: "witchery:wolfsbane_flower"
+			id: "65AB000100010004"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/carry_wolfsbane_flower"
+				criterion: ""
+				id: "65AB000100020004"
+				type: "advancement"
+			}]
+			title: "Wolfsbane Flower"
+			x: 6.00d
+			y: 0.00d
+		}
+		{
+			description: ["Carry Mutandis in your main inventory after opening the Field Grimoire."]
+			icon: "witchery:mutandis"
+			id: "65AB000100010005"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/carry_mutandis"
+				criterion: ""
+				id: "65AB000100020005"
+				type: "advancement"
+			}]
+			title: "Mutandis"
+			x: 8.00d
+			y: 0.00d
+		}
+		{
+			description: ["Carry Wormwood Leaf in your main inventory after opening the Field Grimoire."]
+			icon: "witchery:wormwood_leaf"
+			id: "65AB000100010006"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/carry_wormwood_leaf"
+				criterion: ""
+				id: "65AB000100020006"
+				type: "advancement"
+			}]
+			title: "Wormwood Leaf"
+			x: 0.00d
+			y: 2.00d
+		}
+		{
+			description: ["Harvest a mature witch crop 1 times on one character."]
+			icon: "minecraft:wheat"
+			id: "65AB000100010007"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/herb1"
+				criterion: ""
+				id: "65AB000100020007"
+				type: "advancement"
+			}]
+			title: "Harvest a mature witch crop × 1"
+			x: 2.00d
+			y: 2.00d
+		}
+		{
+			description: ["Harvest a mature witch crop 10 times on one character."]
+			icon: "minecraft:wheat"
+			id: "65AB000100010008"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/herb10"
+				criterion: ""
+				id: "65AB000100020008"
+				type: "advancement"
+			}]
+			title: "Harvest a mature witch crop × 10"
+			x: 4.00d
+			y: 2.00d
+		}
+		{
+			description: ["Harvest a mature witch crop 25 times on one character."]
+			icon: "minecraft:wheat"
+			id: "65AB000100010009"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/herb25"
+				criterion: ""
+				id: "65AB000100020009"
+				type: "advancement"
+			}]
+			title: "Harvest a mature witch crop × 25"
+			x: 6.00d
+			y: 2.00d
+		}
+		{
+			description: ["Harvest a mature witch crop 75 times on one character."]
+			icon: "minecraft:wheat"
+			id: "65AB00010001000A"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/herb75"
+				criterion: ""
+				id: "65AB00010002000A"
+				type: "advancement"
+			}]
+			title: "Harvest a mature witch crop × 75"
+			x: 8.00d
+			y: 2.00d
+		}
+		{
+			description: ["Use a Field Grimoire on your Greenhouse at the homestead."]
+			icon: "minecraft:wheat"
+			id: "65AB00010001000B"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/greenhouse"
+				criterion: ""
+				id: "65AB00010002000B"
+				type: "advancement"
+			}]
+			title: "Greenhouse"
+			x: 0.00d
+			y: 4.00d
+		}
+		{
+			description: ["Plant a greenhouse sample under Apothecary and collect it after three minutes."]
+			icon: "minecraft:wheat"
+			id: "65AB00010001000C"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/harvest"
+				criterion: ""
+				id: "65AB00010002000C"
+				type: "advancement"
+			}]
+			title: "A second harvest"
+			x: 2.00d
+			y: 4.00d
+		}
+	]
+	title: "Witchery • The Witch’s Garden"
+}

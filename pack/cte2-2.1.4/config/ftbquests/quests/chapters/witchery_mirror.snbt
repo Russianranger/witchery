@@ -1,0 +1,291 @@
+{
+	filename: "witchery_mirror"
+	group: "5F2CCE8075FCC994"
+	icon: "minecraft:amethyst_shard"
+	id: "65AB000C00000000"
+	order_index: 53
+	quest_links: [ ]
+	quests: [
+		{
+			description: ["Carry Blood Chart in your main inventory after opening the Field Grimoire."]
+			icon: "witchery:blood_chart"
+			id: "65AB000C00010001"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/carry_blood_chart"
+				criterion: ""
+				id: "65AB000C00020001"
+				type: "advancement"
+			}]
+			title: "Blood Chart"
+			x: 0.00d
+			y: 0.00d
+		}
+		{
+			description: ["Carry Ash Chart in your main inventory after opening the Field Grimoire."]
+			icon: "witchery:ash_chart"
+			id: "65AB000C00010002"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/carry_ash_chart"
+				criterion: ""
+				id: "65AB000C00020002"
+				type: "advancement"
+			}]
+			title: "Ash Chart"
+			x: 2.00d
+			y: 0.00d
+		}
+		{
+			description: ["Carry Veil Chart in your main inventory after opening the Field Grimoire."]
+			icon: "witchery:veil_chart"
+			id: "65AB000C00010003"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/carry_veil_chart"
+				criterion: ""
+				id: "65AB000C00020003"
+				type: "advancement"
+			}]
+			title: "Veil Chart"
+			x: 4.00d
+			y: 0.00d
+		}
+		{
+			description: ["Carry Prism Shard in your main inventory after opening the Field Grimoire."]
+			icon: "witchery:prism_shard"
+			id: "65AB000C00010004"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/carry_prism_shard"
+				criterion: ""
+				id: "65AB000C00020004"
+				type: "advancement"
+			}]
+			title: "Prism Shard"
+			x: 6.00d
+			y: 0.00d
+		}
+		{
+			description: ["Carry Glass Heart in your main inventory after opening the Field Grimoire."]
+			icon: "witchery:glass_heart"
+			id: "65AB000C00010005"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/carry_glass_heart"
+				criterion: ""
+				id: "65AB000C00020005"
+				type: "advancement"
+			}]
+			title: "Glass Heart"
+			x: 8.00d
+			y: 0.00d
+		}
+		{
+			description: ["Carry Blood Sigil in your main inventory after opening the Field Grimoire."]
+			icon: "witchery:blood_sigil"
+			id: "65AB000C00010006"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/carry_blood_sigil"
+				criterion: ""
+				id: "65AB000C00020006"
+				type: "advancement"
+			}]
+			title: "Blood Sigil"
+			x: 0.00d
+			y: 2.00d
+		}
+		{
+			description: ["Carry Ash Sigil in your main inventory after opening the Field Grimoire."]
+			icon: "witchery:ash_sigil"
+			id: "65AB000C00010007"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/carry_ash_sigil"
+				criterion: ""
+				id: "65AB000C00020007"
+				type: "advancement"
+			}]
+			title: "Ash Sigil"
+			x: 2.00d
+			y: 2.00d
+		}
+		{
+			description: ["Carry Veil Sigil in your main inventory after opening the Field Grimoire."]
+			icon: "witchery:veil_sigil"
+			id: "65AB000C00010008"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/carry_veil_sigil"
+				criterion: ""
+				id: "65AB000C00020008"
+				type: "advancement"
+			}]
+			title: "Veil Sigil"
+			x: 4.00d
+			y: 2.00d
+		}
+		{
+			description: ["Use a Field Grimoire on your Mirror Nexus at the homestead."]
+			icon: "minecraft:amethyst_shard"
+			id: "65AB000C00010009"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/mirror_nexus"
+				criterion: ""
+				id: "65AB000C00020009"
+				type: "advancement"
+			}]
+			title: "Mirror Nexus"
+			x: 6.00d
+			y: 2.00d
+		}
+		{
+			description: ["Spend a diamond and Lucid Thread at the Mirror Nexus."]
+			icon: "minecraft:amethyst_shard"
+			id: "65AB000C0001000A"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/chart"
+				criterion: ""
+				id: "65AB000C0002000A"
+				type: "advancement"
+			}]
+			title: "Plot a circuit"
+			x: 8.00d
+			y: 2.00d
+		}
+		{
+			description: ["Win a tier 1 Mirror trial in a cleared room."]
+			icon: "minecraft:amethyst_shard"
+			id: "65AB000C0001000B"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/mirror1"
+				criterion: ""
+				id: "65AB000C0002000B"
+				type: "advancement"
+			}]
+			title: "Mirror tier 1"
+			x: 0.00d
+			y: 4.00d
+		}
+		{
+			description: ["Defeat the chosen branch champion to advance your circuit."]
+			icon: "minecraft:amethyst_shard"
+			id: "65AB000C0001000C"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/depth1"
+				criterion: ""
+				id: "65AB000C0002000C"
+				type: "advancement"
+			}]
+			title: "Circuit stage 1"
+			x: 2.00d
+			y: 4.00d
+		}
+		{
+			description: ["Win a tier 2 Mirror trial in a cleared room."]
+			icon: "minecraft:amethyst_shard"
+			id: "65AB000C0001000D"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/mirror2"
+				criterion: ""
+				id: "65AB000C0002000D"
+				type: "advancement"
+			}]
+			title: "Mirror tier 2"
+			x: 4.00d
+			y: 4.00d
+		}
+		{
+			description: ["Defeat the chosen branch champion to advance your circuit."]
+			icon: "minecraft:amethyst_shard"
+			id: "65AB000C0001000E"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/depth2"
+				criterion: ""
+				id: "65AB000C0002000E"
+				type: "advancement"
+			}]
+			title: "Circuit stage 2"
+			x: 6.00d
+			y: 4.00d
+		}
+		{
+			description: ["Win a tier 3 Mirror trial in a cleared room."]
+			icon: "minecraft:amethyst_shard"
+			id: "65AB000C0001000F"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/mirror3"
+				criterion: ""
+				id: "65AB000C0002000F"
+				type: "advancement"
+			}]
+			title: "Mirror tier 3"
+			x: 8.00d
+			y: 4.00d
+		}
+		{
+			description: ["Defeat the chosen branch champion to advance your circuit."]
+			icon: "minecraft:amethyst_shard"
+			id: "65AB000C00010010"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/depth3"
+				criterion: ""
+				id: "65AB000C00020010"
+				type: "advancement"
+			}]
+			title: "Circuit stage 3"
+			x: 0.00d
+			y: 6.00d
+		}
+		{
+			description: ["Choose the Thorn gallery in a circuit and defeat its champion."]
+			icon: "minecraft:amethyst_shard"
+			id: "65AB000C00010011"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/room0"
+				criterion: ""
+				id: "65AB000C00020011"
+				type: "advancement"
+			}]
+			title: "Thorn gallery"
+			x: 2.00d
+			y: 6.00d
+		}
+		{
+			description: ["Choose the Drowned cloister in a circuit and defeat its champion."]
+			icon: "minecraft:amethyst_shard"
+			id: "65AB000C00010012"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/room1"
+				criterion: ""
+				id: "65AB000C00020012"
+				type: "advancement"
+			}]
+			title: "Drowned cloister"
+			x: 4.00d
+			y: 6.00d
+		}
+		{
+			description: ["Choose the Hall of cinders in a circuit and defeat its champion."]
+			icon: "minecraft:amethyst_shard"
+			id: "65AB000C00010013"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/room2"
+				criterion: ""
+				id: "65AB000C00020013"
+				type: "advancement"
+			}]
+			title: "Hall of cinders"
+			x: 6.00d
+			y: 6.00d
+		}
+		{
+			description: ["Choose the Frozen reliquary in a circuit and defeat its champion."]
+			icon: "minecraft:amethyst_shard"
+			id: "65AB000C00010014"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/room3"
+				criterion: ""
+				id: "65AB000C00020014"
+				type: "advancement"
+			}]
+			title: "Frozen reliquary"
+			x: 8.00d
+			y: 6.00d
+		}
+	]
+	title: "Witchery • Beyond the Looking Glass"
+}

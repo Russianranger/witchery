@@ -126,6 +126,10 @@ public final class MirrorChart extends Item {
     }
 
     static boolean deploy(Chronicle book, BlockPos room, int tier, int mask) {
+        return deploy(book, room, tier, mask, -1);
+    }
+
+    static boolean deploy(Chronicle book, BlockPos room, int tier, int mask, int theme) {
         var level = book.player.serverLevel();
         if (!level.areEntitiesLoaded(net.minecraft.world.level.ChunkPos.asLong(room))) return false;
         var bounds = Reflection.roomBounds(room);
@@ -136,6 +140,8 @@ public final class MirrorChart extends Item {
         boss.moveTo(room.getX() + 4.5, room.getY() - 1.9, room.getZ() + 0.5, 90, 0);
         if (!level.noCollision(boss) || !level.getEntitiesOfClass(LivingEntity.class, boss.getBoundingBox()).isEmpty()) return false;
         boss.trial(book, room, tier, mask);
+        boss.theme = theme;
+        Beyond.prepare(book, boss, theme);
         return level.addFreshEntity(boss);
     }
 }

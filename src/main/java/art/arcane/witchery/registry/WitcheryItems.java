@@ -162,6 +162,12 @@ import java.util.Map;
 public final class WitcheryItems {
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, Witchery.MODID);
     public static final Map<Faction, RegistryObject<Item>> FOCI = new java.util.EnumMap<>(Faction.class);
+    public static final Map<String, RegistryObject<Item>> ESTATE = new LinkedHashMap<>();
+    static {
+        WitcheryBlocks.ESTATE.forEach((id, block) -> ESTATE.put(id,
+                ITEMS.register(id, () -> new BlockItem(block.get(), new Item.Properties()))));
+    }
+
     public static final Map<String, RegistryObject<Item>> REGALIA = new LinkedHashMap<>();
     public static final Map<Faction, RegistryObject<Item>> SIGILS = new java.util.EnumMap<>(Faction.class);
     static {
@@ -336,6 +342,7 @@ public final class WitcheryItems {
         combined.addAll(List.of(SOUL_RELIQUARY, GRAVEWATCH, LUCID_THREAD, BARK_GRAFT, PRISM_SHARD,
                 BLOOD_CHART, ASH_CHART, VEIL_CHART, GLASS_HEART));
         combined.addAll(WORKSHOP.values());
+        combined.addAll(ESTATE.values());
         combined.addAll(SIGILS.values());
         combined.addAll(REGALIA.values());
         combined.addAll(FOCI.values());

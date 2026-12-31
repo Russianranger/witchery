@@ -29,6 +29,31 @@ import java.util.UUID;
 @PrefixGameTestTemplate(false)
 public final class PackInteropTests {
     @GameTest(template = "qa_coven_arena")
+    public static void fieldNotesMatchEveryQuest(GameTestHelper test) {
+        var file = ServerQuestFile.INSTANCE;
+        int[] sizes = {12, 15, 15, 12, 15, 18, 12, 15, 15, 20, 15, 20, 15};
+        var goals = FieldNotes.GOALS.values().iterator();
+        for (int i = 0; i < sizes.length; ++i) {
+            long id = 0x65AB000000000000L + ((long) (i + 1) << 32);
+            var chapter = file.getChapter(id);
+            test.assertTrue(chapter != null && chapter.getQuests().size() == sizes[i], "Missing journal " + (i + 1));
+            for (int step = 1; step <= sizes[i]; ++step) {
+                var goal = goals.next();
+                var quest = file.getQuest(id + 0x10000L + step);
+                test.assertTrue(quest != null && quest.getQuestChapter() == chapter && quest.getTasks().size() == 1
+                        && quest.getTasksAsList().get(0) instanceof AdvancementTask, "Missing field note " + goal.key());
+                var tag = new CompoundTag();
+                quest.getTasksAsList().get(0).writeData(tag);
+                var path = "witchery:chronicle/ledger/" + goal.key().toLowerCase(Locale.ROOT);
+                test.assertTrue(path.equals(tag.getString("advancement")) && test.getLevel().getServer()
+                        .getAdvancements().getAdvancement(ResourceLocation.parse(path)) != null, "Bad FTB link " + goal.key());
+            }
+        }
+        test.assertTrue(!goals.hasNext(), "No orphan notes");
+        test.succeed();
+    }
+
+    @GameTest(template = "qa_coven_arena")
     public static void sleepingBellLoadsAsEightLinkedQuests(GameTestHelper test) {
         var file = ServerQuestFile.INSTANCE;
         test.assertTrue(file != null, "FTB Quests did not initialize");

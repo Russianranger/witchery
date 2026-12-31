@@ -1,0 +1,221 @@
+{
+	filename: "witchery_legends"
+	group: "5F2CCE8075FCC994"
+	icon: "minecraft:nether_star"
+	id: "65AB000D00000000"
+	order_index: 54
+	quest_links: [ ]
+	quests: [
+		{
+			description: ["Defeat the champion of the Broken chapel in a Mirror circuit."]
+			icon: "minecraft:nether_star"
+			id: "65AB000D00010001"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/room4"
+				criterion: ""
+				id: "65AB000D00020001"
+				type: "advancement"
+			}]
+			title: "Broken chapel"
+			x: 0.00d
+			y: 0.00d
+		}
+		{
+			description: ["Resolve a lunar challenge 3 times on one character."]
+			icon: "minecraft:nether_star"
+			id: "65AB000D00010002"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/night3"
+				criterion: ""
+				id: "65AB000D00020002"
+				type: "advancement"
+			}]
+			title: "Resolve a lunar challenge × 3"
+			x: 2.00d
+			y: 0.00d
+		}
+		{
+			description: ["Resolve a lunar challenge 6 times on one character."]
+			icon: "minecraft:nether_star"
+			id: "65AB000D00010003"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/night6"
+				criterion: ""
+				id: "65AB000D00020003"
+				type: "advancement"
+			}]
+			title: "Resolve a lunar challenge × 6"
+			x: 4.00d
+			y: 0.00d
+		}
+		{
+			description: ["Resolve a lunar challenge 12 times on one character."]
+			icon: "minecraft:nether_star"
+			id: "65AB000D00010004"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/night12"
+				criterion: ""
+				id: "65AB000D00020004"
+				type: "advancement"
+			}]
+			title: "Resolve a lunar challenge × 12"
+			x: 6.00d
+			y: 0.00d
+		}
+		{
+			description: ["Complete any optional World event."]
+			icon: "minecraft:nether_star"
+			id: "65AB000D00010005"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/omen"
+				criterion: ""
+				id: "65AB000D00020005"
+				type: "advancement"
+			}]
+			title: "An ill omen"
+			x: 8.00d
+			y: 0.00d
+		}
+		{
+			description: ["Defeat the Eclipse champion during its World event."]
+			icon: "minecraft:nether_star"
+			id: "65AB000D00010006"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/wineclipse"
+				criterion: ""
+				id: "65AB000D00020006"
+				type: "advancement"
+			}]
+			title: "Total eclipse"
+			x: 0.00d
+			y: 2.00d
+		}
+		{
+			description: ["Exchange goods with one of the seven factions."]
+			icon: "minecraft:nether_star"
+			id: "65AB000D00010007"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/envoy"
+				criterion: ""
+				id: "65AB000D00020007"
+				type: "advancement"
+			}]
+			title: "An ambassador"
+			x: 2.00d
+			y: 2.00d
+		}
+		{
+			description: ["Prepare a hex with a blank poppet after one completed rite."]
+			icon: "minecraft:nether_star"
+			id: "65AB000D00010008"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/poppet"
+				criterion: ""
+				id: "65AB000D00020008"
+				type: "advancement"
+			}]
+			title: "A dozen stitches"
+			x: 4.00d
+			y: 2.00d
+		}
+		{
+			description: ["Trigger your offensive hex on a monster."]
+			icon: "minecraft:nether_star"
+			id: "65AB000D00010009"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/hex"
+				criterion: ""
+				id: "65AB000D00020009"
+				type: "advancement"
+			}]
+			title: "A thread pulled tight"
+			x: 6.00d
+			y: 2.00d
+		}
+		{
+			description: ["Fit a living lining to chest armour at the Soul Forge."]
+			icon: "minecraft:nether_star"
+			id: "65AB000D0001000A"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/lining"
+				criterion: ""
+				id: "65AB000D0002000A"
+				type: "advancement"
+			}]
+			title: "Living armour"
+			x: 8.00d
+			y: 2.00d
+		}
+		{
+			description: ["Recharge a lining to full and cultivate its next tier."]
+			icon: "minecraft:nether_star"
+			id: "65AB000D0001000B"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/grow"
+				criterion: ""
+				id: "65AB000D0002000B"
+				type: "advancement"
+			}]
+			title: "A second skin"
+			x: 0.00d
+			y: 4.00d
+		}
+		{
+			description: ["Call this legendary champion at the Mirror Nexus and win before dawn."]
+			icon: "minecraft:nether_star"
+			id: "65AB000D0001000C"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/legend1"
+				criterion: ""
+				id: "65AB000D0002000C"
+				type: "advancement"
+			}]
+			title: "Crimson Chancellor"
+			x: 2.00d
+			y: 4.00d
+		}
+		{
+			description: ["Call this legendary champion at the Mirror Nexus and win before dawn."]
+			icon: "minecraft:nether_star"
+			id: "65AB000D0001000D"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/legend2"
+				criterion: ""
+				id: "65AB000D0002000D"
+				type: "advancement"
+			}]
+			title: "Ashen Judge"
+			x: 4.00d
+			y: 4.00d
+		}
+		{
+			description: ["Call this legendary champion at the Mirror Nexus and win before dawn."]
+			icon: "minecraft:nether_star"
+			id: "65AB000D0001000E"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/legend3"
+				criterion: ""
+				id: "65AB000D0002000E"
+				type: "advancement"
+			}]
+			title: "Last Sister"
+			x: 6.00d
+			y: 4.00d
+		}
+		{
+			description: ["Invoke the Crown after overcoming all three champions."]
+			icon: "minecraft:nether_star"
+			id: "65AB000D0001000F"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/crown"
+				criterion: ""
+				id: "65AB000D0002000F"
+				type: "advancement"
+			}]
+			title: "Crown of the Three"
+			x: 8.00d
+			y: 4.00d
+		}
+	]
+	title: "Witchery • The Witches’ Endgame"
+}

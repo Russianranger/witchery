@@ -84,6 +84,38 @@ public final class PathGuide {
                 "Balm cuts the food cost of Episkey and stops its nausea. Alembic reduces the cost of valid urn spells to a minimum of four."));
         pages.add(page("Finish the wand", "Tracker outlines enemies. Rime slows them. Both need direct hits on ordinary hostile mobs. Lodestone adds four blocks to Accio’s pickup radius. Warden doubles Protego and Flagrate reach.",
                 "Try Compass, Stillwater and Lodestone on salvage trips. Swift, Comet and Rime suit pursuits."));
+        pages.add(page("The field ledger", "Open your Field Grimoire and press Ledger. Search a section or scroll to turn pages. Hover over an entry for its requirements.",
+                "Field notes records 199 goals. Use plain ingredients in your main inventory. Press Book to return to the grimoire."));
+        pages.add(page("A place to gather", "Lay three smooth stone across the bottom row. Place a campfire between two amethyst shards and a brick above it.",
+                "Use the grimoire on this Hearth. Link other stations the same way within 16 blocks. A redstone signal pauses work."));
+        pages.add(page("A witch’s duties", "Bind a familiar, fulfil a witch’s request and choose a duty in Coven. A Warden needs only a linked Hearth.",
+                "Supply bread through Homestead. Put an altar in range. Each witch needs one provision and up to 50 altar power each minute. Stay within 32 blocks."));
+        pages.add(page("Council of six", "Promote the circle after 2, 6, 12, 24 and 40 paid shifts. Add recruits as your household grows. Choose a doctrine at rank 3.",
+                "For a larger garden take Nature. Shadow saves power, Moon favours expeditions and Flame gives haste. Two gold ingots change the choice."));
+        pages.add(page("The Witching Post", "Leash an adult hobgoblin near your linked Post. Collect your own orders in Homestead. Ask workers to sort supplies, gather, tend the altar, build or repair.",
+                "An experienced smith can process koboldite. Check each entry for its required station and materials."));
+        pages.add(page("Moonlit research", "Complete a rite. Bring a book to your Arcane Library. In Ritual study learn a seal. At night a linked Observatory lets you study the current phase early.",
+                "Spend redstone to prepare one seal. Finish a rite within 32 blocks to invoke it. Failed rituals leave the seal intact."));
+        pages.add(page("The second thread", "Prepare one offensive hex with a blank poppet. It works on regular hostile mobs for twelve hits.",
+                "Sew a protective charm separately. For a species trace arm a vial and strike a monster with a glass bottle in your inventory."));
+        pages.add(page("Shared burdens", "At eight trust teach a companion one of two specialties. Give orders through Familiar or its wheel. The Spirit Well charges a collar to heal a wounded pet.",
+                "At twelve trust a Nether Star buys one soul anchor. Use the familiar calling rite after a rescue."));
+        pages.add(page("The travelling host", "A Necromancer can pack up to six eligible troops with empty reliquaries, then deploy them on clear, level ground.",
+                "A diamond and blank seal at a Binding Chamber replace a lost key. The old one stops working. The Mortal Coil keeps ticking."));
+        pages.add(page("Officers of bone", "Choose a formation. At a Soul Forge the nearest bound undead can learn a role. Each costs command and iron.",
+                "Veterans with six kills can wear bone plate. At sixteen kills two diamonds buy one emergency reconstruction."));
+        pages.add(page("A living mantle", "Wear chest armour at a Soul Forge. Choose one of nine linings. Stand still to charge Living Bark. Other linings answer different deeds.",
+                "Fill the shield and feed it amethyst to cultivate a stronger layer. Changing the lining loses that growth."));
+        pages.add(page("Blood and oath", "Vampires and werewolves choose a calling at rank 3. Hunt in wolf form to build rage. Vampires spend blood to invoke their gift.",
+                "Demonologists sign at a Binding Chamber. A boon incurs debt. Pay by offering or negotiation. After three payments renegotiate your terms."));
+        pages.add(page("Following an omen", "Enable Nights. Pick up an optional World event in the Overworld. Visit its marked site before completing it for a bonus. Look ahead at the Observatory.",
+                "Earn standing with seven factions. Exchange goods at five standing and pay less at twenty-five."));
+        pages.add(page("Through the glass", "Pick a guide at the Spirit Well before sleeping. Fulfil its goal and wake safely for bonus thread. Try an endurance trial in Torment.",
+                "At a Mirror Nexus spend a diamond and Lucid Thread to plot a circuit. Choose each fight inside a cleared room. Stand in the gold ring to break its seal."));
+        pages.add(page("The last council", "Complete a three-stage circuit, seal eight chapters and raise the coven to rank six. Enable patrols.",
+                "Bring a Prism Shard to the Nexus on three different nights. Defeat the Chancellor, Judge and Sister to earn the Crown of the Three."));
+        pages.add(page("Flight and glyphs", "Mount your broom. Open Flight and glyphs to choose a passenger seat or cargo. Recall an empty broom at a linked landing pad.",
+                "Learn a bolt by casting it. Inscribe a slot, then hold your wand still for six ticks and release. For paired signs hold twenty ticks."));
     }
 
     private static Page branch(Branch branch) {

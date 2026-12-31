@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "book": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "witchery:field_grimoire"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "witchery:greenhouse",
+      "witchery:arcane_library",
+      "witchery:covenant_hearth",
+      "witchery:enchanted_granary",
+      "witchery:grand_altar",
+      "witchery:observatory",
+      "witchery:spirit_well",
+      "witchery:binding_chamber",
+      "witchery:broom_landing_pad",
+      "witchery:witching_post",
+      "witchery:soul_forge",
+      "witchery:mirror_nexus"
+    ]
+  }
+}

@@ -1,0 +1,179 @@
+{
+	filename: "witchery_clans"
+	group: "5F2CCE8075FCC994"
+	icon: "minecraft:copper_ingot"
+	id: "65AB000700000000"
+	order_index: 48
+	quest_links: [ ]
+	quests: [
+		{
+			description: ["Carry Smith Bundle in your main inventory after opening the Field Grimoire."]
+			icon: "witchery:smith_bundle"
+			id: "65AB000700010001"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/carry_smith_bundle"
+				criterion: ""
+				id: "65AB000700020001"
+				type: "advancement"
+			}]
+			title: "Smith Bundle"
+			x: 0.00d
+			y: 0.00d
+		}
+		{
+			description: ["Carry Forester Bundle in your main inventory after opening the Field Grimoire."]
+			icon: "witchery:forester_bundle"
+			id: "65AB000700010002"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/carry_forester_bundle"
+				criterion: ""
+				id: "65AB000700020002"
+				type: "advancement"
+			}]
+			title: "Forester Bundle"
+			x: 2.00d
+			y: 0.00d
+		}
+		{
+			description: ["Carry Glass Bundle in your main inventory after opening the Field Grimoire."]
+			icon: "witchery:glass_bundle"
+			id: "65AB000700010003"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/carry_glass_bundle"
+				criterion: ""
+				id: "65AB000700020003"
+				type: "advancement"
+			}]
+			title: "Glass Bundle"
+			x: 4.00d
+			y: 0.00d
+		}
+		{
+			description: ["Carry Weaver Bundle in your main inventory after opening the Field Grimoire."]
+			icon: "witchery:weaver_bundle"
+			id: "65AB000700010004"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/carry_weaver_bundle"
+				criterion: ""
+				id: "65AB000700020004"
+				type: "advancement"
+			}]
+			title: "Weaver Bundle"
+			x: 6.00d
+			y: 0.00d
+		}
+		{
+			description: ["Carry Goblin Rivet in your main inventory after opening the Field Grimoire."]
+			icon: "witchery:goblin_rivet"
+			id: "65AB000700010005"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/carry_goblin_rivet"
+				criterion: ""
+				id: "65AB000700020005"
+				type: "advancement"
+			}]
+			title: "Goblin Rivet"
+			x: 8.00d
+			y: 0.00d
+		}
+		{
+			description: ["Carry Amber Resin in your main inventory after opening the Field Grimoire."]
+			icon: "witchery:amber_resin"
+			id: "65AB000700010006"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/carry_amber_resin"
+				criterion: ""
+				id: "65AB000700020006"
+				type: "advancement"
+			}]
+			title: "Amber Resin"
+			x: 0.00d
+			y: 2.00d
+		}
+		{
+			description: ["Carry Moon Glass in your main inventory after opening the Field Grimoire."]
+			icon: "witchery:moon_glass"
+			id: "65AB000700010007"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/carry_moon_glass"
+				criterion: ""
+				id: "65AB000700020007"
+				type: "advancement"
+			}]
+			title: "Moon Glass"
+			x: 2.00d
+			y: 2.00d
+		}
+		{
+			description: ["Carry Thorn Silk in your main inventory after opening the Field Grimoire."]
+			icon: "witchery:thorn_silk"
+			id: "65AB000700010008"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/carry_thorn_silk"
+				criterion: ""
+				id: "65AB000700020008"
+				type: "advancement"
+			}]
+			title: "Thorn Silk"
+			x: 4.00d
+			y: 2.00d
+		}
+		{
+			description: ["Carry Koboldite Dust in your main inventory after opening the Field Grimoire."]
+			icon: "witchery:koboldite_dust"
+			id: "65AB000700010009"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/carry_koboldite_dust"
+				criterion: ""
+				id: "65AB000700020009"
+				type: "advancement"
+			}]
+			title: "Koboldite Dust"
+			x: 6.00d
+			y: 2.00d
+		}
+		{
+			description: ["Use a Field Grimoire on your Witching Post at the homestead."]
+			icon: "minecraft:copper_ingot"
+			id: "65AB00070001000A"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/witching_post"
+				criterion: ""
+				id: "65AB00070002000A"
+				type: "advancement"
+			}]
+			title: "Witching Post"
+			x: 8.00d
+			y: 2.00d
+		}
+		{
+			description: ["Use the Witching Post to collect completed work nearby."]
+			icon: "minecraft:copper_ingot"
+			id: "65AB00070001000B"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/foreman"
+				criterion: ""
+				id: "65AB00070002000B"
+				type: "advancement"
+			}]
+			title: "The foreman"
+			x: 0.00d
+			y: 4.00d
+		}
+		{
+			description: ["Collect five batches through your foreman."]
+			icon: "minecraft:copper_ingot"
+			id: "65AB00070001000C"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/friendclans"
+				criterion: ""
+				id: "65AB00070002000C"
+				type: "advancement"
+			}]
+			title: "Clan friend"
+			x: 2.00d
+			y: 4.00d
+		}
+	]
+	title: "Witchery • The Hobgoblin Clans"
+}

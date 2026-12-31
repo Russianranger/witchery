@@ -53,6 +53,7 @@ public final class Commission {
     private int pending, remaining, ready, produced;
 
     public boolean busy() { return pending > 0; }
+    public boolean idle() { return trade == null && customer == null && pending == 0 && ready == 0; }
     public int experience(Trade role) { return practice.getOrDefault(role, 0); }
     private int duration() { return experience(trade) >= 12 ? 200 : experience(trade) >= 4 ? 300 : 400; }
 
@@ -127,6 +128,14 @@ public final class Commission {
         ready = produced = 0;
         output.accept(goods);
         output.accept(extra);
+    }
+
+    public int collect(Player player) {
+        if (ready == 0 || !player.getUUID().equals(customer) || trade == null) return 0;
+        int batches = ready;
+        deliver(player.getInventory()::placeItemBackInInventory);
+        if (!busy()) clear();
+        return batches;
     }
 
     public void release(Consumer<ItemStack> output) {

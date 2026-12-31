@@ -1,0 +1,221 @@
+{
+	filename: "witchery_circles"
+	group: "5F2CCE8075FCC994"
+	icon: "minecraft:redstone"
+	id: "65AB000300000000"
+	order_index: 44
+	quest_links: [ ]
+	quests: [
+		{
+			description: ["Carry Book Circle Magic in your main inventory after opening the Field Grimoire."]
+			icon: "witchery:book_circle_magic"
+			id: "65AB000300010001"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/carry_book_circle_magic"
+				criterion: ""
+				id: "65AB000300020001"
+				type: "advancement"
+			}]
+			title: "Book Circle Magic"
+			x: 0.00d
+			y: 0.00d
+		}
+		{
+			description: ["Carry Altar in your main inventory after opening the Field Grimoire."]
+			icon: "witchery:altar"
+			id: "65AB000300010002"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/carry_altar"
+				criterion: ""
+				id: "65AB000300020002"
+				type: "advancement"
+			}]
+			title: "Altar"
+			x: 2.00d
+			y: 0.00d
+		}
+		{
+			description: ["Complete a circle rite 1 times on one character."]
+			icon: "minecraft:redstone"
+			id: "65AB000300010003"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/rite1"
+				criterion: ""
+				id: "65AB000300020003"
+				type: "advancement"
+			}]
+			title: "Complete a circle rite × 1"
+			x: 4.00d
+			y: 0.00d
+		}
+		{
+			description: ["Complete a circle rite 5 times on one character."]
+			icon: "minecraft:redstone"
+			id: "65AB000300010004"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/rite5"
+				criterion: ""
+				id: "65AB000300020004"
+				type: "advancement"
+			}]
+			title: "Complete a circle rite × 5"
+			x: 6.00d
+			y: 0.00d
+		}
+		{
+			description: ["Complete a circle rite 12 times on one character."]
+			icon: "minecraft:redstone"
+			id: "65AB000300010005"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/rite12"
+				criterion: ""
+				id: "65AB000300020005"
+				type: "advancement"
+			}]
+			title: "Complete a circle rite × 12"
+			x: 8.00d
+			y: 0.00d
+		}
+		{
+			description: ["Use a Field Grimoire on your Arcane Library at the homestead."]
+			icon: "minecraft:redstone"
+			id: "65AB000300010006"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/arcane_library"
+				criterion: ""
+				id: "65AB000300020006"
+				type: "advancement"
+			}]
+			title: "Arcane Library"
+			x: 0.00d
+			y: 2.00d
+		}
+		{
+			description: ["Bring a book to the Arcane Library. Study this seal in Ritual study."]
+			icon: "minecraft:redstone"
+			id: "65AB000300010007"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/studyamplification"
+				criterion: ""
+				id: "65AB000300020007"
+				type: "advancement"
+			}]
+			title: "Study Amplification"
+			x: 2.00d
+			y: 2.00d
+		}
+		{
+			description: ["Bring a book to the Arcane Library. Study this seal in Ritual study."]
+			icon: "minecraft:redstone"
+			id: "65AB000300010008"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/studyexpansion"
+				criterion: ""
+				id: "65AB000300020008"
+				type: "advancement"
+			}]
+			title: "Study Expansion"
+			x: 4.00d
+			y: 2.00d
+		}
+		{
+			description: ["Bring a book to the Arcane Library. Study this seal in Ritual study."]
+			icon: "minecraft:redstone"
+			id: "65AB000300010009"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/studypersistence"
+				criterion: ""
+				id: "65AB000300020009"
+				type: "advancement"
+			}]
+			title: "Study Persistence"
+			x: 6.00d
+			y: 2.00d
+		}
+		{
+			description: ["Bring a book to the Arcane Library. Study this seal in Ritual study."]
+			icon: "minecraft:redstone"
+			id: "65AB00030001000A"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/studyconservation"
+				criterion: ""
+				id: "65AB00030002000A"
+				type: "advancement"
+			}]
+			title: "Study Conservation"
+			x: 8.00d
+			y: 2.00d
+		}
+		{
+			description: ["Bring a book to the Arcane Library. Study this seal in Ritual study."]
+			icon: "minecraft:redstone"
+			id: "65AB00030001000B"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/studyconcealment"
+				criterion: ""
+				id: "65AB00030002000B"
+				type: "advancement"
+			}]
+			title: "Study Concealment"
+			x: 0.00d
+			y: 4.00d
+		}
+		{
+			description: ["Bring a book to the Arcane Library. Study this seal in Ritual study."]
+			icon: "minecraft:redstone"
+			id: "65AB00030001000C"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/studysacrifice"
+				criterion: ""
+				id: "65AB00030002000C"
+				type: "advancement"
+			}]
+			title: "Study Sacrifice"
+			x: 2.00d
+			y: 4.00d
+		}
+		{
+			description: ["Bring a book to the Arcane Library. Study this seal in Ritual study."]
+			icon: "minecraft:redstone"
+			id: "65AB00030001000D"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/studybinding"
+				criterion: ""
+				id: "65AB00030002000D"
+				type: "advancement"
+			}]
+			title: "Study Binding"
+			x: 4.00d
+			y: 4.00d
+		}
+		{
+			description: ["Bring a book to the Arcane Library. Study this seal in Ritual study."]
+			icon: "minecraft:redstone"
+			id: "65AB00030001000E"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/studyecho"
+				criterion: ""
+				id: "65AB00030002000E"
+				type: "advancement"
+			}]
+			title: "Study Echo"
+			x: 6.00d
+			y: 4.00d
+		}
+		{
+			description: ["Prepare a learned seal using redstone, then complete a rite nearby."]
+			icon: "minecraft:redstone"
+			id: "65AB00030001000F"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/modifier"
+				criterion: ""
+				id: "65AB00030002000F"
+				type: "advancement"
+			}]
+			title: "A rite with a twist"
+			x: 8.00d
+			y: 4.00d
+		}
+	]
+	title: "Witchery • Circle Magic"
+}

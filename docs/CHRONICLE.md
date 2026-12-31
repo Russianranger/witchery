@@ -1,10 +1,12 @@
 # The Field Grimoire
 
-*Witchery Chronicle · Forge 1.20.1 · 1.0.9-chronicle.7 · Craft to Exile 2 v2.1.4*
+*Witchery Chronicle · Forge 1.20.1 · 1.1.0-chronicle.8 · Craft to Exile 2 v2.1.4*
 
 [Open the 13-page illustrated guide](Witchery-Seven-Paths-Guide.pdf) for the seven talent trees, summoning diagrams, contracts, potion examples and Mystic Branch gesture.
 
 A witch can spend the day gathering mandrake with a toad, follow the dead after sunset, then prepare a protective circle before dawn. The Field Grimoire records that work. The campaign can be finished as a mortal. Vampire and werewolf studies use Witchery’s existing transformations.
+
+**Chronicle 8** adds the [field ledger](LEDGER.md) and [flight, fieldwork and spirit paths](SKYCRAFT.md). Open **Field Grimoire → Ledger** to run a coven, link a homestead, prepare rites, train companions, command the dead and investigate supernatural events. Pages 52–67 of The Seven Paths introduce the new systems. In **Field notes**, search for **Reward** to claim a prize for each completed chapter.
 
 **Chronicle 7** adds [modular brooms, Mystic Branch fittings and Hobgoblin work orders](WORKSHOP.md). See pages 42–51 of The Seven Paths for workshop recipes and controls.
 
@@ -17,7 +19,7 @@ You can craft both books in your inventory. Start with **one book, one ink sac a
 | Fourth ingredient | Result | Use |
 | --- | --- | --- |
 | Wheat seeds | **Field Grimoire** | Start tracking deeds, check progress, cast gifts and choose talents. |
-| Amethyst shard | **Witchcraft: The Seven Paths** | Read the 51-page guide. Use its contents and saved bookmark to find a path or compare techniques. |
+| Amethyst shard | **Witchcraft: The Seven Paths** | Read the 67-page guide. Use its contents and saved bookmark to find a path or compare techniques. |
 | Empty | Book and Quill | Write your own notes. |
 
 Older grimoires still work. The seed separates the grimoire recipe from Book and Quill.
@@ -230,10 +232,10 @@ Use a **copy** of a 2.1.4 instance and back up the world first. Install the same
 
 1. For a local build, follow the [handoff](../HANDOFF.md). The optional pack files are under [pack/cte2-2.1.4/config](../pack/cte2-2.1.4/config).
 2. With the game and server stopped, merge that folder into the instance’s existing `config` directory. Alternatively, extract the configuration ZIP at the instance root. Apply to the server and clients. Preserve existing files. Check any prior files with the same names before replacing them.
-3. Start a disposable world. Press **U** (the pack default for FTB Quests) and open **Development**. Look for both **Witchery • The Sleeping Bell** and **Witchery • The Seven Paths**. If you changed keys, search Controls for FTB Quests. Open the grimoire and confirm the RPG slot and level. If the screen shows Standalone, check the server settings and the installed mods before starting a campaign.
+3. Start a disposable world. Press **U** (the pack default for FTB Quests) and open **Development**. Look for **Witchery • The Sleeping Bell**, **Witchery • The Seven Paths** and the 13 field chapters. If you changed keys, search Controls for FTB Quests. Open the grimoire and confirm the RPG slot and level. If the screen shows Standalone, check the server settings and the installed mods before starting a campaign.
 4. For a basic test, finish the garden chapter. Confirm the first Sleeping Bell quest reflects the seal. Reach 15 harvests under Hedge Witch and make a rank-3 selection in Talents. Check the first Hedge Witch quest in The Seven Paths. Change RPG slots and open the book again. Its counters and active path should be independent. Return to the first slot and confirm the seal is intact.
 
-The two optional chapters track eight Journey seals and 28 talent choices. Each of the seven studies has an independent row. You can finish The Sleeping Bell without becoming a vampire or werewolf. Installing just the JAR gives you both books and all talents. The quest chapters require the configuration files.
+The 15 optional chapters track eight Journey seals, 28 talent choices and 199 field notes. FTB uses vanilla advancement history. The Ledger tracks notes and rewards separately for each RPG character. Each of the seven studies has an independent row. You can finish The Sleeping Bell without becoming a vampire or werewolf. Installing just the JAR gives you both books and all talents. The quest chapters require the configuration files.
 
 The overlay gives the Arthana Better Combat’s dagger moveset, and supplies the following Mine and Slash scaling suggestions. These are tuning values for testing. They do not gate entry to any dimension or guarantee an item’s RPG damage classification.
 
@@ -267,4 +269,4 @@ Search within a tab by setting name or key. Hover for details. Click a setting�
 
 The `[chronicle]` group in the world’s `serverconfig/witchery-server.toml` has four switches, all enabled by default. `enabled` governs the progression system, `nightEvents` controls the watch and its alternate objectives, `worldEncounters` allows personal opt-in patrols and boss summons, and `exileCharacters` controls the RPG profile lookup. Disabling the RPG switch selects separate standalone progress. Switching it back restores access to the slot profiles.
 
-For a quick rollback, disable progression and restart the server. The mod and its registered items stay installed. To remove only the optional overlay, stop the instance, remove both `witchery_chronicle.snbt` and `witchery_paths.snbt` from `config/ftbquests/quests/chapters` and the `config/openloader/data/witchery_chronicle` folder, then restart. To roll back the mod itself, restore the backed-up instance and world together.
+For a quick rollback, disable progression and restart the server. The mod and its registered items stay installed. To remove only the optional overlay, stop the instance, remove the 15 Witchery files listed in the installation ZIP from `config/ftbquests/quests/chapters` and the `config/openloader/data/witchery_chronicle` folder, then restart. To roll back the mod itself, restore the backed-up instance and world together.

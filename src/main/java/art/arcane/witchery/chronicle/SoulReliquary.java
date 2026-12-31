@@ -90,6 +90,8 @@ public final class SoulReliquary extends Item {
         claim.putString("Name", mob.getName().getString());
         claim.putString("Keeper", player.getGameProfile().getName());
         mob.discard();
+        var book = Chronicle.get(player, false);
+        if (book != null && character.key().equals(book.character.key())) FieldNotes.mark(book, "seal");
         tell(player, "Sealed " + claim.getString("Name") + ". Use on solid ground to release.");
         return true;
     }
@@ -164,6 +166,73 @@ public final class SoulReliquary extends Item {
 
     private static void tell(ServerPlayer player, String text) {
         player.displayClientMessage(Component.literal(text), true);
+    }
+
+    static boolean own(Chronicle book, CompoundTag record) {
+        return record.hasUUID("Owner") && record.getUUID("Owner").equals(book.player.getUUID())
+                && book.character.key().equals(record.getString("Slot"));
+    }
+
+    static boolean recover(Chronicle book, String key, ItemStack blank) {
+        var vault = Vault.get(book.player);
+        var record = vault.records.getCompound(key);
+        if (!allowed(book.player) || !own(book, record) || !(blank.getItem() instanceof SoulReliquary)
+                || blank.getCount() != 1 || blank.getTagElement(KEY) != null) return false;
+        // Rotate the claim instead of making another copy. Preserve the original Coil deadline.
+        UUID next = UUID.randomUUID();
+        vault.records.remove(key);
+        vault.records.put(next.toString(), record);
+        vault.setDirty();
+        var tag = blank.getOrCreateTagElement(KEY);
+        tag.putUUID("Key", next);
+        tag.putString("Name", record.getCompound("Entity").getString("id"));
+        tag.putString("Keeper", book.player.getGameProfile().getName());
+        return true;
+    }
+
+    static void ledger(Ledger l) {
+        var b = l.b;
+        var p = l.p;
+        if (!allowed(p)) { l.note("Sealed", "Leave the Dream first."); return; }
+        var seals = p.getInventory().items.stream().filter(s -> s.getItem() instanceof SoulReliquary && s.getCount() == 1).toList();
+        var blanks = seals.stream().filter(s -> s.getTagElement(KEY) == null).toList();
+        var vault = Vault.get(p);
+        var full = seals.stream().filter(s -> {
+            var claim = s.getTagElement(KEY);
+            return claim != null && claim.hasUUID("Key") && own(b, vault.records.getCompound(claim.getUUID("Key").toString()));
+        }).toList();
+        l.row("Pack host • " + blanks.size() + " free", "Seal up to six eligible undead within 8 blocks", "pack", !blanks.isEmpty(), () -> {
+            int count = 0;
+            for (var mob : Retinue.squad(b)) {
+                if (count >= Math.min(6, blanks.size())) break;
+                if (eligible(p, mob) && mob.distanceToSqr(p) <= 64 && seal(p, blanks.get(count), mob, b.character)) count++;
+            }
+            if (count > 0) l.mark("pack");
+            l.result = "Sealed " + count;
+        });
+        l.row("Deploy host • " + full.size() + " ready", "Up to six seals • clear a ring of radius 3 on level ground",
+                "deploy", !full.isEmpty(), () -> {
+                    int count = 0;
+                    for (int i = 0; i < Math.min(6, full.size()); i++) {
+                        double angle = Math.PI * i / 3;
+                        var pos = p.blockPosition().offset((int) Math.round(3 * Math.sin(angle)), 0, (int) Math.round(3 * Math.cos(angle)));
+                        if (release(p, full.get(i), pos, b.character)) count++;
+                    }
+                    l.result = "Resolved " + count + " seals";
+                });
+        for (var key : vault.records.getAllKeys().stream().sorted().toList()) {
+            if (l.rows.size() >= 60) break;
+            var record = vault.records.getCompound(key);
+            if (!own(b, record) || key.length() != 36) continue;
+            boolean present = full.stream().anyMatch(s -> s.getTagElement(KEY).getUUID("Key").toString().equals(key));
+            l.row("Rekey " + record.getCompound("Entity").getString("id") + " • " + key.substring(0, 6),
+                    present ? "Already in inventory" : "Binding Chamber • blank seal + diamond • invalidates old key",
+                    "recover" + key, !present && !blanks.isEmpty() && Homestead.linked(b, EstateStation.Kind.BINDING_CHAMBER),
+                    () -> {
+                        if (l.count(Items.DIAMOND) == 0) { l.result = "Need a diamond"; return; }
+                        if (recover(b, key, blanks.get(0))) l.pay(Items.DIAMOND, 1);
+                    });
+        }
     }
 
     static final class Vault extends SavedData {

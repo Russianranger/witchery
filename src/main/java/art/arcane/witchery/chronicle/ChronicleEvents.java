@@ -23,9 +23,30 @@ import static art.arcane.witchery.chronicle.ChronicleRules.Deed;
 public final class ChronicleEvents {
     private ChronicleEvents() {}
 
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void hurt(net.minecraftforge.event.entity.living.LivingHurtEvent event) {
+        if (event.getAmount() <= 0) return;
+        if (event.getEntity() instanceof ServerPlayer defender) {
+            var book = Chronicle.get(defender, false);
+            if (book != null) Lineages.protect(book, event);
+        }
+        if (event.getSource().getEntity() instanceof ServerPlayer player && PathPerks.hostile(player, event.getEntity())) {
+            var book = Chronicle.get(player, false);
+            if (book == null) return;
+            Witchcraft.hit(book, event.getEntity());
+            Lineages.hit(book, event.getEntity());
+        }
+    }
+
     @SubscribeEvent
     public static void arrival(PlayerEvent.PlayerChangedDimensionEvent event) {
-        if (event.getEntity() instanceof ServerPlayer player && event.getTo() == Level.END) Chronicle.record(player, Deed.END);
+        if (event.getEntity() instanceof ServerPlayer player) {
+            if (event.getTo() == Level.END) Chronicle.record(player, Deed.END);
+            if (event.getFrom() == art.arcane.witchery.world.WitcheryDimensions.TORMENT) {
+                var b = Chronicle.get(player, false);
+                if (b != null) b.data.remove("ordealEnd");
+            }
+        }
     }
 
     public static void kill(ServerPlayer player, net.minecraft.world.entity.LivingEntity target) {
@@ -40,6 +61,9 @@ public final class ChronicleEvents {
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void minionKill(LivingDeathEvent event) {
+        if (event.getEntity() instanceof ServerPlayer fallen) {
+            Chronicle.endOrdeal(fallen);
+        }
         if (event.getSource().getEntity() instanceof Mob mob && mob.getMobType() == MobType.UNDEAD
                 && mob.hasEffect(WitcheryEffects.ENSLAVED.get())) {
             var owner = InfernalInfusion.ownerOf(mob);
@@ -55,6 +79,13 @@ public final class ChronicleEvents {
         DreamBounties.explore(player);
         Chronicle book = Chronicle.get(player, false);
         if (book == null) return;
+        if (tick % 100 == 0) {
+            Homestead.work(book);
+            FieldNotes.scan(book);
+        }
+        Retinue.tick(book);
+        Adventures.tick(book);
+        Lineages.tick(book);
         if (book.active() == ChronicleRules.Path.NECROMANCER) GraveHost.strike(book, null);
         if (tick % 200 == 0 && ChronicleRules.isNight(player.server.overworld().getDayTime())) book.nightTick();
     }

@@ -1,0 +1,1395 @@
+[
+  {
+    "chapter": "The Witch’s Garden",
+    "key": "carry_book_herbology",
+    "title": "Book Herbology",
+    "text": "Carry Book Herbology in your main inventory after opening the Field Grimoire.",
+    "trigger": "item:book_herbology"
+  },
+  {
+    "chapter": "The Witch’s Garden",
+    "key": "carry_belladonna_flower",
+    "title": "Belladonna Flower",
+    "text": "Carry Belladonna Flower in your main inventory after opening the Field Grimoire.",
+    "trigger": "item:belladonna_flower"
+  },
+  {
+    "chapter": "The Witch’s Garden",
+    "key": "carry_mandrake_root",
+    "title": "Mandrake Root",
+    "text": "Carry Mandrake Root in your main inventory after opening the Field Grimoire.",
+    "trigger": "item:mandrake_root"
+  },
+  {
+    "chapter": "The Witch’s Garden",
+    "key": "carry_wolfsbane_flower",
+    "title": "Wolfsbane Flower",
+    "text": "Carry Wolfsbane Flower in your main inventory after opening the Field Grimoire.",
+    "trigger": "item:wolfsbane_flower"
+  },
+  {
+    "chapter": "The Witch’s Garden",
+    "key": "carry_mutandis",
+    "title": "Mutandis",
+    "text": "Carry Mutandis in your main inventory after opening the Field Grimoire.",
+    "trigger": "item:mutandis"
+  },
+  {
+    "chapter": "The Witch’s Garden",
+    "key": "carry_wormwood_leaf",
+    "title": "Wormwood Leaf",
+    "text": "Carry Wormwood Leaf in your main inventory after opening the Field Grimoire.",
+    "trigger": "item:wormwood_leaf"
+  },
+  {
+    "chapter": "The Witch’s Garden",
+    "key": "herb1",
+    "title": "Harvest a mature witch crop × 1",
+    "text": "Harvest a mature witch crop 1 times on one character.",
+    "trigger": "deed:herb:1"
+  },
+  {
+    "chapter": "The Witch’s Garden",
+    "key": "herb10",
+    "title": "Harvest a mature witch crop × 10",
+    "text": "Harvest a mature witch crop 10 times on one character.",
+    "trigger": "deed:herb:10"
+  },
+  {
+    "chapter": "The Witch’s Garden",
+    "key": "herb25",
+    "title": "Harvest a mature witch crop × 25",
+    "text": "Harvest a mature witch crop 25 times on one character.",
+    "trigger": "deed:herb:25"
+  },
+  {
+    "chapter": "The Witch’s Garden",
+    "key": "herb75",
+    "title": "Harvest a mature witch crop × 75",
+    "text": "Harvest a mature witch crop 75 times on one character.",
+    "trigger": "deed:herb:75"
+  },
+  {
+    "chapter": "The Witch’s Garden",
+    "key": "greenhouse",
+    "title": "Greenhouse",
+    "text": "Use a Field Grimoire on your Greenhouse at the homestead.",
+    "trigger": ""
+  },
+  {
+    "chapter": "The Witch’s Garden",
+    "key": "harvest",
+    "title": "A second harvest",
+    "text": "Plant a greenhouse sample under Apothecary and collect it after three minutes.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Alchemy and Brewing",
+    "key": "carry_book_collecting_fumes",
+    "title": "Book Collecting Fumes",
+    "text": "Carry Book Collecting Fumes in your main inventory after opening the Field Grimoire.",
+    "trigger": "item:book_collecting_fumes"
+  },
+  {
+    "chapter": "Alchemy and Brewing",
+    "key": "carry_book_distilling",
+    "title": "Book Distilling",
+    "text": "Carry Book Distilling in your main inventory after opening the Field Grimoire.",
+    "trigger": "item:book_distilling"
+  },
+  {
+    "chapter": "Alchemy and Brewing",
+    "key": "carry_book_brews_and_infusions",
+    "title": "Book Brews And Infusions",
+    "text": "Carry Book Brews And Infusions in your main inventory after opening the Field Grimoire.",
+    "trigger": "item:book_brews_and_infusions"
+  },
+  {
+    "chapter": "Alchemy and Brewing",
+    "key": "carry_foul_fume",
+    "title": "Foul Fume",
+    "text": "Carry Foul Fume in your main inventory after opening the Field Grimoire.",
+    "trigger": "item:foul_fume"
+  },
+  {
+    "chapter": "Alchemy and Brewing",
+    "key": "carry_whiff_of_magic",
+    "title": "Whiff Of Magic",
+    "text": "Carry Whiff Of Magic in your main inventory after opening the Field Grimoire.",
+    "trigger": "item:whiff_of_magic"
+  },
+  {
+    "chapter": "Alchemy and Brewing",
+    "key": "carry_breath_of_the_goddess",
+    "title": "Breath Of The Goddess",
+    "text": "Carry Breath Of The Goddess in your main inventory after opening the Field Grimoire.",
+    "trigger": "item:breath_of_the_goddess"
+  },
+  {
+    "chapter": "Alchemy and Brewing",
+    "key": "carry_hint_of_rebirth",
+    "title": "Hint Of Rebirth",
+    "text": "Carry Hint Of Rebirth in your main inventory after opening the Field Grimoire.",
+    "trigger": "item:hint_of_rebirth"
+  },
+  {
+    "chapter": "Alchemy and Brewing",
+    "key": "carry_oil_of_vitriol",
+    "title": "Oil Of Vitriol",
+    "text": "Carry Oil Of Vitriol in your main inventory after opening the Field Grimoire.",
+    "trigger": "item:oil_of_vitriol"
+  },
+  {
+    "chapter": "Alchemy and Brewing",
+    "key": "carry_mutandis_extremis",
+    "title": "Mutandis Extremis",
+    "text": "Carry Mutandis Extremis in your main inventory after opening the Field Grimoire.",
+    "trigger": "item:mutandis_extremis"
+  },
+  {
+    "chapter": "Alchemy and Brewing",
+    "key": "carry_ender_dew",
+    "title": "Ender Dew",
+    "text": "Carry Ender Dew in your main inventory after opening the Field Grimoire.",
+    "trigger": "item:ender_dew"
+  },
+  {
+    "chapter": "Alchemy and Brewing",
+    "key": "brewROOTWALK",
+    "title": "Brew Rootwalk",
+    "text": "At the Greenhouse, bottle an infusion with mandrake root in Apothecary.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Alchemy and Brewing",
+    "key": "brewMOTH",
+    "title": "Brew Moth",
+    "text": "At the Greenhouse, bottle an infusion with belladonna in Apothecary.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Alchemy and Brewing",
+    "key": "brewSTONE",
+    "title": "Brew Stone",
+    "text": "At the Greenhouse, bottle an infusion with wormwood in Apothecary.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Alchemy and Brewing",
+    "key": "brewBOG",
+    "title": "Brew Bog",
+    "text": "At the Greenhouse, bottle an infusion with ender dew in Apothecary.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Alchemy and Brewing",
+    "key": "brewHUNTER",
+    "title": "Brew Hunter",
+    "text": "At the Greenhouse, bottle an infusion with graveyard dust in Apothecary.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Circle Magic",
+    "key": "carry_book_circle_magic",
+    "title": "Book Circle Magic",
+    "text": "Carry Book Circle Magic in your main inventory after opening the Field Grimoire.",
+    "trigger": "item:book_circle_magic"
+  },
+  {
+    "chapter": "Circle Magic",
+    "key": "carry_altar",
+    "title": "Altar",
+    "text": "Carry Altar in your main inventory after opening the Field Grimoire.",
+    "trigger": "item:altar"
+  },
+  {
+    "chapter": "Circle Magic",
+    "key": "rite1",
+    "title": "Complete a circle rite × 1",
+    "text": "Complete a circle rite 1 times on one character.",
+    "trigger": "deed:rite:1"
+  },
+  {
+    "chapter": "Circle Magic",
+    "key": "rite5",
+    "title": "Complete a circle rite × 5",
+    "text": "Complete a circle rite 5 times on one character.",
+    "trigger": "deed:rite:5"
+  },
+  {
+    "chapter": "Circle Magic",
+    "key": "rite12",
+    "title": "Complete a circle rite × 12",
+    "text": "Complete a circle rite 12 times on one character.",
+    "trigger": "deed:rite:12"
+  },
+  {
+    "chapter": "Circle Magic",
+    "key": "arcane_library",
+    "title": "Arcane Library",
+    "text": "Use a Field Grimoire on your Arcane Library at the homestead.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Circle Magic",
+    "key": "studyAMPLIFICATION",
+    "title": "Study Amplification",
+    "text": "Bring a book to the Arcane Library. Study this seal in Ritual study.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Circle Magic",
+    "key": "studyEXPANSION",
+    "title": "Study Expansion",
+    "text": "Bring a book to the Arcane Library. Study this seal in Ritual study.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Circle Magic",
+    "key": "studyPERSISTENCE",
+    "title": "Study Persistence",
+    "text": "Bring a book to the Arcane Library. Study this seal in Ritual study.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Circle Magic",
+    "key": "studyCONSERVATION",
+    "title": "Study Conservation",
+    "text": "Bring a book to the Arcane Library. Study this seal in Ritual study.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Circle Magic",
+    "key": "studyCONCEALMENT",
+    "title": "Study Concealment",
+    "text": "Bring a book to the Arcane Library. Study this seal in Ritual study.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Circle Magic",
+    "key": "studySACRIFICE",
+    "title": "Study Sacrifice",
+    "text": "Bring a book to the Arcane Library. Study this seal in Ritual study.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Circle Magic",
+    "key": "studyBINDING",
+    "title": "Study Binding",
+    "text": "Bring a book to the Arcane Library. Study this seal in Ritual study.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Circle Magic",
+    "key": "studyECHO",
+    "title": "Study Echo",
+    "text": "Bring a book to the Arcane Library. Study this seal in Ritual study.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Circle Magic",
+    "key": "modifier",
+    "title": "A rite with a twist",
+    "text": "Prepare a learned seal using redstone, then complete a rite nearby.",
+    "trigger": ""
+  },
+  {
+    "chapter": "The Familiar Bond",
+    "key": "carry_raven_charm",
+    "title": "Raven Charm",
+    "text": "Carry Raven Charm in your main inventory after opening the Field Grimoire.",
+    "trigger": "item:raven_charm"
+  },
+  {
+    "chapter": "The Familiar Bond",
+    "key": "carry_snake_charm",
+    "title": "Snake Charm",
+    "text": "Carry Snake Charm in your main inventory after opening the Field Grimoire.",
+    "trigger": "item:snake_charm"
+  },
+  {
+    "chapter": "The Familiar Bond",
+    "key": "carry_imp_charm",
+    "title": "Imp Charm",
+    "text": "Carry Imp Charm in your main inventory after opening the Field Grimoire.",
+    "trigger": "item:imp_charm"
+  },
+  {
+    "chapter": "The Familiar Bond",
+    "key": "carry_wolf_charm",
+    "title": "Wolf Charm",
+    "text": "Carry Wolf Charm in your main inventory after opening the Field Grimoire.",
+    "trigger": "item:wolf_charm"
+  },
+  {
+    "chapter": "The Familiar Bond",
+    "key": "bind1",
+    "title": "Record a familiar bond × 1",
+    "text": "Record a familiar bond 1 times on one character.",
+    "trigger": "deed:bind:1"
+  },
+  {
+    "chapter": "The Familiar Bond",
+    "key": "trust4",
+    "title": "Trust 4",
+    "text": "Reach trust 4 with a summoned familiar through harvesting, hunts or rites.",
+    "trigger": "trust:4"
+  },
+  {
+    "chapter": "The Familiar Bond",
+    "key": "trust8",
+    "title": "Trust 8",
+    "text": "Reach trust 8 with a summoned familiar through harvesting, hunts or rites.",
+    "trigger": "trust:8"
+  },
+  {
+    "chapter": "The Familiar Bond",
+    "key": "trust12",
+    "title": "Trust 12",
+    "text": "Reach trust 12 with a summoned familiar through harvesting, hunts or rites.",
+    "trigger": "trust:12"
+  },
+  {
+    "chapter": "The Familiar Bond",
+    "key": "trust16",
+    "title": "Trust 16",
+    "text": "Reach trust 16 with a summoned familiar through harvesting, hunts or rites.",
+    "trigger": "trust:16"
+  },
+  {
+    "chapter": "The Familiar Bond",
+    "key": "order",
+    "title": "A clear instruction",
+    "text": "Give an order to a summoned familiar in the ledger.",
+    "trigger": ""
+  },
+  {
+    "chapter": "The Familiar Bond",
+    "key": "skill",
+    "title": "A companion’s calling",
+    "text": "Teach a familiar a specialty at trust 8.",
+    "trigger": ""
+  },
+  {
+    "chapter": "The Familiar Bond",
+    "key": "collar",
+    "title": "Spirit collar",
+    "text": "Charge a spirit collar at your Spirit Well.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Building a Coven",
+    "key": "covenant_hearth",
+    "title": "Covenant Hearth",
+    "text": "Use a Field Grimoire on your Covenant Hearth at the homestead.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Building a Coven",
+    "key": "enchanted_granary",
+    "title": "Enchanted Granary",
+    "text": "Use a Field Grimoire on your Enchanted Granary at the homestead.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Building a Coven",
+    "key": "grand_altar",
+    "title": "Grand Altar",
+    "text": "Use a Field Grimoire on your Grand Altar at the homestead.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Building a Coven",
+    "key": "observatory",
+    "title": "Observatory",
+    "text": "Use a Field Grimoire on your Observatory at the homestead.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Building a Coven",
+    "key": "spirit_well",
+    "title": "Spirit Well",
+    "text": "Use a Field Grimoire on your Spirit Well at the homestead.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Building a Coven",
+    "key": "binding_chamber",
+    "title": "Binding Chamber",
+    "text": "Use a Field Grimoire on your Binding Chamber at the homestead.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Building a Coven",
+    "key": "employ",
+    "title": "A trusted hand",
+    "text": "Recruit a witch and assign a duty in Coven.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Building a Coven",
+    "key": "work",
+    "title": "A fair shift",
+    "text": "Provide bread, a linked workplace and altar power for a completed shift.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Building a Coven",
+    "key": "rank2",
+    "title": "Coven rank 2",
+    "text": "Meet the roster and work requirements shown in Coven, then promote your circle.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Building a Coven",
+    "key": "rank3",
+    "title": "Coven rank 3",
+    "text": "Meet the roster and work requirements shown in Coven, then promote your circle.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Building a Coven",
+    "key": "rank4",
+    "title": "Coven rank 4",
+    "text": "Meet the roster and work requirements shown in Coven, then promote your circle.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Building a Coven",
+    "key": "rank5",
+    "title": "Coven rank 5",
+    "text": "Meet the roster and work requirements shown in Coven, then promote your circle.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Building a Coven",
+    "key": "rank6",
+    "title": "Coven rank 6",
+    "text": "Meet the roster and work requirements shown in Coven, then promote your circle.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Building a Coven",
+    "key": "doctrine",
+    "title": "A shared purpose",
+    "text": "Choose a doctrine after reaching coven rank 3.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Building a Coven",
+    "key": "scout",
+    "title": "Safe return",
+    "text": "Send a loyal witch scouting, then claim the expedition spoils.",
+    "trigger": ""
+  },
+  {
+    "chapter": "The Artificer’s Workshop",
+    "key": "carry_broom",
+    "title": "Broom",
+    "text": "Carry Broom in your main inventory after opening the Field Grimoire.",
+    "trigger": "item:broom"
+  },
+  {
+    "chapter": "The Artificer’s Workshop",
+    "key": "carry_flying_ointment",
+    "title": "Flying Ointment",
+    "text": "Carry Flying Ointment in your main inventory after opening the Field Grimoire.",
+    "trigger": "item:flying_ointment"
+  },
+  {
+    "chapter": "The Artificer’s Workshop",
+    "key": "carry_enchanted_broom",
+    "title": "Enchanted Broom",
+    "text": "Carry Enchanted Broom in your main inventory after opening the Field Grimoire.",
+    "trigger": "item:enchanted_broom"
+  },
+  {
+    "chapter": "The Artificer’s Workshop",
+    "key": "carry_mysticbranch",
+    "title": "Mysticbranch",
+    "text": "Carry Mysticbranch in your main inventory after opening the Field Grimoire.",
+    "trigger": "item:mysticbranch"
+  },
+  {
+    "chapter": "The Artificer’s Workshop",
+    "key": "carry_broom_bench",
+    "title": "Broom Bench",
+    "text": "Carry Broom Bench in your main inventory after opening the Field Grimoire.",
+    "trigger": "item:broom_bench"
+  },
+  {
+    "chapter": "The Artificer’s Workshop",
+    "key": "carry_wand_table",
+    "title": "Wand Table",
+    "text": "Carry Wand Table in your main inventory after opening the Field Grimoire.",
+    "trigger": "item:wand_table"
+  },
+  {
+    "chapter": "The Artificer’s Workshop",
+    "key": "carry_twine_binding",
+    "title": "Twine Binding",
+    "text": "Carry Twine Binding in your main inventory after opening the Field Grimoire.",
+    "trigger": "item:twine_binding"
+  },
+  {
+    "chapter": "The Artificer’s Workshop",
+    "key": "carry_prism_setting",
+    "title": "Prism Setting",
+    "text": "Carry Prism Setting in your main inventory after opening the Field Grimoire.",
+    "trigger": "item:prism_setting"
+  },
+  {
+    "chapter": "The Artificer’s Workshop",
+    "key": "broom_landing_pad",
+    "title": "Broom Landing Pad",
+    "text": "Use a Field Grimoire on your Broom Landing Pad at the homestead.",
+    "trigger": ""
+  },
+  {
+    "chapter": "The Artificer’s Workshop",
+    "key": "fit_shaft",
+    "title": "Fit a shaft",
+    "text": "Carry a tool with an installed shaft in your main inventory.",
+    "trigger": "fit:shaft"
+  },
+  {
+    "chapter": "The Artificer’s Workshop",
+    "key": "fit_brush",
+    "title": "Fit a brush",
+    "text": "Carry a tool with an installed brush in your main inventory.",
+    "trigger": "fit:brush"
+  },
+  {
+    "chapter": "The Artificer’s Workshop",
+    "key": "fit_charm",
+    "title": "Fit a charm",
+    "text": "Carry a tool with an installed charm in your main inventory.",
+    "trigger": "fit:charm"
+  },
+  {
+    "chapter": "The Artificer’s Workshop",
+    "key": "fit_grip",
+    "title": "Fit a grip",
+    "text": "Carry a tool with an installed grip in your main inventory.",
+    "trigger": "fit:grip"
+  },
+  {
+    "chapter": "The Artificer’s Workshop",
+    "key": "fit_core",
+    "title": "Fit a core",
+    "text": "Carry a tool with an installed core in your main inventory.",
+    "trigger": "fit:core"
+  },
+  {
+    "chapter": "The Artificer’s Workshop",
+    "key": "fit_tip",
+    "title": "Fit a tip",
+    "text": "Carry a tool with an installed tip in your main inventory.",
+    "trigger": "fit:tip"
+  },
+  {
+    "chapter": "The Artificer’s Workshop",
+    "key": "broomRecall",
+    "title": "Homeward bound",
+    "text": "Recall your unoccupied broom at a landing pad.",
+    "trigger": ""
+  },
+  {
+    "chapter": "The Artificer’s Workshop",
+    "key": "learnGlyph",
+    "title": "First glyph",
+    "text": "Cast a Mystic Branch symbol by hand to record it.",
+    "trigger": ""
+  },
+  {
+    "chapter": "The Artificer’s Workshop",
+    "key": "pairedSign",
+    "title": "Paired signs",
+    "text": "Invoke a pair of compatible glyphs.",
+    "trigger": ""
+  },
+  {
+    "chapter": "The Hobgoblin Clans",
+    "key": "carry_smith_bundle",
+    "title": "Smith Bundle",
+    "text": "Carry Smith Bundle in your main inventory after opening the Field Grimoire.",
+    "trigger": "item:smith_bundle"
+  },
+  {
+    "chapter": "The Hobgoblin Clans",
+    "key": "carry_forester_bundle",
+    "title": "Forester Bundle",
+    "text": "Carry Forester Bundle in your main inventory after opening the Field Grimoire.",
+    "trigger": "item:forester_bundle"
+  },
+  {
+    "chapter": "The Hobgoblin Clans",
+    "key": "carry_glass_bundle",
+    "title": "Glass Bundle",
+    "text": "Carry Glass Bundle in your main inventory after opening the Field Grimoire.",
+    "trigger": "item:glass_bundle"
+  },
+  {
+    "chapter": "The Hobgoblin Clans",
+    "key": "carry_weaver_bundle",
+    "title": "Weaver Bundle",
+    "text": "Carry Weaver Bundle in your main inventory after opening the Field Grimoire.",
+    "trigger": "item:weaver_bundle"
+  },
+  {
+    "chapter": "The Hobgoblin Clans",
+    "key": "carry_goblin_rivet",
+    "title": "Goblin Rivet",
+    "text": "Carry Goblin Rivet in your main inventory after opening the Field Grimoire.",
+    "trigger": "item:goblin_rivet"
+  },
+  {
+    "chapter": "The Hobgoblin Clans",
+    "key": "carry_amber_resin",
+    "title": "Amber Resin",
+    "text": "Carry Amber Resin in your main inventory after opening the Field Grimoire.",
+    "trigger": "item:amber_resin"
+  },
+  {
+    "chapter": "The Hobgoblin Clans",
+    "key": "carry_moon_glass",
+    "title": "Moon Glass",
+    "text": "Carry Moon Glass in your main inventory after opening the Field Grimoire.",
+    "trigger": "item:moon_glass"
+  },
+  {
+    "chapter": "The Hobgoblin Clans",
+    "key": "carry_thorn_silk",
+    "title": "Thorn Silk",
+    "text": "Carry Thorn Silk in your main inventory after opening the Field Grimoire.",
+    "trigger": "item:thorn_silk"
+  },
+  {
+    "chapter": "The Hobgoblin Clans",
+    "key": "carry_koboldite_dust",
+    "title": "Koboldite Dust",
+    "text": "Carry Koboldite Dust in your main inventory after opening the Field Grimoire.",
+    "trigger": "item:koboldite_dust"
+  },
+  {
+    "chapter": "The Hobgoblin Clans",
+    "key": "witching_post",
+    "title": "Witching Post",
+    "text": "Use a Field Grimoire on your Witching Post at the homestead.",
+    "trigger": ""
+  },
+  {
+    "chapter": "The Hobgoblin Clans",
+    "key": "foreman",
+    "title": "The foreman",
+    "text": "Use the Witching Post to collect completed work nearby.",
+    "trigger": ""
+  },
+  {
+    "chapter": "The Hobgoblin Clans",
+    "key": "friendCLANS",
+    "title": "Clan friend",
+    "text": "Collect five batches through your foreman.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Dominion of the Dead",
+    "key": "carry_spectral_dust",
+    "title": "Spectral Dust",
+    "text": "Carry Spectral Dust in your main inventory after opening the Field Grimoire.",
+    "trigger": "item:spectral_dust"
+  },
+  {
+    "chapter": "Dominion of the Dead",
+    "key": "carry_graveyard_dust",
+    "title": "Graveyard Dust",
+    "text": "Carry Graveyard Dust in your main inventory after opening the Field Grimoire.",
+    "trigger": "item:graveyard_dust"
+  },
+  {
+    "chapter": "Dominion of the Dead",
+    "key": "carry_gravewatch",
+    "title": "Gravewatch",
+    "text": "Carry Gravewatch in your main inventory after opening the Field Grimoire.",
+    "trigger": "item:gravewatch"
+  },
+  {
+    "chapter": "Dominion of the Dead",
+    "key": "carry_soul_reliquary",
+    "title": "Soul Reliquary",
+    "text": "Carry Soul Reliquary in your main inventory after opening the Field Grimoire.",
+    "trigger": "item:soul_reliquary"
+  },
+  {
+    "chapter": "Dominion of the Dead",
+    "key": "undead1",
+    "title": "Defeat hostile undead × 1",
+    "text": "Defeat hostile undead 1 times on one character.",
+    "trigger": "deed:undead:1"
+  },
+  {
+    "chapter": "Dominion of the Dead",
+    "key": "undead10",
+    "title": "Defeat hostile undead × 10",
+    "text": "Defeat hostile undead 10 times on one character.",
+    "trigger": "deed:undead:10"
+  },
+  {
+    "chapter": "Dominion of the Dead",
+    "key": "undead30",
+    "title": "Defeat hostile undead × 30",
+    "text": "Defeat hostile undead 30 times on one character.",
+    "trigger": "deed:undead:30"
+  },
+  {
+    "chapter": "Dominion of the Dead",
+    "key": "undead60",
+    "title": "Defeat hostile undead × 60",
+    "text": "Defeat hostile undead 60 times on one character.",
+    "trigger": "deed:undead:60"
+  },
+  {
+    "chapter": "Dominion of the Dead",
+    "key": "soul_forge",
+    "title": "Soul Forge",
+    "text": "Use a Field Grimoire on your Soul Forge at the homestead.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Dominion of the Dead",
+    "key": "seal",
+    "title": "One soul, one seal",
+    "text": "Capture an eligible bound undead with an empty Soul Reliquary.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Dominion of the Dead",
+    "key": "pack",
+    "title": "Travelling crypt",
+    "text": "Use Pack host with free reliquaries near your bound undead.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Dominion of the Dead",
+    "key": "formation",
+    "title": "Close ranks",
+    "text": "Select a formation under Undead host.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Dominion of the Dead",
+    "key": "promote",
+    "title": "A veteran",
+    "text": "Promote your nearest bound undead at the Soul Forge.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Dominion of the Dead",
+    "key": "ward",
+    "title": "Another face of defence",
+    "text": "Sneak-use a catalyst such as quartz on your Gravewatch.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Dominion of the Dead",
+    "key": "friendHUNTERS",
+    "title": "Hunter’s mark",
+    "text": "Earn five Witch Hunter standing by killing undead.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Infernal Bargains",
+    "key": "carry_demon_heart",
+    "title": "Demon Heart",
+    "text": "Carry Demon Heart in your main inventory after opening the Field Grimoire.",
+    "trigger": "item:demon_heart"
+  },
+  {
+    "chapter": "Infernal Bargains",
+    "key": "carry_infernal_blood",
+    "title": "Infernal Blood",
+    "text": "Carry Infernal Blood in your main inventory after opening the Field Grimoire.",
+    "trigger": "item:infernal_blood"
+  },
+  {
+    "chapter": "Infernal Bargains",
+    "key": "carry_book_conjuration_and_fetishes",
+    "title": "Book Conjuration And Fetishes",
+    "text": "Carry Book Conjuration And Fetishes in your main inventory after opening the Field Grimoire.",
+    "trigger": "item:book_conjuration_and_fetishes"
+  },
+  {
+    "chapter": "Infernal Bargains",
+    "key": "infernal1",
+    "title": "Defeat demons or Nether enemies × 1",
+    "text": "Defeat demons or Nether enemies 1 times on one character.",
+    "trigger": "deed:infernal:1"
+  },
+  {
+    "chapter": "Infernal Bargains",
+    "key": "infernal5",
+    "title": "Defeat demons or Nether enemies × 5",
+    "text": "Defeat demons or Nether enemies 5 times on one character.",
+    "trigger": "deed:infernal:5"
+  },
+  {
+    "chapter": "Infernal Bargains",
+    "key": "infernal15",
+    "title": "Defeat demons or Nether enemies × 15",
+    "text": "Defeat demons or Nether enemies 15 times on one character.",
+    "trigger": "deed:infernal:15"
+  },
+  {
+    "chapter": "Infernal Bargains",
+    "key": "infernal30",
+    "title": "Defeat demons or Nether enemies × 30",
+    "text": "Defeat demons or Nether enemies 30 times on one character.",
+    "trigger": "deed:infernal:30"
+  },
+  {
+    "chapter": "Infernal Bargains",
+    "key": "infernal60",
+    "title": "Defeat demons or Nether enemies × 60",
+    "text": "Defeat demons or Nether enemies 60 times on one character.",
+    "trigger": "deed:infernal:60"
+  },
+  {
+    "chapter": "Infernal Bargains",
+    "key": "trade",
+    "title": "A private agreement",
+    "text": "Conclude a demon trade or imp deal as a Demonologist.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Infernal Bargains",
+    "key": "pact",
+    "title": "Put it in writing",
+    "text": "Pledge to a patron at the Binding Chamber.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Infernal Bargains",
+    "key": "invoke",
+    "title": "Call in a favour",
+    "text": "Invoke your patron. Each use creates a debt.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Infernal Bargains",
+    "key": "repay",
+    "title": "Settle accounts",
+    "text": "Pay one debt by offering or trade.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Infernal Bargains",
+    "key": "friendINFERNAL",
+    "title": "An audience below",
+    "text": "Earn five Infernal standing.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Infernal Bargains",
+    "key": "endure",
+    "title": "Unbroken",
+    "text": "Complete the endurance trial inside Torment.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Infernal Bargains",
+    "key": "winTRAVELLER",
+    "title": "Meet the traveller",
+    "text": "Accept and complete the travelling merchant event.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Blood and Moon",
+    "key": "carry_warm_blood",
+    "title": "Warm Blood",
+    "text": "Carry Warm Blood in your main inventory after opening the Field Grimoire.",
+    "trigger": "item:warm_blood"
+  },
+  {
+    "chapter": "Blood and Moon",
+    "key": "carry_silver_dust",
+    "title": "Silver Dust",
+    "text": "Carry Silver Dust in your main inventory after opening the Field Grimoire.",
+    "trigger": "item:silver_dust"
+  },
+  {
+    "chapter": "Blood and Moon",
+    "key": "carry_wolfaltar",
+    "title": "Wolfaltar",
+    "text": "Carry Wolfaltar in your main inventory after opening the Field Grimoire.",
+    "trigger": "item:wolfaltar"
+  },
+  {
+    "chapter": "Blood and Moon",
+    "key": "carry_silver_bolt",
+    "title": "Silver Bolt",
+    "text": "Carry Silver Bolt in your main inventory after opening the Field Grimoire.",
+    "trigger": "item:silver_bolt"
+  },
+  {
+    "chapter": "Blood and Moon",
+    "key": "feed1",
+    "title": "Feed below capacity × 1",
+    "text": "Feed below capacity 1 times on one character.",
+    "trigger": "deed:feed:1"
+  },
+  {
+    "chapter": "Blood and Moon",
+    "key": "feed5",
+    "title": "Feed below capacity × 5",
+    "text": "Feed below capacity 5 times on one character.",
+    "trigger": "deed:feed:5"
+  },
+  {
+    "chapter": "Blood and Moon",
+    "key": "feed10",
+    "title": "Feed below capacity × 10",
+    "text": "Feed below capacity 10 times on one character.",
+    "trigger": "deed:feed:10"
+  },
+  {
+    "chapter": "Blood and Moon",
+    "key": "feed25",
+    "title": "Feed below capacity × 25",
+    "text": "Feed below capacity 25 times on one character.",
+    "trigger": "deed:feed:25"
+  },
+  {
+    "chapter": "Blood and Moon",
+    "key": "feed45",
+    "title": "Feed below capacity × 45",
+    "text": "Feed below capacity 45 times on one character.",
+    "trigger": "deed:feed:45"
+  },
+  {
+    "chapter": "Blood and Moon",
+    "key": "callingVAMPIRE",
+    "title": "Choose a Vampire calling",
+    "text": "Reach rank 3 and choose a calling under Blood and moon.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Blood and Moon",
+    "key": "triggerVAMPIRE",
+    "title": "Embrace the Vampire",
+    "text": "Trigger your calling on a monster while able to spend blood or rage.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Blood and Moon",
+    "key": "friendVAMPIRES",
+    "title": "Allies of the Vampires",
+    "text": "Reach five standing with this faction.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Blood and Moon",
+    "key": "wolf1",
+    "title": "Hunt while transformed × 1",
+    "text": "Hunt while transformed 1 times on one character.",
+    "trigger": "deed:wolf:1"
+  },
+  {
+    "chapter": "Blood and Moon",
+    "key": "wolf5",
+    "title": "Hunt while transformed × 5",
+    "text": "Hunt while transformed 5 times on one character.",
+    "trigger": "deed:wolf:5"
+  },
+  {
+    "chapter": "Blood and Moon",
+    "key": "wolf10",
+    "title": "Hunt while transformed × 10",
+    "text": "Hunt while transformed 10 times on one character.",
+    "trigger": "deed:wolf:10"
+  },
+  {
+    "chapter": "Blood and Moon",
+    "key": "wolf25",
+    "title": "Hunt while transformed × 25",
+    "text": "Hunt while transformed 25 times on one character.",
+    "trigger": "deed:wolf:25"
+  },
+  {
+    "chapter": "Blood and Moon",
+    "key": "wolf45",
+    "title": "Hunt while transformed × 45",
+    "text": "Hunt while transformed 45 times on one character.",
+    "trigger": "deed:wolf:45"
+  },
+  {
+    "chapter": "Blood and Moon",
+    "key": "callingWOLF",
+    "title": "Choose a Wolf calling",
+    "text": "Reach rank 3 and choose a calling under Blood and moon.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Blood and Moon",
+    "key": "triggerWOLF",
+    "title": "Embrace the Wolf",
+    "text": "Trigger your calling on a monster while able to spend blood or rage.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Blood and Moon",
+    "key": "friendPACKS",
+    "title": "Allies of the Packs",
+    "text": "Reach five standing with this faction.",
+    "trigger": ""
+  },
+  {
+    "chapter": "The Spirit World",
+    "key": "carry_icy_needle",
+    "title": "Icy Needle",
+    "text": "Carry Icy Needle in your main inventory after opening the Field Grimoire.",
+    "trigger": "item:icy_needle"
+  },
+  {
+    "chapter": "The Spirit World",
+    "key": "carry_lucid_thread",
+    "title": "Lucid Thread",
+    "text": "Carry Lucid Thread in your main inventory after opening the Field Grimoire.",
+    "trigger": "item:lucid_thread"
+  },
+  {
+    "chapter": "The Spirit World",
+    "key": "carry_charm_of_disrupted_dreams",
+    "title": "Charm Of Disrupted Dreams",
+    "text": "Carry Charm Of Disrupted Dreams in your main inventory after opening the Field Grimoire.",
+    "trigger": "item:charm_of_disrupted_dreams"
+  },
+  {
+    "chapter": "The Spirit World",
+    "key": "dream1",
+    "title": "Wake safely from the Dream × 1",
+    "text": "Wake safely from the Dream 1 times on one character.",
+    "trigger": "deed:dream:1"
+  },
+  {
+    "chapter": "The Spirit World",
+    "key": "dream3",
+    "title": "Wake safely from the Dream × 3",
+    "text": "Wake safely from the Dream 3 times on one character.",
+    "trigger": "deed:dream:3"
+  },
+  {
+    "chapter": "The Spirit World",
+    "key": "dream6",
+    "title": "Wake safely from the Dream × 6",
+    "text": "Wake safely from the Dream 6 times on one character.",
+    "trigger": "deed:dream:6"
+  },
+  {
+    "chapter": "The Spirit World",
+    "key": "dreamPILGRIMAGE",
+    "title": "Pilgrimage",
+    "text": "Walk 96 blocks from your arrival and wake safely.",
+    "trigger": ""
+  },
+  {
+    "chapter": "The Spirit World",
+    "key": "guidedPILGRIMAGE",
+    "title": "Guided Pilgrimage",
+    "text": "Select this goal at the Spirit Well before sleep. Walk 96 blocks from your arrival and wake.",
+    "trigger": ""
+  },
+  {
+    "chapter": "The Spirit World",
+    "key": "dreamWHISPER",
+    "title": "Whisper",
+    "text": "Sneak-greet a spirit empty-handed and wake safely.",
+    "trigger": ""
+  },
+  {
+    "chapter": "The Spirit World",
+    "key": "guidedWHISPER",
+    "title": "Guided Whisper",
+    "text": "Select this goal at the Spirit Well before sleep. Sneak-greet a spirit empty-handed and wake.",
+    "trigger": ""
+  },
+  {
+    "chapter": "The Spirit World",
+    "key": "dreamNIGHTMARE",
+    "title": "Nightmare",
+    "text": "Defeat your Nightmare and wake safely.",
+    "trigger": ""
+  },
+  {
+    "chapter": "The Spirit World",
+    "key": "guidedNIGHTMARE",
+    "title": "Guided Nightmare",
+    "text": "Select this goal at the Spirit Well before sleep. Defeat your Nightmare and wake.",
+    "trigger": ""
+  },
+  {
+    "chapter": "The Spirit World",
+    "key": "dreamCOTTON",
+    "title": "Cotton",
+    "text": "Gather Somnian Cotton and wake safely.",
+    "trigger": ""
+  },
+  {
+    "chapter": "The Spirit World",
+    "key": "guidedCOTTON",
+    "title": "Guided Cotton",
+    "text": "Select this goal at the Spirit Well before sleep. Gather Somnian Cotton and wake.",
+    "trigger": ""
+  },
+  {
+    "chapter": "The Spirit World",
+    "key": "friendSPIRITS",
+    "title": "Beyond the veil",
+    "text": "Earn five standing with the Spirit Courts.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Beyond the Looking Glass",
+    "key": "carry_blood_chart",
+    "title": "Blood Chart",
+    "text": "Carry Blood Chart in your main inventory after opening the Field Grimoire.",
+    "trigger": "item:blood_chart"
+  },
+  {
+    "chapter": "Beyond the Looking Glass",
+    "key": "carry_ash_chart",
+    "title": "Ash Chart",
+    "text": "Carry Ash Chart in your main inventory after opening the Field Grimoire.",
+    "trigger": "item:ash_chart"
+  },
+  {
+    "chapter": "Beyond the Looking Glass",
+    "key": "carry_veil_chart",
+    "title": "Veil Chart",
+    "text": "Carry Veil Chart in your main inventory after opening the Field Grimoire.",
+    "trigger": "item:veil_chart"
+  },
+  {
+    "chapter": "Beyond the Looking Glass",
+    "key": "carry_prism_shard",
+    "title": "Prism Shard",
+    "text": "Carry Prism Shard in your main inventory after opening the Field Grimoire.",
+    "trigger": "item:prism_shard"
+  },
+  {
+    "chapter": "Beyond the Looking Glass",
+    "key": "carry_glass_heart",
+    "title": "Glass Heart",
+    "text": "Carry Glass Heart in your main inventory after opening the Field Grimoire.",
+    "trigger": "item:glass_heart"
+  },
+  {
+    "chapter": "Beyond the Looking Glass",
+    "key": "carry_blood_sigil",
+    "title": "Blood Sigil",
+    "text": "Carry Blood Sigil in your main inventory after opening the Field Grimoire.",
+    "trigger": "item:blood_sigil"
+  },
+  {
+    "chapter": "Beyond the Looking Glass",
+    "key": "carry_ash_sigil",
+    "title": "Ash Sigil",
+    "text": "Carry Ash Sigil in your main inventory after opening the Field Grimoire.",
+    "trigger": "item:ash_sigil"
+  },
+  {
+    "chapter": "Beyond the Looking Glass",
+    "key": "carry_veil_sigil",
+    "title": "Veil Sigil",
+    "text": "Carry Veil Sigil in your main inventory after opening the Field Grimoire.",
+    "trigger": "item:veil_sigil"
+  },
+  {
+    "chapter": "Beyond the Looking Glass",
+    "key": "mirror_nexus",
+    "title": "Mirror Nexus",
+    "text": "Use a Field Grimoire on your Mirror Nexus at the homestead.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Beyond the Looking Glass",
+    "key": "chart",
+    "title": "Plot a circuit",
+    "text": "Spend a diamond and Lucid Thread at the Mirror Nexus.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Beyond the Looking Glass",
+    "key": "mirror1",
+    "title": "Mirror tier 1",
+    "text": "Win a tier 1 Mirror trial in a cleared room.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Beyond the Looking Glass",
+    "key": "depth1",
+    "title": "Circuit stage 1",
+    "text": "Defeat the chosen branch champion to advance your circuit.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Beyond the Looking Glass",
+    "key": "mirror2",
+    "title": "Mirror tier 2",
+    "text": "Win a tier 2 Mirror trial in a cleared room.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Beyond the Looking Glass",
+    "key": "depth2",
+    "title": "Circuit stage 2",
+    "text": "Defeat the chosen branch champion to advance your circuit.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Beyond the Looking Glass",
+    "key": "mirror3",
+    "title": "Mirror tier 3",
+    "text": "Win a tier 3 Mirror trial in a cleared room.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Beyond the Looking Glass",
+    "key": "depth3",
+    "title": "Circuit stage 3",
+    "text": "Defeat the chosen branch champion to advance your circuit.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Beyond the Looking Glass",
+    "key": "room0",
+    "title": "Thorn gallery",
+    "text": "Choose the Thorn gallery in a circuit and defeat its champion.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Beyond the Looking Glass",
+    "key": "room1",
+    "title": "Drowned cloister",
+    "text": "Choose the Drowned cloister in a circuit and defeat its champion.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Beyond the Looking Glass",
+    "key": "room2",
+    "title": "Hall of cinders",
+    "text": "Choose the Hall of cinders in a circuit and defeat its champion.",
+    "trigger": ""
+  },
+  {
+    "chapter": "Beyond the Looking Glass",
+    "key": "room3",
+    "title": "Frozen reliquary",
+    "text": "Choose the Frozen reliquary in a circuit and defeat its champion.",
+    "trigger": ""
+  },
+  {
+    "chapter": "The Witches’ Endgame",
+    "key": "room4",
+    "title": "Broken chapel",
+    "text": "Defeat the champion of the Broken chapel in a Mirror circuit.",
+    "trigger": ""
+  },
+  {
+    "chapter": "The Witches’ Endgame",
+    "key": "night3",
+    "title": "Resolve a lunar challenge × 3",
+    "text": "Resolve a lunar challenge 3 times on one character.",
+    "trigger": "deed:night:3"
+  },
+  {
+    "chapter": "The Witches’ Endgame",
+    "key": "night6",
+    "title": "Resolve a lunar challenge × 6",
+    "text": "Resolve a lunar challenge 6 times on one character.",
+    "trigger": "deed:night:6"
+  },
+  {
+    "chapter": "The Witches’ Endgame",
+    "key": "night12",
+    "title": "Resolve a lunar challenge × 12",
+    "text": "Resolve a lunar challenge 12 times on one character.",
+    "trigger": "deed:night:12"
+  },
+  {
+    "chapter": "The Witches’ Endgame",
+    "key": "omen",
+    "title": "An ill omen",
+    "text": "Complete any optional World event.",
+    "trigger": ""
+  },
+  {
+    "chapter": "The Witches’ Endgame",
+    "key": "winECLIPSE",
+    "title": "Total eclipse",
+    "text": "Defeat the Eclipse champion during its World event.",
+    "trigger": ""
+  },
+  {
+    "chapter": "The Witches’ Endgame",
+    "key": "envoy",
+    "title": "An ambassador",
+    "text": "Exchange goods with one of the seven factions.",
+    "trigger": ""
+  },
+  {
+    "chapter": "The Witches’ Endgame",
+    "key": "poppet",
+    "title": "A dozen stitches",
+    "text": "Prepare a hex with a blank poppet after one completed rite.",
+    "trigger": ""
+  },
+  {
+    "chapter": "The Witches’ Endgame",
+    "key": "hex",
+    "title": "A thread pulled tight",
+    "text": "Trigger your offensive hex on a monster.",
+    "trigger": ""
+  },
+  {
+    "chapter": "The Witches’ Endgame",
+    "key": "lining",
+    "title": "Living armour",
+    "text": "Fit a living lining to chest armour at the Soul Forge.",
+    "trigger": ""
+  },
+  {
+    "chapter": "The Witches’ Endgame",
+    "key": "grow",
+    "title": "A second skin",
+    "text": "Recharge a lining to full and cultivate its next tier.",
+    "trigger": ""
+  },
+  {
+    "chapter": "The Witches’ Endgame",
+    "key": "legend1",
+    "title": "Crimson Chancellor",
+    "text": "Call this legendary champion at the Mirror Nexus and win before dawn.",
+    "trigger": ""
+  },
+  {
+    "chapter": "The Witches’ Endgame",
+    "key": "legend2",
+    "title": "Ashen Judge",
+    "text": "Call this legendary champion at the Mirror Nexus and win before dawn.",
+    "trigger": ""
+  },
+  {
+    "chapter": "The Witches’ Endgame",
+    "key": "legend3",
+    "title": "Last Sister",
+    "text": "Call this legendary champion at the Mirror Nexus and win before dawn.",
+    "trigger": ""
+  },
+  {
+    "chapter": "The Witches’ Endgame",
+    "key": "crown",
+    "title": "Crown of the Three",
+    "text": "Invoke the Crown after overcoming all three champions.",
+    "trigger": ""
+  }
+]

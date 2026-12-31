@@ -40,6 +40,12 @@ public final class DreamBounties {
         session.putString("Slot", character.key());
         session.putDouble("X", player.getX());
         session.putDouble("Z", player.getZ());
+        var book = Chronicle.get(player, false);
+        if (book != null) Beyond.begin(book, session);
+        if (book != null && book.data.contains("guide")) {
+            session.putString("Guide", book.data.getString("guide"));
+            book.data.remove("guide");
+        }
         data.put(KEY, session);
         player.sendSystemMessage(Component.literal("Lucid Thread • Walk 96 blocks from arrival, gather Somnian Cotton, "
                 + "sneak-use a spirit empty-handed or slay your Nightmare. Wake to collect."));
@@ -53,6 +59,7 @@ public final class DreamBounties {
     static void explore(ServerPlayer player) {
         if (player.level().dimension() != WitcheryDimensions.DREAM || !player.getPersistentData().contains(KEY)) return;
         var session = player.getPersistentData().getCompound(KEY);
+        if (inDream(player) && session.getString("Slot").equals(ExileCharacter.current(player).key())) Beyond.shelter(player, session);
         if (session.getBoolean(Task.PILGRIMAGE.name()) || !player.onGround() || player.isPassenger()) return;
         double dx = player.getX() - session.getDouble("X"), dz = player.getZ() - session.getDouble("Z");
         if (dx * dx + dz * dz >= 96 * 96) earn(player, Task.PILGRIMAGE);
@@ -68,15 +75,22 @@ public final class DreamBounties {
     public static void earn(ServerPlayer player, Task task) {
         if (!inDream(player)) return;
         var session = player.getPersistentData().getCompound(KEY);
-        if (session.getBoolean(task.name()) || !session.contains("Slot")
+        if (!session.contains("Slot")
                 || !session.getString("Slot").equals(ExileCharacter.current(player).key())) return;
+        Beyond.blessing(player, session, task);
+        if (session.getBoolean(task.name())) return;
         session.putBoolean(task.name(), true);
+        if (task.name().equals(session.getString("Guide"))) {
+            PathPerks.give(player, net.minecraft.world.effect.MobEffects.REGENERATION, 15);
+            PathPerks.give(player, net.minecraft.world.effect.MobEffects.NIGHT_VISION, 120);
+        }
         player.displayClientMessage(Component.literal(task.title + " • " + count(session) + " Lucid Thread on waking"), true);
     }
 
     static int count(CompoundTag session) {
         int total = 0;
         for (Task task : Task.values()) if (session.getBoolean(task.name())) total += task.threads;
+        if (session.contains("Guide") && session.getBoolean(session.getString("Guide"))) total += 2;
         return total;
     }
 
@@ -86,6 +100,12 @@ public final class DreamBounties {
         int amount = count(session);
         if (amount == 0 || !player.isAlive() || player.isSpectator() || player.isCreative()
                 || !session.getString("Slot").equals(ExileCharacter.current(player).key())) return;
+        var book = Chronicle.get(player, false);
+        if (book != null) Beyond.wake(book, session);
+        if (book != null) for (var task : Task.values()) if (session.getBoolean(task.name())) {
+            FieldNotes.mark(book, "dream" + task);
+            if (task.name().equals(session.getString("Guide"))) FieldNotes.mark(book, "guided" + task);
+        }
         ItemHandlerHelper.giveItemToPlayer(player, new ItemStack(WitcheryItems.LUCID_THREAD.get(), amount));
         player.sendSystemMessage(Component.literal("You brought back " + amount + " Lucid Thread from the Spirit World."));
     }

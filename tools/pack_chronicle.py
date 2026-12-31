@@ -8,9 +8,9 @@ import re
 from zipfile import ZIP_DEFLATED, ZipFile
 
 if __package__:
-    from . import path_quests
+    from . import path_quests, ledger_quests
 else:
-    import path_quests
+    import path_quests, ledger_quests
 
 ROOT = Path(__file__).resolve().parents[1]
 PACK = ROOT / "pack/cte2-2.1.4"
@@ -38,9 +38,16 @@ def validate(jar):
     require(json.loads((DATA / "pack.mcmeta").read_text(encoding="utf-8"))["pack"]["pack_format"] == 15,
             "Expected a Minecraft 1.20.1 data pack")
     payload = [QUEST, path_quests.CHAPTER, DATA / "pack.mcmeta"]
+    payload.extend(p for p in ledger_quests.resources() if p.suffix == ".snbt")
     extra_ids = re.findall(r'\bid: "([0-7][A-F0-9]{15})"', path_quests.CHAPTER.read_text(encoding="utf-8"))
     require(len(extra_ids) == 57 and len(set(ids + extra_ids)) == 74, "Duplicate or missing FTB quest IDs")
     sources = ["assets/witchery/lang/en_us.json"]
+    sources.extend(ledger_quests.validate())
+    for name in ("covenant_hearth", "grand_altar", "spirit_well", "greenhouse", "soul_forge", "binding_chamber",
+                 "observatory", "enchanted_granary", "arcane_library", "witching_post", "broom_landing_pad", "mirror_nexus"):
+        sources.extend([f"assets/witchery/blockstates/{name}.json", f"assets/witchery/models/block/{name}.json",
+                        f"assets/witchery/models/item/{name}.json", f"data/witchery/recipes/{name}.json",
+                        f"data/witchery/loot_tables/blocks/{name}.json"])
     sources.extend(path_quests.check())
     names = json.loads((RESOURCES / "assets/witchery/lang/en_us.json").read_text(encoding="utf-8"))
     def check_item(name, craft=False):
@@ -87,7 +94,7 @@ def validate(jar):
         require(materials == set(products), f"Each trade should supply one {socket}")
     sources.extend(f"assets/witchery/models/item/workshop_{shape}.json"
                    for shape in ("shaft", "brush", "charm", "grip", "core", "tip", "bundle"))
-    sources.extend(f"data/witchery/advancements/recipes/workshop/{name}.json" for name in ("supplies", "parts"))
+    sources.extend(f"data/witchery/advancements/recipes/workshop/{name}.json" for name in ("supplies", "parts", "homestead"))
     sources.extend(f"data/witchery/recipes/{name}.json"
                    for name in ("rivet_chain", "resin_torches", "moon_lantern", "silk_leads"))
     for pet in ("raven", "snake", "wolf", "imp"):
@@ -123,7 +130,9 @@ def validate(jar):
             for source in sources:
                 require(json.loads(archive.read(source)) == json.loads((RESOURCES / source).read_text(encoding="utf-8")),
                         f"Stale resource in JAR: {source}")
-            for entry in ("chronicle/FieldGrimoire", "chronicle/Specializations", "chronicle/PathGuide",
+            for entry in ("chronicle/Ledger", "client/LedgerScreen", "chronicle/FieldNotes", "chronicle/RitualStudy",
+                          "chronicle/Homestead", "chronicle/Adventures", "chronicle/Retinue", "chronicle/Skycraft",
+                          "chronicle/FieldGrimoire", "chronicle/Specializations", "chronicle/PathGuide",
                           "chronicle/TalentPages", "chronicle/PathArt", "chronicle/PathPerks", "chronicle/GraveHost", "chronicle/NightAdversary",
                           "chronicle/SoulReliquary", "chronicle/Gravewatch", "chronicle/GravewatchBlock",
                           "chronicle/DreamBounties", "chronicle/MirrorChart", "chronicle/GlassHeart", "item/BarkBeltItem$Graft",
@@ -147,8 +156,8 @@ def test_bundle(jar, payload):
     readme = f"""Witchery Chronicle {version} for Craft to Exile 2 v2.1.4
 Minecraft 1.20.1 · Forge 47.4.23 · Java 17
 
-Chronicle 7 uses protocol 109. Match this edition and version on both sides.
-This private test build includes the mod and seven optional pack configuration files.
+Chronicle 8 uses protocol 110. Match this edition and version on both sides.
+This private test build includes the mod and 20 optional pack configuration files.
 Start with a copy of the pack and a fresh world. Back up existing worlds before testing.
 
 1. Close the client and server. Move any previous Witchery JAR out of mods.
@@ -159,7 +168,7 @@ Start with a copy of the pack and a fresh world. Back up existing worlds before 
    Check your slot and level, harvest three mature witch crops and seal Journey page 1.
    Nights page 1 enables challenges. Page 2 separately invites hostile patrols after two seals.
 5. Press U (default) and choose Development. Look for Witchery • The Sleeping Bell and
-   Witchery • The Seven Paths. The latter tracks your choices at ranks 3 through 6.
+   Witchery • The Seven Paths, plus 13 chapters tracking 199 field notes.
 6. Craft a second book, ink sac, feather and amethyst shard together to read Witchcraft:
    The Seven Paths. This is a reference book. Choose in Talents. Select Craft there to review your perks.
 7. To undo this test, return to your original instance and world.
@@ -167,6 +176,8 @@ Start with a copy of the pack and a fresh world. Back up existing worlds before 
 Use the separate standalone edition for local profiles and Forge combat without the pack.
 The full modpack client and existing-world migration still need testing.
 
+Open Field Grimoire → Ledger to begin. Read LEDGER.md for stations, expeditions and costs.
+Read SKYCRAFT.md for flying, glyphs, companions, rites and chapter rewards.
 Read Witchery-Workshop.md for both worktables, all 24 fittings and Hobgoblin orders.
 Read Witchery-Expeditions.md for mirror trials, spirits, bark and undead transport.
 Open Witchery-Seven-Paths-Guide.pdf for the existing talent trees and ritual instructions.
@@ -181,6 +192,8 @@ SHA-256
     require(trees.read_bytes().startswith(b"%PDF-"), "Missing illustrated guide")
     with ZipFile(target, "w", compression=ZIP_DEFLATED) as bundle:
         bundle.write(trees, trees.name)
+        bundle.write(ROOT / "docs/LEDGER.md", "LEDGER.md")
+        bundle.write(ROOT / "docs/SKYCRAFT.md", "SKYCRAFT.md")
         bundle.write(ROOT / "docs/WORKSHOP.md", "Witchery-Workshop.md")
         for screenshot in ("workshop-broom.png", "workshop-wand.png"):
             bundle.write(ROOT / "docs" / screenshot, screenshot)
@@ -209,7 +222,7 @@ def main():
     if args.bundle and (not args.jar or args.check):
         parser.error("--bundle requires --jar and cannot be combined with --check")
     payload = validate(args.jar)
-    print("Checked 9 expedition items, 4 charms, 3 equipment sets, 3 foci, 2 books, 36 advancement links, 3 dimension ranges and the Arthana moveset.")
+    print("Checked 9 expedition items, 4 charms, 3 equipment sets, 3 foci, 2 books, 235 advancement links, 3 dimension ranges and the Arthana moveset.")
     if not args.check:
         target = ROOT / "build/distributions/witchery-chronicle-cte2-2.1.4.zip"
         target.parent.mkdir(exist_ok=True, parents=True)

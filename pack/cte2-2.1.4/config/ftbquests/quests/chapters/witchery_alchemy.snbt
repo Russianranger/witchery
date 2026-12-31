@@ -1,0 +1,221 @@
+{
+	filename: "witchery_alchemy"
+	group: "5F2CCE8075FCC994"
+	icon: "minecraft:brewing_stand"
+	id: "65AB000200000000"
+	order_index: 43
+	quest_links: [ ]
+	quests: [
+		{
+			description: ["Carry Book Collecting Fumes in your main inventory after opening the Field Grimoire."]
+			icon: "witchery:book_collecting_fumes"
+			id: "65AB000200010001"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/carry_book_collecting_fumes"
+				criterion: ""
+				id: "65AB000200020001"
+				type: "advancement"
+			}]
+			title: "Book Collecting Fumes"
+			x: 0.00d
+			y: 0.00d
+		}
+		{
+			description: ["Carry Book Distilling in your main inventory after opening the Field Grimoire."]
+			icon: "witchery:book_distilling"
+			id: "65AB000200010002"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/carry_book_distilling"
+				criterion: ""
+				id: "65AB000200020002"
+				type: "advancement"
+			}]
+			title: "Book Distilling"
+			x: 2.00d
+			y: 0.00d
+		}
+		{
+			description: ["Carry Book Brews And Infusions in your main inventory after opening the Field Grimoire."]
+			icon: "witchery:book_brews_and_infusions"
+			id: "65AB000200010003"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/carry_book_brews_and_infusions"
+				criterion: ""
+				id: "65AB000200020003"
+				type: "advancement"
+			}]
+			title: "Book Brews And Infusions"
+			x: 4.00d
+			y: 0.00d
+		}
+		{
+			description: ["Carry Foul Fume in your main inventory after opening the Field Grimoire."]
+			icon: "witchery:foul_fume"
+			id: "65AB000200010004"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/carry_foul_fume"
+				criterion: ""
+				id: "65AB000200020004"
+				type: "advancement"
+			}]
+			title: "Foul Fume"
+			x: 6.00d
+			y: 0.00d
+		}
+		{
+			description: ["Carry Whiff Of Magic in your main inventory after opening the Field Grimoire."]
+			icon: "witchery:whiff_of_magic"
+			id: "65AB000200010005"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/carry_whiff_of_magic"
+				criterion: ""
+				id: "65AB000200020005"
+				type: "advancement"
+			}]
+			title: "Whiff Of Magic"
+			x: 8.00d
+			y: 0.00d
+		}
+		{
+			description: ["Carry Breath Of The Goddess in your main inventory after opening the Field Grimoire."]
+			icon: "witchery:breath_of_the_goddess"
+			id: "65AB000200010006"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/carry_breath_of_the_goddess"
+				criterion: ""
+				id: "65AB000200020006"
+				type: "advancement"
+			}]
+			title: "Breath Of The Goddess"
+			x: 0.00d
+			y: 2.00d
+		}
+		{
+			description: ["Carry Hint Of Rebirth in your main inventory after opening the Field Grimoire."]
+			icon: "witchery:hint_of_rebirth"
+			id: "65AB000200010007"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/carry_hint_of_rebirth"
+				criterion: ""
+				id: "65AB000200020007"
+				type: "advancement"
+			}]
+			title: "Hint Of Rebirth"
+			x: 2.00d
+			y: 2.00d
+		}
+		{
+			description: ["Carry Oil Of Vitriol in your main inventory after opening the Field Grimoire."]
+			icon: "witchery:oil_of_vitriol"
+			id: "65AB000200010008"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/carry_oil_of_vitriol"
+				criterion: ""
+				id: "65AB000200020008"
+				type: "advancement"
+			}]
+			title: "Oil Of Vitriol"
+			x: 4.00d
+			y: 2.00d
+		}
+		{
+			description: ["Carry Mutandis Extremis in your main inventory after opening the Field Grimoire."]
+			icon: "witchery:mutandis_extremis"
+			id: "65AB000200010009"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/carry_mutandis_extremis"
+				criterion: ""
+				id: "65AB000200020009"
+				type: "advancement"
+			}]
+			title: "Mutandis Extremis"
+			x: 6.00d
+			y: 2.00d
+		}
+		{
+			description: ["Carry Ender Dew in your main inventory after opening the Field Grimoire."]
+			icon: "witchery:ender_dew"
+			id: "65AB00020001000A"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/carry_ender_dew"
+				criterion: ""
+				id: "65AB00020002000A"
+				type: "advancement"
+			}]
+			title: "Ender Dew"
+			x: 8.00d
+			y: 2.00d
+		}
+		{
+			description: ["At the Greenhouse, bottle an infusion with mandrake root in Apothecary."]
+			icon: "minecraft:brewing_stand"
+			id: "65AB00020001000B"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/brewrootwalk"
+				criterion: ""
+				id: "65AB00020002000B"
+				type: "advancement"
+			}]
+			title: "Brew Rootwalk"
+			x: 0.00d
+			y: 4.00d
+		}
+		{
+			description: ["At the Greenhouse, bottle an infusion with belladonna in Apothecary."]
+			icon: "minecraft:brewing_stand"
+			id: "65AB00020001000C"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/brewmoth"
+				criterion: ""
+				id: "65AB00020002000C"
+				type: "advancement"
+			}]
+			title: "Brew Moth"
+			x: 2.00d
+			y: 4.00d
+		}
+		{
+			description: ["At the Greenhouse, bottle an infusion with wormwood in Apothecary."]
+			icon: "minecraft:brewing_stand"
+			id: "65AB00020001000D"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/brewstone"
+				criterion: ""
+				id: "65AB00020002000D"
+				type: "advancement"
+			}]
+			title: "Brew Stone"
+			x: 4.00d
+			y: 4.00d
+		}
+		{
+			description: ["At the Greenhouse, bottle an infusion with ender dew in Apothecary."]
+			icon: "minecraft:brewing_stand"
+			id: "65AB00020001000E"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/brewbog"
+				criterion: ""
+				id: "65AB00020002000E"
+				type: "advancement"
+			}]
+			title: "Brew Bog"
+			x: 6.00d
+			y: 4.00d
+		}
+		{
+			description: ["At the Greenhouse, bottle an infusion with graveyard dust in Apothecary."]
+			icon: "minecraft:brewing_stand"
+			id: "65AB00020001000F"
+			tasks: [{
+				advancement: "witchery:chronicle/ledger/brewhunter"
+				criterion: ""
+				id: "65AB00020002000F"
+				type: "advancement"
+			}]
+			title: "Brew Hunter"
+			x: 8.00d
+			y: 4.00d
+		}
+	]
+	title: "Witchery • Alchemy and Brewing"
+}

@@ -228,6 +228,8 @@ public enum SymbolSpell {
         if (!creative) {
             boolean paid = InfusionEnergy.spend(player, charge);
             if (paid && launched) PathPerks.wand(player, charge);
+            if (paid && tunable && launched && Fitting.Tool.WAND.accepts(branch))
+                art.arcane.witchery.chronicle.Skycraft.learn(player, this, effectLevel, branch);
         }
     }
 
