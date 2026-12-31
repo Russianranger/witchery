@@ -2,20 +2,29 @@
 
 **Chronicle 10** adds [At the Crossroads](docs/CROSSROADS.md). Open Field Grimoire → Ledger → Local affairs to begin. The new chapter covers field uses for Rimeglass, commissions, spirit clues, upgraded companions and the revised defence rules.
 
-Updated 30 December 2026 · [Player guide](docs/CHRONICLE.md) · [Glass and Ash](docs/GLASS.md) · [Field ledger](docs/LEDGER.md) · [Flight, fieldwork and spirit paths](docs/SKYCRAFT.md) · [Visual talent trees](docs/Witchery-Seven-Paths-Guide.pdf)
+Updated 31 December 2026 · [Player guide](docs/CHRONICLE.md) · [Glass and Ash](docs/GLASS.md) · [Field ledger](docs/LEDGER.md) · [Flight, fieldwork and spirit paths](docs/SKYCRAFT.md) · [Visual talent trees](docs/Witchery-Seven-Paths-Guide.pdf)
 
 ## Start here
 
-**Chronicle 9** targets Craft to Exile 2 v2.1.4 on Minecraft 1.20.1, Forge 47.4.23 and Java 17. Use the [optional configuration](pack/cte2-2.1.4/config) on both sides for the 16 Witchery chapters and OpenLoader integration. Preserve your existing config. Select a Mine and Slash character and confirm the slot and level in the grimoire. In the pack, **U → Development** opens the quest chapters with default bindings.
+**Chronicle 10** targets Craft to Exile 2 v2.1.4 on Minecraft 1.20.1, Forge 47.4.23 and Java 17. Use the [optional configuration](pack/cte2-2.1.4/config) on both sides for the 17 Witchery chapters and OpenLoader integration. Preserve your existing config. Select a Mine and Slash character and confirm the slot and level in the grimoire. In the pack, **U → Development** opens the quest chapters with default bindings.
 
 | Edition | Branch | Version | Network channel |
 | --- | --- | --- | --- |
-| Craft to Exile 2 | `feature/supernatural-progression` | `1.1.0-chronicle.9` | 111 |
-| Standalone | `feature/standalone-witchery` | `1.1.0-standalone.9` | 111S |
+| Craft to Exile 2 | `feature/supernatural-progression` | `1.1.0-chronicle.10` | 112 |
+| Standalone | `feature/standalone-witchery` | `1.1.0-standalone.10` | 112S |
 
 These are private test builds. Keep the client and server on one matching edition. Back up the complete instance and world. Replace the old JAR and start with a fresh survival world. Never load both editions together. To roll back an upgraded save, restore the full backup. The two profiles do not migrate into one another.
 
 Combine a book, ink sac, feather and wheat seeds. Open **Field Grimoire → Ledger**. Test the first shift in the [field ledger](docs/LEDGER.md#your-first-shift), including a pause with redstone. Open Field notes and search for **Reward** to see chapter progress. For the campaign, break three mature witch crops and seal the first Journey page. Nights and hostile patrols require separate consent. Replace the seeds with an amethyst shard to make **Witchcraft: The Seven Paths**. The original bookmarks remain valid. The new material starts on page 68 and ends on page 74.
+
+## Chronicle 10 verification and continuation
+
+Start with [the field guide](docs/CROSSROADS.md). The native [1.21.1 preview](https://github.com/Russianranger/witchery/tree/feature/standalone-1.21.1) has separate controls and no save conversion. Keep the three branches moving in order. Review shared gameplay on the pack branch, merge those changes into standalone while retaining the local profile and its build, then merge standalone into the preview while retaining Forge 52 and its adapters. Run tools/verify_editions.py across the worktrees and tools/port_talents.py --check on the preview. These checks run locally.
+
+* Forge 47.4.10 standalone passed all 78 Chronicle tests plus eleven selected legacy tests including Erosion, Grave, Torment, spectres, vampire forms, bat and demon. The pursuit test now starts past the vanilla first-twenty-ticks melee guard. The original damage and targeting expectations remain intact.
+* In a Forge 47.4.23 fixture with 16 mods from the 2.1.4 export, 92 required Chronicle and compatibility tests passed. The reobfuscated jars were produced with local Gradle dependency caches. Dedicated test servers do not validate client rendering, full pack startup or upgrades of an old save.
+* Eight vanilla-specific assertions failed in a separate initial run under RPG rules, including the one-damage mortal fist assumption. Keep those precise assertions for standalone. The pack suite instead exercises actual MCA patients and checks actor health after RPG spawn protection, the attacking entity, Banshee and Lord damage bounds and the Grave infusion. Test vampire ranks on real Mine and Slash builds in the full pack. The two suites have different scopes.
+* The map test handles constructed full-clear events with profile credit. Play a live Dungeon Realm with a second person next. Verify changing character, a dead participant, shared FTB history, a claimed settlement and a reloaded sentry. Try an interrupted Dream journey with a full inventory. Check paired brew hints in JEI and Jade labels with the actual client.
 
 ## Chronicle 9 release notes
 

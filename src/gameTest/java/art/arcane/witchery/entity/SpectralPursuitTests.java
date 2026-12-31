@@ -26,7 +26,8 @@ import java.util.UUID;
 public final class SpectralPursuitTests {
     private static final String TEMPLATE = "qa_coven_arena";
 
-    @GameTest(template = TEMPLATE, batch = "witchery_spectral_pursuit")
+    // MeleeAttackGoal rejects the first poll until the world clock reaches tick 20.
+    @GameTest(template = TEMPLATE, batch = "witchery_spectral_pursuit", setupTicks = 21)
     public static void poltergeistMeleeRequiresAPlayerAndBansheeStaysInShade(GameTestHelper helper) {
         var level = helper.getLevel();
         BlockPos start = prepareFloor(helper);
