@@ -4,13 +4,27 @@ Updated 30 December 2026 · [Player guide](docs/CHRONICLE.md) · [Visual talent 
 
 ## Start here
 
-**Chronicle 5** targets Craft to Exile 2 **2.1.4**, Minecraft **1.20.1**, Forge **47.4.23**. It connects all 14 branches and 28 techniques to existing Witchery actions. See [player instructions](docs/CHRONICLE.md#witchery-actions-and-talents) and [current verification](#results-for-chronicle-5). Earlier test counts below apply only to those revisions.
+**Chronicle 6** targets Craft to Exile 2 **2.1.4** on Minecraft **1.20.1**, Forge **47.4.23** and Java 17. This is a private test build. See the [expedition guide](docs/EXPEDITIONS.md) for recipes, numbers and controls. The illustrations in the original PDF explain the seven paths. The in-game reference has six more pages at the end, preserving existing bookmarks.
 
-The working branch is `Russianranger/witchery` → `feature/supernatural-progression`. Base revision `08fb43c3` is the user’s Auram 1.0.8 fork. The development version is **1.0.8-chronicle.5** on Minecraft 1.20.1 and Java 17. This branch has no published release. Its Forge channel uses protocol 107, so server and client need matching builds.
+| Edition | Branch | Version | Channel |
+| --- | --- | --- | --- |
+| Craft to Exile 2 | `feature/supernatural-progression` | `1.0.8-chronicle.6` | 108 |
+| Standalone | `feature/standalone-witchery` | `1.0.8-standalone.6` | 108S |
+
+The pack branch carries the shared mechanics and retains the original two optional FTB chapters. The standalone branch follows it with a local-only character adapter, normal combat, independent packaging and standalone instructions. Future shared fixes should land on the pack branch first. Bring them into standalone while retaining its adapters, channel, journal and packager. Keep client and server on one edition. Back up the complete world before testing. RPG and local profiles stay separate.
 
 Start in a disposable survival world. Combine a book, ink sac, feather and wheat seeds, open the Field Grimoire, break three mature witch crops and seal the first Journey page. The Chronicle only starts tracking a character when the book is first used. Night challenges require a second opt-in. Hostile patrols and summons require explicit consent on Nights page 2 after sealing Chalk and flame. All added gameplay runs locally with no external service or account.
 
 Make **Witchcraft: The Seven Paths** with a book, ink sac, feather and amethyst shard. Open the quest book with **U** by default, then select **Development**. Check both Witchery chapters. At 15 mature Hedge Witch harvests, make a branch choice under Talents in the Field Grimoire. The Seven Paths quest row records that decision even if you later retrain.
+
+## Chronicle 6 implementation
+
+- The Soul Reliquary ritual uses the existing item-rite serializer. A sneaking Necromancer uses the item on a bound undead. Overworld SavedData `witchery_reliquaries` owns the entity snapshot, keeper UUID, character and finite Mortal Coil deadline. The item has a random claim ID and display text. An invalid site leaves a live claim intact. A successful insertion or an expired coil spends it. Losing the item leaves an unclaimed record. Do not delete this file or copy only player data when restoring a world.
+- Gravewatch is a ticking block entity. It stores tier, paid power, whether a spirit was supplied, owner and profile. Its normal drop copies only upgrade data. It checks loaded altars, active character, range, line of sight and allies. Redstone pauses it. A comparator returns three per rank. It never forces a chunk.
+- DreamBounties starts after the sleeping transfer and pays once after waking inventory restoration. A regular player NBT tag spans logout, distinct from the permanent profile and dream inventory. Four unique objectives pay up to five Lucid Threads per visit.
+- MirrorChart adds an opt-in challenge to a cleared Reflection room. The boss persists its room, tier, affixes, challenger, character and deadline. It uses the existing NightAdversary renderer and never changes the exit or nightly budgets. The chart is spent only after successful insertion. The top reward is a Glass Heart. Mirror challenges respect worldEncounters and doMobSpawning.
+- BarkBeltItem retains the original five-second surface regeneration and absorption logic. Three graft grades add capacity and a server-only stationary timer per wearer. The timer resets on movement or lost continuity. The equipped stack keeps its existing dye and enchantments.
+- Run `./gradlew -PwitcheryGameTestGroup=chronicle runGameTestServer -x downloadAssets` for the focused suite. ExpeditionTests covers both character and entity ownership, finite lifetime, altar payments, ward targeting and loot, graft consumption and motion, dream payout, and a separate mirror dimension with trial loot. Do not run the three memory-intensive clients and servers together on a small host.
 
 ## Milestones 1 through 4
 
@@ -84,18 +98,18 @@ Use JDK 17 and the wrapper (Gradle 8.8). Use the repository’s local workstatio
 ```sh
 ./gradlew --offline runData -x downloadAssets
 ./gradlew --offline jar reobfJar
-python3 tools/pack_chronicle.py --jar build/libs/witchery-1.0.8-chronicle.5.jar --bundle
+python3 tools/pack_chronicle.py --jar build/libs/witchery-1.0.8-chronicle.6.jar --bundle
 ./gradlew --offline -PwitcheryGameTestGroup=actors -PwitcheryGameTestHeap=5g runGameTestServer -x downloadAssets
 ./gradlew --offline -PwitcheryGameTestGroup=world -PwitcheryGameTestHeap=5g runGameTestServer -x downloadAssets
 ./gradlew --offline -PwitcheryGameTestGroup=brews -PwitcheryGameTestHeap=5g runGameTestServer -x downloadAssets
 ```
 
-The three runs use fresh worlds so each server saves fewer test arenas on shutdown. The expected total is 761 after adding seven PathTests to the world group. Only the shared config helper is included in every group.
+The three runs use fresh worlds so each server saves fewer test arenas on shutdown. The source tree contains 773 annotated tests. The focused Chronicle suite overlaps the world group. Only the shared config helper is included in every group.
 
 | Group | Scope | Tests |
 | --- | --- | ---: |
 | `actors` | Entities, items, transformations, networking, configuration and integration | 243 |
-| `world` | Blocks, rites, dimensions, Chronicle and the remaining packages | 269 |
+| `world` | Blocks, rites, dimensions, Chronicle and the remaining packages | 281 |
 | `brews` | Brewing and legacy world migration | 249 |
 
 Omit `-PwitcheryGameTestGroup` for the full suite in one world. New packages default to `world`. Omit `-PwitcheryGameTestHeap` to use the JVM default. The example allows up to 5 GiB per test server. Leave room for Gradle, native memory and the operating system. These options leave the client, normal server and shipped mod unchanged. HotSpot now exits the test process on heap exhaustion, even if a worker fails after the assertions finish. Check for both the test summary and a clean server exit.
@@ -119,6 +133,23 @@ python3 tools/cte_smoke.py "/path/to/Craft to Exile 2"
 The runner builds in a disposable directory, selects 16 local mods by ID, reads the pack’s quest settings, chapter groups, Curios back slot rules and combat preset, then applies this fork’s configuration there. It does not modify the instance or copy any save. Use `--offline` once Forge 47.4.23 and its dependencies are cached. The optional `--gradle` argument accepts an absolute Gradle executable path. The scratch project supplies a default mixin reference map so ForgeGradle translates MCA’s production method names during development. The installed JARs stay intact. The pack tests and their direct references to third-party APIs stay outside the normal mod classpath.
 
 The test uses Mine and Slash, its Compatibility add-on, Library of Exile, Dungeon Realm, The Harvest, Ancient Obelisks, Curios, Sophisticated Core, Sophisticated Backpacks, Player Animator, Architectury, MCA, FTB Library, FTB Teams, FTB Quests and Open Loader. It exercises both Witchery chapters in isolation with the pack’s chapter groups. The complete modpack, Better Combat animation and client GUI require separate testing.
+
+### Results for Chronicle 6
+
+Both private builds use Java 17 and the Forge 47.4.10 development baseline. The pack test uses Forge 47.4.23. For these runs, isolated scratch projects resolved ForgeGradle 6.0.54 and MixinGradle 0.7.38, skipped client asset downloads and used a local 1.20.1 asset index. Both JARs were reobfuscated. The ZIP checks compare JSON resources and verify JAR digests. The standalone ZIP omits the pack configuration and its JAR contains no Mine and Slash API references.
+
+- Plain Forge 47.4.10 passed all 33 focused GameTests with the shared code and all 33 again with the isolated standalone adapters. The earlier 31/33 run exposed an unloaded mirror chunk and a finite seal checking placement before expiry. Trials now require entity tracking, and the server stores a deadline before removing a bound undead.
+- Forge 47.4.23 with the 16 selected Craft to Exile 2 v2.1.4 mods passed 43/43. FTB Quests loaded 2 chapters and 36 quests. A rank-one Gravewatch at RPG level 60 spent 6 power and reduced the husk from 20.00 to 17.70 health. The integration check waits for stat initialization and spawn protection, then tests an unobstructed shot. A separate test checks targeting behind a wall. These checks establish the damage route. Balance still needs playtesting.
+- The Forge 47.4.10 client check on a virtual display passed for the shared code. It checked 18 held models and their textures, 679 block states, renderers, settings, the 41-page book, bookmarks and the talent UI. After correcting the chart texture references, there were no missing Witchery model textures in the log. Offline authentication, absent optional mods and uninstalled vanilla menu and sound assets produced warnings. Data generation reproduced the tracked resources.
+
+Full-pack client and dedicated multiplayer play, long-term altar economy, challenge tuning, and migration of real saves remain unverified. The complete historical regression suite was not rerun. The two editions share world IDs, so never install both together.
+
+| Private test artifact | SHA-256 |
+| --- | --- |
+| `witchery-1.0.8-chronicle.6.jar` | `3ff9d53e3f95b1c75ac74ff6f5969d770b5f0f279b690413434a8e3115a60c01` |
+| `witchery-1.0.8-standalone.6.jar` | `751ec4ceacead8bf98b3ed2ebb95208654bca227dcd0a62f9bebf879412b929c` |
+| `witchery-1.0.8-chronicle.6-cte2-2.1.4-test.zip` | `3c3e3244ecf4a53cd6fc65fb78ba6a3e745e75e01831aa14d62e6b08caff3f67` |
+| `witchery-1.0.8-standalone.6-test.zip` | `97cb8d91dfde640b11d13dafe9bf5a3706f3161638f58121782bc170c57c7b6b` |
 
 ### Results for Chronicle 5
 

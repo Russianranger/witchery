@@ -47,6 +47,22 @@ public final class PathGuide {
         }
     }
 
+    public static void appendExpeditions(List<Page> pages) {
+        pages.add(page("Soul Reliquary", "At night, make a small white ritual circle. Offer an Attuned Stone, Congealed Spirit, Spectral Dust, a bone, an ender pearl and a gold ingot. Supply 2,000 altar power.",
+                "As a Necromancer, sneak-use the empty reliquary on your own bound undead. Use it on clear ground to release it. Keep the seal safe. Mortal Coil keeps ticking."));
+        pages.add(page("Gravewatch", "Combine Lucid Thread, Spectral Dust, a soul lantern, polished blackstone, a bone block and a gold ingot. Place near an altar.",
+                "Use a loaded Spectral Stone once per rank. Each spirit unlocks one upgrade. Power is drawn over time. Costs rise from 500 to 2,000, 8,000, 32,000 and 128,000.",
+                "Stay within 64 blocks. Use to inspect. Power with redstone to pause."));
+        pages.add(page("Lucid Thread", "Drink the Brew of Sleeping. Travel 96 blocks from where you arrive, gather Somnian Cotton, or sneak-use a wild spirit with an empty hand. Each earns one thread.",
+                "Slay your own Nightmare for two more. Each task pays once per sleep. Wake to collect your thread in the waking world."));
+        pages.add(page("Mirror Charts", "Defeat the Reflection. Use a chart in the cleared room to challenge a champion. Stay there and win within five minutes. The exit remains open.",
+                "Read the chart before committing. Sneak-use spends a Lucid Thread to change its affixes. Move out of violet rings within two seconds."));
+        pages.add(page("Making charts", "Start with paper, glass and a Lucid Thread. Add an amethyst shard for Blood. For Ash, add blaze powder and a Prism Shard instead.",
+                "For the Veil, add an eye of ender, one more thread and three Prism Shards. Victory brings 2, 4 or 8 shards, a focus and sigils. The Veil also yields a Glass Heart."));
+        pages.add(page("Living bark", "Combine Lucid Thread, a Whiff of Magic, a vine, an oak sapling and honeycomb. Wear the Bark Belt. Use a graft near an altar.",
+                "Spend 500 power, then 1,200 and a Prism Shard, then 2,400 and three shards. Gain one capacity per graft. Stand still on land to regrow a piece every 4, 3 or 2 seconds. Grass and mycelium still help."));
+    }
+
     private static Page branch(Branch branch) {
         return page(branch.title, branch.path.title + " • Rank 3",
                 branch.boon + " for 12s. Suffer " + branch.cost + " for 6s.",

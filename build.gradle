@@ -52,10 +52,13 @@ if (selectedTests != null) {
 
     if (selectedTests == 'world') {
         sourceSets.gameTest.java.exclude(groups.values().flatten())
+    } else if (selectedTests == 'chronicle') {
+        // Focused subset for the two editions. The world group still runs these tests as well.
+        sourceSets.gameTest.java.include([root + 'chronicle/**', root + 'GameTestConfigIsolation.java'])
     } else if (groups.containsKey(selectedTests)) {
         sourceSets.gameTest.java.include(groups[selectedTests] + [root + 'GameTestConfigIsolation.java'])
     } else {
-        throw new GradleException('witcheryGameTestGroup must be actors, world or brews')
+        throw new GradleException('witcheryGameTestGroup must be actors, world, brews or chronicle')
     }
 }
 

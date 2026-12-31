@@ -1,0 +1,58 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "particle": "#map",
+    "map": "minecraft:block/sandstone_top",
+    "trim": "minecraft:block/spruce_planks",
+    "wax": "minecraft:block/redstone_block",
+    "ink": "minecraft:block/deepslate"
+  },
+  "gui_light": "front",
+  "display": {
+    "gui": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "ground": {
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "translation": [
+        0,
+        3,
+        0
+      ]
+    }
+  },
+  "elements": [
+    {"from":[3,3,7],"to":[13,13,9],"faces":{"down":{"texture":"#map"},"up":{"texture":"#map"},"north":{"texture":"#map"},"south":{"texture":"#map"},"east":{"texture":"#map"},"west":{"texture":"#map"}}},
+    {"from":[1,1,6.5],"to":[15,3,9.5],"faces":{"down":{"texture":"#trim"},"up":{"texture":"#trim"},"north":{"texture":"#trim"},"south":{"texture":"#trim"},"east":{"texture":"#trim"},"west":{"texture":"#trim"}}},
+    {"from":[1,13,6.5],"to":[15,15,9.5],"faces":{"down":{"texture":"#trim"},"up":{"texture":"#trim"},"north":{"texture":"#trim"},"south":{"texture":"#trim"},"east":{"texture":"#trim"},"west":{"texture":"#trim"}}},
+    {"from":[5,10,6.9],"to":[11,11,9.1],"faces":{"down":{"texture":"#ink"},"up":{"texture":"#ink"},"north":{"texture":"#ink"},"south":{"texture":"#ink"},"east":{"texture":"#ink"},"west":{"texture":"#ink"}}},
+    {"from":[5,8,6.9],"to":[9,9,9.1],"faces":{"down":{"texture":"#ink"},"up":{"texture":"#ink"},"north":{"texture":"#ink"},"south":{"texture":"#ink"},"east":{"texture":"#ink"},"west":{"texture":"#ink"}}},
+    {"from":[9,3,6.5],"to":[13,7,9.5],"faces":{"down":{"texture":"#wax"},"up":{"texture":"#wax"},"north":{"texture":"#wax"},"south":{"texture":"#wax"},"east":{"texture":"#wax"},"west":{"texture":"#wax"}}},
+    {"from":[4.0,4,6.9],"to":[5.0,6,9.1],"faces":{"down":{"texture":"#wax"},"up":{"texture":"#wax"},"north":{"texture":"#wax"},"south":{"texture":"#wax"},"east":{"texture":"#wax"},"west":{"texture":"#wax"}}}
+  ]
+}

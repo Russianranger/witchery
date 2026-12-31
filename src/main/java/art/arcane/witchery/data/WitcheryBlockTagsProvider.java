@@ -73,6 +73,7 @@ public class WitcheryBlockTagsProvider extends BlockTagsProvider {
         Block silverVat = WitcheryBlocks.getRequired("silvervat").get();
         tag(BlockTags.NEEDS_STONE_TOOL).add(silverVat);
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(
+                WitcheryBlocks.GRAVEWATCH.get(),
                 silverVat,
                 WitcheryBlocks.getRequired("altar").get(),
                 WitcheryBlocks.getRequired("statuegoddess").get(),

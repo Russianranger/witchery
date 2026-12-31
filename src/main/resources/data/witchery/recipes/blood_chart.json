@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "item": "minecraft:amethyst_shard"
+    },
+    {
+      "item": "minecraft:glass"
+    },
+    {
+      "item": "witchery:lucid_thread"
+    }
+  ],
+  "result": {
+    "item": "witchery:blood_chart"
+  }
+}

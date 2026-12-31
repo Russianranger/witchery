@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "item": "minecraft:ender_eye"
+    },
+    {
+      "item": "minecraft:glass"
+    },
+    {
+      "item": "witchery:lucid_thread"
+    },
+    {
+      "item": "witchery:lucid_thread"
+    },
+    {
+      "item": "witchery:prism_shard"
+    },
+    {
+      "item": "witchery:prism_shard"
+    },
+    {
+      "item": "witchery:prism_shard"
+    }
+  ],
+  "result": {
+    "item": "witchery:veil_chart"
+  }
+}

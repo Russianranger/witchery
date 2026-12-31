@@ -1,0 +1,42 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "witchery:gravewatch",
+          "functions": [
+            {
+              "function": "minecraft:copy_nbt",
+              "source": "block_entity",
+              "ops": [
+                {
+                  "source": "Tier",
+                  "target": "BlockEntityTag.Tier",
+                  "op": "replace"
+                },
+                {
+                  "source": "Primed",
+                  "target": "BlockEntityTag.Primed",
+                  "op": "replace"
+                },
+                {
+                  "source": "Paid",
+                  "target": "BlockEntityTag.Paid",
+                  "op": "replace"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

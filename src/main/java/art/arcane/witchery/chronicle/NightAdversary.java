@@ -1,5 +1,14 @@
 package art.arcane.witchery.chronicle;
 
+import art.arcane.witchery.chronicle.MirrorChart.Affix;
+import art.arcane.witchery.entity.Reflection;
+import art.arcane.witchery.infusion.InfernalInfusion;
+import art.arcane.witchery.registry.WitcheryEffects;
+import art.arcane.witchery.registry.WitcheryItems;
+import art.arcane.witchery.world.MirrorTravel;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -36,6 +45,9 @@ public final class NightAdversary extends Monster {
     private String slot = "";
     private long expires, day;
     private boolean enraged;
+    private BlockPos trialRoom;
+    private int tier, affixes;
+    private Vec3 rupture;
 
     public NightAdversary(EntityType<? extends NightAdversary> type, Level level) {
         super(type, level);
@@ -66,7 +78,9 @@ public final class NightAdversary extends Monster {
     private void describe(Faction faction, boolean boss) {
         entityData.set(FACTION, faction.ordinal());
         entityData.set(BOSS, boss);
-        var name = Component.literal(boss ? faction.champion : faction.raider);
+        var name = Component.literal(tier == 0 ? boss ? faction.champion : faction.raider
+                : "Mirror " + tier + " • " + faction.champion);
+        for (var affix : Affix.values()) if (has(affix)) name.append(" • " + affix.title);
         setCustomName(name);
         bar.setName(name);
         bar.setColor(switch (faction) {
@@ -92,9 +106,31 @@ public final class NightAdversary extends Monster {
         setTarget(book.player);
     }
 
+    void trial(Chronicle book, BlockPos room, int rank, int mask) {
+        trialRoom = room.immutable();
+        tier = rank;
+        affixes = MirrorChart.valid(rank, mask);
+        challenge(book, MirrorChart.faction(rank), true);
+        expires = level().getGameTime() + 6000;
+        getAttribute(Attributes.MAX_HEALTH).setBaseValue(90 + 30 * rank * rank);
+        getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(6 + 2 * rank);
+        if (has(Affix.HASTE)) getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.325);
+        if (has(Affix.ARMOR)) getAttribute(Attributes.ARMOR).setBaseValue(8);
+        setHealth(getMaxHealth());
+    }
+
+    private boolean has(Affix affix) { return (affixes & affix.bit()) != 0; }
+
+    private boolean active(Chronicle book) {
+        return belongsTo(book) && (tier == 0 ? Encounters.active(book) : MirrorChart.enabled(book.player));
+    }
+
     boolean belongsTo(Chronicle book) {
         return book != null && book.player.getUUID().equals(challenger) && book.character.key().equals(slot)
-                && book.day() == day && level().getGameTime() < expires && distanceToSqr(book.player) <= 48 * 48;
+                && level().getGameTime() < expires && book.player.level() == level()
+                && (tier == 0 ? book.day() == day && distanceToSqr(book.player) <= 48 * 48
+                : trialRoom != null && trialRoom.equals(MirrorTravel.clearedRoom(book.player))
+                && Reflection.roomBounds(trialRoom).inflate(0.25).contains(position()));
     }
 
     @Override public boolean canAttack(LivingEntity victim) {
@@ -106,7 +142,7 @@ public final class NightAdversary extends Monster {
             if (tickCount % 20 == 0 || getTarget() == null) {
                 var player = challenger == null ? null : server.getPlayerByUUID(challenger);
                 var book = player instanceof ServerPlayer owner ? Chronicle.get(owner, false) : null;
-                if (!belongsTo(book) || !Encounters.active(book)) {
+                if (!active(book)) {
                     discard();
                     return;
                 }
@@ -117,13 +153,36 @@ public final class NightAdversary extends Monster {
                     book.notifyPlayer(faction().champion + " accelerates • Beware stronger strikes");
                 }
             }
+            if (has(Affix.RUPTURE) && getTarget() instanceof ServerPlayer player) fracture(server, player);
             if (boss()) bar.setProgress(getHealth() / getMaxHealth());
         }
         super.tick();
     }
 
+    // Telegraph the same point for two seconds. Reload cancels the pending burst, never an invisible hit.
+    private void fracture(ServerLevel server, ServerPlayer player) {
+        int phase = tickCount % 140;
+        if (phase == 60) rupture = player.position();
+        if (rupture == null) return;
+        if (phase == 100) {
+            if (player.distanceToSqr(rupture) <= 4 && hasLineOfSight(player))
+                player.hurt(damageSources().indirectMagic(this, this), 3 + 2 * tier);
+            server.sendParticles(ParticleTypes.REVERSE_PORTAL, rupture.x, rupture.y + 0.3, rupture.z,
+                    42, 0.85, 0.5, 0.85, 0.1);
+            rupture = null;
+        } else if (phase % 5 == 0) {
+            for (int i = 0; i < 16; i++) {
+                double angle = i * Math.PI / 8;
+                server.sendParticles(ParticleTypes.WITCH, rupture.x + 2 * Math.cos(angle), rupture.y + 0.1,
+                        rupture.z + 2 * Math.sin(angle), 1, 0, 0, 0, 0);
+            }
+        }
+    }
+
     @Override public boolean doHurtTarget(Entity victim) {
         if (!(victim instanceof Player player) || !canAttack(player) || !super.doHurtTarget(victim)) return false;
+        if (has(Affix.LEECH)) heal(5);
+        if (has(Affix.FROST)) player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 1));
         int duration = enraged ? 90 : 50;
         switch (faction()) {
             case BLOOD -> heal(enraged ? 4 : 2);
@@ -137,9 +196,18 @@ public final class NightAdversary extends Monster {
         super.dropCustomDeathLoot(source, looting, hitByPlayer);
         Entity killer = source.getEntity();
         if (killer instanceof TamableAnimal pet) killer = pet.getOwner();
+        if (tier > 0 && killer instanceof Mob mob && mob.getMobType() == MobType.UNDEAD
+                && mob.hasEffect(WitcheryEffects.ENSLAVED.get())) killer = InfernalInfusion.ownerOf(mob);
         if (!(killer instanceof ServerPlayer owner)) return;
         var book = Chronicle.get(owner, false);
-        if (belongsTo(book) && Encounters.active(book)) spawnAtLocation(trophy());
+        if (!active(book)) return;
+        spawnAtLocation(trophy());
+        if (tier > 0) {
+            spawnAtLocation(new ItemStack(WitcheryItems.PRISM_SHARD.get(), MirrorChart.shards(tier)));
+            spawnAtLocation(new ItemStack(faction().sigil(), tier));
+            if (tier == 3) spawnAtLocation(WitcheryItems.GLASS_HEART.get());
+            book.notifyPlayer("Mirror trial cleared • " + MirrorChart.shards(tier) + " Prism Shards");
+        }
     }
 
     ItemStack trophy() {
@@ -165,6 +233,11 @@ public final class NightAdversary extends Monster {
         tag.putBoolean("Enraged", enraged);
         tag.putLong("Night", day);
         tag.putLong("Expires", expires);
+        if (trialRoom != null) {
+            tag.putLong("TrialRoom", trialRoom.asLong());
+            tag.putInt("TrialTier", tier);
+            tag.putInt("Affixes", affixes);
+        }
     }
 
     @Override public void readAdditionalSaveData(CompoundTag tag) {
@@ -174,6 +247,15 @@ public final class NightAdversary extends Monster {
         day = tag.getLong("Night");
         expires = tag.getLong("Expires");
         enraged = tag.getBoolean("Enraged");
+        if (tag.contains("TrialRoom")) {
+            trialRoom = BlockPos.of(tag.getLong("TrialRoom"));
+            tier = tag.getInt("TrialTier");
+            if (tier < 1 || tier > 3) {
+                expires = 0;
+                return;
+            }
+            affixes = MirrorChart.valid(tier, tag.getInt("Affixes"));
+        }
         for (var f : Faction.values()) if (f.name().equals(tag.getString("Faction"))) {
             describe(f, tag.getBoolean("Champion"));
             return;

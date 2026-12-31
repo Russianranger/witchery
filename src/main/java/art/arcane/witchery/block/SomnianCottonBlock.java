@@ -1,5 +1,6 @@
 package art.arcane.witchery.block;
 
+import art.arcane.witchery.chronicle.DreamBounties;
 import art.arcane.witchery.item.WitcheryIngredient;
 import art.arcane.witchery.registry.WitcheryFluids;
 import art.arcane.witchery.world.DreamTravel;
@@ -79,6 +80,15 @@ public final class SomnianCottonBlock extends BushBlock {
             }
         }
         return false;
+    }
+
+    @Override
+    public void playerDestroy(net.minecraft.world.level.Level level, net.minecraft.world.entity.player.Player player,
+                              BlockPos pos, BlockState state, net.minecraft.world.level.block.entity.BlockEntity blockEntity,
+                              ItemStack tool) {
+        super.playerDestroy(level, player, pos, state, blockEntity, tool);
+        if (player instanceof net.minecraft.server.level.ServerPlayer owner)
+            DreamBounties.earn(owner, DreamBounties.Task.COTTON);
     }
 
     @Override

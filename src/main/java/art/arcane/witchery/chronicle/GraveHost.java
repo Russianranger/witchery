@@ -23,7 +23,7 @@ import static net.minecraft.world.effect.MobEffects.*;
 public final class GraveHost {
     private GraveHost() {}
 
-    private static boolean bound(ServerPlayer player, Mob mob) {
+    static boolean bound(ServerPlayer player, Mob mob) {
         return mob.isAlive() && mob.getMobType() == MobType.UNDEAD && !CreatureAlignment.boss(mob)
                 && mob.level() == player.level() && mob.distanceToSqr(player) <= 16 * 16
                 && mob.hasEffect(WitcheryEffects.ENSLAVED.get()) && InfernalInfusion.owns(mob, player);

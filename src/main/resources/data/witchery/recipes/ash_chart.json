@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "item": "minecraft:blaze_powder"
+    },
+    {
+      "item": "minecraft:glass"
+    },
+    {
+      "item": "witchery:lucid_thread"
+    },
+    {
+      "item": "witchery:prism_shard"
+    }
+  ],
+  "result": {
+    "item": "witchery:ash_chart"
+  }
+}

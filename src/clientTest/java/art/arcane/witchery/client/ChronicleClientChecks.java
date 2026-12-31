@@ -114,7 +114,12 @@ public final class ChronicleClientChecks {
             open(game);
             toggleHud(game);
             button(game, "Save changes").onPress();
+            // Let the asynchronous config watcher finish before building a second editor from the saved values.
+            stage = -1;
+            wait = 20;
+        } else if (stage == -1) {
             require(WitcheryClientConfig.GUI_ON_LEFT.get() != original, "Save did not update the client");
+            stage = 4;
             open(game);
             toggleHud(game);
             button(game, "Save changes").onPress();
@@ -150,7 +155,7 @@ public final class ChronicleClientChecks {
     private static void checkBooks(Minecraft game) {
         require(++bookTicks < 600, "Timed out at book step " + stage);
         if (stage == 4 && game.screen instanceof GuideBookScreen) {
-            require(GuideBookPages.entries(GuideBookItem.Volume.PATHS, game.level, 0).size() == 35, "Guide pages");
+            require(GuideBookPages.entries(GuideBookItem.Volume.PATHS, game.level, 0).size() == 41, "Guide pages");
             require(game.screen.keyPressed(org.lwjgl.glfw.GLFW.GLFW_KEY_RIGHT, 0, 0), "Guide page turn");
             stage++;
             wait = 5;
@@ -221,13 +226,20 @@ public final class ChronicleClientChecks {
         require(entityCount >= 51 && blockCount >= 30, "Incomplete renderer registration");
         var missing = game.getModelManager().getMissingModel();
         for (String path : List.of("witchhand", "deathshand", "brewbag", "huntsmanspear",
-                "mysticbranch", "handbow", "canesword", "book_seven_paths", "field_grimoire")) {
+                "mysticbranch", "handbow", "canesword", "book_seven_paths", "field_grimoire",
+                "soul_reliquary", "gravewatch", "lucid_thread", "prism_shard", "bark_graft", "glass_heart",
+                "blood_chart", "ash_chart", "veil_chart")) {
             var item = ForgeRegistries.ITEMS.getValue(ResourceLocation.fromNamespaceAndPath(Witchery.MODID, path));
-            require(item != null && game.getItemRenderer().getModel(new ItemStack(item), game.level, game.player, 0)
-                    != missing, "Missing held item model " + path);
+            require(item != null, "Missing held item " + path);
+            var model = game.getItemRenderer().getModel(new ItemStack(item), game.level, game.player, 0);
+            require(model != missing, "Missing held item model " + path);
+            for (var quad : model.getQuads(null, null, net.minecraft.util.RandomSource.create(0))) {
+                require(!quad.getSprite().contents().name().equals(net.minecraft.client.renderer.texture.MissingTextureAtlasSprite.getLocation()),
+                        "Missing held item texture " + path);
+            }
         }
         int states = 0;
-        for (String path : List.of("stockade", "icestockade", "brewgas", "brewliquid", "vine", "pitgrass")) {
+        for (String path : List.of("stockade", "icestockade", "brewgas", "brewliquid", "vine", "pitgrass", "gravewatch")) {
             var block = ForgeRegistries.BLOCKS.getValue(ResourceLocation.fromNamespaceAndPath(Witchery.MODID, path));
             require(block != null, "Missing block " + path);
             for (var state : block.getStateDefinition().getPossibleStates()) {
@@ -235,7 +247,7 @@ public final class ChronicleClientChecks {
                 states++;
             }
         }
-        Witchery.LOGGER.info("Checked {} entity renderers, {} block entity renderers, nine held items and {} states",
+        Witchery.LOGGER.info("Checked {} entity renderers, {} block entity renderers, 18 held items and {} states",
                 entityCount, blockCount, states);
     }
 

@@ -57,6 +57,11 @@ public final class PerkTests {
             @Override public void send(Packet<?> packet) {}
             @Override public void send(Packet<?> packet, PacketSendListener listener) {}
         }, player);
+        reachEndgame(player);
+        return Chronicle.get(player, true);
+    }
+
+    static void reachEndgame(ServerPlayer player) {
         if (ModList.get().isLoaded("mmorpg")) {
             try {
                 var load = Class.forName("com.robertx22.mine_and_slash.uncommon.datasaving.Load");
@@ -66,7 +71,6 @@ public final class PerkTests {
                 throw new AssertionError(e);
             }
         }
-        return Chronicle.get(player, true);
     }
 
     private static void specialize(Chronicle book, Path path, int branch, int rank) {

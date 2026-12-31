@@ -52,6 +52,7 @@ public final class ChronicleEvents {
         if (event.phase != TickEvent.Phase.END || !(event.player instanceof ServerPlayer player)) return;
         int tick = player.tickCount + player.getId();
         if (tick % 20 != 0) return;
+        DreamBounties.explore(player);
         Chronicle book = Chronicle.get(player, false);
         if (book == null) return;
         if (book.active() == ChronicleRules.Path.NECROMANCER) GraveHost.strike(book, null);

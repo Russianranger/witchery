@@ -1,5 +1,8 @@
 package art.arcane.witchery.registry;
 
+import art.arcane.witchery.chronicle.GlassHeart;
+import art.arcane.witchery.chronicle.MirrorChart;
+import art.arcane.witchery.chronicle.SoulReliquary;
 import art.arcane.witchery.item.BrewBucketItem;
 import art.arcane.witchery.item.BatBallItem;
 import art.arcane.witchery.item.DivinerItem;
@@ -177,6 +180,16 @@ public final class WitcheryItems {
             () -> new CompanionCharm(WitcheryEntities.WOLF_COMPANION));
     public static final RegistryObject<Item> IMP_CHARM = ITEMS.register("imp_charm",
             () -> new CompanionCharm(WitcheryEntities.IMP_COMPANION));
+    public static final RegistryObject<Item> SOUL_RELIQUARY = ITEMS.register("soul_reliquary", SoulReliquary::new);
+    public static final RegistryObject<Item> GRAVEWATCH = ITEMS.register("gravewatch",
+            () -> new BlockItem(WitcheryBlocks.GRAVEWATCH.get(), new Item.Properties()));
+    public static final RegistryObject<Item> BARK_GRAFT = ITEMS.register("bark_graft", BarkBeltItem.Graft::new);
+    public static final RegistryObject<Item> LUCID_THREAD = ITEMS.register("lucid_thread", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> PRISM_SHARD = ITEMS.register("prism_shard", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> BLOOD_CHART = ITEMS.register("blood_chart", () -> new MirrorChart(1));
+    public static final RegistryObject<Item> ASH_CHART = ITEMS.register("ash_chart", () -> new MirrorChart(2));
+    public static final RegistryObject<Item> VEIL_CHART = ITEMS.register("veil_chart", () -> new MirrorChart(3));
+    public static final RegistryObject<Item> GLASS_HEART = ITEMS.register("glass_heart", GlassHeart::new);
     public static final RegistryObject<Item> SEVEN_PATHS = ITEMS.register("book_seven_paths",
             () -> new GuideBookItem(GuideBookItem.Volume.PATHS));
     public static final RegistryObject<Item> FIELD_GRIMOIRE = ITEMS.register("field_grimoire",
@@ -301,6 +314,8 @@ public final class WitcheryItems {
         combined.addAll(LEGACY_BLOCK_ITEMS.values());
         combined.add(FIELD_GRIMOIRE);
         combined.add(SEVEN_PATHS);
+        combined.addAll(List.of(SOUL_RELIQUARY, GRAVEWATCH, LUCID_THREAD, BARK_GRAFT, PRISM_SHARD,
+                BLOOD_CHART, ASH_CHART, VEIL_CHART, GLASS_HEART));
         combined.addAll(SIGILS.values());
         combined.addAll(REGALIA.values());
         combined.addAll(FOCI.values());

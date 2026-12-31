@@ -250,6 +250,15 @@ public final class MirrorTravel {
         return false;
     }
 
+    @Nullable
+    public static BlockPos clearedRoom(ServerPlayer player) {
+        if (player.level().dimension() != WitcheryDimensions.MIRROR) return null;
+        var pos = entry(player);
+        if (pos == null || !Reflection.roomBounds(pos).contains(player.position()) || !player.level().hasChunkAt(pos)) return null;
+        var frame = frameAt(player.serverLevel(), pos);
+        return frame != null && frame.isRoomExit() && frame.demonSlain() ? pos : null;
+    }
+
     public static void reflectionSlain(ServerLevel mirror, BlockPos exitPos) {
         MirrorBlockEntity exit = frameAt(mirror, exitPos);
         if (exit == null || !exit.isRoomExit()) return;

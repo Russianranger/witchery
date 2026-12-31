@@ -625,6 +625,14 @@ public final class WitcheryEventHooks {
 
     @SubscribeEvent
     public static void onPlayerInteractWithEntity(PlayerInteractEvent.EntityInteract event) {
+        if (event.getItemStack().getItem() instanceof art.arcane.witchery.chronicle.SoulReliquary
+                && event.getEntity().isShiftKeyDown() && event.getTarget() instanceof Mob mob) {
+            if (event.getEntity() instanceof ServerPlayer player)
+                art.arcane.witchery.chronicle.SoulReliquary.capture(player, event.getItemStack(), mob);
+            event.setCancellationResult(InteractionResult.sidedSuccess(event.getLevel().isClientSide));
+            event.setCanceled(true);
+            return;
+        }
         if (VampireAbilities.selected(event.getEntity()) > 0) {
             if (event.getEntity() instanceof ServerPlayer player) VampireAbilities.interact(player, event.getTarget());
             event.setCanceled(true);

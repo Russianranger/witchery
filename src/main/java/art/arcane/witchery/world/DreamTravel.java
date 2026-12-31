@@ -13,6 +13,7 @@ import art.arcane.witchery.entity.Demon;
 import art.arcane.witchery.entity.Nightmare;
 import art.arcane.witchery.entity.SleepingBody;
 import art.arcane.witchery.integration.CuriosCompat;
+import art.arcane.witchery.chronicle.DreamBounties;
 import art.arcane.witchery.item.WitcheryIngredient;
 import art.arcane.witchery.network.WitcheryNetwork;
 import art.arcane.witchery.registry.WitcheryBlocks;
@@ -154,6 +155,7 @@ public final class DreamTravel {
     }
 
     public static void markNightmareKilled(ServerPlayer player) {
+        DreamBounties.earn(player, DreamBounties.Task.NIGHTMARE);
         CompoundTag persistent = persistent(player);
         CompoundTag session = persistent.getCompound(SPIRIT_WORLD);
         session.putLong(LAST_NIGHTMARE_KILL, System.currentTimeMillis());
@@ -345,6 +347,7 @@ public final class DreamTravel {
         session.putBoolean("Demonic", demonic);
         persistent.put(SPIRIT_WORLD, session);
         persistent.putBoolean(SPIRIT_WALKING, true);
+        DreamBounties.begin(player);
 
         restoreParkedInventory(player, session, SPIRIT_INVENTORY, PENDING_SPIRIT_INVENTORY, carried);
         player.getCooldowns().addCooldown(WitcheryIngredient.ICY_NEEDLE.item(), TRANSITION_USE_COOLDOWN);
@@ -457,6 +460,7 @@ public final class DreamTravel {
         session.putBoolean("Demonic", false);
         persistent.putBoolean(SPIRIT_WALKING, false);
         Chronicle.record(player, Deed.DREAM);
+        DreamBounties.wake(player);
         persistent.remove(MANIFESTED);
         player.clearFire();
         syncStyle(player, 0, false);

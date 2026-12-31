@@ -45,6 +45,7 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
+import art.arcane.witchery.chronicle.Gravewatch;
 import java.util.Collections;
 import java.util.EnumMap;
 import java.util.LinkedHashMap;
@@ -71,6 +72,9 @@ public final class WitcheryBlockEntities {
     public static final RegistryObject<BlockEntityType<SlurpBlockEntity>> SLURP =
             BLOCK_ENTITIES.register("slurp", () -> BlockEntityType.Builder.of(SlurpBlockEntity::new,
                     WitcheryBlocks.getRequired("slurp").get()).build(null));
+    public static final RegistryObject<BlockEntityType<Gravewatch>> GRAVEWATCH =
+            BLOCK_ENTITIES.register("gravewatch", () -> BlockEntityType.Builder.of(Gravewatch::new,
+                    WitcheryBlocks.GRAVEWATCH.get()).build(null));
     public static final RegistryObject<BlockEntityType<AltarBlockEntity>> ALTAR =
             BLOCK_ENTITIES.register("altar", () -> BlockEntityType.Builder.of(AltarBlockEntity::new,
                     WitcheryBlocks.getRequired("altar").get()).build(null));

@@ -1,10 +1,12 @@
 # The Field Grimoire
 
-*Witchery Chronicle · Forge 1.20.1 · 1.0.8-chronicle.5 · Craft to Exile 2 v2.1.4*
+*Witchery Chronicle · Forge 1.20.1 · 1.0.8-chronicle.6 · Craft to Exile 2 v2.1.4*
 
 [Open the 13-page illustrated guide](Witchery-Seven-Paths-Guide.pdf) for the seven talent trees, summoning diagrams, contracts, potion examples and Mystic Branch gesture.
 
 A witch can spend the day gathering mandrake with a toad, follow the dead after sunset, then prepare a protective circle before dawn. The Field Grimoire records that work. The campaign can be finished as a mortal. Vampire and werewolf studies use Witchery’s existing transformations.
+
+[Expeditions and the undead](EXPEDITIONS.md) covers the Soul Reliquary ritual, Gravewatch costs, Spirit World rewards, Mirror Charts and Bark Belt upgrades. See pages 36–41 in the in-game reference.
 
 ## Your first evening
 
@@ -13,7 +15,7 @@ You can craft both books in your inventory. Start with **one book, one ink sac a
 | Fourth ingredient | Result | Use |
 | --- | --- | --- |
 | Wheat seeds | **Field Grimoire** | Start tracking deeds, check progress, cast gifts and choose talents. |
-| Amethyst shard | **Witchcraft: The Seven Paths** | Read the 35-page guide. Use its contents and saved bookmark to find a path or compare techniques. |
+| Amethyst shard | **Witchcraft: The Seven Paths** | Read the 41-page guide. Use its contents and saved bookmark to find a path or compare techniques. |
 | Empty | Book and Quill | Write your own notes. |
 
 Older grimoires still work. The seed separates the grimoire recipe from Book and Quill.

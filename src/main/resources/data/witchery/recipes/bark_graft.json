@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "witchery:lucid_thread"
+    },
+    {
+      "item": "witchery:whiff_of_magic"
+    },
+    {
+      "item": "minecraft:vine"
+    },
+    {
+      "item": "minecraft:oak_sapling"
+    },
+    {
+      "item": "minecraft:honeycomb"
+    }
+  ],
+  "result": {
+    "item": "witchery:bark_graft"
+  }
+}

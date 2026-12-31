@@ -102,6 +102,8 @@ import java.util.Map;
 
 public final class WitcheryBlocks {
     public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, Witchery.MODID);
+    public static final RegistryObject<Block> GRAVEWATCH = BLOCKS.register("gravewatch",
+            art.arcane.witchery.chronicle.GravewatchBlock::new);
     public static final RegistryObject<SlabBlock> APOTHECARY_SHELF = BLOCKS.register("apothecary_shelf",
             () -> new SlabBlock(BlockBehaviour.Properties.copy(Blocks.BIRCH_SLAB)));
     public static final Map<String, RegistryObject<Block>> LEGACY_BLOCKS = new LinkedHashMap<>();

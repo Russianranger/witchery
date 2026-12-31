@@ -66,6 +66,7 @@ public final class GuideBookPages {
                 for (String key : List.of("first", "study", "ranks", "reset", "journal")) pages.add(topic(book, key));
                 art.arcane.witchery.chronicle.PathGuide.append(pages);
                 for (String key : List.of("circle", "pet", "watch", "relics", "recovery")) pages.add(topic(book, key));
+                art.arcane.witchery.chronicle.PathGuide.appendExpeditions(pages);
             }
             case FUMES -> {
                 pages.add(topic(book, "jars"));

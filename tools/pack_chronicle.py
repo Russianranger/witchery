@@ -58,6 +58,14 @@ def validate(jar):
     require(check_item("book_seven_paths", craft=True) ==
             ["minecraft:amethyst_shard", "minecraft:book", "minecraft:feather", "minecraft:ink_sac"],
             "Guidebook recipe mismatch")
+    for name in ("soul_reliquary", "gravewatch", "lucid_thread", "bark_graft", "prism_shard",
+                 "blood_chart", "ash_chart", "veil_chart", "glass_heart"):
+        check_item(name, name in {"gravewatch", "bark_graft", "blood_chart", "ash_chart", "veil_chart"})
+    sources.extend(["assets/witchery/blockstates/gravewatch.json", "assets/witchery/models/block/gravewatch.json",
+                    "data/witchery/loot_tables/blocks/gravewatch.json", "data/witchery/recipes/rite_of_the_soul_reliquary.json"])
+    rite = json.loads((RESOURCES / sources[-1]).read_text())
+    require(rite["night_only"] and rite["power"] == 2000 and rite["result"]["item"] == "witchery:soul_reliquary",
+            "Reliquary ritual mismatch")
     for pet in ("raven", "snake", "wolf", "imp"):
         check_item(pet + "_charm", craft=True)
         require("entity.witchery.coven_" + pet in names, f"Missing companion name for {pet}")
@@ -93,6 +101,8 @@ def validate(jar):
                         f"Stale resource in JAR: {source}")
             for entry in ("chronicle/FieldGrimoire", "chronicle/Specializations", "chronicle/PathGuide",
                           "chronicle/TalentPages", "chronicle/PathArt", "chronicle/PathPerks", "chronicle/GraveHost", "chronicle/NightAdversary",
+                          "chronicle/SoulReliquary", "chronicle/Gravewatch", "chronicle/GravewatchBlock",
+                          "chronicle/DreamBounties", "chronicle/MirrorChart", "chronicle/GlassHeart", "item/BarkBeltItem$Graft",
                           "chronicle/RelicFocus", "chronicle/Regalia", "integration/ExileCombat", "entity/CovenCompanion",
                           "client/renderer/CompanionRenderer", "client/renderer/NightAdversaryRenderer"):
                 require(f"art/arcane/witchery/{entry}.class" in archive.namelist(), f"Missing {entry}")
@@ -111,7 +121,7 @@ def test_bundle(jar, payload):
     readme = f"""Witchery Chronicle {version} for Craft to Exile 2 v2.1.4
 Minecraft 1.20.1 · Forge 47.4.23 · Java 17
 
-Chronicle 5 uses protocol 107. It preserves prior choices with one-time training credit.
+Chronicle 6 uses protocol 108. Match this edition and version on both sides.
 This private test build includes the mod and seven optional pack configuration files.
 Start with a copy of the pack and a fresh world. Back up existing worlds before testing.
 
@@ -128,10 +138,11 @@ Start with a copy of the pack and a fresh world. Back up existing worlds before 
    The Seven Paths. This is a reference book. Choose in Talents. Select Craft there to review your perks.
 7. To undo this test, return to your original instance and world.
 
-For standalone Forge, use only the JAR in mods. The config overlay needs the pack.
+Use the separate standalone edition for local profiles and Forge combat without the pack.
 The full modpack client and existing-world migration still need testing.
 
-Open Witchery-Seven-Paths-Guide.pdf for the talent trees and ritual instructions.
+Read Witchery-Expeditions.md for mirror trials, spirits, bark and undead transport.
+Open Witchery-Seven-Paths-Guide.pdf for the existing talent trees and ritual instructions.
 Read Witchery-Chronicle-Guide.md offline or see the latest player guide
 https://github.com/Russianranger/witchery/blob/feature/supernatural-progression/docs/CHRONICLE.md
 
@@ -143,8 +154,10 @@ SHA-256
     require(trees.read_bytes().startswith(b"%PDF-"), "Missing illustrated guide")
     with ZipFile(target, "w", compression=ZIP_DEFLATED) as bundle:
         bundle.write(trees, trees.name)
+        bundle.write(ROOT / "docs/EXPEDITIONS.md", "Witchery-Expeditions.md")
         bundle.writestr("Witchery-Chronicle-Setup.txt", readme)
         guide = (ROOT / "docs/CHRONICLE.md").read_text(encoding="utf-8")
+        guide = guide.replace("](EXPEDITIONS.md)", "](Witchery-Expeditions.md)")
         guide = guide.replace("](../", "](https://github.com/Russianranger/witchery/blob/feature/supernatural-progression/")
         bundle.writestr("Witchery-Chronicle-Guide.md", guide)
         bundle.write(jar, "mods/" + name)
@@ -165,7 +178,7 @@ def main():
     if args.bundle and (not args.jar or args.check):
         parser.error("--bundle requires --jar and cannot be combined with --check")
     payload = validate(args.jar)
-    print("Checked 4 charms, 3 equipment sets, 3 foci, 2 books, 36 advancement links, 3 dimension ranges and the Arthana moveset.")
+    print("Checked 9 expedition items, 4 charms, 3 equipment sets, 3 foci, 2 books, 36 advancement links, 3 dimension ranges and the Arthana moveset.")
     if not args.check:
         target = ROOT / "build/distributions/witchery-chronicle-cte2-2.1.4.zip"
         target.parent.mkdir(exist_ok=True, parents=True)

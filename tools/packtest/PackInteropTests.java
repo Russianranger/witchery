@@ -199,6 +199,54 @@ public final class PackInteropTests {
         }).thenSucceed();
     }
 
+    @GameTest(template = "qa_coven_arena", batch = "witchery_ward_damage", timeoutTicks = 240)
+    public static void watchHitsAfterRpgSpawnProtection(GameTestHelper test) {
+        var level = test.getLevel();
+        var pos = test.absolutePos(new net.minecraft.core.BlockPos(4, 2, 5));
+        var player = new FakePlayer(level, new GameProfile(UUID.randomUUID(), "WardTester"));
+        player.setPos(net.minecraft.world.phys.Vec3.atBottomCenterOf(pos.north()));
+        level.addNewPlayer(player);
+        var unit = Load.Unit(player);
+        int initial = unit.getLevel();
+        unit.setLevel(60);
+        // Hold both combatants at the ward's elevation while the RPG initializes them.
+        for (int x = 0; x <= 4; x++) {
+            level.setBlockAndUpdate(pos.offset(x, -1, 0), net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
+            for (int y = 0; y <= 2; y++) level.setBlockAndUpdate(pos.offset(x, y, 0),
+                    net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
+        }
+        var target = net.minecraft.world.entity.EntityType.HUSK.create(level);
+        target.setNoAi(true);
+        target.setPos(net.minecraft.world.phys.Vec3.atBottomCenterOf(pos.east(4)));
+        level.addFreshEntity(target);
+        Load.Unit(target).SetMobLevelAtSpawn(player);
+        test.startSequence().thenWaitUntil(() -> test.assertTrue(unit.immuneTicks <= 0 && target.tickCount >= 30
+                && Load.Unit(target).immuneTicks <= 0 && !Load.Unit(target).needsToBeGivenStats(),
+                "Wait for RPG spawn protection and stats")).thenExecute(() -> {
+            try {
+                var power = ExpeditionTests.altar(level, pos.offset(-2, 0, -3));
+                level.setBlockAndUpdate(pos, art.arcane.witchery.registry.WitcheryBlocks.GRAVEWATCH.get().defaultBlockState());
+                var watch = (Gravewatch) level.getBlockEntity(pos);
+                var tier = new CompoundTag();
+                tier.putInt("Tier", 1);
+                watch.load(tier);
+                watch.assign(player);
+                test.assertTrue(PathPerks.hostile(player, target), "Live, non-allied hostile without invulnerability");
+                test.assertTrue(player.canAttack(target) && target.isAttackable(), "Attackable by the ward keeper");
+                test.assertTrue(watch.target(level, player, target), "Clear line from " + pos + " to " + target.position());
+                float before = target.getHealth();
+                watch.pulse(level, player, 120);
+                Witchery.LOGGER.info("Gravewatch at RPG level {} changed health {} -> {} at power {}", unit.getLevel(),
+                        before, target.getHealth(), power.power());
+                test.assertTrue(power.power() == 4994 && target.getHealth() < before, "One paid RPG ward hit");
+            } finally {
+                unit.setLevel(initial);
+                target.discard();
+                level.removePlayerImmediately(player, net.minecraft.world.entity.Entity.RemovalReason.DISCARDED);
+            }
+        }).thenSucceed();
+    }
+
     @GameTest(template = "qa_coven_arena")
     public static void mineAndSlashLevelChangeUnlocksHunter(GameTestHelper test) {
         var player = new FakePlayer(test.getLevel(), new GameProfile(UUID.randomUUID(), "ChronicleTester"));
