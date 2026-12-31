@@ -1,5 +1,7 @@
 # Witchery (Forge 1.20.1 Port)
 
+[Illustrated Chronicle 10 guide](docs/Witchery-Chronicle-10-Guide.pdf) · Read pages 2–23 for the full 1.20.1 editions.
+
 **Chronicle 10** adds [At the Crossroads](docs/CROSSROADS.md). Open Field Grimoire → Ledger → Local affairs to begin. The new chapter covers field uses for Rimeglass, commissions, spirit clues, upgraded companions and the revised defence rules.
 
 This repository is a breadth-first port of the original Witchery mod from Forge 1.7.10 to Forge 1.20.1.

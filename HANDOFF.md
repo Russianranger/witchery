@@ -1,5 +1,7 @@
 # Witchery Chronicle development handoff
 
+[Illustrated Chronicle 10 guide](docs/Witchery-Chronicle-10-Guide.pdf) · Read pages 2–23 for the full 1.20.1 editions.
+
 **Chronicle 10** adds [At the Crossroads](docs/CROSSROADS.md). Open Field Grimoire → Ledger → Local affairs to begin. The new chapter covers field uses for Rimeglass, commissions, spirit clues, upgraded companions and the revised defence rules.
 
 Updated 31 December 2026 · [Player guide](docs/CHRONICLE.md) · [Glass and Ash](docs/GLASS.md) · [Field ledger](docs/LEDGER.md) · [Flight, fieldwork and spirit paths](docs/SKYCRAFT.md) · [Visual talent trees](docs/Witchery-Seven-Paths-Guide.pdf)
