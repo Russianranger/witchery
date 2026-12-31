@@ -4,9 +4,11 @@ This repository is a breadth-first port of the original Witchery mod from Forge 
 
 ## Chronicle development branch
 
-Combine a book, ink sac, feather and wheat seeds to make a **Field Grimoire**. Open it to begin the optional campaign. Replace the seeds with an amethyst shard to craft **Witchcraft: The Seven Paths**, a 41-page guide in the Witchery book interface.
+Combine a book, ink sac, feather and wheat seeds to make a **Field Grimoire**. Open it to begin the optional campaign. Replace the seeds with an amethyst shard to craft **Witchcraft: The Seven Paths**, a 51-page guide in the Witchery book interface.
 
 Each of the seven paths has six ranks. Your first choice comes at rank 3, followed by a vow, a technique and a mastery. Four summonable companion species, eight lunar challenges, opt-in patrols and three bosses with their own equipment accompany the studies.
+
+**Chronicle 7** adds [modular brooms, Mystic Branch fittings and Hobgoblin work orders](docs/WORKSHOP.md). See pages 42–51 of The Seven Paths for workshop recipes and controls.
 
 **Chronicle 6** adds [undead transport, Gravewatch, lucid threads, mirror trials and living bark](docs/EXPEDITIONS.md). Pages 36–41 of The Seven Paths explain these systems. This branch targets Craft to Exile 2. For a local profile and standard Forge combat, use the [standalone branch](https://github.com/Russianranger/witchery/tree/feature/standalone-witchery). Install just one edition.
 

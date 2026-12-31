@@ -669,7 +669,8 @@ public final class WitcheryEventHooks {
             return;
         }
         if (event.getTarget() instanceof Hobgoblin goblin) {
-            InteractionResult result = goblin.exchangePickaxe(event.getEntity(), event.getHand());
+            InteractionResult result = goblin.orders.interact(goblin, event.getEntity(), event.getHand());
+            if (result == InteractionResult.PASS) result = goblin.exchangePickaxe(event.getEntity(), event.getHand());
             if (result.consumesAction()) {
                 event.setCancellationResult(result);
                 event.setCanceled(true);

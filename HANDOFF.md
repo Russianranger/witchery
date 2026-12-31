@@ -4,18 +4,48 @@ Updated 30 December 2026 · [Player guide](docs/CHRONICLE.md) · [Visual talent 
 
 ## Start here
 
-**Chronicle 6** targets Craft to Exile 2 **2.1.4** on Minecraft **1.20.1**, Forge **47.4.23** and Java 17. This is a private test build. See the [expedition guide](docs/EXPEDITIONS.md) for recipes, numbers and controls. The illustrations in the original PDF explain the seven paths. The in-game reference has six more pages at the end, preserving existing bookmarks.
+**Chronicle 7** targets Craft to Exile 2 **2.1.4** on Minecraft **1.20.1**, Forge **47.4.23** and Java 17. This is a private test build. See the [expedition guide](docs/EXPEDITIONS.md) for recipes, numbers and controls. The illustrations in the original PDF explain the seven paths. The in-game reference has ten more pages at the end, preserving existing bookmarks.
 
 | Edition | Branch | Version | Channel |
 | --- | --- | --- | --- |
-| Craft to Exile 2 | `feature/supernatural-progression` | `1.0.8-chronicle.6` | 108 |
-| Standalone | `feature/standalone-witchery` | `1.0.8-standalone.6` | 108S |
+| Craft to Exile 2 | `feature/supernatural-progression` | `1.0.9-chronicle.7` | 109 |
+| Standalone | `feature/standalone-witchery` | `1.0.9-standalone.7` | 109S |
 
 The pack branch carries the shared mechanics and retains the original two optional FTB chapters. The standalone branch follows it with a local-only character adapter, normal combat, independent packaging and standalone instructions. Future shared fixes should land on the pack branch first. Bring them into standalone while retaining its adapters, channel, journal and packager. Keep client and server on one edition. Back up the complete world before testing. RPG and local profiles stay separate.
 
 Start in a disposable survival world. Combine a book, ink sac, feather and wheat seeds, open the Field Grimoire, break three mature witch crops and seal the first Journey page. The Chronicle only starts tracking a character when the book is first used. Night challenges require a second opt-in. Hostile patrols and summons require explicit consent on Nights page 2 after sealing Chalk and flame. All added gameplay runs locally with no external service or account.
 
 Make **Witchcraft: The Seven Paths** with a book, ink sac, feather and amethyst shard. Open the quest book with **U** by default, then select **Development**. Check both Witchery chapters. At 15 mature Hedge Witch harvests, make a branch choice under Talents in the Field Grimoire. The Seven Paths quest row records that decision even if you later retrain.
+
+## Chronicle 7 workshop
+
+Start with [the illustrated workshop guide](docs/WORKSHOP.md). The reference book appends pages 42–51 after the existing entries. The two recipe advancements open the supply and parts recipes. Existing campaigns and the two edition-specific character adapters are unchanged.
+
+- The new stations are dedicated menus. Only the server commits changes. Both slots hold one item. Each operation checks the table, range, unlocks, input and slot family. The tool stays in slot zero. A displaced part returns to slot one. Closing uses vanilla container cleanup. Components must be plain items. Socket upgrades are permanent and fitted parts are reversible.
+- The tool stores stable fitting IDs under `WitcheryWorkshop`. Missing data means a base tool with one free socket. WitchBroom copies one Enchanted Broom into `WorkshopBroom` for entity saves and drop recovery. Its synced dye and name take precedence. An empty-hand sneak interaction returns an unoccupied broom.
+- MysticBranchItem reads grip changes when recording motion. SymbolSpell uses the actual casting stack, applies charge changes after Worship, and checks affordability before launch. Dreamer credit uses actual paid cost. Only non-curse bolts receive acceleration and on-hit changes. The projectile retains its tuning until deflected. Direct-action spells and Leonard’s Urn have separate handling.
+- The original Hobgoblin remains the worker. Its `WitcheryOrders` record stores customer UUID, trade, up to four orders, ticks, completed goods and four separate training counters. Orders require an adult, a leash and free hands. The regular haul goal yields during active work. No chunk loading, block breaking or server-wide scans are added. Practice belongs to the worker. Tool fittings belong to the item. Customers are keyed by player UUID, independent of RPG slot.
+- Use the same edition on both sides. Back up before testing. For rollback, restore the complete earlier instance and world together. Older builds lack the blocks, items, entity data and workshop menus.
+
+### Verification for Chronicle 7
+
+Run the focused group with `./gradlew -PwitcheryGameTestGroup=chronicle runGameTestServer -x downloadAssets`. Run the client checks with `-PwitcheryClientChecks runClient`. The release check is `python3 tools/pack_chronicle.py --jar PATH_TO_REOBF_JAR --bundle`. It also validates all 24 parts, four trades, recipes, models and recipe rewards.
+
+- Forge 47.4.10 standalone passed 42/42 focused tests. The suite exercises every fitting, multiple rejected operations, partial inventory transfers, out-of-range and destroyed stations, item and entity reloads, per-trade training, customer ownership, cancellation, movement, casting, urn supplies and Dreamer repayments.
+- On a virtual display the Forge 47.4.10 client opened both stations, fitted a shaft and grip, and checked all 36 workshop models together with older items. The new check rejects empty geometry. The item models now use explicit cuboids with a block parent. This also fixes the older expedition models. A first visual rerun exposed the Comet Core’s missing magma texture. After fixing it, 54 held items, 681 block states, the 51-page guide and both table interactions passed. A second client run switched parts on two fully fitted tools and verified the returned parts. Screenshots are in the guide. Offline sign-in, absent menu art and optional resources produced warnings.
+- Builds used Java 17, Gradle 8.8, cached ForgeGradle 6.0.54 and MixinGradle 0.7.38 in disposable projects. The client used an existing local asset index. No world migration, public release or changes to pack quest rewards were performed.
+- The Craft to Exile 2 v2.1.4 server fixture with 16 selected mods and Forge 47.4.23 passed 52/52. FTB Quests loaded 36 quests in two chapters. Both editions received the same workshop code.
+- The shared development build on plain Forge 47.4.10 passed 69/69. This covered the 42 focused tests plus BroomFlightTests, Hobgoblin haul, mating and spawn tests, SymbolSpellTests, MysticBranchDrawingTests and InfusionChargeTests. An initial flight test missed the Gale cap. The revised test assembles all three builds before mounting and clears a flight lane at height, then checks movement at 1.125 blocks per tick and 1.35 over water. All three environments passed this test without changing the speed formula.
+- Data generation reproduced 541 JSON resources. The Critter Snare loot table swapped the order of two property names in its copy-state list. The same two properties are copied. No change to that table was committed. Both reobfuscated JARs were checked against the source resources. The standalone archive contains no pack configuration and the mod classes contain no Mine and Slash API references.
+
+| Private test artifact | SHA-256 |
+| --- | --- |
+| `witchery-1.0.9-chronicle.7.jar` | `a8e89db7173c764aebad4ec164feddcf3b6246e281ca541c4c2a4f64c33be905` |
+| `witchery-1.0.9-standalone.7.jar` | `9f9e0633c804d016b9072d36eeca4ec70615790d5e67d383309bc70e30ff203d` |
+| `witchery-1.0.9-chronicle.7-cte2-2.1.4-test.zip` | `c6dcaa3acdb7fa501419fd6c567de7930b7632fa8942e0c457c112d31c069d2a` |
+| `witchery-1.0.9-standalone.7-test.zip` | `c1d67236ea627bcd41e867763bb89f71cd8643a1964a26e084df11e707e81cee` |
+
+The full modpack, long-term balance, real multiplayer and pre-existing player saves still need playtesting. Check high-speed chunk streaming with an owl and Soaring, controller gesture comfort, shared-base pickup rules and claim protection on your server before a wider rollout.
 
 ## Chronicle 6 implementation
 

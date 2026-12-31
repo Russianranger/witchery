@@ -47,6 +47,7 @@ public class WitcheryBlockTagsProvider extends BlockTagsProvider {
         var slab = WitcheryBlocks.getRequired("witchwoodslab").get();
         var doubleSlab = WitcheryBlocks.getRequired("witchwooddoubleslab").get();
         tag(BlockTags.WOODEN_SLABS).add(slab, doubleSlab);
+        tag(BlockTags.MINEABLE_WITH_AXE).add(WitcheryBlocks.BROOM_BENCH.get(), WitcheryBlocks.WAND_TABLE.get());
         tag(BlockTags.MINEABLE_WITH_AXE).add(slab, doubleSlab);
         for (WitchCrop crop : WitchCrop.values()) {
             tag(BlockTags.CROPS).add(crop.block());

@@ -1,5 +1,6 @@
 package art.arcane.witchery.item;
 
+import art.arcane.witchery.workshop.Fitting;
 import art.arcane.witchery.entity.WitchBroom;
 import art.arcane.witchery.registry.WitcheryEntities;
 import net.minecraft.core.BlockPos;
@@ -19,6 +20,12 @@ public final class BroomItem extends Item {
     public BroomItem(boolean enchanted) {
         super(new Properties());
         this.enchanted = enchanted;
+    }
+
+    @Override
+    public void appendHoverText(ItemStack stack, Level level, java.util.List<net.minecraft.network.chat.Component> lines,
+                                net.minecraft.world.item.TooltipFlag flags) {
+        if (enchanted) Fitting.describe(stack, lines, Fitting.Tool.BROOM);
     }
 
     @Override
@@ -49,7 +56,7 @@ public final class BroomItem extends Item {
         if (!level.isClientSide) {
             ItemStack stack = context.getItemInHand();
             if (stack.hasCustomHoverName()) broom.setCustomName(stack.getHoverName());
-            broom.setBrushColor(brushColor(stack));
+            broom.equip(stack);
             if (!level.addFreshEntity(broom)) return InteractionResult.FAIL;
             if (!player.getAbilities().instabuild) stack.shrink(1);
         }

@@ -1,0 +1,57 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "#base",
+    "base": "minecraft:block/dark_oak_planks",
+    "trim": "minecraft:block/gold_block",
+    "tint": "minecraft:block/magenta_wool",
+    "shine": "minecraft:block/sea_lantern"
+  },
+  "gui_light": "front",
+  "display": {
+    "gui": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "ground": {
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "translation": [
+        0,
+        3,
+        0
+      ]
+    }
+  },
+  "elements": [
+    {"from":[2,3,6],"to":[14,5,10],"faces":{"down":{"texture":"#base"},"up":{"texture":"#base"},"north":{"texture":"#base"},"south":{"texture":"#base"},"east":{"texture":"#base"},"west":{"texture":"#base"}}},
+    {"from":[2,11,6],"to":[14,13,10],"faces":{"down":{"texture":"#base"},"up":{"texture":"#base"},"north":{"texture":"#base"},"south":{"texture":"#base"},"east":{"texture":"#base"},"west":{"texture":"#base"}}},
+    {"from":[4,4,5],"to":[12,12,11],"faces":{"down":{"texture":"#tint"},"up":{"texture":"#tint"},"north":{"texture":"#tint"},"south":{"texture":"#tint"},"east":{"texture":"#tint"},"west":{"texture":"#tint"}}},
+    {"from":[4,7,4],"to":[12,8,5],"faces":{"down":{"texture":"#shine"},"up":{"texture":"#shine"},"north":{"texture":"#shine"},"south":{"texture":"#shine"},"east":{"texture":"#shine"},"west":{"texture":"#shine"}}},
+    {"from":[2,1,6],"to":[4,4,8],"faces":{"down":{"texture":"#tint"},"up":{"texture":"#tint"},"north":{"texture":"#tint"},"south":{"texture":"#tint"},"east":{"texture":"#tint"},"west":{"texture":"#tint"}}},
+    {"from":[12,10,6],"to":[15,12,8],"faces":{"down":{"texture":"#tint"},"up":{"texture":"#tint"},"north":{"texture":"#tint"},"south":{"texture":"#tint"},"east":{"texture":"#tint"},"west":{"texture":"#tint"}}}
+  ]
+}

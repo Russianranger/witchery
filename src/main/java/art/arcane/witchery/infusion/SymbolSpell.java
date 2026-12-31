@@ -1,6 +1,8 @@
 package art.arcane.witchery.infusion;
 
 import art.arcane.witchery.chronicle.PathPerks;
+import art.arcane.witchery.workshop.Fitting;
+import net.minecraft.world.item.ItemStack;
 import art.arcane.witchery.entity.SymbolProjectile;
 import art.arcane.witchery.entity.ThrownBrew;
 import art.arcane.witchery.integration.BloodMagicCompat;
@@ -141,10 +143,17 @@ public enum SymbolSpell {
     }
 
     public void cast(ServerLevel level, ServerPlayer player, int requestedLevel) {
+        cast(level, player, requestedLevel, ItemStack.EMPTY);
+    }
+
+    /** Use the branch that made the gesture, including an offhand cast. Never inspect the other hand. */
+    public void cast(ServerLevel level, ServerPlayer player, int requestedLevel, ItemStack branch) {
+        Fitting core = Fitting.Socket.CORE.on(branch);
+        Fitting tip = Fitting.Socket.TIP.on(branch);
         boolean creative = player.getAbilities().instabuild;
         if (!creative && !InfusionEnergy.canSpend(player, 0)) return;
         if (id >= LEONARD_1.id && id <= LEONARD_4.id) {
-            castUrn(level, player);
+            castUrn(level, player, core);
             return;
         }
         if (isCurse() && knowledge == null && !creative && InfusionEnergy.type(player) != InfernalInfusion.ID) {
@@ -166,6 +175,10 @@ public enum SymbolSpell {
         int effectLevel = requestedLevel > 1 && requestedLevel <= 3 && worship != null
                 && requestedLevel <= worship.getAmplifier() + 2 ? requestedLevel : 1;
         int charge = cost << (effectLevel - 1);
+        // Only ordinary bolts can be tuned. Urns, rituals, weather, sacrifices and curses use their own rules.
+        boolean tunable = lifetime > 0 && !isCurse();
+        if (tunable && core == Fitting.COMET_CORE) charge++;
+        if (tunable && core == Fitting.STILLWATER_CORE) charge -= charge / 4;
         if (!creative && !InfusionEnergy.canSpend(player, charge)) return;
 
         boolean launched = false;
@@ -185,17 +198,17 @@ public enum SymbolSpell {
             }
             case NOX -> SymbolTerrain.extinguishLights(level, player);
             case EPISKEY -> {
-                if (effectLevel == 1) heal(level, player);
+                if (effectLevel == 1) heal(level, player, core == Fitting.BALM_CORE);
                 else {
                     double radius = effectLevel == 2 ? 2 : 4;
                     for (LivingEntity target : level.getEntitiesOfClass(LivingEntity.class, new AABB(player.position(), player.position()).inflate(radius),
                             target -> target.isAlive() && target.distanceToSqr(player) <= radius * radius)) {
-                        heal(level, target);
+                        heal(level, target, core == Fitting.BALM_CORE);
                     }
                 }
             }
             case FLAGRATE, PROTEGO -> {
-                if (OtherwhereInfusion.rayTrace(player, 4, ClipContext.Block.OUTLINE) instanceof BlockHitResult hit
+                if (OtherwhereInfusion.rayTrace(player, tip == Fitting.WARDEN_TIP ? 8 : 4, ClipContext.Block.OUTLINE) instanceof BlockHitResult hit
                         && hit.getType() == HitResult.Type.BLOCK) {
                     if (this == FLAGRATE) RitualChalkItem.drawInfernal(level, hit, player);
                     else LightInfusion.shield(level, hit.getBlockPos(), player);
@@ -204,7 +217,9 @@ public enum SymbolSpell {
                 }
             }
             default -> {
-                if (!level.addFreshEntity(new SymbolProjectile(level, player, this, effectLevel))) return;
+                var bolt = new SymbolProjectile(level, player, this, effectLevel);
+                if (tunable) bolt.tune(core, tip);
+                if (!level.addFreshEntity(bolt)) return;
                 launched = true;
                 level.levelEvent(LevelEvent.SOUND_GHAST_FIREBALL,
                         new BlockPos((int) player.getX(), (int) player.getY(), (int) player.getZ()), 0);
@@ -216,19 +231,19 @@ public enum SymbolSpell {
         }
     }
 
-    private static void heal(ServerLevel level, LivingEntity target) {
+    private static void heal(ServerLevel level, LivingEntity target, boolean balm) {
         Player player = target instanceof Player hurtPlayer ? hurtPlayer : null;
         int food = player == null ? 5 : player.getFoodData().getFoodLevel();
         if (food <= 1 || target.getHealth() >= target.getMaxHealth()) return;
         int amount = Math.min(5, food);
         target.heal(amount);
-        if (player != null) player.getFoodData().eat(-amount, 0);
-        if (!target.hasEffect(MobEffects.CONFUSION)) target.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 80));
+        if (player != null) player.getFoodData().eat(balm ? -(amount + 1) / 2 : -amount, 0);
+        if (!balm && !target.hasEffect(MobEffects.CONFUSION)) target.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 80));
         level.sendParticles(ParticleTypes.SPLASH, target.getX(), target.getY(0.5), target.getZ(), 16, 0.45, 0.5, 0.45, 0);
         level.playSound(null, target.blockPosition(), SoundEvents.SLIME_SQUISH_SMALL, target.getSoundSource(), 1, 1);
     }
 
-    private void castUrn(ServerLevel level, ServerPlayer player) {
+    private void castUrn(ServerLevel level, ServerPlayer player, Fitting core) {
         var brew = LeonardsUrnItem.readSpell(player, id - LEONARD_1.id);
         var mixture = LeonardsUrnItem.splash(brew);
         int charge = cost;
@@ -237,6 +252,7 @@ public enum SymbolSpell {
             var worship = player.getEffect(WitcheryEffects.WORSHIP.get());
             charge = Math.max(4, worship == null ? base * 2
                     : worship.getAmplifier() == 0 ? base + (base + 1) / 2 : base);
+            if (core == Fitting.ALEMBIC_CORE) charge = Math.max(4, charge - charge / 3);
         }
         boolean creative = player.getAbilities().instabuild;
         if (!creative && !InfusionEnergy.canSpend(player, charge)) return;

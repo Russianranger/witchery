@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "witchery:amber_resin"
+    },
+    {
+      "item": "witchery:moon_glass"
+    },
+    {
+      "item": "witchery:koboldite_nugget"
+    },
+    {
+      "item": "witchery:lucid_thread"
+    },
+    {
+      "item": "witchery:prism_shard"
+    }
+  ],
+  "result": {
+    "item": "witchery:prism_setting"
+  }
+}

@@ -221,7 +221,7 @@ public final class PathTests {
         test.assertTrue(stack.is(WitcheryItems.SEVEN_PATHS.get()) && GuideBookItem.volume(stack) == GuideBookItem.Volume.PATHS,
                 "Guide registration and recipe");
         var pages = GuideBookPages.entries(GuideBookItem.Volume.PATHS, level, 0);
-        test.assertTrue(pages.size() == 41 && GuideBookItem.Volume.fromPath("book_seven_paths") == GuideBookItem.Volume.PATHS,
+        test.assertTrue(pages.size() == 51 && GuideBookItem.Volume.fromPath("book_seven_paths") == GuideBookItem.Volume.PATHS,
                 "Guide page count");
         for (var branch : Branch.values()) {
             var entry = pages.stream().filter(p -> p.title().getString().equals(branch.title)).findFirst().orElseThrow();

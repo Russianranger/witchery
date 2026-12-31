@@ -63,6 +63,29 @@ public final class PathGuide {
                 "Spend 500 power, then 1,200 and a Prism Shard, then 2,400 and three shards. Gain one capacity per graft. Stand still on land to regrow a piece every 4, 3 or 2 seconds. Grass and mycelium still help."));
     }
 
+    public static void appendWorkshop(List<Page> pages) {
+        pages.add(page("Two worktables", "Add a stick, hay bale and copper ingot to a crafting table for the Broomwright’s Bench. Use a stick, amethyst shard and gold ingot for the Wandmaker’s Table.",
+                "Insert an Enchanted Broom or Mystic Branch, then a matching part. Fit or swap it. The old part comes back on the right. Clear that slot to use the minus buttons."));
+        pages.add(page("Koboldite crafters", "Leash an adult Hobgoblin with empty hands. Sneak and use a supply bundle. Repeat up to four times with the same kind. Leave it leashed to work.",
+                "Sneak-use with an empty hand for progress or goods. Sneak-use shears to reclaim goods and unused bundles. Only the customer can collect."));
+        pages.add(page("Pack a lunch", "Each bundle takes bread and two supplies. Gravel and raw copper make a smith’s order for rivets. An oak log and honeycomb yield resin.",
+                "Sand and an amethyst shard yield Moon Glass. String and a vine yield Thorn Silk. Check your recipe book after receiving materials."));
+        pages.add(page("Workshop training", "Each worker learns each trade separately. Orders take 20 seconds, then 15 after four deliveries and 10 after twelve. Masters give three materials instead of two.",
+                "Each bundle also yields an iron nugget, Wood Ash, gypsum or string. Try making chains, torches, sea lanterns and leads."));
+        pages.add(page("Unlocking sockets", "Shaft and grip start open. Craft a Twine Binding with a Goblin Rivet, Thorn Silk, string and a slimeball. Apply it to open the brush or core.",
+                "Add a Prism Setting to open the charm or tip. Combine Amber Resin, Moon Glass, a Koboldite Nugget, Lucid Thread and a Prism Shard. Both upgrades stay with that tool."));
+        pages.add(page("Flying styles", "Gale favors long journeys. Hare takes off quickly. Summit climbs high. Swallow corners tightly.",
+                "Choose Anchor to hover, Crab to strafe, Otter to skim water or Kestrel to dive with the back key. Sneak-use an empty main hand on a parked broom to pack it up."));
+        pages.add(page("Charmed flights", "Owlsight brings night vision. Sentinel marks visible foes. Gleaner collects nearby items. Down gives six seconds of Slow Falling on dismount.",
+                "Try Summit, Anchor and Down to explore cliffs. Cross rivers with Gale, Otter and Owlsight. Parts work alongside the owl familiar and Soaring."));
+        pages.add(page("Draw your way", "A Mystic Branch normally reads strokes of seven degrees. Swift reads four and Steady reads eleven. Compass follows the stronger axis. Mirror reverses horizontal strokes.",
+                "Hold Use and draw with your gaze. Release to cast. Infusion, Worship and spell knowledge still matter."));
+        pages.add(page("Choose a core", "Comet spends one extra charge for faster bolts. Stillwater slows bolts to save one charge per four. Neither tunes curses. Dreamer refunds use the amount paid.",
+                "Balm cuts the food cost of Episkey and stops its nausea. Alembic reduces the cost of valid urn spells to a minimum of four."));
+        pages.add(page("Finish the wand", "Tracker outlines enemies. Rime slows them. Both need direct hits on ordinary hostile mobs. Lodestone adds four blocks to Accio’s pickup radius. Warden doubles Protego and Flagrate reach.",
+                "Try Compass, Stillwater and Lodestone on salvage trips. Swift, Comet and Rime suit pursuits."));
+    }
+
     private static Page branch(Branch branch) {
         return page(branch.title, branch.path.title + " • Rank 3",
                 branch.boon + " for 12s. Suffer " + branch.cost + " for 6s.",

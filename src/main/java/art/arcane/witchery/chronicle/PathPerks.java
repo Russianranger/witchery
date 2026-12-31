@@ -35,7 +35,7 @@ public final class PathPerks {
         return book == null ? null : training(book, path);
     }
 
-    static boolean hostile(ServerPlayer owner, LivingEntity target) {
+    public static boolean hostile(ServerPlayer owner, LivingEntity target) {
         return target instanceof Mob mob && mob instanceof Enemy && mob.isAlive() && !mob.isInvulnerable()
                 && !mob.isAlliedTo(owner) && !owner.isAlliedTo(mob) && !CreatureAlignment.boss(mob)
                 && !(mob instanceof TamableAnimal animal && animal.isTame())

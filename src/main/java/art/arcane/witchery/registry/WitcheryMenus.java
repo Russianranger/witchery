@@ -1,5 +1,8 @@
 package art.arcane.witchery.registry;
 
+import art.arcane.witchery.workshop.Fitting;
+import art.arcane.witchery.workshop.WorkshopMenu;
+
 import art.arcane.witchery.Witchery;
 import art.arcane.witchery.menu.AltarMenu;
 import art.arcane.witchery.menu.BrewBagMenu;
@@ -29,6 +32,15 @@ public final class WitcheryMenus {
             () -> IForgeMenuType.create(BrewBagMenu::new));
     public static final RegistryObject<MenuType<SpinningWheelMenu>> SPINNING_WHEEL = MENU_TYPES.register("spinning_wheel",
             () -> new MenuType<>(SpinningWheelMenu::new, FeatureFlags.DEFAULT_FLAGS));
+
+    public static final RegistryObject<MenuType<WorkshopMenu>> BROOM_BENCH = workshop("broom_bench", Fitting.Tool.BROOM);
+    public static final RegistryObject<MenuType<WorkshopMenu>> WAND_TABLE = workshop("wand_table", Fitting.Tool.WAND);
+
+    private static RegistryObject<MenuType<WorkshopMenu>> workshop(String id, Fitting.Tool tool) {
+        return MENU_TYPES.register(id, () -> new MenuType<>((containerId, inventory) ->
+                new WorkshopMenu(containerId, inventory, tool, net.minecraft.world.inventory.ContainerLevelAccess.NULL),
+                FeatureFlags.DEFAULT_FLAGS));
+    }
 
     private WitcheryMenus() {
     }
