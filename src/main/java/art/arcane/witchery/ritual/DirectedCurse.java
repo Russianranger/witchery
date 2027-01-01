@@ -5,6 +5,7 @@ import art.arcane.witchery.brewing.EnvironmentalCurseEffect;
 import art.arcane.witchery.entity.WitchHunterPursuit;
 import art.arcane.witchery.familiar.FamiliarBinding;
 import art.arcane.witchery.infusion.InfusionEnergy;
+import art.arcane.witchery.integration.ExileEffects;
 import art.arcane.witchery.item.HunterClothingItem;
 import art.arcane.witchery.item.VoodooPoppetItem;
 import art.arcane.witchery.network.WitcheryNetwork;
@@ -176,7 +177,7 @@ public enum DirectedCurse {
         switch (random.nextInt(Math.min(strength, 5) + 1)) {
             case 0 -> target.addEffect(new MobEffectInstance(MobEffects.DIG_SLOWDOWN, 600, amplifier));
             case 1 -> target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 600, amplifier));
-            case 2 -> target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,
+            case 2 -> ExileEffects.add(target, new MobEffectInstance(MobEffects.WEAKNESS,
                     (int) Math.min(Integer.MAX_VALUE, 260L + 40L * strength), Math.min(strength - 2, 4)));
             case 3 -> {
                 int duration = (int) Math.min(Integer.MAX_VALUE, 100L * strength);

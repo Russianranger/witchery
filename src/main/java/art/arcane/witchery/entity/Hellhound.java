@@ -1,5 +1,6 @@
 package art.arcane.witchery.entity;
 
+import art.arcane.witchery.integration.ExileEffects;
 import art.arcane.witchery.item.WitcheryIngredient;
 import art.arcane.witchery.registry.WitcheryItems;
 import net.minecraft.core.BlockPos;
@@ -114,7 +115,7 @@ public final class Hellhound extends Monster {
         conversionTime = ticks;
         entityData.set(CONVERTING, true);
         removeEffect(MobEffects.WEAKNESS);
-        addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, ticks));
+        ExileEffects.add(this, new MobEffectInstance(MobEffects.DAMAGE_BOOST, ticks));
     }
 
     @Override

@@ -167,9 +167,12 @@ final class Adventures {
         }
     }
 
+    /** The listed level of an Eclipse champion, number 0, or of a legend. */
+    static int gate(int number) { return number == 0 ? 40 : 80; }
+
     static void challenge(Ledger l, int number, boolean unlocked) {
         var b = l.b;
-        int gate = number == 0 ? 40 : 80;
+        int gate = gate(number);
         boolean paid = b.data.contains("legendDay") && b.day() <= b.data.getLong("legendDay");
         boolean eligible = Encounters.active(b) && b.character.level() >= gate && !paid
                 && Math.floorMod(b.time(), 24000) < 22000 && b.stage() >= 3;

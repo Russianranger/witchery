@@ -30,6 +30,7 @@ import art.arcane.witchery.infusion.InfusionEnergy;
 import art.arcane.witchery.infusion.InfusedBrews;
 import art.arcane.witchery.infusion.ImpContractEffects;
 import art.arcane.witchery.infusion.OverworldInfusion;
+import art.arcane.witchery.integration.ExileHealth;
 import art.arcane.witchery.item.DeathClothingItem;
 import art.arcane.witchery.item.BatBallItem;
 import art.arcane.witchery.item.DeathProtectionPoppetItem;
@@ -607,7 +608,7 @@ public final class WitcheryEventHooks {
         }
         if (event.getAmount() > 0 && event.getEntity() instanceof ServerPlayer player
                 && ParasyticLouseItem.spendOnHit(player, event.getSource())) {
-            event.setAmount(event.getAmount() + 1);
+            ExileHealth.settle(event, event.getAmount() + 1);
         }
         DeathProtectionPoppetItem.protect(event);
         if (event.isCanceled() || event.getAmount() <= 0) return;

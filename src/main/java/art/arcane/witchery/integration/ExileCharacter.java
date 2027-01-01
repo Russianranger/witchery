@@ -18,6 +18,9 @@ public record ExileCharacter(String key, int level, boolean inPack) {
 
     public boolean ready() { return !key.isEmpty(); }
 
+    /** Mine and Slash is present. This does not depend on whether journals follow RPG characters. */
+    static boolean installed() { return ModList.get().isLoaded("mmorpg"); }
+
     public static ExileCharacter current(ServerPlayer player) {
         if (!WitcheryServerConfig.EXILE_CHARACTERS.get() || !ModList.get().isLoaded("mmorpg")) return LOCAL;
         try {

@@ -3,6 +3,7 @@ package art.arcane.witchery.chronicle;
 import art.arcane.witchery.Witchery;
 import art.arcane.witchery.entity.Hobgoblin;
 import art.arcane.witchery.familiar.FamiliarBinding;
+import art.arcane.witchery.integration.ExileEffects;
 import art.arcane.witchery.registry.WitcheryItems;
 import art.arcane.witchery.registry.WitcheryEffects;
 import art.arcane.witchery.vampirism.VampireVillages;
@@ -261,8 +262,8 @@ public final class LocalAffairs {
     static void ward(Chronicle b) {
         var p = b.player;
         for (var v : p.serverLevel().getEntitiesOfClass(Villager.class, new AABB(center(b)).inflate(18), Entity::isAlive)) {
-            v.addEffect(new MobEffectInstance(DAMAGE_RESISTANCE, 1200, 0));
-            v.addEffect(new MobEffectInstance(REGENERATION, 200, 0));
+            ExileEffects.add(v, new MobEffectInstance(DAMAGE_RESISTANCE, 1200, 0));
+            ExileEffects.add(v, new MobEffectInstance(REGENERATION, 200, 0));
         }
         PathPerks.give(p, DAMAGE_RESISTANCE, 30);
     }
@@ -327,7 +328,7 @@ public final class LocalAffairs {
                 case FEAST -> { d.putInt("coffinReserve", d.getInt("coffinReserve") - 100); PathPerks.give(p, INVISIBILITY, 15); }
                 case ALPHA -> wolves.forEach(w -> OracleBrew.restore(w, 6));
                 case STALKER -> PathPerks.give(p, INVISIBILITY, 20);
-                case MARROW -> troops.forEach(m -> m.addEffect(new MobEffectInstance(DAMAGE_RESISTANCE, 900, 0)));
+                case MARROW -> troops.forEach(m -> ExileEffects.add(m, new MobEffectInstance(DAMAGE_RESISTANCE, 900, 0)));
                 case FORGE -> PathPerks.give(p, FIRE_RESISTANCE, 60);
                 case CINDER -> { d.putInt("debt", d.getInt("debt") + 1); ward(b); }
                 case MIST -> { d.putInt("memories", d.getInt("memories") - 1); PathPerks.give(p, SLOW_FALLING, 60); }

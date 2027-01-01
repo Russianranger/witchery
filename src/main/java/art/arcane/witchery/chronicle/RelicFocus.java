@@ -1,6 +1,7 @@
 package art.arcane.witchery.chronicle;
 
 import art.arcane.witchery.integration.ExileCombat;
+import art.arcane.witchery.integration.ExileEffects;
 import art.arcane.witchery.registry.WitcheryItems;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -111,7 +112,7 @@ public final class RelicFocus extends Item {
         if (result != ExileCombat.Result.HIT) return result;
         switch (faction) {
             case BLOOD -> OracleBrew.restore(player, 2);
-            case ASH -> target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 100, 0));
+            case ASH -> ExileEffects.add(target, new MobEffectInstance(MobEffects.WEAKNESS, 100, 0));
             case VEIL -> target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 2));
         }
         var particle = switch (faction) {

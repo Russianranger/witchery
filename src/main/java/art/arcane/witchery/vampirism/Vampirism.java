@@ -9,6 +9,7 @@ import art.arcane.witchery.config.WitcheryServerConfig;
 import art.arcane.witchery.entity.Reflection;
 import art.arcane.witchery.entity.VillageGuard;
 import art.arcane.witchery.entity.Vampire;
+import art.arcane.witchery.integration.ExileEffects;
 import art.arcane.witchery.item.VampireBookItem;
 import art.arcane.witchery.item.WitcheryIngredient;
 import art.arcane.witchery.lycanthropy.Lycanthropy;
@@ -445,7 +446,7 @@ public final class Vampirism {
     }
 
     private static void weaken(ServerPlayer player, int weakness, int slowdown, boolean ambientWeakness) {
-        player.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 200, weakness, ambientWeakness, true));
+        ExileEffects.add(player, new MobEffectInstance(MobEffects.WEAKNESS, 200, weakness, ambientWeakness, true));
         player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 200, slowdown, true, true));
         player.addEffect(new MobEffectInstance(MobEffects.DIG_SLOWDOWN, 200, slowdown, true, true));
     }

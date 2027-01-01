@@ -1,5 +1,6 @@
 package art.arcane.witchery.block;
 
+import art.arcane.witchery.integration.ExileEffects;
 import art.arcane.witchery.item.WitcheryIngredient;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.effect.MobEffect;
@@ -63,7 +64,7 @@ public enum DreamWeave implements StringRepresentable {
                 if (rested) ticks = Math.max(1, ticks - 2400);
             }
         }
-        player.addEffect(new MobEffectInstance(effect, ticks, amplifier));
+        ExileEffects.add(player, new MobEffectInstance(effect, ticks, amplifier));
     }
 
     @Override

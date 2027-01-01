@@ -7,6 +7,7 @@ import art.arcane.witchery.block.RitualGlyphBlock;
 import art.arcane.witchery.config.ConfiguredBlockState;
 import art.arcane.witchery.config.WitcheryServerConfig;
 import art.arcane.witchery.familiar.FamiliarBinding;
+import art.arcane.witchery.integration.ExileEffects;
 import art.arcane.witchery.registry.WitcheryBlocks;
 import art.arcane.witchery.world.migration.LegacySchematicBlocks;
 import net.minecraft.core.BlockPos;
@@ -62,7 +63,7 @@ final class GrowthRites {
             player.removeEffect(MobEffects.BLINDNESS);
             player.removeEffect(MobEffects.POISON);
             if (enhanced) {
-                player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 300, 1));
+                ExileEffects.add(player, new MobEffectInstance(MobEffects.REGENERATION, 300, 1));
                 player.addEffect(new MobEffectInstance(MobEffects.SATURATION, 2400));
             }
         }

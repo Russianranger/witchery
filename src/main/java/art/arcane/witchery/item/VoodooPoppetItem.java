@@ -2,6 +2,7 @@ package art.arcane.witchery.item;
 
 import art.arcane.witchery.block.entity.FetishBlockEntity;
 import art.arcane.witchery.entity.WitchHunterPursuit;
+import art.arcane.witchery.integration.ExileCombat;
 import art.arcane.witchery.network.WitcheryNetwork;
 import art.arcane.witchery.registry.WitcheryItems;
 import net.minecraft.core.particles.ParticleTypes;
@@ -92,7 +93,7 @@ public final class VoodooPoppetItem extends BoundPoppetItem {
         if (warded(caster, target, poppet)) return;
         DamageSource source = new DamageSource(level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE)
                 .getHolderOrThrow(DamageTypes.MAGIC), caster);
-        target.hurt(source, 0.5F);
+        ExileCombat.hurt(target, source, 0.5F, "Shadow");
         if (!creative) {
             caster.getInventory().removeItem(slot, 1);
             wear(poppet, ATTACK_WEAR);

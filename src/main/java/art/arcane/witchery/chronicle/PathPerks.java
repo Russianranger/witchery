@@ -2,6 +2,7 @@ package art.arcane.witchery.chronicle;
 
 import art.arcane.witchery.entity.CreatureAlignment;
 import art.arcane.witchery.infusion.InfusionEnergy;
+import art.arcane.witchery.integration.ExileEffects;
 import art.arcane.witchery.registry.WitcheryEffects;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffect;
@@ -44,7 +45,7 @@ public final class PathPerks {
     }
 
     static void give(LivingEntity target, MobEffect effect, int seconds) {
-        target.addEffect(new MobEffectInstance(effect, seconds * 20, 0, true, false));
+        ExileEffects.add(target, new MobEffectInstance(effect, seconds * 20, 0, true, false));
     }
 
     private static boolean ready(Chronicle book, String timer, int seconds) {

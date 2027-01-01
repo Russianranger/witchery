@@ -1759,5 +1759,17 @@
    "item.witchery.seers_lens_tip": "Seer’s Lens Tip",
    "workshop.witchery.seers_lens_tip": "Spend a memory to reveal hostiles and share the hazard forecast with nearby crouching allies.",
    "item.witchery.dream_needle_tip": "Dream Needle Tip",
-   "workshop.witchery.dream_needle_tip": "Attach a live echo to a nearby crouching ally. If a nightmare is pursuing you, lesser enemies follow the echo too."
+   "workshop.witchery.dream_needle_tip": "Attach a live echo to a nearby crouching ally. If a nightmare is pursuing you, lesser enemies follow the echo too.",
+   "mmorpg.effect.witchery_guard": "Witch’s Guard",
+   "mmorpg.effect.desc.witchery_guard": "Take less damage.",
+   "mmorpg.effect.witchery_might": "Wolf’s Might",
+   "mmorpg.effect.desc.witchery_might": "Deal more damage.",
+   "mmorpg.effect.witchery_frailty": "Withered Arm",
+   "mmorpg.effect.desc.witchery_frailty": "Deal less damage.",
+   "mmorpg.effect.witchery_mending": "Green Mending",
+   "mmorpg.effect.desc.witchery_mending": "Regain a share of your health every second.",
+   "mmorpg.effect.witchery_ward": "Violet Ward",
+   "mmorpg.effect.desc.witchery_ward": "A shield that soaks up damage until it is spent.",
+   "mmorpg.effect.witchery_vigour": "Heart’s Vigour",
+   "mmorpg.effect.desc.witchery_vigour": "More health."
 }

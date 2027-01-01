@@ -12,6 +12,8 @@ import art.arcane.witchery.entity.Leonard;
 import art.arcane.witchery.entity.SpectralUndead;
 import art.arcane.witchery.familiar.FamiliarBinding;
 import art.arcane.witchery.infusion.InfusionEnergy;
+import art.arcane.witchery.integration.ExileCombat;
+import art.arcane.witchery.integration.ExileEffects;
 import art.arcane.witchery.item.BiomeNoteItem;
 import art.arcane.witchery.item.WaystoneItem;
 import art.arcane.witchery.item.WitcheryIngredient;
@@ -737,12 +739,12 @@ public final class BrewMixture {
                         && CreatureAlignment.immuneToDisease(target)) continue;
                 int amplifier = Math.min(application.amplifier, strengthLimit);
                 if (application.effect.isInstantenous()) {
-                    application.effect.applyInstantenousEffect(source, caster, target, amplifier, strengthScale);
+                    ExileCombat.dose(application.effect, source, caster, target, amplifier, strengthScale);
                 } else {
                     boolean extended = taglock && application.taglockTicks > 0;
                     int duration = extended ? application.taglockTicks : Mth.ceil(application.ticks * durationScale);
                     int ticks = talent == null ? duration : talent.duration(application.effect, duration);
-                    if (target.addEffect(application.instance(ticks, amplifier, extended || application.ambient), source)
+                    if (ExileEffects.add(target, application.instance(ticks, amplifier, extended || application.ambient), source)
                             && talent != null) talent.applied(duration, ticks);
                 }
             } else if (effect instanceof ActionApplication application) {
@@ -765,7 +767,7 @@ public final class BrewMixture {
             case EXTINGUISH -> {
                 if (strength <= 1 && target.level().dimensionType().ultraWarm()) return;
                 if (strength > 0 && target instanceof Blaze) {
-                    target.hurt(target.damageSources().indirectMagic(caster, caster), (strength + 1) * 4.0F);
+                    ExileCombat.hurt(target, target.damageSources().indirectMagic(caster, caster), (strength + 1) * 4.0F, "Cold");
                 }
                 target.clearFire();
             }
@@ -800,14 +802,15 @@ public final class BrewMixture {
                     Entity direct = application.action != Action.HARM_DEMONS && caster != null ? caster : source;
                     var damageSource = silver ? WitcheryDamageTypes.silverBrew(target.level(), direct, caster)
                             : target.damageSources().indirectMagic(direct, caster);
-                    target.hurt(damageSource, Mth.ceil((damage << strength) * strengthScale));
+                    String element = application.action == Action.HARM_DEMONS ? "Cold" : silver ? "Physical" : "Nature";
+                    ExileCombat.hurt(target, damageSource, Mth.ceil((damage << strength) * strengthScale), element);
                 }
             }
             case WEAKEN_VAMPIRES -> {
                 if (!CreatureAlignment.vampire(target)) return;
                 if (target instanceof ServerPlayer player) Vampirism.drainBloodPower(player, 50 + 20 * strength);
                 int ticks = Mth.ceil(1800 * application.durationMultiplier * durationScale);
-                target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, ticks, strength), source);
+                ExileEffects.add(target, new MobEffectInstance(MobEffects.WEAKNESS, ticks, strength), source);
             }
             case REVEAL -> BrewCreatureEffects.reveal(target);
             case MOVE_ANIMALS -> BrewCreatureEffects.moveAnimals(target, strength, application.inverted);
@@ -833,7 +836,8 @@ public final class BrewMixture {
             case POISON_TOAD -> BrewCreatureEffects.poisonToad(target, strength, strengthScale);
             case DISSIPATE -> {
                 if (target instanceof SpectralUndead) {
-                    target.hurt(target.damageSources().indirectMagic(caster != null ? caster : source, caster), (strength + 1) * 5.0F);
+                    ExileCombat.hurt(target, target.damageSources().indirectMagic(caster != null ? caster : source, caster),
+                            (strength + 1) * 5.0F, "Nature");
                 }
             }
             case LILIFY -> {

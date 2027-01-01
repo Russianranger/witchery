@@ -1,5 +1,6 @@
 package art.arcane.witchery.entity;
 
+import art.arcane.witchery.integration.ExileEffects;
 import art.arcane.witchery.item.WitcheryIngredient;
 import art.arcane.witchery.network.WitcheryNetwork;
 import art.arcane.witchery.registry.WitcheryDamageTypes;
@@ -167,7 +168,7 @@ public final class HornedHuntsman extends Monster implements RangedAttackMob {
         wolf.setTarget(target);
         wolf.startPersistentAngerTimer();
         wolf.setPersistentAngerTarget(target.getUUID());
-        wolf.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 20_000, 1));
+        ExileEffects.add(wolf, new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 20_000, 1));
         if (world.addFreshEntity(wolf)) {
             WitcheryNetwork.sendHuntsmanWolf(world, wolf.position());
         }

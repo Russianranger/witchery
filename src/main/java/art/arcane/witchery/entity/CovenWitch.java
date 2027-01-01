@@ -3,6 +3,7 @@ package art.arcane.witchery.entity;
 import art.arcane.witchery.block.WitchesCauldronBlock;
 import art.arcane.witchery.config.WitcheryServerConfig;
 import art.arcane.witchery.familiar.FamiliarBinding;
+import art.arcane.witchery.integration.ExileEffects;
 import art.arcane.witchery.item.WitcheryIngredient;
 import art.arcane.witchery.registry.WitcheryBlocks;
 import art.arcane.witchery.registry.WitcheryEntities;
@@ -527,7 +528,7 @@ public final class CovenWitch extends PathfinderMob implements RangedAttackMob {
         if (!consumed.is(Items.POTION)) return;
         setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
         for (MobEffectInstance effect : PotionUtils.getMobEffects(consumed)) {
-            addEffect(new MobEffectInstance(effect));
+            ExileEffects.add(this, new MobEffectInstance(effect));
         }
     }
 

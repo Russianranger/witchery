@@ -253,6 +253,27 @@ The overlay gives the Arthana Better Combat’s dagger moveset, and supplies the
 
 XP and drop multipliers remain at 1.0. Quest tasks read player advancements. An FTB team may share completion, and vanilla advancement completion can survive an RPG character switch. **Check Journey and Talents in the grimoire for the current character.** Resetting choices leaves historical quest completions intact. The optional quests have no extra XP, currency or item payouts. Existing Witchery transformation ranks and bindings still belong to the Minecraft player. Deleting and reusing a Mine and Slash slot can inherit that slot’s Chronicle.
 
+### Witchery’s numbers inside Mine and Slash
+
+Mine and Slash replaces Minecraft’s health, damage and most potion strength with its own. With it installed, Witchery hands its numbers over.
+
+| Witchery gives | You get in the pack |
+| --- | --- |
+| Damage from a curse, brew, thrown item, oath, bite, creature power or blast | Each point is a tenth of a hit with your held weapon, and never less than a tenth of a plain weapon of your level. Armor, resistances, dodges and your own bonuses apply. Equal hits within half a second count once. |
+| Healing | The same share of the health bar. 5 of 20 health is a quarter. |
+| Resistance | 8% less damage taken per level, up to III |
+| Strength | 15% more damage dealt per level, up to III |
+| Weakness | 15% less damage dealt per level, up to III |
+| Regeneration | 2% of health per second per level, up to III |
+| Absorption | A full magic shield that grows per level, up to III, instead of golden hearts |
+| Health Boost | 6% more health per level, up to V |
+
+The potion stays visible as the timer. Milk, cures and death end both halves. Only effects that Witchery grants are translated. Beacons and other mods keep their own rules. Servers can change the values in `data/witchery/mmorpg_exile_effect` with a datapack.
+
+Undead that you raise, bind or summon count as yours. Area skills and mercenaries leave them alone, they can fight inside maps, and their kills give you experience and loot.
+
+The three faction bosses, Eclipse champions, legends and mirror champions arrive at your RPG level, or at the level listed in the journal if that is higher. Patrols and the original Witchery bosses still take the level of the ground they stand on.
+
 ## Spirit World backpacks
 
 With mod integrations enabled, equipped Sophisticated Backpacks stay with the inventory where you found them. All six tiers from the pack are covered. Sleep with a diamond backpack and it stays in the waking world. Equip an iron backpack in Dream and it waits there during manifestation. When you wake, the diamond backpack returns with its contents. The next time you enter Dream, you get the iron one back.

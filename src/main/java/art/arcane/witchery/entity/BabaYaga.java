@@ -2,6 +2,7 @@ package art.arcane.witchery.entity;
 
 import art.arcane.witchery.chronicle.Divination;
 import art.arcane.witchery.chronicle.OracleBrew;
+import art.arcane.witchery.integration.ExileEffects;
 import art.arcane.witchery.item.WitcheryIngredient;
 import art.arcane.witchery.network.WitcheryNetwork;
 import art.arcane.witchery.registry.WitcheryDamageTypes;
@@ -176,7 +177,7 @@ public final class BabaYaga extends Monster implements RangedAttackMob {
     private void updatePotion() {
         if (drinkTicks > 0) {
             if (--drinkTicks == 0) {
-                for (MobEffectInstance effect : PotionUtils.getMobEffects(getMainHandItem())) addEffect(new MobEffectInstance(effect));
+                for (MobEffectInstance effect : PotionUtils.getMobEffects(getMainHandItem())) ExileEffects.add(this, new MobEffectInstance(effect));
                 setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
                 getAttribute(Attributes.MOVEMENT_SPEED).removeModifier(DRINKING_PENALTY);
             }

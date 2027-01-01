@@ -1,6 +1,7 @@
 package art.arcane.witchery.infusion;
 
 import art.arcane.witchery.entity.ThrownBrew;
+import art.arcane.witchery.integration.ExileCombat;
 import art.arcane.witchery.network.WitcheryNetwork;
 import art.arcane.witchery.registry.WitcherySounds;
 import art.arcane.witchery.ritual.ProtectionRites;
@@ -80,7 +81,8 @@ public final class OverworldInfusion {
         if (player.isShiftKeyDown()) {
             if (!InfusionEnergy.spendHandCharge(player, 10)) return;
             event.setDistance(0);
-            level.explode(player, player.getX(), ground.getY() + 0.5, player.getZ(), 3, Level.ExplosionInteraction.TNT);
+            ExileCombat.blast(() -> level.explode(player, player.getX(), ground.getY() + 0.5, player.getZ(), 3,
+                    Level.ExplosionInteraction.TNT));
         } else if (InfusionEnergy.checkHandCharge(player, 5) && level.removeBlock(ground, false)) {
             InfusionEnergy.spendHandCharge(player, 5);
             event.setDistance(0);
@@ -286,7 +288,7 @@ public final class OverworldInfusion {
             for (LivingEntity victim : level.getEntitiesOfClass(LivingEntity.class, area)) {
                 double distance = center.distSqr(victim.blockPosition());
                 if (distance < radius * radius || distance > outerRadius * outerRadius) continue;
-                victim.hurt(owner == null ? level.damageSources().magic() : level.damageSources().playerAttack(owner), 8);
+                ExileCombat.hurt(victim, owner == null ? level.damageSources().magic() : level.damageSources().playerAttack(owner), 8, "Physical");
                 Vec3 offset = victim.position().subtract(origin);
                 if (offset.lengthSqr() <= 36 && !(victim instanceof Player) && !(victim instanceof EnderDragon)) {
                     Vec3 motion = ProtectionRites.repulsion(offset);

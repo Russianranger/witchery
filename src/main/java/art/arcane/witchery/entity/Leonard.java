@@ -2,6 +2,7 @@ package art.arcane.witchery.entity;
 
 import art.arcane.witchery.chronicle.Divination;
 import art.arcane.witchery.chronicle.OracleBrew;
+import art.arcane.witchery.integration.ExileEffects;
 import art.arcane.witchery.item.WitcheryIngredient;
 import art.arcane.witchery.network.WitcheryNetwork;
 import art.arcane.witchery.registry.WitcheryEffects;
@@ -206,7 +207,7 @@ public final class Leonard extends Monster implements RangedAttackMob {
         for (var p : level.getEntitiesOfClass(ServerPlayer.class, getBoundingBox().inflate(8),
                 p -> canHex(p) && !p.isCreative() && distanceToSqr(p) <= 64)) {
             if (OracleBrew.intercept(p)) continue;
-            p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 100), this);
+            ExileEffects.add(p, new MobEffectInstance(MobEffects.WEAKNESS, 100), this);
             WitcheryNetwork.sendLeonardHex(level, p.position());
             drained++;
         }

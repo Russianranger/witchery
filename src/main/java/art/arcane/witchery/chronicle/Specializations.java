@@ -1,6 +1,7 @@
 package art.arcane.witchery.chronicle;
 
 import art.arcane.witchery.familiar.FamiliarBinding;
+import art.arcane.witchery.integration.ExileEffects;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -212,8 +213,8 @@ final class Specializations {
         var build = training(book, book.active());
         if (build.branch == null) return;
         boolean solitary = build.vow == Vow.SOLITUDE;
-        book.player.addEffect(new MobEffectInstance(build.branch.benefit, solitary ? 400 : 240, 0));
-        book.player.addEffect(new MobEffectInstance(build.branch.drawback, solitary ? 200 : 120, 0));
+        ExileEffects.add(book.player, new MobEffectInstance(build.branch.benefit, solitary ? 400 : 240, 0));
+        ExileEffects.add(book.player, new MobEffectInstance(build.branch.drawback, solitary ? 200 : 120, 0));
         if (build.art != null) build.art.invoke(book.player);
         if (build.mastery == Mastery.TWIN) {
             (build.art == build.branch.left ? build.branch.right : build.branch.left).invoke(book.player);

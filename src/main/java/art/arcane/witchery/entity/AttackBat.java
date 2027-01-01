@@ -1,5 +1,6 @@
 package art.arcane.witchery.entity;
 
+import art.arcane.witchery.integration.ExileCombat;
 import art.arcane.witchery.network.WitcheryNetwork;
 import art.arcane.witchery.world.migration.LegacyGameProfiles;
 import com.mojang.authlib.GameProfile;
@@ -46,7 +47,7 @@ public final class AttackBat extends Bat {
         ServerPlayer caster = caster(world);
         for (LivingEntity victim : world.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(0.2, 0, 0.2),
                 entity -> mayBite(caster, entity) && hasLineOfSight(entity))) {
-            victim.hurt(damageSources().indirectMagic(this, caster), 4);
+            ExileCombat.hurt(victim, damageSources().indirectMagic(this, caster), 4, "Physical");
             WitcheryNetwork.sendAttackBatBite(world, victim);
             discard();
             return;

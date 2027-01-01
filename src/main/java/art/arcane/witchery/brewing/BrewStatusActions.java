@@ -1,5 +1,6 @@
 package art.arcane.witchery.brewing;
 
+import art.arcane.witchery.integration.ExileEffects;
 import art.arcane.witchery.network.WitcheryNetwork;
 import art.arcane.witchery.registry.WitcheryBlocks;
 import art.arcane.witchery.registry.WitcheryEffects;
@@ -82,7 +83,7 @@ public final class BrewStatusActions {
                 int food = 6 + 2 * strength;
                 player.getFoodData().eat(food, food);
             } else {
-                target.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 600, strength), source);
+                ExileEffects.add(target, new MobEffectInstance(MobEffects.REGENERATION, 600, strength), source);
             }
             return;
         }
@@ -116,7 +117,7 @@ public final class BrewStatusActions {
             int duration = effect.mapDuration(remaining -> remaining + Math.min(Math.min(remaining, boost), Integer.MAX_VALUE - remaining));
             if (duration == effect.getDuration()) continue;
             // Updating the active tier keeps its Forge cures and any weaker effect queued behind it.
-            target.addEffect(new MobEffectInstance(effect.getEffect(), duration, effect.getAmplifier(),
+            ExileEffects.add(target, new MobEffectInstance(effect.getEffect(), duration, effect.getAmplifier(),
                     effect.isAmbient(), effect.isVisible(), effect.showIcon()));
         }
         target.addEffect(new MobEffectInstance(WitcheryEffects.QUEASY.get(),
@@ -134,7 +135,7 @@ public final class BrewStatusActions {
                         || !existing.isInfiniteDuration() && existing.getDuration() <= effect.getDuration());
                 // If the effect removal is vetoed, leave the donor and recipient unchanged.
                 if (canTake && donor.removeEffect(effect.getEffect())) {
-                    target.addEffect(new MobEffectInstance(effect));
+                    ExileEffects.add(target, new MobEffectInstance(effect));
                     --remaining;
                 }
                 if (remaining <= 0) return;

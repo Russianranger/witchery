@@ -3,6 +3,7 @@ package art.arcane.witchery.event;
 import art.arcane.witchery.Witchery;
 import art.arcane.witchery.capability.WitcheryPlayerDataProvider;
 import art.arcane.witchery.entity.MogQuiverArrow;
+import art.arcane.witchery.integration.ExileEffects;
 import art.arcane.witchery.item.GoblinEquipmentItem;
 import art.arcane.witchery.item.GoblinEquipmentItem.Piece;
 import art.arcane.witchery.network.WitcheryNetwork;
@@ -74,7 +75,7 @@ public final class GoblinEquipmentEvents {
                 && event.getSource().getDirectEntity() instanceof AbstractArrow arrow && arrow.getPersistentData().getBoolean(MOGGED)) {
             if (target.hasImpulse) event.setAmount(event.getAmount() * 3);
             target.removeEffect(MobEffects.WEAKNESS);
-            target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 200), arrow);
+            ExileEffects.add(target, new MobEffectInstance(MobEffects.WEAKNESS, 200), arrow);
         } else if (event.getSource().is(DamageTypes.PLAYER_ATTACK) && event.getSource().getEntity() instanceof Player player
                 && player.getMainHandItem().isEmpty() && GoblinEquipmentItem.wears(player, Piece.GURDLE)) {
             event.setAmount(5);

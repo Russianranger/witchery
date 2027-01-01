@@ -1,6 +1,8 @@
 package art.arcane.witchery.item;
 
 import art.arcane.witchery.client.renderer.WitchHandRenderer;
+import art.arcane.witchery.integration.ExileCombat;
+import art.arcane.witchery.integration.ExileHealth;
 import art.arcane.witchery.registry.WitcheryDamageTypes;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
@@ -65,7 +67,7 @@ public final class DeathHandItem extends Item {
         if (player.level().isClientSide || !(clicked instanceof LivingEntity victim)) return true;
         var source = WitcheryDamageTypes.spectralTouch(player);
         if (!deployed(stack) || !DeathClothingItem.fullSet(player)) {
-            victim.hurt(source, 2);
+            ExileCombat.hurt(victim, source, 2, "Shadow");
             return true;
         }
 
@@ -75,9 +77,9 @@ public final class DeathHandItem extends Item {
         for (LivingEntity target : player.level().getEntitiesOfClass(LivingEntity.class, box,
                 entity -> entity != player && entity.isAlive())) {
             float damage = Math.min(15, Math.max(Math.min(target.getMaxHealth(), 20) * strike.fraction, strike.minimum));
-            if (target.hurt(source, damage)) {
+            if (ExileCombat.hurt(target, source, damage, "Shadow")) {
                 player.getFoodData().eat(strike.food, 0);
-                if (strike.healing > 0) player.heal(strike.healing);
+                if (strike.healing > 0 && !ExileHealth.restore(player, strike.healing)) player.heal(strike.healing);
             }
         }
         return true;

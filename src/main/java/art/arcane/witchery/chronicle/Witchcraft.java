@@ -1,5 +1,6 @@
 package art.arcane.witchery.chronicle;
 
+import art.arcane.witchery.integration.ExileEffects;
 import art.arcane.witchery.power.AltarPower;
 import art.arcane.witchery.registry.WitcheryItems;
 import net.minecraft.core.BlockPos;
@@ -171,7 +172,7 @@ public final class Witchcraft {
                 case SACRIFICE -> {
                     if (p.getHealth() > 2) {
                         p.setHealth(p.getHealth() - 2);
-                        p.addEffect(new MobEffectInstance(ABSORPTION, seconds * 20, 1));
+                        ExileEffects.add(p, new MobEffectInstance(ABSORPTION, seconds * 20, 1));
                     }
                 }
                 case ECHO -> ItemHandlerHelper.giveItemToPlayer(p, new ItemStack(GYPSUM.item()));

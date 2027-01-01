@@ -1,5 +1,6 @@
 package art.arcane.witchery.chronicle;
 
+import art.arcane.witchery.integration.ExileHealth;
 import art.arcane.witchery.lycanthropy.Lycanthropy;
 import art.arcane.witchery.registry.WitcheryItems;
 import art.arcane.witchery.vampirism.Vampirism;
@@ -233,10 +234,11 @@ final class Lineages {
         if (tag == null || !(e.getSource().getEntity() instanceof LivingEntity attacker)
                 || e.getAmount() <= 0 || !PathPerks.hostile(b.player, attacker)) return;
         b.data.putLong("wounded", b.clock() + 100);
-        int absorbed = Math.min(Math.max(0, tag.getInt("shield")), Math.min(tier(tag) + 1, (int) Math.ceil(e.getAmount())));
+        float wound = ExileHealth.wound(e);
+        int absorbed = Math.min(Math.max(0, tag.getInt("shield")), Math.min(tier(tag) + 1, (int) Math.ceil(wound)));
         if (absorbed == 0) return;
         tag.putInt("shield", tag.getInt("shield") - absorbed);
-        e.setAmount(Math.max(0, e.getAmount() - absorbed));
+        ExileHealth.settle(e, wound - absorbed);
         String type = tag.getString("name");
         if (Weave.THORN.title.equals(type)) give(attacker, POISON, 3);
         if (Weave.GLASS.title.equals(type)) give(attacker, GLOWING, 10);

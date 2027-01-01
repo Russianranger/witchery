@@ -1,5 +1,7 @@
 package art.arcane.witchery.chronicle;
 
+import art.arcane.witchery.integration.ExileCombat;
+import art.arcane.witchery.integration.ExileEffects;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -54,7 +56,7 @@ final class OathPlay extends OathField {
             case DEATHLORD:
                 if (guard==null || shade(guard)) return false;
                 d.putUUID("sworn",guard.getUUID());
-                if (capacity()==3) { guard.setPersistenceRequired(); guard.addEffect(new MobEffectInstance(DAMAGE_BOOST,800,1)); }
+                if (capacity()==3) { guard.setPersistenceRequired(); ExileEffects.add(guard, new MobEffectInstance(DAMAGE_BOOST,800,1)); }
                 return say("Guard appointed • command "+capacity());
             case BONE_AEGIS:
                 if (guard==null) return false;
@@ -72,7 +74,7 @@ final class OathPlay extends OathField {
                     return say("Thrall called. Aim at it and invoke again.");
                 }
                 for (var m:mobs(20,t->foe(t)&&t.distanceToSqr(guard)<=25 && guard.hasLineOfSight(t))) {
-                    m.hurt(p.damageSources().playerAttack(p),7); m.addEffect(new MobEffectInstance(WITHER,100));
+                    ExileCombat.hurt(m,p.damageSources().playerAttack(p),7,"Shadow"); m.addEffect(new MobEffectInstance(WITHER,100));
                 }
                 guard.discard(); return true;
             case UNDYING_HOST:
@@ -86,7 +88,7 @@ final class OathPlay extends OathField {
                 return n>0;
             case LICH:
                 if (guard!=null && num("soul")>0) {
-                    RiteBridge.restoreHealth(guard,6); guard.addEffect(new MobEffectInstance(DAMAGE_RESISTANCE,300));
+                    RiteBridge.restoreHealth(guard,6); ExileEffects.add(guard, new MobEffectInstance(DAMAGE_RESISTANCE,300));
                     add("soul",-1,12); if (live("combat")) prove(LICH);
                     return true;
                 }
@@ -102,7 +104,7 @@ final class OathPlay extends OathField {
                 x.removeEffect(WITHER); RiteBridge.restoreHealth(p,5); add("soul",2,12); return true;
             case DEATHS_HARVEST:
                 if (num("soul")<2) return false;
-                if (x!=null) { x.hurt(p.damageSources().playerAttack(p),10); x.addEffect(new MobEffectInstance(WITHER,120)); }
+                if (x!=null) { ExileCombat.hurt(x,p.damageSources().playerAttack(p),10,"Shadow"); x.addEffect(new MobEffectInstance(WITHER,120)); }
                 else if (!summon(EntityType.VEX,"Harvest spirit",360,null)) return false;
                 add("soul",-2,12); return true;
             case ARCHLICH:
@@ -193,7 +195,7 @@ final class OathPlay extends OathField {
         return type!=0;
     }
     void afflict(LivingEntity m) {
-        m.addEffect(new MobEffectInstance(switch(num("curseType")) {
+        ExileEffects.add(m, new MobEffectInstance(switch(num("curseType")) {
             case 1 -> WITHER; case 2 -> POISON; case 4 -> MOVEMENT_SLOWDOWN; default -> WEAKNESS;
         },num("blighted")>0?300:140));
         add("blighted",-1,3);
@@ -229,9 +231,9 @@ final class OathPlay extends OathField {
                 add("silver",1,3); d.putString("caseType",d.getString("archived")); return true;
             case LAST_WARRANT:
                 if (x==null || x!=trail || num("tells")<3) return false;
-                x.addEffect(new MobEffectInstance(WEAKNESS,300,2)); x.addEffect(new MobEffectInstance(GLOWING,300));
+                ExileEffects.add(x, new MobEffectInstance(WEAKNESS,300,2)); x.addEffect(new MobEffectInstance(GLOWING,300));
                 for (var m:world.getEntitiesOfClass(ServerPlayer.class,p.getBoundingBox().inflate(12),s->s==p||friend(s)))
-                    m.addEffect(new MobEffectInstance(DAMAGE_BOOST,200,1));
+                    ExileEffects.add(m, new MobEffectInstance(DAMAGE_BOOST,200,1));
                 d.remove("tells"); return true;
             case BELLWARDEN:
                 BlockPos bell=nearby("minecraft:bell");
@@ -302,7 +304,7 @@ final class OathPlay extends OathField {
                 if (!night() || !d.getBoolean("served") || num("oathVintage")==0 || mobs(20,m->m instanceof Villager).size()<3
                         || !summon(EntityType.IRON_GOLEM,"Court guard",1200,null)) return false;
                 for (var m:mobs(24,this::foe)) m.addEffect(new MobEffectInstance(GLOWING,600));
-                for (var m:mobs(24,this::friend)) m.addEffect(new MobEffectInstance(REGENERATION,400));
+                for (var m:mobs(24,this::friend)) ExileEffects.add(m, new MobEffectInstance(REGENERATION,400));
                 break;
             case CRIMSON_MASQUERADE:
                 if (num("oathVintage")==0 || live("combat")) return false;
@@ -362,7 +364,7 @@ final class OathPlay extends OathField {
                     } else if (a==SHEPHERD || a==MANY_VOICES && dir==1) {
                         var threat=mobs(16,t->foe(t) && t.getTarget()!=null && friend(t.getTarget()));
                         if (!threat.isEmpty()) w.setTarget(threat.get(0)); else w.getNavigation().moveTo(p,1.2);
-                        w.addEffect(new MobEffectInstance(DAMAGE_RESISTANCE,300));
+                        ExileEffects.add(w, new MobEffectInstance(DAMAGE_RESISTANCE,300));
                     } else if (x!=null) {
                         w.getNavigation().moveTo(x.getX()+dir*3,x.getY(),x.getZ(),1.5); w.setTarget(x);
                         if (a==TRAIL_RUNNERS) x.addEffect(new MobEffectInstance(MOVEMENT_SLOWDOWN,120,2));
@@ -390,7 +392,7 @@ final class OathPlay extends OathField {
                 if (x==null || x.distanceToSqr(p)>36 || num("pace")<2) return false;
                 boolean front=x.getLookAngle().dot(p.position().subtract(x.position()).normalize())>.25;
                 d.remove("pace");
-                if ((a==REND)!=front) { p.addEffect(new MobEffectInstance(WEAKNESS,100)); return true; }
+                if ((a==REND)!=front) { ExileEffects.add(p, new MobEffectInstance(WEAKNESS,100)); return true; }
                 if (a==HAMSTRING) x.addEffect(new MobEffectInstance(MOVEMENT_SLOWDOWN,140,4));
                 else x.getPersistentData().putLong("rendUntil",now+140);
                 return true;
@@ -399,7 +401,7 @@ final class OathPlay extends OathField {
                 set("moonHold",16000); d.remove("oathRage"); return true;
             case UNCHAINED:
                 if (num("pace")<4 || x==null || !jump(x.blockPosition())) return false;
-                for (var m:mobs(10,t->foe(t)&&p.hasLineOfSight(t)&&(t==x||t.hasEffect(GLOWING)))) m.hurt(p.damageSources().playerAttack(p),12);
+                for (var m:mobs(10,t->foe(t)&&p.hasLineOfSight(t)&&(t==x||t.hasEffect(GLOWING)))) ExileCombat.hurt(m,p.damageSources().playerAttack(p),12,"Physical");
                 d.remove("pace"); RiteBridge.revert(p); return true;
             default: return false;
         }
@@ -464,7 +466,7 @@ final class OathPlay extends OathField {
                 pay(fee()); d.putBoolean("boundRelic",true); d.putString("relicName",d.getString("patron")); return true;
             case FURNACE_HEART:
                 if (d.getBoolean("armourRelic") && !has(LIVING_ARSENAL) || !relic() || num("heatOath")==0 || x==null) return false;
-                RiteBridge.fire(x,6); x.hurt(p.damageSources().playerAttack(p),6+num("heatOath")*2);
+                RiteBridge.fire(x,6); ExileCombat.hurt(x,p.damageSources().playerAttack(p),6+num("heatOath")*2,"Fire");
                 d.remove("heatOath"); return true;
             case IRON_SKIN:
                 if (!d.getBoolean("armourRelic") && !has(LIVING_ARSENAL) || !relic() || live("plate") || !tribute()) return false;
@@ -527,7 +529,7 @@ final class OathPlay extends OathField {
                 if (!d.getBoolean("captive") || num("haunt")>=3) return false;
                 switch(a) {
                     case BORROWED_SHAPE:
-                        if (x==null || !jump(x.blockPosition())) p.addEffect(new MobEffectInstance(WEAKNESS,100));
+                        if (x==null || !jump(x.blockPosition())) ExileEffects.add(p, new MobEffectInstance(WEAKNESS,100));
                         break;
                     case FALSE_AWAKENING:
                         if (!summon(EntityType.ALLAY,"Dream double",240,null)) return false;
@@ -567,7 +569,7 @@ final class OathPlay extends OathField {
             if (reserved==THE_HUNGRY_MIRROR && old!=mask) {
                 d.putInt("eaten",old^mask); add("haunt",2,3);
             }
-            if (reserved==FORETOLD_FINALE) { p.addEffect(new MobEffectInstance(ABSORPTION,600,1)); }
+            if (reserved==FORETOLD_FINALE) { ExileEffects.add(p, new MobEffectInstance(ABSORPTION,600,1)); }
             d.remove("alter"); d.remove("change");
         }
         omen(false);
@@ -575,8 +577,8 @@ final class OathPlay extends OathField {
     void omen(boolean gate) {
         if (d.getBoolean("predictGate")!=gate || !live("oathPrepared") && !live("prediction")) return;
         if (live("oathPrepared")) {
-            for (var m:mobs(16,this::friend)) m.addEffect(new MobEffectInstance(ABSORPTION,600,1));
-            p.addEffect(new MobEffectInstance(DAMAGE_RESISTANCE,400));
+            for (var m:mobs(16,this::friend)) ExileEffects.add(m, new MobEffectInstance(ABSORPTION,600,1));
+            ExileEffects.add(p, new MobEffectInstance(DAMAGE_RESISTANCE,400));
         }
         d.remove("oathPrepared"); d.remove("prediction"); prove(ORACLE);
     }
@@ -622,8 +624,8 @@ final class OathPlay extends OathField {
             if (p.getFoodData().getFoodLevel()<10 && num("soul")>0) { add("soul",-1,12); p.getFoodData().eat(6,.5f); }
         }
         if (has(DEATHLORD) && capacity()==3) for (var m:troops()) {
-            m.addEffect(new MobEffectInstance(DAMAGE_RESISTANCE,40));
-            if (m.getPersistentData().getInt("HostKills")>=3) m.addEffect(new MobEffectInstance(DAMAGE_BOOST,40,1));
+            ExileEffects.add(m, new MobEffectInstance(DAMAGE_RESISTANCE,40));
+            if (m.getPersistentData().getInt("HostKills")>=3) ExileEffects.add(m, new MobEffectInstance(DAMAGE_BOOST,40,1));
         }
         if (d.contains("promised")) {
             var v=saved("retainer");
@@ -654,7 +656,7 @@ final class OathPlay extends OathField {
             int radius=has(OLD_ORCHARD)||live("oathSanctuary")?14:6;
             for (var m:world.getEntitiesOfClass(LivingEntity.class,new net.minecraft.world.phys.AABB(root).inflate(radius),
                     x->x==p||friend(x))) {
-                if (live("shelter")) m.addEffect(new MobEffectInstance(DAMAGE_RESISTANCE,50,live("oathSanctuary")?1:0));
+                if (live("shelter")) ExileEffects.add(m, new MobEffectInstance(DAMAGE_RESISTANCE,50,live("oathSanctuary")?1:0));
                 if (m.getHealth()<m.getMaxHealth() && d.contains("nurseBrew")) RiteBridge.pour(d,m,false);
             }
         }
@@ -666,7 +668,7 @@ final class OathPlay extends OathField {
                 for (var m:mobs(36,t->foe(t)&&t.blockPosition().closerThan(center,9))) {
                     m.addEffect(new MobEffectInstance(GLOWING,60));
                     if (m.getTarget() instanceof Villager resident) {
-                        resident.addEffect(new MobEffectInstance(DAMAGE_RESISTANCE,120,2)); omen(true); prove(BELLWARDEN);
+                        ExileEffects.add(resident, new MobEffectInstance(DAMAGE_RESISTANCE,120,2)); omen(true); prove(BELLWARDEN);
                         add("bellCharge",-1,6);
                         var tower=at("tower",32);
                         if (has(WATCHTOWER) && live("watchOath") && legal(tower))
@@ -700,7 +702,7 @@ final class OathPlay extends OathField {
         for (var m:mobs(34,t->foe(t)&&q.closerToCenterThan(t.position(),2.3))) {
             switch(kind) {
                 case "brew" -> RiteBridge.pour(d,m,true);
-                case "fire" -> { RiteBridge.fire(m,6); m.hurt(p.damageSources().playerAttack(p),7); }
+                case "fire" -> { RiteBridge.fire(m,6); ExileCombat.hurt(m,p.damageSources().playerAttack(p),7,"Fire"); }
                 case "snare" -> {
                     if (m!=saved("snareTarget") || !lesser(m)) continue;
                     m.addEffect(new MobEffectInstance(MOVEMENT_SLOWDOWN,400,8)); m.setTarget(null); prove(WITCHFINDER);
@@ -815,7 +817,7 @@ final class OathPlay extends OathField {
         boolean saved=false;
         Mob conduit=saved("conduit");
         if (has(ARCHLICH) && conduit!=null && member(conduit) && live("conduitLive") && go(conduit.blockPosition())) {
-            d.remove("conduitLive"); saved=true; conduit.addEffect(new MobEffectInstance(DAMAGE_RESISTANCE,140,3));
+            d.remove("conduitLive"); saved=true; ExileEffects.add(conduit, new MobEffectInstance(DAMAGE_RESISTANCE,140,3));
             p.addEffect(new MobEffectInstance(INVISIBILITY,140));
         } else if (has(ANCHORED_SOUL)) {
             BlockPos anchor=at("anchor",96),forge=at("forge",100);

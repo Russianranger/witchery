@@ -1,6 +1,7 @@
 package art.arcane.witchery.item;
 
 import art.arcane.witchery.brewing.LousePotion;
+import art.arcane.witchery.integration.ExileEffects;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
@@ -52,7 +53,7 @@ public final class BitingBeltItem extends WitchClothingItem.Dyeable {
             belt.removeTagKey(slot);
             LivingEntity target = potion.retaliates() && source.getEntity() instanceof LivingEntity attacker
                     ? attacker : player;
-            target.addEffect(dose, player);
+            ExileEffects.add(target, dose, player);
             player.getInventory().setChanged();
             return true;
         }

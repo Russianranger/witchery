@@ -2,6 +2,7 @@ package art.arcane.witchery.block;
 
 import art.arcane.witchery.entity.CreatureAlignment;
 import art.arcane.witchery.entity.Nightmare;
+import art.arcane.witchery.integration.ExileEffects;
 import art.arcane.witchery.item.WitcheryIngredient;
 import art.arcane.witchery.registry.WitcheryBlocks;
 import net.minecraft.core.BlockPos;
@@ -56,7 +57,7 @@ public final class SpiritFluidBlock extends LiquidBlock {
             MobEffect effect = flowingSpirit != hostileSpirit ? MobEffects.REGENERATION : MobEffects.WEAKNESS;
             if (!living.hasEffect(effect)) {
                 int duration = flowingSpirit && hostileSpirit ? 300 : 100;
-                living.addEffect(new MobEffectInstance(effect, duration, 1));
+                ExileEffects.add(living, new MobEffectInstance(effect, duration, 1));
             }
         } else if (flowingSpirit && entity instanceof ItemEntity drop && drop.getItem().is(WitcheryIngredient.DISTURBED_COTTON.item())) {
             drop.setItem(new ItemStack(WitcheryBlocks.getRequired("somniancotton").get(), drop.getItem().getCount()));

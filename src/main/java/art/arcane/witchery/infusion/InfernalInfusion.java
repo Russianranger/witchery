@@ -194,6 +194,9 @@ public final class InfernalInfusion {
                 : data.getString(OWNER_NAME).equals(player.getGameProfile().getName());
     }
 
+    /** Still serving someone, whether or not that player is here. */
+    public static boolean bound(Mob mob) { return mob.hasEffect(WitcheryEffects.ENSLAVED.get()); }
+
     @Nullable
     public static ServerPlayer ownerOf(Mob mob) {
         if (!(mob.level() instanceof ServerLevel level)) return null;

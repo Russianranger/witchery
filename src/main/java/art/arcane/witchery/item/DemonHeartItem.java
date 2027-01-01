@@ -1,5 +1,6 @@
 package art.arcane.witchery.item;
 
+import art.arcane.witchery.integration.ExileEffects;
 import art.arcane.witchery.registry.WitcherySounds;
 import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.server.level.ServerPlayer;
@@ -64,9 +65,9 @@ public final class DemonHeartItem extends BlockItem {
             player.awardStat(Stats.ITEM_USED.get(this));
         }
         if (!level.isClientSide()) {
-            user.addEffect(new MobEffectInstance(MobEffects.HEALTH_BOOST, 2400, 4));
-            user.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 2400, 1));
-            user.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 2400, 2));
+            ExileEffects.add(user, new MobEffectInstance(MobEffects.HEALTH_BOOST, 2400, 4));
+            ExileEffects.add(user, new MobEffectInstance(MobEffects.REGENERATION, 2400, 1));
+            ExileEffects.add(user, new MobEffectInstance(MobEffects.DAMAGE_BOOST, 2400, 2));
             user.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 2400, 2));
             user.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 2400, 2));
             user.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 2400));

@@ -4,6 +4,7 @@ import art.arcane.witchery.Witchery;
 import art.arcane.witchery.entity.WitcheryBolt;
 import art.arcane.witchery.familiar.FamiliarBinding;
 import art.arcane.witchery.integration.ExileCombat;
+import art.arcane.witchery.integration.ExileHealth;
 import art.arcane.witchery.item.WitcheryIngredient;
 import art.arcane.witchery.lycanthropy.Lycanthropy;
 import art.arcane.witchery.registry.WitcheryItems;
@@ -195,7 +196,7 @@ public final class Threadcraft {
                 for (var ally : Retinue.squad(b)) if (ally.getHealth() > shared + 2) {
                     use(b);
                     ally.setHealth(ally.getHealth() - shared);
-                    e.setAmount(e.getAmount() - shared);
+                    ExileHealth.settle(e, e.getAmount() - shared);
                     return;
                 }
             }
@@ -205,7 +206,7 @@ public final class Threadcraft {
             case REBIRTH -> {
                 if (e.getAmount() < p.getHealth() || Lycanthropy.isShifted(p) || Vampirism.isVampire(p)) return;
                 use(b);
-                e.setAmount(0);
+                ExileHealth.settle(e, 0);
                 p.setHealth(Math.min(p.getMaxHealth(), 4));
                 PathPerks.give(p, REGENERATION, 5);
             }

@@ -3,6 +3,7 @@ package art.arcane.witchery.chronicle;
 import art.arcane.witchery.block.RiteHeartBlock;
 import art.arcane.witchery.block.WitchCropBlock;
 import art.arcane.witchery.familiar.FamiliarBinding;
+import art.arcane.witchery.integration.ExileEffects;
 import net.minecraft.world.level.Level;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -30,7 +31,7 @@ final class Gifts {
     private Gifts() {}
 
     private static void give(LivingEntity target, MobEffect effect, int seconds) {
-        target.addEffect(new MobEffectInstance(effect, seconds * 20, 0, true, false));
+        ExileEffects.add(target, new MobEffectInstance(effect, seconds * 20, 0, true, false));
     }
 
     static void cast(ServerPlayer player, Path path, int rank) {

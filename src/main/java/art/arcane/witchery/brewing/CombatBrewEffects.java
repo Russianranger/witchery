@@ -2,6 +2,8 @@ package art.arcane.witchery.brewing;
 
 import art.arcane.witchery.Witchery;
 import art.arcane.witchery.infusion.InfusionEnergy;
+import art.arcane.witchery.integration.ExileCombat;
+import art.arcane.witchery.integration.ExileHealth;
 import art.arcane.witchery.network.WitcheryNetwork;
 import art.arcane.witchery.registry.WitcheryEffects;
 import net.minecraft.core.registries.Registries;
@@ -38,8 +40,9 @@ public final class CombatBrewEffects {
         DamageSource source = event.getSource();
         MobEffectInstance absorb = target.getEffect(WitcheryEffects.ABSORB_MAGIC.get());
         if (absorb != null && source.is(ABSORBABLE_MAGIC)) {
-            float absorbed = Math.min(event.getAmount(), event.getAmount() * 0.2F * (absorb.getAmplifier() + 1));
-            event.setAmount(event.getAmount() - absorbed);
+            float wound = ExileHealth.wound(event);
+            float absorbed = Math.min(wound, wound * 0.2F * (absorb.getAmplifier() + 1));
+            ExileHealth.settle(event, wound - absorbed);
             if (absorbed > 1 && target instanceof ServerPlayer player) InfusionEnergy.recharge(player, (int) absorbed);
         }
         if (!(source.getEntity() instanceof LivingEntity attacker)) return;
@@ -49,10 +52,11 @@ public final class CombatBrewEffects {
             boolean projectile = source.is(DamageTypeTags.IS_PROJECTILE);
             MobEffectInstance reflect = target.getEffect(WitcheryEffects.REFLECT_DAMAGE.get());
             if (reflect != null && (!projectile || reflect.getAmplifier() >= 2) && event.getAmount() > 0) {
-                float reflected = (float) Math.ceil(event.getAmount() * 0.1F * (reflect.getAmplifier() + (projectile ? 0 : 1)));
+                float wound = ExileHealth.wound(event);
+                float reflected = (float) Math.ceil(wound * 0.1F * (reflect.getAmplifier() + (projectile ? 0 : 1)));
                 // Preserve the original damage source. Its attacker is the target of the return hit.
-                attacker.hurt(source, reflected);
-                event.setAmount(Math.max(0, event.getAmount() - reflected));
+                if (!ExileCombat.reflect(target, attacker, reflected)) attacker.hurt(source, reflected);
+                ExileHealth.settle(event, wound - reflected);
             }
             MobEffectInstance repel = target.getEffect(WitcheryEffects.REPEL_ATTACKER.get());
             if (repel != null && !projectile && attacker.distanceToSqr(target) < 9) repelAttacker(attacker, target, repel.getAmplifier());

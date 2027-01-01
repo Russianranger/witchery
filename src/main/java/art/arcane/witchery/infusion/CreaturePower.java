@@ -1,5 +1,8 @@
 package art.arcane.witchery.infusion;
 
+import art.arcane.witchery.integration.ExileCombat;
+import art.arcane.witchery.integration.ExileEffects;
+import art.arcane.witchery.integration.ExileHealth;
 import art.arcane.witchery.integration.ResidentCompat;
 import art.arcane.witchery.entity.ThrownBrew;
 import art.arcane.witchery.item.WitcheryIngredient;
@@ -141,8 +144,8 @@ public enum CreaturePower {
         ServerLevel level = player.serverLevel();
         switch (this) {
             case CAVE_SPIDER, SPIDER -> launchWeb(player);
-            case CREEPER -> level.explode(player, player.getX(), player.getY(), player.getZ(), elapsed >= 60 ? 6 : 3,
-                    Level.ExplosionInteraction.MOB);
+            case CREEPER -> ExileCombat.blast(() -> level.explode(player, player.getX(), player.getY(), player.getZ(),
+                    elapsed >= 60 ? 6 : 3, Level.ExplosionInteraction.MOB));
             case BAT, OWL -> buff(player, MobEffects.NIGHT_VISION, 400, 0);
             case SQUID -> {
                 if (hit instanceof EntityHitResult entity && entity.getEntity() instanceof LivingEntity victim) {
@@ -175,7 +178,8 @@ public enum CreaturePower {
                 if (!OtherwhereInfusion.teleportAimed(player, hit)) InfernalInfusion.fail(player);
             }
             case SHEEP, COW, CHICKEN, PIG, VILLAGER, MOOSHROOM -> {
-                buff(player, MobEffects.HEAL, 10, 0);
+                // Ten ticks of instant health, which the RPG bar would count as a scratch.
+                if (!ExileHealth.restore(player, 40)) buff(player, MobEffects.HEAL, 10, 0);
                 fizz(player);
             }
         }
@@ -225,7 +229,7 @@ public enum CreaturePower {
     }
 
     private static void buff(ServerPlayer player, MobEffect effect, int duration, int amplifier) {
-        player.addEffect(new MobEffectInstance(effect, duration, amplifier));
+        ExileEffects.add(player, new MobEffectInstance(effect, duration, amplifier));
     }
 
     private static void fizz(ServerPlayer player) {
@@ -253,6 +257,7 @@ public enum CreaturePower {
         arrow.setCritArrow(power == 1);
         arrow.setBaseDamage(arrow.getBaseDamage() + 1);
         arrow.setKnockback(1);
+        ExileCombat.claim(arrow, "Physical");
         level.addFreshEntity(arrow);
     }
 
@@ -279,6 +284,7 @@ public enum CreaturePower {
             level.levelEvent(null, LevelEvent.SOUND_GHAST_FIREBALL, cue, 0);
             var projectile = new LargeFireball(level, player, aim.x, aim.y, aim.z, 1);
             projectile.setPos(start);
+            ExileCombat.claim(projectile, "Fire");
             level.addFreshEntity(projectile);
             return;
         }
@@ -288,6 +294,7 @@ public enum CreaturePower {
             double z = aim.z + level.random.nextDouble() * 0.2;
             var projectile = new SmallFireball(level, player, x, aim.y, z);
             projectile.setPos(start);
+            ExileCombat.claim(projectile, "Fire");
             level.addFreshEntity(projectile);
         }
     }

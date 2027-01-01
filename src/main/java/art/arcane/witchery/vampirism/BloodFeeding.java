@@ -9,6 +9,7 @@ import art.arcane.witchery.entity.SleepingBody;
 import art.arcane.witchery.entity.Vampire;
 import art.arcane.witchery.entity.VillageGuard;
 import art.arcane.witchery.entity.WitchHunter;
+import art.arcane.witchery.integration.ExileCombat;
 import art.arcane.witchery.item.VampireClothingItem;
 import art.arcane.witchery.lycanthropy.Lycanthropy;
 import art.arcane.witchery.network.WitcheryNetwork;
@@ -102,23 +103,23 @@ public final class BloodFeeding {
             amount = takeFromVillager(villager, bite);
             int remaining = blood(villager);
             remainingVillagerBlood = remaining;
-            if (remaining < 250) villager.hurt(WitcheryDamageTypes.vampireBite(player), 1.3F);
-            else if (!resting) villager.hurt(WitcheryDamageTypes.vampireBite(player), 0.1F);
+            if (remaining < 250) ExileCombat.hurt(villager, WitcheryDamageTypes.vampireBite(player), 1.3F, "Physical");
+            else if (!resting) ExileCombat.hurt(villager, WitcheryDamageTypes.vampireBite(player), 0.1F, "Physical");
             WitcheryNetwork.sendBloodTarget(player, villager.getId(), remaining);
             alertGuards(player, villager);
         } else if (target instanceof VillageGuard guard) {
             int before = guard.getBlood();
             amount = Math.min(before, awakeBite(bite));
             guard.setBlood(before - amount);
-            if (before < 250) guard.hurt(WitcheryDamageTypes.vampireBite(player), 2);
-            else if (!paralysis(guard, 4)) guard.hurt(WitcheryDamageTypes.vampireBite(player), 0.5F);
+            if (before < 250) ExileCombat.hurt(guard, WitcheryDamageTypes.vampireBite(player), 2, "Physical");
+            else if (!paralysis(guard, 4)) ExileCombat.hurt(guard, WitcheryDamageTypes.vampireBite(player), 0.5F, "Physical");
             WitcheryNetwork.sendBloodTarget(player, guard.getId(), guard.getBlood());
             alertGuards(player, guard);
         } else if (target instanceof ServerPlayer victim) {
             if (!player.canHarmPlayer(victim)) return;
             amount = WitcheryPlayerDataProvider.get(victim).map(data -> takeFromPlayer(player, victim, data, bite)).orElse(0);
         } else if (hasCreatureBlood(target)) {
-            target.hurt(WitcheryDamageTypes.vampireBite(player), 1);
+            ExileCombat.hurt(target, WitcheryDamageTypes.vampireBite(player), 1, "Physical");
             amount = 2;
             maximum = Mth.ceil(maximum / 4.0F);
         } else return;
@@ -147,8 +148,8 @@ public final class BloodFeeding {
         int before = data.getHumanBlood();
         int remaining = Math.max(0, before - (victim.isSleeping() ? bite : awakeBite(bite)));
         data.setHumanBlood(remaining);
-        if (remaining < 250) victim.hurt(WitcheryDamageTypes.vampireBite(attacker), 1);
-        else if (!victim.isSleeping()) victim.hurt(WitcheryDamageTypes.vampireBite(attacker), 0.1F);
+        if (remaining < 250) ExileCombat.hurt(victim, WitcheryDamageTypes.vampireBite(attacker), 1, "Physical");
+        else if (!victim.isSleeping()) ExileCombat.hurt(victim, WitcheryDamageTypes.vampireBite(attacker), 0.1F, "Physical");
         WitcheryNetwork.sendBloodTarget(attacker, victim.getId(), remaining);
         Vampirism.sync(victim, data);
         return before - remaining;

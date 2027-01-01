@@ -1,5 +1,6 @@
 package art.arcane.witchery.chronicle;
 
+import art.arcane.witchery.integration.ExileEffects;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -168,10 +169,10 @@ class OathField extends OathBook {
     void deliver(LivingEntity who) {
         switch (d.getString("signedPatron")) {
             case "EMBERS" -> who.addEffect(new MobEffectInstance(FIRE_RESISTANCE,900));
-            case "SOULS" -> who.addEffect(new MobEffectInstance(REGENERATION,300,1));
+            case "SOULS" -> ExileEffects.add(who, new MobEffectInstance(REGENERATION,300,1));
             case "SECRETS" -> { for (var x:mobs(24,this::foe)) x.addEffect(new MobEffectInstance(GLOWING,500)); }
             case "DESIRE" -> who.addEffect(new MobEffectInstance(LUCK,1200,1));
-            default -> who.addEffect(new MobEffectInstance(DAMAGE_BOOST,400));
+            default -> ExileEffects.add(who, new MobEffectInstance(DAMAGE_BOOST,400));
         }
         d.remove("contract"); d.remove("recipient");
     }
@@ -322,7 +323,7 @@ class OathField extends OathBook {
         if (x.getTarget()==null || !x.isAggressive() && !x.isUsingItem() && x.attackAnim<=0) return false;
         x.stopUsingItem();
         if (lesser(x)) { x.setTarget(null); x.getNavigation().stop(); x.addEffect(new MobEffectInstance(MOVEMENT_SLOWDOWN,60,5)); }
-        x.addEffect(new MobEffectInstance(WEAKNESS,100));
+        ExileEffects.add(x, new MobEffectInstance(WEAKNESS,100));
         add("tells",1,3); return true;
     }
     boolean heartwood(BlockPos q) {

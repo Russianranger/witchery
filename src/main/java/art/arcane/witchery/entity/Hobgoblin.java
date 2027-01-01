@@ -1,6 +1,7 @@
 package art.arcane.witchery.entity;
 
 import art.arcane.witchery.config.WitcheryServerConfig;
+import art.arcane.witchery.integration.ExileEffects;
 import art.arcane.witchery.workshop.Commission;
 import art.arcane.witchery.item.WitcheryIngredient;
 import art.arcane.witchery.world.migration.StoredMerchantOffers;
@@ -198,7 +199,7 @@ public final class Hobgoblin extends AbstractVillager {
                 }
             }
             updateTrades();
-            addEffect(new MobEffectInstance(MobEffects.REGENERATION, 200));
+            ExileEffects.add(this, new MobEffectInstance(MobEffects.REGENERATION, 200));
         }
     }
 

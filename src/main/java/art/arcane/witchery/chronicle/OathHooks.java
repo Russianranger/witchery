@@ -1,5 +1,6 @@
 package art.arcane.witchery.chronicle;
 
+import art.arcane.witchery.integration.ExileHealth;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.ClickEvent;
@@ -106,12 +107,12 @@ public final class OathHooks {
         var target=e.getEntity();
         if (target instanceof ServerPlayer p) {
             var a=RiteBridge.open(p);
-            if (a!=null) e.setAmount(a.wound(e.getSource(),e.getAmount()));
+            if (a!=null) ExileHealth.settle(e,a.wound(e.getSource(),e.getAmount()));
         } else if (target instanceof Mob m) {
             var d=m.getPersistentData();
             if (d.getLong("dreamPrison")>m.level().getGameTime()) { d.remove("dreamPrison"); m.removeEffect(MOVEMENT_SLOWDOWN); }
             if (e.getSource().getEntity() instanceof ServerPlayer p) {
-                if (d.getLong("rendUntil")>m.level().getGameTime()) e.setAmount(e.getAmount()*1.25f);
+                if (d.getLong("rendUntil")>m.level().getGameTime()) ExileHealth.settle(e,e.getAmount()*1.25f);
                 var a=RiteBridge.open(p);
                 if (a!=null && a.foe(m)) {
                     if (a.has(NOSFERATU) && m.getHealth()<m.getMaxHealth()) a.d.putUUID("quarry",m.getUUID());

@@ -1,5 +1,58 @@
 # Witchery Chronicle development handoff
 
+## Exile bridge • 1 January 2027
+
+Craft to Exile 2 edition only. [Player notes](docs/CHRONICLE.md#witcherys-numbers-inside-mine-and-slash)
+
+### Changes worth preserving
+
+- Mine and Slash settles an RPG total on the damage source and writes it over the Forge event at the very end. A rule that only calls `event.setAmount` is undone. Use `ExileHealth.wound` to read the real cost of a hit and `ExileHealth.settle` to change it.
+- When a player is behind the damage, call `ExileCombat.hurt` instead of `target.hurt`. Monsters, hazards and hits without a cause keep their ordinary source, because the pack already scales those. `ExileCombat.claim` and `ExileCombat.blast` carry ordinary projectiles and explosions over.
+- Use `ExileHealth.restore` to heal a player and `ExileEffects.add` for every potion effect that Witchery grants. Six effects have an RPG half in `data/witchery/mmorpg_exile_effect`. The potion stays as the clock, so cures and every `hasEffect` check still work.
+- `ExileBonds.owner` answers who stands behind a raised, bound or summoned creature. Three optional mixins ask it on behalf of area skills, mercenaries and maps. Kills are filed under the owner, as the pack does for mercenaries.
+- `ExileBosses.match` runs after a called boss has joined the level. Before that, the pack overwrites the level.
+- `ExilePack` is the only class with typed calls into Mine and Slash 6.4. Nothing may touch it unless the mod is installed, and callers catch `LinkageError`.
+- Krypton Reforged and Radium replace `ChunkMap.move`. `ScryingChunkMapMixin` now applies after them with optional redirects. Without that, the complete 2.1.4 pack stops while it loads the world.
+
+### Left alone on purpose
+
+Bark Belt, immunities, roots, transformation gear, brooms, homestead, jobs, focus base damage, poison and wither. Patrols and the original Witchery bosses still take the level of the ground.
+
+### Checks
+
+A scripted character ran the same trial on the complete Craft to Exile 2 2.1.4 server pack (344 mods, Forge 47.4.23), once with the previous build and once with this one. It wore rolled epic gear without gems or talents, hit fresh monsters of its own level, then opened a real map and repeated the main cases inside.
+
+| Level 50 character, 1,166 health, 126 weapon damage | Before | After |
+| --- | ---: | ---: |
+| Crucio with the wand in hand, monster has 2,187 health | 6 | 35 |
+| Avada Kedavra, same monster | 392 | 1,785 |
+| Undead harming splash, same monster | 16 | 86 |
+| 5 points of healing | +5 | +292 |
+| Blow taken with Resistance III | 215 | 161 |
+| Blow taken from a monster with Weakness I | 0 | 182 |
+| Sword hit with Strength III, 168 to 177 without | 184 | 268 |
+| Shield from Absorption II | 0 | 317 |
+| Hellish aura for 5 seconds with the sword in hand | 560 | 43 |
+| Monster’s loss per blow against a level II reflect brew | 404 | 10 |
+| My Fire Nova on my own servant | 177 | 0 |
+| Three servants against five monsters in a map, 40 seconds | 0 kills | 4 kills, 684 XP |
+| Red Countess, listed 30, called at level 30 | level 15 | level 30 |
+| Legend, listed 80, called at level 97 | level 70 | level 97 |
+
+The aura used to land as a full weapon swing on every pulse, and a reflect brew sent back the whole blow. Both were accidents of the pack’s conversion.
+
+The level 85 trial agreed on every rule. Healing returned the same shares, servants fought and paid inside the map, and bosses matched the character.
+
+All 834 server tests of this repository passed without the pack: 342 world, 243 actor and 249 brewing and migration. Three that wait for chunk loading or config reloads failed once each on a two-core machine and passed when repeated. The 16-mod pack fixture passed 109 of 109, including the new `witcheryNumbersReachTheRpg`. It ran on Forge 47.4.10, because the 47.4.23 build files could not be downloaded that day.
+
+### Open points
+
+- No graphical client was used. The six effect icons and names have not been seen in the game.
+- Witchery hits stay small next to a real weapon. A focus cast takes about 3% of a common monster at level 50. Its base damage is unchanged.
+- Called bosses strike as hard as an ordinary monster of their level, 323 a blow at level 50, because the pack ignores ordinary attack damage. Only their health sets them apart.
+- Called bosses still roll an ordinary monster rarity, so the same boss can have two or three times the health on another night.
+- The standalone and 1.21.1 branches need slim versions of these classes before the Chronicle sources can be shared again: `ExileHealth.restore` returns false, `wound` and `settle` use the event amount, `ExileEffects.add` is `addEffect`, `ExileBosses.match` does nothing. Until then `tools/verify_editions.py` reports the changed files.
+
 ## Chronicle 12 • Consistency pass • 31 December 2026
 
 [Returning player guide](docs/CHRONICLE-12.md) · [Greater paths](docs/GREATER-PATHS.md)

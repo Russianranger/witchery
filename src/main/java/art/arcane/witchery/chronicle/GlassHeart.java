@@ -1,5 +1,6 @@
 package art.arcane.witchery.chronicle;
 
+import art.arcane.witchery.integration.ExileEffects;
 import art.arcane.witchery.registry.WitcheryItems;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -33,7 +34,7 @@ public final class GlassHeart extends Item {
             if (user.getCooldowns().isOnCooldown(this) || !MirrorChart.spend(owner, WitcheryItems.PRISM_SHARD.get()))
                 return MirrorChart.fail(user, held, "The Glass Heart needs a Prism Shard and 90 seconds to recover.");
             owner.getCooldowns().addCooldown(this, 1800);
-            owner.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 400, 1));
+            ExileEffects.add(owner, new MobEffectInstance(MobEffects.ABSORPTION, 400, 1));
             var dead = level.getEntitiesOfClass(Mob.class, owner.getBoundingBox().inflate(16), mob -> GraveHost.bound(owner, mob)
                     && (mob.isOnFire() || mob.getHealth() < mob.getMaxHealth()));
             dead.sort(Comparator.<Mob>comparingInt(m -> m.isOnFire() ? 0 : 1)

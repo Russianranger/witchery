@@ -1,6 +1,7 @@
 package art.arcane.witchery.item;
 
 import art.arcane.witchery.client.model.GoblinEquipmentModel;
+import art.arcane.witchery.integration.ExileEffects;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -60,7 +61,7 @@ public final class GoblinEquipmentItem extends ArmorItem {
             if (!level.getEntitiesOfClass(Player.class, nearby,
                     other -> other != wearer && other.isAlive() && !other.isSpectator() && wears(other, partner)).isEmpty()) {
                 wearer.removeEffect(MobEffects.DAMAGE_RESISTANCE);
-                wearer.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 200, 1));
+                ExileEffects.add(wearer, new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 200, 1));
             }
         }
     }
@@ -80,7 +81,7 @@ public final class GoblinEquipmentItem extends ArmorItem {
                 player.connection.teleport(player.getX(), player.getY(), player.getZ(), yaw, player.getXRot());
                 if (!player.hasEffect(MobEffects.HUNGER)) player.addEffect(new MobEffectInstance(MobEffects.HUNGER, 100), wearer);
             } else if (!target.hasEffect(MobEffects.WEAKNESS)) {
-                target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 100), wearer);
+                ExileEffects.add(target, new MobEffectInstance(MobEffects.WEAKNESS, 100), wearer);
             }
         }
     }

@@ -2,6 +2,7 @@ package art.arcane.witchery.chronicle;
 
 import art.arcane.witchery.config.WitcheryServerConfig;
 import art.arcane.witchery.entity.Reflection;
+import art.arcane.witchery.integration.ExileBosses;
 import art.arcane.witchery.registry.WitcheryEntities;
 import art.arcane.witchery.registry.WitcheryItems;
 import art.arcane.witchery.world.MirrorTravel;
@@ -146,6 +147,7 @@ public final class MirrorChart extends Item {
         boss.theme = theme;
         Beyond.prepare(book, boss, theme);
         if (!level.addFreshEntity(boss)) return false;
+        ExileBosses.match(boss, book.player, gate(tier));
         oath.entered(mask,adjusted);
         return true;
     }

@@ -3,6 +3,8 @@ package art.arcane.witchery.chronicle;
 import art.arcane.witchery.chronicle.MirrorChart.Affix;
 import art.arcane.witchery.entity.Reflection;
 import art.arcane.witchery.infusion.InfernalInfusion;
+import art.arcane.witchery.integration.ExileBosses;
+import art.arcane.witchery.integration.ExileEffects;
 import art.arcane.witchery.registry.WitcheryEffects;
 import art.arcane.witchery.registry.WitcheryItems;
 import art.arcane.witchery.world.MirrorTravel;
@@ -65,6 +67,8 @@ public final class NightAdversary extends Monster {
         if (has(Affix.HASTE)) getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.325);
         if (has(Affix.ARMOR)) getAttribute(Attributes.ARMOR).setBaseValue(10);
         setHealth(getMaxHealth());
+        if (level().getPlayerByUUID(challenger) instanceof ServerPlayer player)
+            ExileBosses.match(this, player, Adventures.gate(number));
     }
 
     public NightAdversary(EntityType<? extends NightAdversary> type, Level level) {
@@ -224,7 +228,7 @@ public final class NightAdversary extends Monster {
         switch (faction()) {
             case BLOOD -> OracleBrew.restore(this, enraged ? 4 : 2);
             case ASH -> player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, duration, 0));
-            case VEIL -> player.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, duration, enraged ? 1 : 0));
+            case VEIL -> ExileEffects.add(player, new MobEffectInstance(MobEffects.WEAKNESS, duration, enraged ? 1 : 0));
         }
         return true;
     }

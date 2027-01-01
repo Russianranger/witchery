@@ -291,6 +291,96 @@ public final class PackInteropTests {
         }).thenSucceed();
     }
 
+    /** One joined character, one servant and one monster. Witchery's own numbers have to arrive on the RPG side. */
+    @GameTest(template = "qa_coven_arena", batch = "witchery_exile_bridge", timeoutTicks = 300)
+    public static void witcheryNumbersReachTheRpg(GameTestHelper test) {
+        var level = test.getLevel();
+        var server = level.getServer();
+        var pos = test.absolutePos(new net.minecraft.core.BlockPos(5, 2, 5));
+        for (int x = 0; x <= 5; x++) {
+            level.setBlockAndUpdate(pos.offset(x, -1, 0), net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
+            for (int y = 0; y <= 2; y++) level.setBlockAndUpdate(pos.offset(x, y, 0),
+                    net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
+        }
+        // Stand-ins get no credit for RPG damage and servants look their owner up, so this one joins like a client.
+        var player = new net.minecraft.server.level.ServerPlayer(server, level, new GameProfile(UUID.randomUUID(), "BridgeTester"));
+        var connection = new net.minecraft.network.Connection(net.minecraft.network.protocol.PacketFlow.SERVERBOUND);
+        new io.netty.channel.embedded.EmbeddedChannel(connection);
+        server.getPlayerList().placeNewPlayer(connection, player);
+        player.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+        player.setPos(net.minecraft.world.phys.Vec3.atBottomCenterOf(pos));
+        var unit = Load.Unit(player);
+        unit.setLevel(60);
+        var mobs = new java.util.ArrayList<net.minecraft.world.entity.monster.Husk>();
+        for (int x : List.of(2, 4)) {
+            var husk = net.minecraft.world.entity.EntityType.HUSK.create(level);
+            husk.setPos(net.minecraft.world.phys.Vec3.atBottomCenterOf(pos.east(x)));
+            husk.setNoAi(true);
+            level.addFreshEntity(husk);
+            Load.Unit(husk).SetMobLevelAtSpawn(player);
+            mobs.add(husk);
+        }
+        var servant = mobs.get(0);
+        var foe = mobs.get(1);
+        art.arcane.witchery.infusion.InfernalInfusion.bind(servant, player);
+        test.startSequence().thenWaitUntil(() -> {
+            // No client keeps this character ticking, and its health bar is part of the tick.
+            player.doTick();
+            test.assertTrue(com.robertx22.mine_and_slash.uncommon.utilityclasses.HealthUtils.getMaxHealth(player) > 0
+                    && mobs.stream().allMatch(mob -> mob.tickCount >= 30 && Load.Unit(mob).immuneTicks <= 0
+                    && !Load.Unit(mob).needsToBeGivenStats()), "Waiting for Mine and Slash combatants");
+        })
+        .thenExecute(() -> {
+            try {
+                var sides = com.robertx22.mine_and_slash.uncommon.utilityclasses.AllyOrEnemy.enemies;
+                test.assertTrue(!sides.is(player, servant) && sides.is(player, foe), "Area skills spare the servant alone");
+                test.assertTrue(sides.is(servant, foe) && !sides.is(servant, player), "A servant takes its owner's side in a map");
+                float before = foe.getHealth();
+                servant.doHurtTarget(foe);
+                test.assertTrue(foe.getHealth() < before && foe.getLastHurtByMob() == servant, "Servant failed to hurt a monster");
+                test.assertTrue(com.robertx22.library_of_exile.components.EntityInfoComponent.get(foe).getDamageStats()
+                        .getTotalPlayerDamage() > 0, "Servant damage must count for its owner");
+
+                foe.setHealth(foe.getMaxHealth());
+                before = foe.getHealth();
+                var curse = level.damageSources().indirectMagic(player, player);
+                test.assertTrue(art.arcane.witchery.integration.ExileCombat.hurt(foe, curse, 10, "Shadow") && foe.getHealth() < before,
+                        "An empty hand must still curse at the character's level");
+                float cursed = foe.getHealth();
+                test.assertTrue(!art.arcane.witchery.integration.ExileCombat.hurt(foe, curse, 10, "Shadow") && foe.getHealth() == cursed,
+                        "An equal hit inside the grace period must not count twice");
+
+                player.setHealth(4);
+                OracleBrew.restore(player, 5);
+                test.assertTrue(Math.abs(player.getHealth() - 9) < 0.1F, "Five of twenty health is a quarter of the bar, got " + player.getHealth());
+
+                var active = unit.getStatusEffectsData();
+                for (var id : List.of("guard", "might", "frailty", "mending", "ward", "vigour"))
+                    test.assertTrue(ExileDB.ExileEffects().isRegistered("witchery_" + id), "RPG effect witchery_" + id);
+                art.arcane.witchery.integration.ExileEffects.add(player, new net.minecraft.world.effect.MobEffectInstance(
+                        net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE, 200, 1));
+                art.arcane.witchery.integration.ExileEffects.add(player, new net.minecraft.world.effect.MobEffectInstance(
+                        net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE, 100, 0));
+                test.assertTrue(active.getStacks("witchery_guard") == 2, "Resistance II keeps two stacks when a weaker dose follows");
+                player.removeAllEffects();
+                test.assertTrue(active.getStacks("witchery_guard") == 0, "Milk ends both halves");
+
+                var book = Chronicle.open(player, ExileCharacter.current(player), true);
+                for (int own : List.of(10, 35, 72)) {
+                    unit.setLevel(own);
+                    var boss = Encounters.spawnAt(book, Faction.BLOOD, true, pos.east(3));
+                    test.assertTrue(boss != null, "No room for the boss");
+                    int actual = Load.Unit(boss).getLevel();
+                    boss.discard();
+                    test.assertTrue(actual == Math.max(Faction.BLOOD.level, own), "Boss level " + actual + " for a level " + own + " character");
+                }
+            } finally {
+                mobs.forEach(net.minecraft.world.entity.Entity::discard);
+                server.getPlayerList().remove(player);
+            }
+        }).thenSucceed();
+    }
+
     @GameTest(template = "qa_coven_arena")
     public static void mineAndSlashLevelChangeUnlocksHunter(GameTestHelper test) {
         var player = new FakePlayer(test.getLevel(), new GameProfile(UUID.randomUUID(), "ChronicleTester"));

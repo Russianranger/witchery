@@ -1,5 +1,7 @@
 package art.arcane.witchery.brewing;
 
+import art.arcane.witchery.integration.ExileCombat;
+import art.arcane.witchery.integration.ExileEffects;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -122,9 +124,9 @@ public enum LousePotion {
     public void apply(LivingEntity target, LivingEntity source) {
         var dose = effect();
         if (dose.getEffect().isInstantenous()) {
-            dose.getEffect().applyInstantenousEffect(source, source, target, amplifier, 1);
+            ExileCombat.dose(dose.getEffect(), source, source, target, amplifier, 1);
         } else {
-            target.addEffect(dose, source);
+            ExileEffects.add(target, dose, source);
         }
     }
 }

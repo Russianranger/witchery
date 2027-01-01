@@ -1,5 +1,6 @@
 package art.arcane.witchery.brewing;
 
+import art.arcane.witchery.integration.ExileCombat;
 import art.arcane.witchery.network.WitcheryNetwork;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
@@ -26,7 +27,7 @@ public final class HellishAuraEffect extends TrackedBrewEffect {
         var damage = new DamageSource(fire, host);
         for (LivingEntity target : level.getEntitiesOfClass(LivingEntity.class, host.getBoundingBox().inflate(1.5, 0, 1.5),
                 entity -> entity != host && entity.isAlive())) {
-            target.hurt(damage, 1);
+            ExileCombat.hurt(ExileCombat.Channel.AURA, target, damage, 1, "Fire");
             WitcheryNetwork.sendHellishAuraPulse(level, target);
             if (amplifier > 0) target.setSecondsOnFire(amplifier);
         }

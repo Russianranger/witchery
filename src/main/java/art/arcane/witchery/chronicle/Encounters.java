@@ -1,6 +1,7 @@
 package art.arcane.witchery.chronicle;
 
 import art.arcane.witchery.config.WitcheryServerConfig;
+import art.arcane.witchery.integration.ExileBosses;
 import art.arcane.witchery.registry.WitcheryEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -134,6 +135,8 @@ final class Encounters {
         foe.setPos(Vec3.atBottomCenterOf(pos));
         if (!level.noCollision(foe) || !level.isUnobstructed(foe)) return null;
         foe.challenge(book, faction, boss);
-        return level.addFreshEntity(foe) ? foe : null;
+        if (!level.addFreshEntity(foe)) return null;
+        if (boss) ExileBosses.match(foe, book.player, faction.level);
+        return foe;
     }
 }

@@ -1,5 +1,6 @@
 package art.arcane.witchery.chronicle;
 
+import art.arcane.witchery.integration.ExileEffects;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
@@ -66,7 +67,7 @@ class OathTools {
             enemy.setCustomName(net.minecraft.network.chat.Component.literal("Unfinished nightmare"));
             enemy.getPersistentData().putBoolean("oathNightmare",true);
             int affix=d.getInt("eaten");
-            enemy.addEffect(new net.minecraft.world.effect.MobEffectInstance(switch (affix) {
+            ExileEffects.add(enemy, new net.minecraft.world.effect.MobEffectInstance(switch (affix) {
                 case 1 -> net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED;
                 case 2 -> net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE;
                 case 4 -> net.minecraft.world.effect.MobEffects.REGENERATION;

@@ -43,6 +43,7 @@ public class Witchery {
             BrewDispenser.register();
             BloodMagicCompat.register();
             var mods = net.minecraftforge.fml.ModList.get();
+            if (mods.isLoaded("library_of_exile") && mods.isLoaded("mmorpg")) art.arcane.witchery.integration.ExileBonds.register();
             if (mods.isLoaded("dungeon_realm") && mods.isLoaded("library_of_exile") && mods.isLoaded("mmorpg")) {
                 try {
                     art.arcane.witchery.chronicle.ExileAtlas.register();

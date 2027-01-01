@@ -5,6 +5,8 @@ import art.arcane.witchery.entity.CreatureAlignment;
 import art.arcane.witchery.entity.Leonard;
 import art.arcane.witchery.entity.LostSoul;
 import art.arcane.witchery.familiar.FamiliarBinding;
+import art.arcane.witchery.integration.ExileEffects;
+import art.arcane.witchery.integration.ExileHealth;
 import art.arcane.witchery.registry.WitcheryEffects;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -72,7 +74,8 @@ public final class OracleBrew extends MobEffect {
     /** Keep Forge heal events (including cancellation and reductions). Some RPG health
      * conversions can turn even a three-point pulse into a full bar. Limit only this pulse. */
     public static void restore(LivingEntity target, float amount) {
-        if (!target.isAlive() || amount <= 0 || target.getHealth() >= target.getMaxHealth()) return;
+        if (!target.isAlive() || amount <= 0 || target.getHealth() >= target.getMaxHealth()
+                || ExileHealth.restore(target, amount)) return;
         float limit = target.getHealth() + amount;
         target.heal(amount);
         if (target.getHealth() > limit) target.setHealth(limit);
@@ -87,7 +90,7 @@ public final class OracleBrew extends MobEffect {
     }
 
     static void grant(LivingEntity target, MobEffect effect, int ticks, int amplifier) {
-        target.addEffect(new MobEffectInstance(effect, ticks, amplifier, false, false, true));
+        ExileEffects.add(target, new MobEffectInstance(effect, ticks, amplifier, false, false, true));
     }
 
     /** A seal catches a single boss curse. A stronger or longer draught cannot grant extra charges. */

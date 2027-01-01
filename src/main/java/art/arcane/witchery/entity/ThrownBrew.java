@@ -2,6 +2,7 @@ package art.arcane.witchery.entity;
 
 import art.arcane.witchery.brewing.BrewCreatureEffects;
 import art.arcane.witchery.brewing.BrewTerrain;
+import art.arcane.witchery.integration.ExileCombat;
 import art.arcane.witchery.item.BrewBottleItem;
 import art.arcane.witchery.item.ThrowableBrewItem;
 import art.arcane.witchery.item.WitcheryIngredient;
@@ -195,7 +196,9 @@ public final class ThrownBrew extends ThrowableItemProjectile {
         if (level() instanceof ServerLevel server) {
             if (getItem().is(WitcheryIngredient.ROCK.item())) {
                 if (hit instanceof EntityHitResult entity) {
-                    entity.getEntity().hurt(server.damageSources().thrown(this, getOwner()), 6);
+                    var blow = server.damageSources().thrown(this, getOwner());
+                    if (entity.getEntity() instanceof LivingEntity target) ExileCombat.hurt(target, blow, 6, "Physical");
+                    else entity.getEntity().hurt(blow, 6);
                 }
                 WitcheryNetwork.sendTerrainRockCue(server, position(), false);
                 discard();

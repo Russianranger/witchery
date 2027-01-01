@@ -1,5 +1,6 @@
 package art.arcane.witchery.entity;
 
+import art.arcane.witchery.integration.ExileCombat;
 import art.arcane.witchery.registry.WitcheryDamageTypes;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
@@ -54,7 +55,11 @@ public final class Soulfire extends SmallFireball {
     protected void onHitEntity(EntityHitResult hit) {
         if (!entityData.get(IGNITION)) {
             super.onHitEntity(hit);
-            if (level() instanceof ServerLevel server) hit.getEntity().hurt(WitcheryDamageTypes.demonic(server, this, getOwner()), 6);
+            if (level() instanceof ServerLevel server) {
+                var burn = WitcheryDamageTypes.demonic(server, this, getOwner());
+                if (hit.getEntity() instanceof LivingEntity victim) ExileCombat.hurt(victim, burn, 6, "Fire");
+                else hit.getEntity().hurt(burn, 6);
+            }
         }
     }
 
@@ -83,7 +88,7 @@ public final class Soulfire extends SmallFireball {
         for (LivingEntity victim : server.getEntitiesOfClass(LivingEntity.class, new AABB(position, position).inflate(1.5),
                 entity -> entity.isAlive() && entity.distanceToSqr(position) <= 2.25)) {
             float scale = victim instanceof Player ? victim.getMaxHealth() / 20 : 1;
-            victim.hurt(WitcheryDamageTypes.demonic(server, projectile, owner), damage * scale);
+            ExileCombat.hurt(victim, WitcheryDamageTypes.demonic(server, projectile, owner), damage * scale, "Fire");
             server.sendParticles(ParticleTypes.FLAME, victim.getX(), victim.getY(0.5), victim.getZ(),
                     16, 0.5, 0.5, 0.5, 0.04);
             server.playSound(null, victim.blockPosition(), SoundEvents.FLINTANDSTEEL_USE, SoundSource.PLAYERS, 0.8F, 1);

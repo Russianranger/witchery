@@ -1,6 +1,7 @@
 package art.arcane.witchery.chronicle;
 
 import art.arcane.witchery.familiar.FamiliarBinding;
+import art.arcane.witchery.integration.ExileEffects;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -140,7 +141,7 @@ enum PathArt {
     }
 
     private static void give(LivingEntity target, MobEffect effect, int seconds, int amplifier) {
-        target.addEffect(new MobEffectInstance(effect, seconds * 20, amplifier, true, false));
+        ExileEffects.add(target, new MobEffectInstance(effect, seconds * 20, amplifier, true, false));
     }
 
     private static Consumer<ServerPlayer> both(MobEffect first, MobEffect second, int seconds) {

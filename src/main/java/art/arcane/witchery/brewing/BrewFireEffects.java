@@ -1,5 +1,6 @@
 package art.arcane.witchery.brewing;
 
+import art.arcane.witchery.integration.ExileCombat;
 import art.arcane.witchery.network.WitcheryNetwork;
 import art.arcane.witchery.registry.WitcheryEntities;
 import net.minecraft.core.BlockPos;
@@ -29,7 +30,7 @@ final class BrewFireEffects {
     }
 
     static void blast(ServerLevel level, Vec3 center, int strength, @Nullable Entity caster) {
-        level.explode(caster != null && caster.level() == level ? caster : null, center.x, center.y, center.z, strength,
-                Level.ExplosionInteraction.TNT);
+        ExileCombat.blast(() -> level.explode(caster != null && caster.level() == level ? caster : null, center.x, center.y,
+                center.z, strength, Level.ExplosionInteraction.TNT));
     }
 }

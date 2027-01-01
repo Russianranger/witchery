@@ -2,6 +2,7 @@ package art.arcane.witchery.crafting;
 
 import art.arcane.witchery.entity.CreatureAlignment;
 import art.arcane.witchery.entity.SpectralUndead;
+import art.arcane.witchery.integration.ExileEffects;
 import art.arcane.witchery.item.WitcheryIngredient;
 import art.arcane.witchery.network.WitcheryNetwork;
 import net.minecraft.core.BlockPos;
@@ -101,7 +102,7 @@ public enum BrazierRecipe {
                     AABB area = new AABB(center, center).inflate(radius);
                     for (LivingEntity entity : level.getEntitiesOfClass(LivingEntity.class, area,
                             candidate -> candidate.isAlive() && candidate.distanceToSqr(center) <= radius * radius)) {
-                        entity.addEffect(new MobEffectInstance(effect, 120));
+                        ExileEffects.add(entity, new MobEffectInstance(effect, 120));
                     }
                 }
             }

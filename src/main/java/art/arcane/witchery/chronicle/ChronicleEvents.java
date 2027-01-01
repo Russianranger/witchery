@@ -3,6 +3,7 @@ package art.arcane.witchery.chronicle;
 import art.arcane.witchery.Witchery;
 import art.arcane.witchery.entity.Demon;
 import art.arcane.witchery.infusion.InfernalInfusion;
+import art.arcane.witchery.integration.ExileHealth;
 import art.arcane.witchery.registry.WitcheryEffects;
 import net.minecraft.world.entity.Mob;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
@@ -29,11 +30,11 @@ public final class ChronicleEvents {
         if (event.getSource().getEntity() instanceof art.arcane.witchery.entity.SpectralUndead spirit
                 && spirit.getType() == art.arcane.witchery.registry.WitcheryEntities.BANSHEE.get()) {
             float pulse = Math.max(1f, event.getEntity().getMaxHealth() * .1f);
-            event.setAmount(Math.min(event.getAmount(), pulse));
+            if (event.getAmount() > pulse) ExileHealth.settle(event, pulse);
         }
         if (!(event.getEntity() instanceof art.arcane.witchery.entity.LordOfTorment)) return;
         int cap = event.getSource().is(art.arcane.witchery.registry.WitcheryDamageTypes.DEMONIC) ? 8 : 5;
-        if (event.getAmount() > cap) event.setAmount(cap);
+        if (event.getAmount() > cap) ExileHealth.settle(event, cap);
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)

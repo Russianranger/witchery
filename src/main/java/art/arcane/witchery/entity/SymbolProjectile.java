@@ -4,6 +4,8 @@ import art.arcane.witchery.infusion.InfernalInfusion;
 import art.arcane.witchery.infusion.SpellKnowledge;
 import art.arcane.witchery.infusion.SymbolSpell;
 import art.arcane.witchery.chronicle.PathPerks;
+import art.arcane.witchery.integration.ExileBosses;
+import art.arcane.witchery.integration.ExileCombat;
 import art.arcane.witchery.workshop.Fitting;
 import art.arcane.witchery.infusion.SymbolTerrain;
 import art.arcane.witchery.item.MysticBranchItem;
@@ -287,8 +289,8 @@ public final class SymbolProjectile extends Projectile {
         if (target instanceof Player player && caster instanceof Player attacker && !attacker.canHarmPlayer(player)) return;
         DamageSource thrown = damageSources().thrown(this, caster);
         if (spell == SymbolSpell.CRUCIO) {
-            if (target instanceof Player) target.hurt(thrown, 4 * effectLevel());
-            else if (target instanceof Mob) target.hurt(thrown, 4);
+            if (target instanceof Player) ExileCombat.hurt(target, thrown, 4 * effectLevel(), "Shadow");
+            else if (target instanceof Mob) ExileCombat.hurt(target, thrown, 4, "Shadow");
         } else if (target instanceof Player player) {
             if (!player.isCreative() && !player.isSpectator()) instantDeath(player, caster);
         } else if (target instanceof Mob mob) {
@@ -297,7 +299,7 @@ public final class SymbolProjectile extends Projectile {
             } else {
                 boolean vulnerable = mob.getMaxHealth() <= 200 && (InfernalInfusion.canBind(mob)
                         || mob instanceof Witch || mob instanceof Ent || mob instanceof AbstractGolem);
-                mob.hurt(thrown, vulnerable ? 200 : 25);
+                ExileCombat.hurt(mob, thrown, vulnerable && !ExileBosses.ranked(mob) ? 200 : 25, "Shadow");
             }
         }
     }

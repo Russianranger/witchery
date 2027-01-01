@@ -2,6 +2,8 @@ package art.arcane.witchery.item;
 
 import art.arcane.witchery.config.WitcheryServerConfig;
 import art.arcane.witchery.infusion.ImpContractEffects;
+import art.arcane.witchery.integration.ExileCombat;
+import art.arcane.witchery.integration.ExileEffects;
 import art.arcane.witchery.registry.WitcherySounds;
 import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.server.level.ServerPlayer;
@@ -29,7 +31,7 @@ public final class DrinkableBrewItem extends Item {
     private final UseAnim useAnimation;
 
     public DrinkableBrewItem(Rarity rarity, Supplier<MobEffect> effect, int duration, int amplifier) {
-        this(rarity, drinker -> drinker.addEffect(new MobEffectInstance(effect.get(), duration, amplifier)));
+        this(rarity, drinker -> ExileEffects.add(drinker, new MobEffectInstance(effect.get(), duration, amplifier)));
     }
 
     public DrinkableBrewItem(Rarity rarity, Consumer<LivingEntity> effect) {
@@ -90,8 +92,8 @@ public final class DrinkableBrewItem extends Item {
         return new DrinkableBrewItem(new Properties().rarity(Rarity.UNCOMMON), UseAnim.EAT, eater -> {
             eater.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 20));
             boolean destroysBlocks = WitcheryServerConfig.CREEPER_HEART_TERRAIN_DAMAGE.get();
-            eater.level().explode(eater, eater.getX(), eater.getY(), eater.getZ(), destroysBlocks ? 3F : 1F,
-                    destroysBlocks ? Level.ExplosionInteraction.BLOCK : Level.ExplosionInteraction.NONE);
+            ExileCombat.blast(() -> eater.level().explode(eater, eater.getX(), eater.getY(), eater.getZ(), destroysBlocks ? 3F : 1F,
+                    destroysBlocks ? Level.ExplosionInteraction.BLOCK : Level.ExplosionInteraction.NONE));
         });
     }
 }

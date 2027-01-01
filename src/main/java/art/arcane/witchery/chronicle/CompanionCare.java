@@ -3,6 +3,7 @@ package art.arcane.witchery.chronicle;
 import art.arcane.witchery.Witchery;
 import art.arcane.witchery.familiar.FamiliarBinding;
 import art.arcane.witchery.infusion.InfernalInfusion;
+import art.arcane.witchery.integration.ExileHealth;
 import art.arcane.witchery.registry.WitcheryEffects;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.DamageTypeTags;
@@ -160,12 +161,12 @@ public final class CompanionCare {
         int plate = Math.min(12, tag.getInt("HostPlate"));
         if (plate > 0) {
             float cost = Math.min(Math.min(plate, 2), e.getAmount());
-            e.setAmount(e.getAmount() - cost);
+            ExileHealth.settle(e, e.getAmount() - cost);
             tag.putInt("HostPlate", plate - (int) Math.ceil(cost));
         }
         if (e.getAmount() >= unit.getHealth() && tag.getBoolean("HostKnot")) {
             tag.remove("HostKnot");
-            e.setAmount(0);
+            ExileHealth.settle(e, 0);
             unit.setHealth(Math.max(1, unit.getMaxHealth() / 4));
             b.notifyPlayer("Reconstructed " + unit.getName().getString());
         }

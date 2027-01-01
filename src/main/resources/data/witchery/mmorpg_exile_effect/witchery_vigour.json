@@ -1,0 +1,25 @@
+{
+  "type": "beneficial",
+  "id": "witchery_vigour",
+  "max_stacks": 5,
+  "mc_stats": [],
+  "one_of_a_kind_id": "",
+  "spell_tags": {
+    "tags": []
+  },
+  "stacks_affect_stats": true,
+  "stats": [
+    {
+      "type": "PERCENT",
+      "max": 6.0,
+      "min": 6.0,
+      "stat": "health"
+    }
+  ],
+  "tags": {
+    "tags": [
+      "positive",
+      "defensive"
+    ]
+  }
+}

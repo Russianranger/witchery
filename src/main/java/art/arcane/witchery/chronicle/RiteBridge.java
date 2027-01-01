@@ -4,6 +4,8 @@ import art.arcane.witchery.chronicle.ChronicleRules.Path;
 import art.arcane.witchery.entity.*;
 import art.arcane.witchery.familiar.FamiliarBinding;
 import art.arcane.witchery.infusion.InfernalInfusion;
+import art.arcane.witchery.integration.ExileCombat;
+import art.arcane.witchery.integration.ExileEffects;
 import art.arcane.witchery.item.TaglockItem;
 import art.arcane.witchery.item.WitcheryIngredient;
 import art.arcane.witchery.lycanthropy.Lycanthropy;
@@ -131,8 +133,8 @@ class RiteBridge extends OathTools {
     static void pour(CompoundTag d,LivingEntity m,boolean harm) {
         String k=harm?"trapBrew":"nurseBrew";
         for (var e:PotionUtils.getMobEffects(ItemStack.of(d.getCompound(k)))) {
-            if (e.getEffect().isInstantenous()) e.getEffect().applyInstantenousEffect(null,null,m,e.getAmplifier(),1);
-            else m.addEffect(new MobEffectInstance(e));
+            if (e.getEffect().isInstantenous()) ExileCombat.dose(e.getEffect(),null,null,m,e.getAmplifier(),1);
+            else ExileEffects.add(m, new MobEffectInstance(e));
         }
         d.remove(k);
     }

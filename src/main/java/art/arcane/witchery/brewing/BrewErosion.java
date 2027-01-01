@@ -1,6 +1,7 @@
 package art.arcane.witchery.brewing;
 
 import art.arcane.witchery.entity.ThrownBrew;
+import art.arcane.witchery.integration.ExileCombat;
 import art.arcane.witchery.network.WitcheryNetwork;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -67,7 +68,7 @@ public final class BrewErosion {
         if (!(target.level() instanceof ServerLevel level) || scale <= 0) return;
         int odds = Math.max(1, (int) Math.ceil(5 / scale));
         if (level.random.nextInt(odds) == 0) {
-            target.hurt(level.damageSources().thrown(target, caster), Mth.ceil(8 * scale));
+            ExileCombat.hurt(target, level.damageSources().thrown(target, caster), Mth.ceil(8 * scale), "Nature");
         }
 
         LivingEntity actor = caster != null ? caster : FakePlayerFactory.getMinecraft(level);

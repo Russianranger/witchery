@@ -7,6 +7,7 @@ import art.arcane.witchery.entity.WitchOwl;
 import art.arcane.witchery.entity.WitchToad;
 import art.arcane.witchery.familiar.Familiar;
 import art.arcane.witchery.familiar.FamiliarBinding;
+import art.arcane.witchery.integration.ExileCombat;
 import art.arcane.witchery.network.WitcheryNetwork;
 import art.arcane.witchery.registry.WitcheryEntities;
 import art.arcane.witchery.vampirism.VampireVillages;
@@ -293,7 +294,7 @@ public final class BrewCreatureEffects {
             if (target instanceof Villager villager) {
                 if (infectVillager(level, villager)) return;
             } else {
-                target.hurt(level.damageSources().indirectMagic(brew, brew.getOwner()), BrewImpacts.enhanced(brew) ? 4 : 1);
+                ExileCombat.hurt(target, level.damageSources().indirectMagic(brew, brew.getOwner()), BrewImpacts.enhanced(brew) ? 4 : 1, "Shadow");
                 target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 100, 8), brew.getEffectSource());
                 return;
             }
@@ -409,7 +410,7 @@ public final class BrewCreatureEffects {
                     target.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 60), shot.getEffectSource());
                 }
                 float damage = target instanceof Slime ? 4 : target.getHealth() == target.getMaxHealth() ? 0.5F : 0.1F;
-                target.hurt(level.damageSources().indirectMagic(shot, shot.getOwner()), damage);
+                ExileCombat.hurt(target, level.damageSources().indirectMagic(shot, shot.getOwner()), damage, "Fire");
             }
         } else {
             BrewImpacts.recoverBrew(shot, hit);
